@@ -1,0 +1,12 @@
+{
+  "name": "kicad-happy",
+  "version": "3.0.2",
+  "description": "Seleção local do kicad-happy para análise de esquemas KiCad, SPICE, fichas técnicas, materiais e compatibilidade eletromagnética.",
+  "homepage": "https://github.com/aklofas/kicad-happy",
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "KiCad Happy · Eletrônica",
+    "shortDescription": "Analise esquemas, simulações e componentes da placa."
+  }
+}

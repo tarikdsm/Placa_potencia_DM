@@ -1,0 +1,68 @@
+# A fonte do UniFi Dream Router
+
+**[Abrir o mapa fotográfico](index.html)** · [Vídeo narrado de 2min27s](video/Fonte_UDR.mp4) · [Esquema em PDF](esquema/Fonte_DM.pdf) · [Laboratório virtual](simulacoes/laboratorio.html)
+
+O proprietário identificou o equipamento como **Dream Router com PoE**. A placa traz **11-03259-07** e a etiqueta da montagem traz **113-03259-12**. O problema relatado foi uma falha de leitura da memória do roteador. As imagens não demonstram que a fonte tenha causado a falha, nem que esteja em boas condições elétricas.
+
+**Segurança.** Mantenha a placa fora da tomada. Evite tocar em soldas e terminais ou remover a gota azul. [Capacitores podem manter energia perigosa com a alimentação desligada](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333). A réplica é documental. Não há ensaio de isolamento, pinagem verificada, projeto para fabricação ou autorização de uso elétrico.
+
+## Por onde começar
+
+| Atalho no Windows | O que abre |
+| --- | --- |
+| [Abrir.cmd](Abrir.cmd) | Mapa interativo com 23 fotos e [quatro filmagens](index.html#videos). Selecione uma das duas faces ou busque uma referência. |
+| [Placa-3D.cmd](Placa-3D.cmd) | [Placa editável no KiCad](kicad/Mapa_DM.kicad_pcb). Use Alt + 3 para girar a montagem. Há também imagens da [frente](kicad/frente-3D.png) e do [verso](kicad/verso-3D.png). |
+| [Esquema.cmd](Esquema.cmd) | [Esquema no KiCad](esquema/Fonte_DM.kicad_sch). As linhas tracejadas indicam hipóteses. |
+| [Simular.cmd](Simular.cmd) | [Modelo didático integrado](simulacoes/conjunto.cir) no LTspice. Use Run para calcular as curvas. |
+
+O [inventário](kicad/posicoes.csv) contém **113 posições**, 26 na frente e 87 no verso, incluindo cinco locais aparentemente desocupados e a área de cobertura azul. O [mapa](kicad/LEIA-ME.md) representa 31 trajetos visíveis e 42 pontos de solda. A escala é **aproximadamente 100 × 75 mm**, derivada da foto 14. As alturas 3D são ilustrativas. A letra X no início de uma referência indica um nome local.
+
+O [esquema parcial](esquema/LEIA-ME.md) usa 53 símbolos, com [17 grupos locais de conexões](esquema/redes_locais.csv) inferidos visualmente. Os demais trajetos são hipóteses gráficas ou ficam em aberto. O mapa, o esquema e os modelos de simulação são arquivos independentes. O KiCad não tem cobre funcional roteado neste projeto.
+
+## Acompanhe a energia pelas fotografias
+
+**1. Entrada e proteção.** Na [frente](fotos/originais/01.jpg), os fios preto e branco chegam a J1. Na [foto 11](fotos/originais/11.jpg), o bloco preto tem marcação de fusível temporizado T2A 250V, compatível com a [série 392](https://www.littelfuse.com/products/fuses-overcurrent-protection/fuses/axial-radial-thru-hole-fuses/te5-fuses/392). O disco amarelo de inscrição TVR 10511 corresponde à [família de varistores TVR](https://www.thinking.com.tw/upload/productdesigntools2/files/de-Varistor-TVR%20Series.pdf). A peça com duas bobinas expostas e fita amarela perto da entrada provavelmente filtra ruído junto dos blocos cinza. A classe e os valores dos blocos precisam de confirmação.
+
+**2. Retificação.** O corpo preto estreito entre a bobina do filtro e o capacitor menor é [XBR1](index.html#XBR1). O proprietário informou quatro terminais e o sufixo 406. Na [foto 15](fotos/originais/15.jpg), as duas trilhas largas vindas do filtro chegam ao par central de quatro soldas. A forma e o passo aproximado de 5,2 mm favorecem uma ponte retificadora. [GBL406](https://www.diodes.com/datasheet/download/GBL406-GBL408.pdf#page=4) e [GBU406](https://www.diodes.com/datasheet/download/GBU406.pdf) são candidatos. Uma ponte inverte o percurso da corrente a cada semiciclo para manter a mesma polaridade na saída. Uma senoide de 110 V eficazes tem cerca de 155,6 V de pico antes das quedas nos diodos.
+
+**3. Armazenamento.** O CapXon maior é de [68 µF / 400 V](fotos/originais/13.jpg). O menor é de 33 µF / 400 V conforme a leitura do proprietário. Os 400 V são a tensão nominal de cada peça. A associação ainda não foi verificada. Se estivessem em paralelo, seriam 101 µF. No [ensaio A](simulacoes/entrada.cir), com 68 µF e carga fictícia de 1 kΩ, o barramento atingiu 153,52 V de pico e 146,23 V de média.
+
+**4. Chaveamento.** O transformador central T1 é o bloco com a inscrição ATQ27 / 455 / 2223 M. O proprietário informou que a [gota azul no verso](index.html#XG1) cobre os três terminais da [peça preta colada a T1](index.html#XQ1). A aba metálica, a posição e a proximidade de R20 (R470, 0,47 Ω) e de U4 favorecem a hipótese de chave do primário. Não se vê o código da peça nem o destino de cada terminal. A [foto 18](fotos/originais/18.jpg) permite ler uP9307PSAA em U4. Um [registro comercial de 26/05/2025](https://www.volza.com/p/pwm-controller/hsn-code-8542/export-data/) lista esse código como controlador PWM. Não foi localizada uma ficha primária de pinagem. A [foto 20](fotos/originais/20.jpg) documenta U4, a gota, R20, D1 e o local vazio D2.
+
+A arquitetura provável é [flyback](https://www.ti.com/document-viewer/lit/html/SSZTCW6). Enquanto a chave conduz, cresce a energia no campo magnético. Quando ela abre, o secundário entrega energia através de um retificador. As fotos não revelam a relação de espiras nem a fase dos enrolamentos. R37 e R38 trazem 2613, ou 261 kΩ cada. A ligação aparente em paralelo com C2 pode integrar uma rede que limita transientes. Faltam os valores de C2, C31, C35 e C36 e as ligações completas dos diodos.
+
+**5. Saída principal e realimentação.** D6 mostra 10T100 na [foto 17](fotos/originais/17.jpg). O papel específico de D11 é incerto. Os dois eletrolíticos de 330 µF / 35 V perto de T1 são compatíveis com filtragem dos 22 V. U8 tem marca 1008 e atravessa a separação entre regiões de cobre. É um possível [optoacoplador da família LTV-10XX](https://optoelectronics.liteon.com/upload/download/DS70-2013-0012/LTV-10XX-G%20series%20Rev.H.PDF). U7 pode participar da comparação de tensão. O regulador transmitiria ao primário um sinal óptico de erro para ajustar a energia por ciclo. A função e a classe de segurança do disco azul C17 continuam abertas. Ele é uma peça diferente da gota azul do verso.
+
+**6. Elevação para PoE.** Na [foto 16](fotos/originais/16.jpg), leem-se LM5121 e MH em PU1. A marca e os 20 terminais correspondem ao [controlador elevador síncrono da Texas Instruments](https://www.ti.com/lit/ds/symlink/lm5121.pdf#page=3). PQ16, PQ17, PQ9 e o bloco 121 são compatíveis com a aplicação típica. PR22 e PR78 trazem R060 e, caso estejam em paralelo, equivalem a 30 mΩ. O [guia do esquema](esquema/LEIA-ME.md) mapeia as pistas em torno dos pinos de PU1. O valor de 120 µH para a peça 121 é uma hipótese. PC5 e PC64 indicam 18 µF / 63 V cada. As trilhas ocultas impedem afirmar se PU1 recebe exatamente o mesmo nó de 22 V do conector.
+
+**7. Chicotes.** Na [foto 12](fotos/originais/12.jpg), o conector oblíquo traz 22 V e o reto, 54 V. Uma [desmontagem independente do UDR](https://elmoret.substack.com/p/ubiquiti-ultimate-dream-router-teardown) associa a primeira tensão à eletrônica do roteador e a segunda ao PoE. A [ficha da Ubiquiti](https://techspecs.ui.com/unifi/cloud-gateways/udr) informa entrada 100–240 V CA, 50/60 Hz, fonte interna de 50 W e duas portas PoE. Esses dados do equipamento não definem a corrente disponível em cada chicote. Cor, ordem, polaridade e eventual sinal auxiliar nos quatro fios não foram confirmados.
+
+### Novos detalhes do verso
+
+As [fotos 21](fotos/originais/21.jpg), [22](fotos/originais/22.jpg) e [23](fotos/originais/23.jpg) detalham os circuitos do primário e do secundário. R1 traz R30, que indica 0,30 Ω. D9 traz A7 e D11 traz DX. O código DX consta na [tabela da Semtech para o SMBJ90CA](https://www.mouser.com/pdfDocs/SMBJxxCA-1605404.pdf#page=6), um possível supressor de transientes bidirecional. Só o código não confirma o modelo. As sete peças XSM1 a XSM7 ficam ao lado de U4 e U9. Seus designadores estão encobertos ou ilegíveis.
+
+### O que conferir nas filmagens
+
+No [mapa](index.html#videos), os botões de tempo pausam as prévias em sete pontos. Os links abaixo abrem os originais com áudio.
+
+| Filmagem | Instante | O que se vê |
+| --- | --- | --- |
+| [IMG_9554](fotos/originais/IMG_9554.mov) | 10,8 s | [XQ1](index.html#XQ1) tem uma aba prateada junto à fita amarela de T1. A peça fina [XBR1](index.html#XBR1) fica do outro lado de XC2, junto à bobina do filtro. A face com o código completo não fica legível. |
+| [WhatsApp](fotos/originais/WhatsApp_170105.mp4) | 12,7 a 23,6 s | A câmera passa da cobertura azul, R20 e U4 para U8, D6 e a região de PU1. A cobertura impede ver as três soldas de XQ1. |
+| [WhatsApp](fotos/originais/WhatsApp_170105.mp4) | 30,6 s | As duas trilhas largas do filtro chegam às soldas centrais da fileira de quatro atribuída a XBR1. Também aparecem R72 e R73 com a marca 105, correspondente a 1 MΩ em cada peça. |
+| [IMG_9553](fotos/originais/IMG_9553.mov) | 6,2 s | Os conectores de saída ficam junto ao bloco 121. A marca de 22 V é visível no conector oblíquo. |
+| [IMG_9556](fotos/originais/IMG_9556.mov) | 10,8 s | A vista superior mostra o número 33 na borda de XC2 e ajuda a localizar a fileira de quatro terminais em relação ao filtro. |
+
+## Três experiências virtuais
+
+- **Filtragem.** Selecione 33, 68 e 101 µF no [laboratório](simulacoes/laboratorio.html) e compare a ondulação entre os picos da rede. O navegador mostra dados calculados pelo LTspice.
+- **Elevação.** Troque o ciclo de trabalho de 55% para 59,26% e alterne entre diodo e retificação síncrona. No modelo síncrono em malha aberta a média muda de 48,62 V para 53,64 V.
+- **Carga.** Em uma cópia de [conjunto.cir](simulacoes/conjunto.cir), aumente R54 de 180 Ω para 270 Ω e compare as médias do arquivo de resultados. A versão original usa um flyback idealizado, controle matemático fictício e elevador com diodo. Ela produziu 22,04 V e 53,38 V com os capacitores pré-carregados. Esses valores dependem dos parâmetros escolhidos.
+
+Há [instruções e resultados dos quatro circuitos](simulacoes/LEIA-ME.md). As simulações não reproduzem partida, proteção, saturação, temperatura, isolamento ou a malha real do LM5121. A análise não estabelece falha ou segurança de reutilização de nenhuma peça.
+
+## Arquivos e ferramentas locais
+
+- KiCad 10.0.9 em `.local/KiCad` e LTspice 26.2.1.3 na pasta de programas do usuário. O [kicad-happy](https://github.com/aklofas/kicad-happy/tree/6b9767e19979cdef91631573753b1547efdbeab9) 3.0.2 tem módulos locais de KiCad, simulação, componentes, fichas técnicas e compatibilidade eletromagnética. O executor SPICE foi usado nos ensaios.
+- O ambiente Python 3.11 em `.venv` contém spicelib 1.6.4 e NumPy 2.4.6. Para repetir os ensaios, use `.\simulacoes\executar.ps1 -Variacoes` na pasta do projeto. O [vídeo](video/Fonte_UDR.mp4) usa os dados de A e C. [O script de renderização](video/renderizar.ps1) usa Manim CE 0.18.1, FFmpeg e a voz sintética Microsoft Maria em português. A [legenda](video/Fonte_UDR.srt) está também no MP4.
+- As 23 fotos, as quatro filmagens, as prévias silenciosas, os executáveis, o ambiente virtual, os módulos instalados, os arquivos de simulação brutos e a animação renderizada ficam locais, fora do Git. O repositório guarda os desenhos, fontes dos programas, inventário, curvas, tabelas e instruções. Os links às fotos e aos vídeos requerem esses arquivos locais.

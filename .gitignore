@@ -1,0 +1,40 @@
+# Ferramentas locais baixadas e arquivos de trabalho
+/.local/
+/plugins/kicad-happy/skills/
+/resultados/
+/video/media/
+__pycache__/
+*.py[cod]
+.venv/
+Thumbs.db
+Desktop.ini
+
+# Originais e materiais de terceiros ficam locais
+/fotos/originais/*
+!/fotos/originais/.gitkeep
+/referencias/*
+!/referencias/.gitkeep
+
+# Estado da interface e cópias automáticas do KiCad
+*.kicad_prl
+*.kicad_sch-bak
+*.kicad_pcb-bak
+*.lck
+*-backups/
+_autosave-*
+fp-info-cache
+
+# Dados de execução SPICE. Os esquemas e ajustes de gráfico ficam no Git
+*.raw
+*.op.raw
+*.log
+*.log.raw
+*.fft
+*.db
+*.fail
+*.asc.net
+*.net.tmp
+/simulacoes/exemplo/*.net
+/video/temporarios/
+/video/*.mp4
+/fotos/*.html

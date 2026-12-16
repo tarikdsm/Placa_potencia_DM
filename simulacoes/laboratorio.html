@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratório virtual · Dream Router</title>
+<style>
+:root{color-scheme:dark;--ink:#edf6ff;--teal:#65e3d0;--gold:#ffcf58;--muted:#aec6da;--line:#26435a;--panel:#0e2234}
+*{box-sizing:border-box}
+body{margin:auto;padding:26px 26px 42px;max-width:1220px;color:var(--ink);background:#071523;font:16px/1.48 "Segoe UI",Arial,sans-serif}
+a{color:var(--teal);text-underline-offset:4px}
+header,nav,.line,footer,.key{display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between}
+header,footer{font-size:14px}nav,.key{justify-content:flex-start}
+h1{margin:26px 0 2px;font-size:clamp(30px,4.5vw,52px);letter-spacing:-.045em;line-height:1.14}
+h2{font-size:21px;line-height:1.25;margin:0 0 12px}p{margin:6px 0 15px;color:var(--muted)}.key,small{color:var(--muted);font-size:13px}
+.tag{letter-spacing:1.5px;color:var(--teal);font:600 13px/1.6 Consolas,monospace;text-transform:uppercase}
+nav{margin:24px 0 18px}button,.box{background:var(--panel);border:1px solid var(--line);border-radius:11px}
+button{padding:10px 16px;color:inherit;font:600 15px "Segoe UI",sans-serif;cursor:pointer}
+button:hover{border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--teal);color:#062721;border-color:var(--teal)}
+.grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px}
+.box{padding:22px;min-width:0}.key{gap:18px}.key b{color:var(--teal)}.key i{color:var(--gold);font-style:normal}
+svg{display:block;width:100%;height:auto;margin:12px 0 0}svg text{fill:var(--muted);font:15px "Segoe UI",sans-serif}
+input{display:block;width:100%;margin:14px 0 8px;accent-color:var(--teal);cursor:pointer}
+output{font-size:22px;color:var(--teal);font-weight:bold}
+#ticks{font:12px Consolas,monospace;color:var(--muted);margin-bottom:17px}
+.metric{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.metric div{background:#091b2a;border-radius:6px;padding:13px}
+.metric strong{display:block;font-size:clamp(19px,2vw,26px);font-variant-numeric:tabular-nums}
+#explain{font-size:15px}#explain p{margin-bottom:0}#explain b{color:var(--gold)}
+#refs{margin-top:14px;font-size:14px}#refs a{white-space:nowrap}
+.whole{margin-top:16px}.flow{display:flex;align-items:center;gap:10px;margin:16px 0;flex-wrap:wrap}
+.flow div{padding:12px 14px;border:1px solid var(--line);border-radius:7px;flex:1;min-width:142px;font-weight:600}
+.flow span{display:block;color:var(--teal);font-weight:600;font-size:23px}.flow div:first-child span,.flow div:nth-child(3) span{color:var(--gold)}
+footer{margin-top:18px;color:var(--muted)}
+@media(max-width:850px){body{padding:18px}.grid{grid-template-columns:1fr}.box{padding:16px}.controls{grid-row:1}nav{gap:6px}button{font-size:14px;padding:9px}.flow{display:grid;grid-template-columns:1fr 1fr}.flow b{display:none}.flow div{min-width:0}.flow span{font-size:20px}svg text{font-size:18px}}
+</style>
+<header><a href="../index.html">← Mapa da fonte</a><span class="tag">Dream Router &nbsp; / &nbsp; LTspice</span><a href="../esquema/Fonte_DM.pdf">Ver esquema parcial</a></header>
+<main>
+<h1>Laboratório virtual</h1>
+<p>Explore 13 simulações pré-calculadas. Mexa nos controles para comparar curvas sem ligar a placa.</p>
+<nav aria-label="Modelo"><button data-m="entrada">01 &nbsp; Retificador</button><button data-m="elevador">02 &nbsp; Elevador com diodo</button><button data-m="sincrono">03 &nbsp; Elevador síncrono</button></nav>
+<div class="grid">
+<section class="box"><h2 id="chartTitle"></h2>
+<div class="key"><b id="now"></b><i id="base"></i></div>
+<svg viewBox="0 0 700 350" role="img" aria-labelledby="chartTitle" id="chart"></svg>
+<small id="detail"></small>
+</section>
+<section class="box controls">
+<div class="line"><label for="param" id="label"></label><output id="value" for="param"></output></div>
+<input type="range" id="param" min="0" max="4" step="1" value="2">
+<div class="line" id="ticks" aria-hidden="true"></div>
+<div class="metric" aria-live="polite">
+<div><small>Saída média</small><strong id="mean"></strong></div>
+<div><small>Ondulação pico a pico</small><strong id="pp"></strong></div>
+</div>
+<div id="explain"></div>
+<div class="line" id="refs"><a id="cir" href="entrada.cir">Circuito LTspice</a><a href="variacoes.csv">Tabela dos ensaios</a></div>
+</section></div>
+<section class="box whole">
+<div class="line"><h2>As etapas juntas</h2><a href="conjunto.cir">Abrir modelo completo do ensaio</a></div>
+<div class="flow"><div>Rede<span>110 V CA</span><small>60 Hz</small></div><b>→</b><div>Ponte e filtro<span>144,31 V</span><small>68 µF</small></div><b>→</b><div>Flyback idealizado<span>22,04 V</span><small>Carga de 44 Ω</small></div><b>→</b><div>Elevador com diodo<span>53,38 V</span><small>Carga de 180 Ω</small></div></div>
+<p>Este ensaio separado usa valores fixos. O estágio de 22 V alimenta a carga e o elevador. O modelo parte com capacitores pré-carregados e usa controle simplificado em lugar dos dois circuitos integrados. As médias cobrem de 25 a 50 ms.</p>
+<small>As tensões reais, a ligação dos capacitores, os dados de T1 e as proteções ainda não foram verificados. Não use os resultados para alterar a placa física.</small>
+</section>
+</main>
+<footer><span>Simulação didática • Sem medições na placa</span><a href="../video/Fonte_UDR.mp4">Assistir à explicação em vídeo</a></footer>
+<script src="variacoes.js"></script>
+<script>
+const el=id=>document.getElementById(id), fmt=(v,k=2)=>v.toLocaleString('pt-BR',{minimumFractionDigits:k,maximumFractionDigits:k});
+let nome='entrada', i=2;
+function render(){
+ const items=ensaios.filter(s=>s.modelo===nome),a=items[i],b=items[2],ac=nome==='entrada';
+ const unit=ac?' µF':'%', val=s=>fmt(s.valor,Number.isInteger(s.valor)?0:2)+unit;
+ document.querySelectorAll('nav button').forEach(t=>t.setAttribute('aria-pressed',t.dataset.m===nome));
+ el('param').max=items.length-1; el('param').value=i; el('param').setAttribute('aria-valuetext',val(a));
+ el('value').textContent=val(a);el('label').textContent=ac?'Capacitância do filtro':'Tempo ligado por ciclo';
+ el('ticks').innerHTML=items.map(s=>'<span>'+val(s)+'</span>').join('');
+ el('mean').textContent=fmt(a.media)+' V'; el('pp').textContent=fmt(a.ripple*(ac?1:1000))+(ac?' V':' mV');
+ el('cir').href=nome+'.cir';
+ el('chartTitle').textContent=ac?'Tensão no capacitor (V)':'Corrente no indutor (A)';
+ el('now').textContent='━ Seleção  '+val(a);
+ el('base').textContent=i===2?'Referência selecionada':'┄ Referência  '+val(b);
+ el('detail').textContent=ac?'Rede de 110 V eficazes a 60 Hz e carga de 1 kΩ. Segundos 0,150 a 0,200 da simulação.':'Entrada de 22 V, indutor de 120 µH e carga de 180 Ω. Quatro ciclos a 250 kHz. As métricas de tensão cobrem o último milissegundo.';
+ let nota=ac?(a.valor===101?'101 µF seria a soma de 68 e 33 µF em paralelo. A ligação entre os dois ainda é incerta.':a.valor===33?'O proprietário leu 33 µF / 400 V em XC2. Aqui ele é o único capacitor do barramento.':a.valor===68?'A foto 13 mostra 68 µF / 400 V em XC1. Aqui ele é o único capacitor do barramento.':'Esta é uma capacitância alternativa para comparação.'):(nome==='sincrono'?'Duas chaves se alternam com 50 ns de intervalo. O controle real do LM5121 não foi modelado.':'Um diodo conduz quando a chave abre. Compare com o elevador síncrono mantendo o mesmo percentual.');
+ el('explain').innerHTML=ac?'<b>Por que a curva muda?</b><p>Entre os picos, a carga consome energia do capacitor. Aumentar a capacitância diminui a queda de tensão.</p><p>'+nota+'</p>':'<b>Qual é a referência ideal?</b><p>Em condução contínua e sem perdas, 22 V ÷ (1 − '+fmt(a.valor/100,4)+') ≈ '+fmt(22/(1-a.valor/100))+' V. No ensaio o ciclo de trabalho é fixo.</p><p>'+nota+'</p>';
+ let low=ac?120:0,high=ac?160:1.2, x=u=>63+612*u,y=v=>291-262*(v-low)/(high-low);
+ let svg='';
+ for(let k=0;k<=4;k++){
+  let px=x(k/4),v=low+(high-low)*k/4,py=y(v);
+  svg+='<path d="M63 '+py+'H675 M'+px+' 29V291" stroke="#2d485e" stroke-width="1"/><text x="52" y="'+(py+5)+'" text-anchor="end">'+fmt(v,ac?0:1)+'</text><text x="'+px+'" y="315" text-anchor="middle">'+fmt(k*(ac?12.5:4),ac&&k%2?1:0)+'</text>';
+ }
+ svg+='<text x="369" y="344" text-anchor="middle">Tempo decorrido ('+(ac?'ms':'µs')+')</text>';
+ function plot(s,base){
+  return '<polyline points="'+s.curva.map((v,j)=>x(j/(s.curva.length-1)).toFixed(2)+','+y(v).toFixed(2)).join(' ')+'" fill="none" stroke-linejoin="round" stroke-width="3" stroke="'+(base?'#ffcf58':'#65e3d0')+'" '+(base?'stroke-dasharray="7 6"':'')+'/>';
+ }
+ if(i!==2)svg+=plot(b,true);
+ el('chart').innerHTML=svg+plot(a,false);
+}
+document.querySelectorAll('nav button').forEach(t=>t.onclick=()=>{if((nome==='entrada')!==(t.dataset.m==='entrada'))i=2;nome=t.dataset.m;render()});
+el('param').oninput=e=>{i=Number(e.target.value);render()};render();
+</script>
+</html>

@@ -1,0 +1,49 @@
+* Ensaio D. Analogo didatico do conjunto UDR. NAO E projeto de hardware.
+* Modelo PRE-CARREGADO. Controles comportamentais ficticios, sem protecoes.
+* Ponte e barramento simplificados. A fonte AC inicia no pico.
+.param Vrms=110 Ffly=100k Fboost=250k R22=44 R54=180
+Vrede fase neutro SINE(0 {Vrms*sqrt(2)} 60 0 0 90)
+Rserie fase ac 2
+D1 ac bus DR
+D2 neutro bus DR
+D3 0 ac DR
+D4 0 neutro DR
+.model DR D(Ron=50m Roff=10Meg Vfwd=0.75)
+Rref neutro 0 100Meg
+Cbus bus 0 68u IC=150
+* Flyback generico. Lp/Ls = (Np/Ns)^2, razao ficticia 4.5, sem dispersao.
+Lp bus dreno 350u Rser=.35
+Ls ret pulso {350u/(4.5*4.5)} Rser=.03
+K1 Lp Ls 1
+Sp dreno 0 gate 0 SWMOD
+.model SWMOD SW(Ron=50m Roff=100Meg Vt=0.5 Vh=0.02)
+* Retorno isolado. 1 Gohm fornece apenas referencia numerica.
+Rnumerico ret 0 1G
+Dsec pulso v22 DS
+.model DS D(Ron=35m Roff=10Meg Vfwd=0.5)
+Csec v22 ret 660u Rser=30m IC=22
+Rlogica v22 ret {R22}
+* Em vez de U4 / U8 reais, uma realimentacao matematica com feed-forward.
+* A rampa compara um comando de largura de pulso com o tempo do ciclo.
+Vrampa rampa 0 PULSE(0 1 0 {1/Ffly-4n} 2n 2n {1/Ffly})
+Bprim gate 0 V=if(V(rampa)<limit((1.27+0.4*(22-V(v22,ret)))*350u*Ffly/max(V(bus),80),.03,.415),1,0)
+* Elevador com diodo. Duty fixo. Use sincrono.cir para comparar com a meia ponte.
+Lmag v22 sw 120u Rser=80m IC=0.72
+Slo sw ret pwm ret SWMOD
+Vlo pwm ret PULSE(0 1 0 3n 3n {0.59259259/Fboost-3n} {1/Fboost})
+Dhi sw v54 DS
+Cpoe v54 ret 36u Rser=25m IC=54
+Rpoe v54 ret {R54}
+* Sinais de leitura diferenciais, desacoplados do circuito.
+B22 saida22 0 V=V(v22,ret)
+B54 saida54 0 V=V(v54,ret)
+.tran 0 50m 0 60n uic
+.save V(bus) V(saida22) V(saida54) I(Lp) I(Ls) I(Lmag) V(gate)
+.meas tran Bus AVG V(bus) FROM 25m TO 50m
+.meas tran Logica AVG V(saida22) FROM 25m TO 50m
+.meas tran PoE AVG V(saida54) FROM 25m TO 50m
+.meas tran Osc22 PP V(saida22) FROM 25m TO 50m
+.meas tran Osc54 PP V(saida54) FROM 25m TO 50m
+.meas tran Entrega22 AVG V(saida22)*V(saida22)/{R22} FROM 25m TO 50m
+.meas tran Entrega54 AVG V(saida54)*V(saida54)/{R54} FROM 25m TO 50m
+.end

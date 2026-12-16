@@ -1,0 +1,21 @@
+* Ensaio A - ponte completa e barramento. Somente modelo didatico.
+* O eletrolitico de 68 uF esta visivel. Segundo eletrolitico de 33 uF, filtro EMI,
+* transientes e conversor real nao foram incluidos. Resistencias arbitrarias.
+.param Vrms=110
+Vrede fase neutro SINE(0 {Vrms*sqrt(2)} 60)
+Rserie fase ac 2
+D1 ac bus DR
+D2 neutro bus DR
+D3 0 ac DR
+D4 0 neutro DR
+.model DR D(Ron=50m Roff=10Meg Vfwd=0.75)
+Rref neutro 0 100Meg
+Cbus bus 0 68u
+Rcarga bus 0 1k
+Bvista entrada 0 V=V(fase,neutro)
+.tran 0 200m 0 3u
+.save V(entrada) V(bus)
+.meas tran Vpico MAX V(bus) FROM 150m TO 200m
+.meas tran Vmedio AVG V(bus) FROM 150m TO 200m
+.meas tran Ripple PP V(bus) FROM 150m TO 200m
+.end

@@ -1,0 +1,10 @@
+[
+  ["Duas tensões na mesma placa", "De onde vêm os vinte e dois e os cinquenta e quatro volts? Vamos seguir a energia pelos componentes desta fonte. Os dois valores estão impressos junto aos conectores."],
+  ["A entrada da rede", "A energia entra pelos fios preto e branco. O fusível reage à sobrecorrente. O disco amarelo limita surtos. A bobina e os capacitores ajudam a reduzir o ruído elétrico."],
+  ["Da senoide ao barramento", "Uma ponte retificadora aproveita os dois semiciclos da onda. O capacitor recarrega perto dos picos e alimenta a carga entre eles. A curva verde mostra esse efeito na simulação."],
+  ["Por que usar pulsos?", "A montagem sugere uma fonte do tipo flái béque. Quando a chave fecha, o campo magnético armazena energia. Quando ela abre, a energia passa ao secundário. Esses pulsos se repetem em alta frequência."],
+  ["A saída de 22 V", "No lado de saída, diodos e capacitores ajudam a transformar os pulsos em tensão contínua. Os dois capacitores de trezentos e trinta microfarads são uma pista do caminho dos vinte e dois volts."],
+  ["A saída de 54 V", "Para obter cinquenta e quatro volts, a placa parece usar um conversor elevador. Na simulação, a corrente do indutor sobe com a chave fechada. Quando a chave abre, o indutor e a fonte alimentam juntos a saída."],
+  ["A tensão se corrige", "No verso, o componente U oito parece ser um acoplador óptico. Nessa hipótese, um sinal de luz informa ao controlador se a saída precisa de mais ou de menos energia, sem unir os dois lados por um fio."],
+  ["O que falta confirmar", "As fotos mostram onde ficam as saídas. Com as novas ampliações, já lemos os códigos dos controladores. Ainda faltam os dados do transformador e as ligações escondidas. A simulação não comprova que esta placa funciona. Mantenha a fonte fora da tomada."]
+]

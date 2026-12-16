@@ -1,0 +1,29 @@
+* Ensaio C - topologia candidata de PU1, nao e macromodelo do LM5121.
+* MOSFETs ideais, desconexao habilitada, 50 ns entre comandos.
+* Vin forcada e saida pre-carregada. Sem malha ou protecao real.
+.param Duty=0.59259259 Fsw=250k Td=50n
+Vfonte entrada 0 22
+Vhabilita en 0 1
+Sdes entrada sense en 0 Chave
+Rsh1 sense vin 60m
+Rsh2 sense vin 60m
+Lmag vin sw 120u Rser=80m IC=0.72
+Slo sw 0 pwm 0 Chave
+Shi sw saida hi 0 Chave
+.model Chave SW(Ron=30m Roff=10Meg Vt=0.5 Vh=0.05)
+Vlo pwm 0 PULSE(0 1 0 3n 3n {Duty/Fsw-3n} {1/Fsw})
+Vhi hi 0 PULSE(0 1 {Duty/Fsw+Td} 3n 3n {(1-Duty)/Fsw-2*Td-3n} {1/Fsw})
+Dhi sw saida Dcorpo
+Dlo 0 sw Dcorpo
+.model Dcorpo D(Ron=30m Roff=10Meg Vfwd=0.65)
+C1 saida 0 18u Rser=50m IC=54
+C2 saida 0 18u Rser=50m IC=54
+Rcarga saida 0 180
+.tran 0 32m 0 50n uic
+.save V(entrada) V(saida) V(pwm) V(hi) I(Lmag) V(sw)
+.meas tran Vmedio AVG V(saida) FROM 31m TO 32m
+.meas tran Ripple PP V(saida) FROM 31m TO 32m
+.meas tran Imax MAX I(Lmag) FROM 31m TO 32m
+.meas tran Imin MIN I(Lmag) FROM 31m TO 32m
+.meas tran sobreposicao MAX V(hi)*V(pwm) FROM 31m TO 32m
+.end
