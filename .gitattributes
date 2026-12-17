@@ -19,3 +19,4 @@ video/media/texts/*.svg binary
 *.wrl binary
 *.flac binary
 revisao09/3d/Inspecao_UDR.html binary
+*.step binary

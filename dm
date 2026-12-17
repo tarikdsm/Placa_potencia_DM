@@ -9,6 +9,9 @@ case ${1:-ajuda} in
   3d) exec xdg-open "$PWD/revisao09/3d/Inspecao_UDR.html" ;;
   3d07) exec xdg-open "$PWD/Fonte-UDR-3D.html" ;;
   inspecao) exec python3 revisao09/inspecao/gerar.py ;;
+  mecanica) exec freecad "$PWD/revisao09/3d/Placa_UDR_09.step" ;;
+  step) shift; exec python3 revisao09/modelo/mecanica.py "$@" ;;
+  dados-spice) exec python3 revisao09/simulacao/pacote.py ;;
   laboratorio) exec xdg-open "$PWD/simulacoes/laboratorio.html" ;;
   esquema) exec eeschema "$PWD/revisao09/kicad/UDR_09.kicad_sch" ;;
   placa) exec pcbnew "$PWD/revisao09/kicad/UDR_09.kicad_pcb" ;;
@@ -72,6 +75,9 @@ Use ./dm seguido do comando desejado.
   3d            Abrir a montagem, as trilhas e as curvas da R09 no navegador
   3d07          Abrir o visualizador portátil anterior e seu caderno
   inspecao      Gerar o HTML de inspeção da revisão 09
+  mecanica      Abrir o arquivo STEP da montagem no FreeCAD
+  step          Gerar o STEP (--conferir só verifica, --pacote inclui um ZIP)
+  dados-spice   Reunir as curvas brutas em ZIP depois de bancada --lt
   laboratorio   Abrir o laboratório no navegador
   esquema       Editar o esquema no KiCad
   placa         Editar a placa no KiCad (Alt + 3 para a vista 3D)
