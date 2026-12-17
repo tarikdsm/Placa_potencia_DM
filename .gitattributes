@@ -17,3 +17,4 @@ video/media/texts/*.svg binary
 *.glb binary
 *.blend binary
 *.wrl binary
+*.flac binary

@@ -1,0 +1,68 @@
+;FFMETADATA1
+title=Por dentro da fonte do UniFi Dream Router
+language=por
+[CHAPTER]
+TIMEBASE=1/24
+START=0
+END=1322
+title=O terceiro fio
+[CHAPTER]
+TIMEBASE=1/24
+START=1322
+END=2648
+title=As pistas nas duas faces
+[CHAPTER]
+TIMEBASE=1/24
+START=2648
+END=4170
+title=Antes da ponte
+[CHAPTER]
+TIMEBASE=1/24
+START=4170
+END=6113
+title=Quatro diodos, uma polaridade
+[CHAPTER]
+TIMEBASE=1/24
+START=6113
+END=7656
+title=A chave e o campo
+[CHAPTER]
+TIMEBASE=1/24
+START=7656
+END=9497
+title=O que há dentro do ATQ27
+[CHAPTER]
+TIMEBASE=1/24
+START=9497
+END=11210
+title=Por que há três fios
+[CHAPTER]
+TIMEBASE=1/24
+START=11210
+END=12719
+title=A energia que escapa
+[CHAPTER]
+TIMEBASE=1/24
+START=12719
+END=14324
+title=Como a fonte se corrige
+[CHAPTER]
+TIMEBASE=1/24
+START=14324
+END=16245
+title=De 22 para 54 volts
+[CHAPTER]
+TIMEBASE=1/24
+START=16245
+END=17896
+title=O que os números revelam
+[CHAPTER]
+TIMEBASE=1/24
+START=17896
+END=19637
+title=Um teste com a carga
+[CHAPTER]
+TIMEBASE=1/24
+START=19637
+END=21136
+title=O que ficou em aberto

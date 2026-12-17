@@ -1,0 +1,178 @@
+# O terceiro fio
+intro,.36 Já reparou nesses dois fios, lá em cima? | Um é branco. O outro é preto.
+ouro,.51 Agora olha aqui embaixo. | Quase escondido na cola, sai um terceiro fio, dourado.
+pergunta,.66 Se o branco e o preto já formam um par, | pra que serve o amarelo?
+voo,.41 A resposta está numa tira de cobre | de apenas seis milímetros de largura.
+foto,.27 Esta é a fonte do [UniFi Dream Router~iúni fái drim ráuter]. | De um lado, entram dois fios da tomada.
+saidas,.43 Do outro, aparecem dois chicotes, | marcados com [22 V~vinte e dois vólts] e [54 V~cinquenta e quatro vólts].
+promessa,.27 Vamos seguir a energia pela placa, | abrir o transformador por camadas.
+promessa,.56 E ver o que acontece quando o roteador | pede mais corrente de repente.
+alerta,.40 Tudo o que você vai ver acontece no computador. | A placa real trabalha com a tensão da rede.
+alerta,.85 Mesmo fora da tomada, os capacitores | podem guardar uma carga perigosa. Não toque nos terminais.
+
+# As pistas nas duas faces
+arquivo,.39 Vamos começar com a placa de verdade. | Na frente, o volume das peças chama a atenção.
+verso,.34 Mas é quando a gente vira a placa | que os caminhos começam a aparecer.
+registro,.39 Veja este furo e as duas soldas ao lado. | Eles aparecem em várias fotografias.
+registro,.36 Alinhando os mesmos pontos, | dá pra ver onde uma trilha continua em outra foto.
+micro,.31 Aí entra o microscópio. | Esse retângulo preto mede poucos milímetros.
+pu,.44 De perto, dá pra ler [LM5121~éle ême, cinquenta e um, vinte e um]. | Esse código vai explicar a segunda saída.
+modelagem,.34 Cruzando as imagens, chegamos a [106~cento e seis] componentes | montados e várias posições vazias.
+mapa,.38 Aqui, um traço contínuo acompanha o cobre visível. | O pontilhado é um caminho proposto.
+resina,.36 Onde a resina esconde as soldas, | uma foto não consegue resolver a ligação.
+viagem,.62 Com esse mapa em mãos, vamos voltar à entrada. | A energia chega por aqui.
+
+# Antes da ponte
+entrada,.29 Os dois fios da tomada entram neste conector. | Vamos acompanhar primeiro o fio preto.
+fusivel,.34 A trilha vai até o fusível. | A letra T indica que ele é temporizado.
+fusivel,.38 Isso importa porque, ao ligar a fonte, | os capacitores podem pedir muita corrente por um instante.
+tvs,.39 Já o disco amarelo está ligado | de um lado ao outro da entrada.
+surto,.32 Pela marcação, é um varistor. | Num surto de tensão, ele passa a conduzir mais corrente.
+surto,.44 Ao fazer isso, ajuda a limitar o pico | que chegaria às próximas peças.
+xl,.37 Logo depois, repare nestas duas bobinas. | Cada fio passa por uma delas.
+modo,.38 Com a corrente normal de ida e volta, | os campos tendem a se cancelar no núcleo.
+modo,.42 Agora imagine um ruído que aparece | no mesmo sentido nos dois fios.
+modo,.35 Os campos se somam. | O filtro oferece mais oposição a esse ruído.
+cinza,.34 Os blocos cinza provavelmente ajudam na filtragem. | Os valores deles ficaram escondidos.
+linha,.65 Até aqui, a tensão ainda é alternada. | A próxima peça muda o caminho da corrente.
+
+# Quatro diodos, uma polaridade
+ponte,.34 Espremida entre a bobina e os capacitores, | tem uma peça preta com quatro terminais.
+ponte_pads,.34 Duas trilhas chegam aos pinos do meio. | As extremidades seguem para os capacitores.
+retifica,.38 Essa disposição combina com uma ponte retificadora. | Vamos abri-la no desenho.
+retifica,.28 Quando o fio de cima está mais positivo, | a corrente atravessa este par de diodos.
+retifica,.36 Meio ciclo depois, a tensão se inverte. | Agora o outro par conduz.
+retifica,.45 Percebeu o detalhe? | Na carga, a corrente continua no mesmo sentido.
+seno,.29 Numa rede de [60 Hz~sessenta hérts], | aparecem [120~cento e vinte] picos por segundo depois da ponte.
+pico,.41 Os [127 V~cento e vinte e sete vólts] da tomada são um valor eficaz. | O pico da senoide chega perto de [180 V~cento e oitenta vólts].
+tanque,.35 Quando a tensão sobe o suficiente, | os diodos conduzem e os capacitores recebem carga.
+tanque,.42 Entre um pico e outro, | eles sustentam o circuito enquanto a tensão cai.
+caps,.41 O maior tem [68 µF~sessenta e oito microfarádes]. | O menor foi identificado como [33~trinta e três].
+caps,.48 Se estiverem em paralelo, as capacitâncias se somam. | O total dá [101 µF~cento e um microfarádes].
+comparar,.45 Na simulação com [30 W~trinta uóts], isso reduz a oscilação | de [18 V~dezoito vólts] para pouco mais de [12~doze].
+risco,.72 E é por isso que tirar o plugue | não faz a tensão desaparecer imediatamente.
+
+# A chave e o campo
+bus,.37 Agora temos uma tensão contínua alta | e precisamos de uma saída de apenas [22 V~vinte e dois vólts].
+bus,.32 Ligar essa tensão contínua direto num enrolamento | não daria uma transferência contínua de energia.
+chave,.35 A pista está nesta peça encostada no transformador, | com uma aba metálica no alto.
+gota,.38 Virando a placa, os três terminais | ficam justamente debaixo da gota azul.
+chave,.28 O código está escondido. Pela posição, | a hipótese é um transistor de potência.
+fly,.42 Ele funciona como uma chave eletrônica. | Esse arranjo é conhecido como [flyback~flái béqui].
+on,.33 Quando a chave fecha, a corrente no primário | começa a subir, formando uma rampa.
+on,.28 O campo magnético ganha energia. | Do outro lado, o diodo está bloqueado.
+off,.32 Quando a chave abre, | a polaridade nos enrolamentos se inverte.
+off,.47 Agora o diodo conduz | e a energia armazenada chega à saída.
+ciclo,.40 No modelo, repetimos esse ciclo | [65 mil~sessenta e cinco mil] vezes por segundo.
+ciclo,.62 É uma frequência escolhida para o ensaio. | A frequência da placa real ainda é desconhecida.
+
+# O que há dentro do ATQ27
+nome,.37 A fita amarela guarda uma pista importante. | Repare nas duas primeiras linhas.
+nome,.44 [ATQ27~á tê quê, vinte e sete]. [455~Quatrocentos e cinquenta e cinco]. | A combinação leva a uma ficha da [Semitel~Semitél].
+ficha,.32 O desenho do fabricante tem o mesmo espaçamento | entre os pinos e as mesmas três saídas por fios.
+interno,.48 Vamos tirar a fita e separar as partes do núcleo. | As cores aqui servem pra distinguir as camadas.
+n1,.30 Primeiro, dezesseis voltas de fio de cobre. | Cada volta completa é uma espira.
+n2,.36 Por cima vêm quatro espiras | de um segundo enrolamento, com fio mais grosso.
+n3,.36 Depois aparecem mais quinze espiras. | Elas continuam aquele primeiro enrolamento.
+pino4,.39 A emenda fica no pino quatro, que é encurtado. | Por isso a gente vê esse espaço nas soldas.
+soma,.33 Dezesseis mais quinze. | São [31~trinta e uma] espiras no primário.
+n4,.35 Por fora, mais três espiras | formam um enrolamento auxiliar.
+ratio,.43 A relação entre o primário e o secundário | é de [31~trinta e um] para quatro.
+ratio,.31 Isso dá [7,75~sete vírgula setenta e cinco] para um. | A relação vale para a tensão induzida em cada instante.
+ratio,.43 Já a tensão média na saída também depende | dos pulsos, da carga e do controle.
+foil,.65 Falta uma camada. | Ela é fina, tem uma abertura e só um fio sai dela.
+
+# Por que há três fios
+folha,.37 Essa faixa é uma folha de cobre. | Na ficha, ela tem seis milímetros de largura.
+folha,.37 Uma folha assim pode ajudar a desviar | correntes de ruído que passariam entre os enrolamentos.
+fioC,.33 A saída fica próxima do pino cinco. | É ali que aparece o fio dourado na foto.
+fioC,.43 Do outro lado, dá pra seguir a solda marcada em amarelo | até a região de retorno do primário.
+fioC,.45 Tudo aponta para uma conexão da blindagem. | Isso explica por que esse fio sai sozinho.
+fioAB,.36 Os dois de cima têm outra função. | São as pontas do secundário de quatro espiras.
+fioAB,.35 O condutor claro é a ponta A. | O de capa preta é a ponta B.
+fase,.38 Estes pontinhos no diagrama indicam | quais extremidades mudam de polaridade juntas.
+preto,.37 No circuito proposto, o branco segue para o positivo. | O diodo fica no caminho de volta.
+preto,.41 Com a chave ligada, o preto sobe para cerca de [43 V~quarenta e três vólts] | em relação ao retorno do secundário, neste ensaio.
+preto,.33 Na transferência, ele desce um pouco abaixo de zero. | É quando o diodo conduz.
+duas,.75 A cor preta pode sugerir um retorno fixo. | Olhando a curva, dá pra ver por que isso seria um engano.
+
+# A energia que escapa
+fluxo,.33 Há um detalhe que o transformador ideal | deixa de fora dessa história.
+fluxo,.32 Parte do campo criado pelo primário | não atravessa todas as espiras do secundário.
+dispersao,.35 Chamamos esse efeito de dispersão. | Quando a chave abre, surge um pico de tensão.
+clamp,.39 É aqui que entram o diodo, o capacitor | e estes dois resistores do lado de trás.
+clamp,.39 O diodo oferece um caminho para a corrente, | o capacitor recebe carga,
+clamp,.36 e os resistores dissipam parte da energia em calor. | É a função provável desse conjunto.
+faixa,.36 A ficha traz o teste de cinco transformadores. | A dispersão média ficou em [3,34 µH~três vírgula trinta e quatro micro hênris].
+faixa,.32 O limite da especificação é bem maior, | [25 µH~vinte e cinco micro hênris].
+stress,.40 Veja o que muda quando trocamos só esse parâmetro, | mantendo a entrada em [127 V~cento e vinte e sete vólts].
+stress,.42 O pico calculado no dreno salta de [436~quatrocentos e trinta e seis] | para [656 V~seiscentos e cinquenta e seis vólts].
+stress,.65 As saídas continuam quase iguais. | Quem sente a diferença é a chave.
+
+# Como a fonte se corrige
+aux,.35 E aquelas três espiras auxiliares? | Elas ajudam a manter o controle funcionando.
+aux,.44 Cada pulso recarrega um pequeno capacitor | por este diodo, ao lado do transformador.
+aux,.36 No nosso modelo, aparecem cerca de [16,5 V~dezesseis vólts e meio] | para alimentar o circuito do primário.
+isolamento,.33 Mas como ele sabe se os [22 V~vinte e dois vólts] da saída | estão certos, lá do outro lado?
+isolamento,.41 Olha a faixa livre de cobre. | Ela ajuda a separar dois domínios elétricos.
+opto,.37 Bem no meio está uma peça de quatro terminais. | É um optoacoplador.
+opto,.31 De um lado, há um emissor de luz. | No outro, um transistor que reage a essa luz.
+ref,.37 Perto dele, este componente de três pinos | é compatível com uma referência ajustável.
+ref,.40 Uma fração da tensão de saída chega até ela. | Se a saída sobe, a corrente no emissor pode aumentar.
+luz,.36 Mais luz muda o sinal que o controlador recebe. | Ele reduz a energia dos pulsos seguintes.
+luz,.39 Se a carga aumenta e a tensão cai, | o controle faz o movimento contrário.
+malha,.60 Essa é a ideia da realimentação. | Os ganhos usados aqui são uma aproximação.
+
+# De 22 para 54 volts
+ramo,.33 A saída se divide em dois caminhos na reconstrução. | Um passa pelo filtro e vai para o conector inclinado.
+ramo,.39 O outro alimenta uma segunda etapa, | que eleva a tensão para [54 V~cinquenta e quatro vólts].
+poe,.38 É a tensão associada ao [PoE~pê ó eh], | que leva energia pelo próprio cabo de rede.
+poe,.32 O controle das portas fica no roteador. | Aqui estamos olhando a fonte que as alimenta.
+lm,.39 Lembra daquele código lido no microscópio? | O [LM5121~éle ême, cinquenta e um, vinte e um] controla um elevador síncrono.
+trio,.35 Na frente da placa, encontramos três transistores | e um bloco cinza marcado [121~cento e vinte e um].
+trio,.39 Pela aplicação do fabricante, a primeira chave | pode desconectar a entrada desse estágio.
+trio,.33 As outras duas se revezam | em torno do indutor, aqui no meio.
+boost1,.34 No primeiro intervalo, a chave de baixo conduz. | A corrente cresce no indutor.
+boost1,.39 Enquanto isso, os capacitores de saída | continuam entregando energia à carga.
+boost2,.36 Quando a chave de baixo abre, | a corrente do indutor precisa continuar circulando.
+boost2,.40 A tensão nesse ponto sobe. | A chave de cima conduz, e a energia chega à saída.
+boost2,.32 A contribuição do indutor se soma à da entrada. | Assim, a saída pode passar dos [22 V~vinte e dois vólts].
+morto,.72 Entre os dois comandos há uma pausa curta. | Ela evita que as duas chaves conduzam juntas.
+
+# O que os números revelam
+duty,.36 Dá pra prever o tempo de cada intervalo | antes mesmo de abrir o simulador.
+duty,.38 Num elevador ideal em condução contínua, | usamos um menos a tensão de entrada dividida pela saída.
+duty,.39 Para elevar [22 V~vinte e dois vólts] até [54~cinquenta e quatro], | a chave de baixo conduz por cerca de [59%~cinquenta e nove por cento] do período.
+rampa,.45 No ensaio, cada ciclo dura quatro microssegundos. | A corrente sobe e desce, formando esse triângulo.
+l121,.31 Interpretamos a marca [121~cento e vinte e um] | como [120 µH~cento e vinte micro hênris].
+l121,.42 Com esse valor, a conta prevê uma variação | de pouco mais de quatro décimos de ampère.
+shunt,.35 E como o controlador acompanha essa corrente? | Repare nestes dois resistores iguais.
+shunt,.34 Cada um vale [60 mΩ~sessenta mili ôms]. Em paralelo, | eles equivalem a [30 mΩ~trinta mili ôms].
+kelvin,.37 Duas pistas finas levam a pequena diferença | de tensão até o controlador.
+limite,.41 O limiar típico da ficha é de [75 mV~setenta e cinco milivólts]. | Dividindo pela resistência, chegamos a [2,5 A~dois ampères e meio].
+limite,.70 Esse é um limite estimado de pico no indutor. | A corrente disponível no conector é outra grandeza.
+
+# Um teste com a carga
+ensaio,.35 Vamos ver os dois estágios trabalhando juntos. | Começamos com os capacitores já carregados.
+ensaio,.35 Na saída de [22 V~vinte e dois vólts], colocamos uma carga de [44 Ω~quarenta e quatro ôms]. | Na de [54 V~cinquenta e quatro vólts], usamos [180 Ω~cento e oitenta ôms].
+passo,.38 Agora entra mais um resistor em paralelo. | A corrente pedida sobe de [0,3~zero vírgula três] para [0,5 A~meio ampère].
+queda,.36 Repare na queda. Antes de o controle reagir, | os capacitores cobrem a diferença.
+queda,.39 A saída chega a [52,85 V~cinquenta e dois vírgula oitenta e cinco vólts] | e depois volta a subir.
+reflexo,.35 A mudança também aparece na saída de [22 V~vinte e dois vólts]. | O elevador está pedindo mais energia ao primeiro estágio.
+medias,.42 Nos dois últimos milissegundos, | a primeira saída fica em [21,96 V~vinte e um vírgula noventa e seis vólts], em média.
+medias,.35 A outra chega a [53,97 V~cinquenta e três vírgula noventa e sete vólts]. | Repetimos a experiência em dois simuladores.
+comparacao,.45 Os dois chegaram a resultados muito próximos. | Isso ajuda a conferir as contas.
+comparacao,.41 Mas os dois também usam as mesmas hipóteses | sobre o transformador e os controles.
+conclusao,.67 Pra saber como a placa real responde a essa mudança, | ainda faltam medições.
+
+# O que ficou em aberto
+revisao,.33 Vamos juntar tudo de novo. | Agora dá pra reconhecer o caminho inteiro da energia.
+resumo,.36 O filtro recebe a rede, a ponte retifica | e os capacitores sustentam o barramento.
+resumo,.33 O transformador transfere energia por pulsos. | A luz leva de volta a informação sobre a saída.
+resumo,.40 E o elevador cria o segundo nível de tensão | para a alimentação pela rede.
+pendencias,.35 O desenho reúne [119~cento e dezenove] posições. | Em [34~trinta e quatro] terminais, a ligação ficou em aberto.
+pendencias,.34 Doze deles estão em peças montadas. | Uma das dúvidas é a pinagem deste controlador.
+pendencias,.38 Outra é a identidade da chave | sob a qual ficam as três soldas cobertas pela resina.
+final,.39 Já o terceiro fio, lá do começo, ganhou uma explicação. | Ele provavelmente liga a folha de cobre ao primário.
+final,.51 Os outros dois formam o par que entrega energia. | E o preto, como vimos, muda de tensão a cada ciclo.
+creditos,1.95 Na descrição, você encontra o modelo em três dimensões, | o esquema e as curvas pra explorar cada etapa.

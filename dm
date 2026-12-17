@@ -42,6 +42,13 @@ case ${1:-ajuda} in
     kicad-cli sch export pdf --exclude-drawing-sheet -o esquema/Fonte_DM.pdf esquema/Fonte_DM.kicad_sch
     python3 visualizador/gerar.py
     ;;
+  assistir)
+    if [[ -r resultados/Por_dentro_da_fonte.mp4 ]]; then
+      exec xdg-open "$PWD/resultados/Por_dentro_da_fonte.mp4"
+    fi
+    exec xdg-open "https://github.com/tarikdsm/Placa_potencia_DM/releases/tag/placa-09"
+    ;;
+  filme) shift; exec ./revisao09/filme/entrega.sh "$@" ;;
   video)
     # Reutiliza as oito falas em WAV gravadas no projeto.
     destino="$PWD/.local/video"
@@ -73,6 +80,8 @@ Use ./dm seguido do comando desejado.
   ensaios       Rodar os quatro modelos e atualizar curvas.json
   variacoes     Rodar os ensaios e atualizar os 13 cenários do laboratório
   gerar         Recriar os arquivos KiCad, o PDF, o inventário e os mapas HTML e SVG
+  assistir      Abrir o filme da R09 ou acessar os arquivos publicados
+  filme         Montar as duas versões do filme (--verificar confere os MP4)
   video         Renderizar .local/video/Fonte_UDR.mp4 com a locução existente
 HELP
     ;;

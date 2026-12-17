@@ -1,0 +1,47 @@
+Por dentro da fonte do UniFi Dream Router | Para que serve o terceiro fio?
+
+Dois fios saem por cima do transformador. Um terceiro, dourado, quase desaparece na cola. Para entender o que ele faz, seguimos a energia desde a tomada até as saídas de 22 V e 54 V da placa 11-03259-07.
+
+Veja a placa real, a montagem em 3D, as camadas do ATQ27-455, o caminho da corrente nos dois semiciclos e a resposta da fonte a uma mudança de carga. No final, comparamos o mesmo circuito no ngspice e no LTspice.
+
+Modelo 3D, KiCad, esquema em PDF, arquivos de simulação e fotografias
+https://github.com/tarikdsm/Placa_potencia_DM/tree/main/revisao09
+
+Capítulos
+00:00  O terceiro fio
+00:55  As pistas nas duas faces
+01:50  Antes da ponte
+02:53  Quatro diodos, uma polaridade
+04:14  A chave e o campo
+05:19  O que há dentro do ATQ27
+06:35  Por que há três fios
+07:47  A energia que escapa
+08:49  Como a fonte se corrige
+09:56  De 22 para 54 volts
+11:16  O que os números revelam
+12:25  Um teste com a carga
+13:38  O que ficou em aberto
+
+Este é um estudo independente de engenharia reversa. As imagens identificadas como modelo ou simulação mostram uma reconstrução possível. A pinagem completa, algumas peças e o circuito sob a resina permanecem em investigação. As tensões calculadas não são medições da unidade fotografada.
+
+A fonte é ligada à rede. Os capacitores podem reter carga perigosa. Não reproduza os ensaios na placa física. O desenho é destinado a estudo e simulação.
+
+Fontes e diagramas de referência
+
+Semitel • ATQ27-455, versão I, páginas 3, 4 e 7
+https://www.semitelint.com/download_detail_74e1jUltPYLMrhzK6ECpi3re4poKWQueoWqFWS6Z4BA
+
+Texas Instruments • LM5121 e aplicação PMP11422
+https://www.ti.com/lit/ds/symlink/lm5121.pdf
+https://www.ti.com/lit/df/tidrk11/tidrk11.pdf
+
+Texas Instruments • Flyback PMP41015
+https://www.ti.com/lit/pdf/TIDMD62
+
+Ubiquiti • Especificações do UDR
+https://techspecs.ui.com/unifi/cloud-gateways/udr
+
+Segurança elétrica e energia armazenada
+https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333
+
+Imagens e filmagens do projeto Placa_potencia_DM. Reconstrução e animações 3D da revisão 09. Narração sintética em português brasileiro com Kokoro. Música instrumental e efeitos criados para este filme.

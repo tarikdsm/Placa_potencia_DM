@@ -1,5 +1,7 @@
 # Fonte do UniFi Dream Router · revisão 09
 
+**[Filme narrado de 14min41s, legendas e capítulos](filme/README.md)** · [Downloads da revisão](https://github.com/tarikdsm/Placa_potencia_DM/releases/tag/placa-09)
+
 [Esquema em seis páginas](kicad/Circuitos.pdf) · [Prancha A1](kicad/UDR_09.pdf) · [Projeto KiCad](kicad/UDR_09.kicad_pro) · [Modelo GLB](3d/UDR_09.glb) · [Cena Blender](3d/UDR_09.blend) · [Simulações](simulacao/README.md) · [Inventário](dados/inventario.csv) · [Redes](dados/redes.csv)
 
 ![Montagem em perspectiva com a entrada à direita e T1 à esquerda](3d/frente.png)

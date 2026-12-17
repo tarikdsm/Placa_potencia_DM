@@ -1,0 +1,1370 @@
+1
+00:00:01,065 --> 00:00:03,497
+Já reparou nesses dois fios,
+lá em cima?
+
+2
+00:00:03,537 --> 00:00:05,647
+Um é branco. O outro é preto.
+
+3
+00:00:05,778 --> 00:00:07,675
+Agora olha aqui embaixo.
+
+4
+00:00:07,715 --> 00:00:11,036
+Quase escondido na cola,
+sai um terceiro fio, dourado.
+
+5
+00:00:11,320 --> 00:00:13,524
+Se o branco e o preto já formam um par,
+
+6
+00:00:13,564 --> 00:00:15,182
+pra que serve o amarelo?
+
+7
+00:00:15,612 --> 00:00:17,719
+A resposta está numa tira de cobre
+
+8
+00:00:17,759 --> 00:00:20,257
+de apenas seis milímetros de largura.
+
+9
+00:00:20,403 --> 00:00:23,035
+Esta é a fonte do UniFi Dream Router.
+
+10
+00:00:23,075 --> 00:00:25,705
+De um lado, entram dois fios da tomada.
+
+11
+00:00:25,737 --> 00:00:28,129
+Do outro, aparecem dois chicotes,
+
+12
+00:00:28,169 --> 00:00:31,979
+marcados com 22 V e 54 V.
+
+13
+00:00:32,153 --> 00:00:34,235
+Vamos seguir a energia pela placa,
+
+14
+00:00:34,275 --> 00:00:36,612
+abrir o transformador por camadas.
+
+15
+00:00:36,653 --> 00:00:38,810
+E ver o que acontece quando o roteador
+
+16
+00:00:38,850 --> 00:00:41,192
+pede mais corrente de repente.
+
+17
+00:00:41,528 --> 00:00:44,685
+Tudo o que você vai ver
+acontece no computador.
+
+18
+00:00:44,725 --> 00:00:47,597
+A placa real trabalha
+com a tensão da rede.
+
+19
+00:00:47,737 --> 00:00:50,249
+Mesmo fora da tomada, os capacitores
+
+20
+00:00:50,289 --> 00:00:54,227
+podem guardar uma carga perigosa.
+Não toque nos terminais.
+
+21
+00:00:55,688 --> 00:00:58,085
+Vamos começar com a placa de verdade.
+
+22
+00:00:58,125 --> 00:01:01,139
+Na frente, o volume das
+peças chama a atenção.
+
+23
+00:01:01,278 --> 00:01:03,385
+Mas é quando a gente vira a placa
+
+24
+00:01:03,425 --> 00:01:05,663
+que os caminhos começam a aparecer.
+
+25
+00:01:05,778 --> 00:01:08,560
+Veja este furo
+e as duas soldas ao lado.
+
+26
+00:01:08,600 --> 00:01:11,260
+Eles aparecem em várias fotografias.
+
+27
+00:01:11,403 --> 00:01:13,210
+Alinhando os mesmos pontos,
+
+28
+00:01:13,250 --> 00:01:16,346
+dá pra ver onde uma trilha
+continua em outra foto.
+
+29
+00:01:16,445 --> 00:01:18,262
+Aí entra o microscópio.
+
+30
+00:01:18,302 --> 00:01:21,169
+Esse retângulo preto
+mede poucos milímetros.
+
+31
+00:01:21,237 --> 00:01:25,034
+De perto, dá pra ler LM5121.
+
+32
+00:01:25,074 --> 00:01:27,674
+Esse código vai explicar
+a segunda saída.
+
+33
+00:01:27,862 --> 00:01:31,268
+Cruzando as imagens,
+chegamos a 106 componentes
+
+34
+00:01:31,308 --> 00:01:33,933
+montados e várias posições vazias.
+
+35
+00:01:34,028 --> 00:01:37,410
+Aqui, um traço contínuo
+acompanha o cobre visível.
+
+36
+00:01:37,450 --> 00:01:39,618
+O pontilhado é um caminho proposto.
+
+37
+00:01:39,737 --> 00:01:41,869
+Onde a resina esconde as soldas,
+
+38
+00:01:41,909 --> 00:01:44,621
+uma foto não consegue
+resolver a ligação.
+
+39
+00:01:44,737 --> 00:01:47,948
+Com esse mapa em mãos,
+vamos voltar à entrada.
+
+40
+00:01:47,988 --> 00:01:49,724
+A energia chega por aqui.
+
+41
+00:01:50,938 --> 00:01:54,155
+Os dois fios da tomada
+entram neste conector.
+
+42
+00:01:54,195 --> 00:01:56,564
+Vamos acompanhar primeiro o fio preto.
+
+43
+00:01:56,612 --> 00:01:58,629
+A trilha vai até o fusível.
+
+44
+00:01:58,669 --> 00:02:01,231
+A letra T indica que ele é temporizado.
+
+45
+00:02:01,320 --> 00:02:03,802
+Isso importa porque, ao ligar a fonte,
+
+46
+00:02:03,842 --> 00:02:07,584
+os capacitores podem pedir
+muita corrente por um instante.
+
+47
+00:02:07,737 --> 00:02:09,719
+Já o disco amarelo está ligado
+
+48
+00:02:09,759 --> 00:02:11,851
+de um lado ao outro da entrada.
+
+49
+00:02:11,987 --> 00:02:14,137
+Pela marcação, é um varistor.
+
+50
+00:02:14,177 --> 00:02:17,659
+Num surto de tensão,
+ele passa a conduzir mais corrente.
+
+51
+00:02:17,737 --> 00:02:20,149
+Ao fazer isso, ajuda a limitar o pico
+
+52
+00:02:20,189 --> 00:02:22,223
+que chegaria às próximas peças.
+
+53
+00:02:22,403 --> 00:02:25,160
+Logo depois,
+repare nestas duas bobinas.
+
+54
+00:02:25,200 --> 00:02:27,188
+Cada fio passa por uma delas.
+
+55
+00:02:27,320 --> 00:02:29,627
+Com a corrente normal de ida e volta,
+
+56
+00:02:29,667 --> 00:02:32,327
+os campos tendem a se
+cancelar no núcleo.
+
+57
+00:02:32,445 --> 00:02:34,502
+Agora imagine um ruído que aparece
+
+58
+00:02:34,542 --> 00:02:36,891
+no mesmo sentido nos dois fios.
+
+59
+00:02:37,070 --> 00:02:38,592
+Os campos se somam.
+
+60
+00:02:38,632 --> 00:02:41,625
+O filtro oferece mais
+oposição a esse ruído.
+
+61
+00:02:41,737 --> 00:02:45,044
+Os blocos cinza provavelmente
+ajudam na filtragem.
+
+62
+00:02:45,084 --> 00:02:47,595
+Os valores deles ficaram escondidos.
+
+63
+00:02:47,695 --> 00:02:50,382
+Até aqui, a tensão ainda é alternada.
+
+64
+00:02:50,422 --> 00:02:53,090
+A próxima peça muda
+o caminho da corrente.
+
+65
+00:02:54,355 --> 00:02:57,102
+Espremida entre a bobina
+e os capacitores,
+
+66
+00:02:57,142 --> 00:02:59,754
+tem uma peça preta
+com quatro terminais.
+
+67
+00:02:59,862 --> 00:03:02,464
+Duas trilhas chegam aos pinos do meio.
+
+68
+00:03:02,504 --> 00:03:05,240
+As extremidades seguem
+para os capacitores.
+
+69
+00:03:05,320 --> 00:03:08,817
+Essa disposição combina
+com uma ponte retificadora.
+
+70
+00:03:08,857 --> 00:03:10,416
+Vamos abri-la no desenho.
+
+71
+00:03:10,570 --> 00:03:13,152
+Quando o fio de cima
+está mais positivo,
+
+72
+00:03:13,192 --> 00:03:15,953
+a corrente atravessa
+este par de diodos.
+
+73
+00:03:15,987 --> 00:03:18,744
+Meio ciclo depois, a tensão se inverte.
+
+74
+00:03:18,784 --> 00:03:20,671
+Agora o outro par conduz.
+
+75
+00:03:20,778 --> 00:03:22,268
+Percebeu o detalhe?
+
+76
+00:03:22,308 --> 00:03:25,515
+Na carga, a corrente
+continua no mesmo sentido.
+
+77
+00:03:25,737 --> 00:03:27,624
+Numa rede de 60 Hz,
+
+78
+00:03:27,664 --> 00:03:31,406
+aparecem 120 picos
+por segundo depois da ponte.
+
+79
+00:03:31,445 --> 00:03:35,452
+Os 127 V da tomada são um valor eficaz.
+
+80
+00:03:35,492 --> 00:03:39,128
+O pico da senoide chega perto de 180 V.
+
+81
+00:03:39,278 --> 00:03:41,510
+Quando a tensão sobe o suficiente,
+
+82
+00:03:41,550 --> 00:03:45,001
+os diodos conduzem e os
+capacitores recebem carga.
+
+83
+00:03:45,112 --> 00:03:46,704
+Entre um pico e outro,
+
+84
+00:03:46,744 --> 00:03:49,757
+eles sustentam o circuito
+enquanto a tensão cai.
+
+85
+00:03:49,945 --> 00:03:53,082
+O maior tem 68 µF.
+
+86
+00:03:53,122 --> 00:03:56,035
+O menor foi identificado como 33.
+
+87
+00:03:56,195 --> 00:03:59,802
+Se estiverem em paralelo,
+as capacitâncias se somam.
+
+88
+00:03:59,842 --> 00:04:02,403
+O total dá 101 µF.
+
+89
+00:04:02,653 --> 00:04:06,035
+Na simulação com 30 W,
+isso reduz a oscilação
+
+90
+00:04:06,075 --> 00:04:08,747
+de 18 V para pouco mais de 12.
+
+91
+00:04:08,945 --> 00:04:10,902
+E é por isso que tirar o plugue
+
+92
+00:04:10,942 --> 00:04:14,009
+não faz a tensão
+desaparecer imediatamente.
+
+93
+00:04:15,313 --> 00:04:17,645
+Agora temos uma tensão contínua alta
+
+94
+00:04:17,685 --> 00:04:21,571
+e precisamos de uma
+saída de apenas 22 V.
+
+95
+00:04:21,695 --> 00:04:25,152
+Ligar essa tensão contínua
+direto num enrolamento
+
+96
+00:04:25,192 --> 00:04:28,303
+não daria uma transferência
+contínua de energia.
+
+97
+00:04:28,362 --> 00:04:31,619
+A pista está nesta peça
+encostada no transformador,
+
+98
+00:04:31,659 --> 00:04:33,707
+com uma aba metálica no alto.
+
+99
+00:04:33,820 --> 00:04:35,802
+Virando a placa, os três terminais
+
+100
+00:04:35,842 --> 00:04:38,558
+ficam justamente debaixo da gota azul.
+
+101
+00:04:38,695 --> 00:04:41,632
+O código está escondido. Pela posição,
+
+102
+00:04:41,672 --> 00:04:44,182
+a hipótese é um transistor de potência.
+
+103
+00:04:44,237 --> 00:04:46,724
+Ele funciona como uma chave eletrônica.
+
+104
+00:04:46,764 --> 00:04:49,373
+Esse arranjo é conhecido como flyback.
+
+105
+00:04:49,528 --> 00:04:51,885
+Quando a chave fecha,
+a corrente no primário
+
+106
+00:04:51,925 --> 00:04:54,334
+começa a subir, formando uma rampa.
+
+107
+00:04:54,403 --> 00:04:56,720
+O campo magnético ganha energia.
+
+108
+00:04:56,760 --> 00:04:59,245
+Do outro lado, o diodo está bloqueado.
+
+109
+00:04:59,278 --> 00:05:00,615
+Quando a chave abre,
+
+110
+00:05:00,655 --> 00:05:03,373
+a polaridade nos
+enrolamentos se inverte.
+
+111
+00:05:03,445 --> 00:05:05,002
+Agora o diodo conduz
+
+112
+00:05:05,042 --> 00:05:07,430
+e a energia armazenada chega à saída.
+
+113
+00:05:07,653 --> 00:05:09,600
+No modelo, repetimos esse ciclo
+
+114
+00:05:09,640 --> 00:05:12,353
+65 mil vezes por segundo.
+
+115
+00:05:12,528 --> 00:05:15,325
+É uma frequência escolhida
+para o ensaio.
+
+116
+00:05:15,365 --> 00:05:18,388
+A frequência da placa
+real ainda é desconhecida.
+
+117
+00:05:19,605 --> 00:05:22,497
+A fita amarela guarda
+uma pista importante.
+
+118
+00:05:22,537 --> 00:05:24,822
+Repare nas duas primeiras linhas.
+
+119
+00:05:24,945 --> 00:05:28,917
+ATQ27. 455.
+
+120
+00:05:28,957 --> 00:05:31,544
+A combinação leva
+a uma ficha da Semitel.
+
+121
+00:05:31,737 --> 00:05:34,519
+O desenho do fabricante
+tem o mesmo espaçamento
+
+122
+00:05:34,559 --> 00:05:37,994
+entre os pinos e as mesmas
+três saídas por fios.
+
+123
+00:05:38,070 --> 00:05:41,277
+Vamos tirar a fita
+e separar as partes do núcleo.
+
+124
+00:05:41,317 --> 00:05:44,302
+As cores aqui servem pra
+distinguir as camadas.
+
+125
+00:05:44,528 --> 00:05:47,304
+Primeiro, dezesseis
+voltas de fio de cobre.
+
+126
+00:05:47,344 --> 00:05:49,503
+Cada volta completa é uma espira.
+
+127
+00:05:49,570 --> 00:05:51,076
+Por cima vêm quatro espiras
+
+128
+00:05:51,116 --> 00:05:54,114
+de um segundo enrolamento,
+com fio mais grosso.
+
+129
+00:05:54,237 --> 00:05:56,854
+Depois aparecem mais quinze espiras.
+
+130
+00:05:56,894 --> 00:05:59,691
+Elas continuam aquele
+primeiro enrolamento.
+
+131
+00:05:59,820 --> 00:06:02,817
+A emenda fica no pino quatro,
+que é encurtado.
+
+132
+00:06:02,857 --> 00:06:05,599
+Por isso a gente vê
+esse espaço nas soldas.
+
+133
+00:06:05,737 --> 00:06:07,469
+Dezesseis mais quinze.
+
+134
+00:06:07,509 --> 00:06:09,721
+São 31 espiras no primário.
+
+135
+00:06:09,820 --> 00:06:11,576
+Por fora, mais três espiras
+
+136
+00:06:11,616 --> 00:06:13,700
+formam um enrolamento auxiliar.
+
+137
+00:06:13,820 --> 00:06:16,377
+A relação entre o primário
+e o secundário
+
+138
+00:06:16,417 --> 00:06:18,340
+é de 31 para quatro.
+
+139
+00:06:18,528 --> 00:06:21,715
+Isso dá 7,75 para um.
+
+140
+00:06:21,755 --> 00:06:25,147
+A relação vale para a tensão
+induzida em cada instante.
+
+141
+00:06:25,195 --> 00:06:27,877
+Já a tensão média
+na saída também depende
+
+142
+00:06:27,917 --> 00:06:30,290
+dos pulsos, da carga e do controle.
+
+143
+00:06:30,487 --> 00:06:31,828
+Falta uma camada.
+
+144
+00:06:31,868 --> 00:06:35,054
+Ela é fina, tem uma abertura
+e só um fio sai dela.
+
+145
+00:06:36,313 --> 00:06:38,655
+Essa faixa é uma folha de cobre.
+
+146
+00:06:38,695 --> 00:06:41,680
+Na ficha, ela tem seis
+milímetros de largura.
+
+147
+00:06:41,820 --> 00:06:44,052
+Uma folha assim pode ajudar a desviar
+
+148
+00:06:44,092 --> 00:06:47,926
+correntes de ruído que
+passariam entre os enrolamentos.
+
+149
+00:06:48,070 --> 00:06:50,822
+A saída fica próxima do pino cinco.
+
+150
+00:06:50,862 --> 00:06:53,405
+É ali que aparece
+o fio dourado na foto.
+
+151
+00:06:53,487 --> 00:06:56,993
+Do outro lado, dá pra seguir
+a solda marcada em amarelo
+
+152
+00:06:57,033 --> 00:06:59,342
+até a região de retorno do primário.
+
+153
+00:06:59,528 --> 00:07:02,375
+Tudo aponta para uma
+conexão da blindagem.
+
+154
+00:07:02,415 --> 00:07:05,001
+Isso explica por que
+esse fio sai sozinho.
+
+155
+00:07:05,195 --> 00:07:07,812
+Os dois de cima têm outra função.
+
+156
+00:07:07,852 --> 00:07:10,590
+São as pontas do secundário
+de quatro espiras.
+
+157
+00:07:10,695 --> 00:07:12,897
+O condutor claro é a ponta A.
+
+158
+00:07:12,937 --> 00:07:15,054
+O de capa preta é a ponta B.
+
+159
+00:07:15,153 --> 00:07:17,635
+Estes pontinhos no diagrama indicam
+
+160
+00:07:17,675 --> 00:07:21,035
+quais extremidades mudam
+de polaridade juntas.
+
+161
+00:07:21,153 --> 00:07:24,670
+No circuito proposto,
+o branco segue para o positivo.
+
+162
+00:07:24,710 --> 00:07:26,921
+O diodo fica no caminho de volta.
+
+163
+00:07:27,028 --> 00:07:31,310
+Com a chave ligada,
+o preto sobe para cerca de 43 V
+
+164
+00:07:31,350 --> 00:07:34,671
+em relação ao retorno do secundário,
+neste ensaio.
+
+165
+00:07:34,820 --> 00:07:38,147
+Na transferência,
+ele desce um pouco abaixo de zero.
+
+166
+00:07:38,187 --> 00:07:39,929
+É quando o diodo conduz.
+
+167
+00:07:40,028 --> 00:07:43,015
+A cor preta pode
+sugerir um retorno fixo.
+
+168
+00:07:43,055 --> 00:07:46,339
+Olhando a curva, dá pra ver
+por que isso seria um engano.
+
+169
+00:07:47,688 --> 00:07:49,870
+Há um detalhe que o transformador ideal
+
+170
+00:07:49,910 --> 00:07:52,058
+deixa de fora dessa história.
+
+171
+00:07:52,153 --> 00:07:54,583
+Parte do campo criado pelo primário
+
+172
+00:07:54,623 --> 00:07:57,596
+não atravessa todas
+as espiras do secundário.
+
+173
+00:07:57,653 --> 00:07:59,965
+Chamamos esse efeito de dispersão.
+
+174
+00:08:00,005 --> 00:08:02,824
+Quando a chave abre,
+surge um pico de tensão.
+
+175
+00:08:02,945 --> 00:08:05,502
+É aqui que entram o diodo, o capacitor
+
+176
+00:08:05,542 --> 00:08:08,153
+e estes dois resistores
+do lado de trás.
+
+177
+00:08:08,278 --> 00:08:11,000
+O diodo oferece um caminho
+para a corrente,
+
+178
+00:08:11,040 --> 00:08:12,999
+o capacitor recebe carga,
+
+179
+00:08:13,153 --> 00:08:16,635
+e os resistores dissipam
+parte da energia em calor.
+
+180
+00:08:16,675 --> 00:08:18,896
+É a função provável desse conjunto.
+
+181
+00:08:19,028 --> 00:08:22,210
+A ficha traz o teste
+de cinco transformadores.
+
+182
+00:08:22,250 --> 00:08:26,510
+A dispersão média ficou em 3,34 µH.
+
+183
+00:08:26,612 --> 00:08:29,119
+O limite da especificação é bem maior,
+
+184
+00:08:29,159 --> 00:08:31,019
+25 µH.
+
+185
+00:08:31,112 --> 00:08:33,954
+Veja o que muda quando
+trocamos só esse parâmetro,
+
+186
+00:08:33,994 --> 00:08:37,404
+mantendo a entrada em 127 V.
+
+187
+00:08:37,570 --> 00:08:41,752
+O pico calculado no dreno salta de 436
+
+188
+00:08:41,792 --> 00:08:44,502
+para 656 V.
+
+189
+00:08:44,695 --> 00:08:46,902
+As saídas continuam quase iguais.
+
+190
+00:08:46,942 --> 00:08:49,313
+Quem sente a diferença é a chave.
+
+191
+00:08:50,563 --> 00:08:52,995
+E aquelas três espiras auxiliares?
+
+192
+00:08:53,035 --> 00:08:55,681
+Elas ajudam a manter
+o controle funcionando.
+
+193
+00:08:55,778 --> 00:08:58,285
+Cada pulso recarrega
+um pequeno capacitor
+
+194
+00:08:58,325 --> 00:09:01,296
+por este diodo,
+ao lado do transformador.
+
+195
+00:09:01,487 --> 00:09:05,379
+No nosso modelo,
+aparecem cerca de 16,5 V
+
+196
+00:09:05,419 --> 00:09:07,678
+para alimentar o circuito do primário.
+
+197
+00:09:07,778 --> 00:09:10,585
+Mas como ele sabe se os 22 V da saída
+
+198
+00:09:10,625 --> 00:09:12,987
+estão certos, lá do outro lado?
+
+199
+00:09:13,070 --> 00:09:15,177
+Olha a faixa livre de cobre.
+
+200
+00:09:15,217 --> 00:09:18,129
+Ela ajuda a separar
+dois domínios elétricos.
+
+201
+00:09:18,278 --> 00:09:21,200
+Bem no meio está uma
+peça de quatro terminais.
+
+202
+00:09:21,240 --> 00:09:22,704
+É um optoacoplador.
+
+203
+00:09:22,820 --> 00:09:25,027
+De um lado, há um emissor de luz.
+
+204
+00:09:25,067 --> 00:09:27,961
+No outro, um transistor
+que reage a essa luz.
+
+205
+00:09:28,028 --> 00:09:30,802
+Perto dele,
+este componente de três pinos
+
+206
+00:09:30,842 --> 00:09:33,700
+é compatível com uma
+referência ajustável.
+
+207
+00:09:33,820 --> 00:09:36,952
+Uma fração da tensão
+de saída chega até ela.
+
+208
+00:09:36,992 --> 00:09:40,387
+Se a saída sobe,
+a corrente no emissor pode aumentar.
+
+209
+00:09:40,528 --> 00:09:43,510
+Mais luz muda o sinal
+que o controlador recebe.
+
+210
+00:09:43,550 --> 00:09:46,168
+Ele reduz a energia
+dos pulsos seguintes.
+
+211
+00:09:46,278 --> 00:09:48,586
+Se a carga aumenta e a tensão cai,
+
+212
+00:09:48,626 --> 00:09:51,022
+o controle faz o movimento contrário.
+
+213
+00:09:51,153 --> 00:09:53,555
+Essa é a ideia da realimentação.
+
+214
+00:09:53,595 --> 00:09:56,260
+Os ganhos usados aqui
+são uma aproximação.
+
+215
+00:09:57,438 --> 00:10:00,845
+A saída se divide em dois
+caminhos na reconstrução.
+
+216
+00:10:00,885 --> 00:10:04,056
+Um passa pelo filtro e vai
+para o conector inclinado.
+
+217
+00:10:04,153 --> 00:10:06,335
+O outro alimenta uma segunda etapa,
+
+218
+00:10:06,375 --> 00:10:09,352
+que eleva a tensão para 54 V.
+
+219
+00:10:09,487 --> 00:10:11,644
+É a tensão associada ao PoE,
+
+220
+00:10:11,684 --> 00:10:14,405
+que leva energia
+pelo próprio cabo de rede.
+
+221
+00:10:14,528 --> 00:10:17,415
+O controle das portas fica no roteador.
+
+222
+00:10:17,455 --> 00:10:20,093
+Aqui estamos olhando
+a fonte que as alimenta.
+
+223
+00:10:20,153 --> 00:10:22,810
+Lembra daquele código
+lido no microscópio?
+
+224
+00:10:22,850 --> 00:10:27,012
+O LM5121 controla um elevador síncrono.
+
+225
+00:10:27,153 --> 00:10:30,165
+Na frente da placa,
+encontramos três transistores
+
+226
+00:10:30,205 --> 00:10:33,104
+e um bloco cinza marcado 121.
+
+227
+00:10:33,195 --> 00:10:36,176
+Pela aplicação do fabricante,
+a primeira chave
+
+228
+00:10:36,216 --> 00:10:38,911
+pode desconectar
+a entrada desse estágio.
+
+229
+00:10:39,070 --> 00:10:40,527
+As outras duas se revezam
+
+230
+00:10:40,567 --> 00:10:42,940
+em torno do indutor, aqui no meio.
+
+231
+00:10:43,028 --> 00:10:46,095
+No primeiro intervalo,
+a chave de baixo conduz.
+
+232
+00:10:46,135 --> 00:10:48,125
+A corrente cresce no indutor.
+
+233
+00:10:48,237 --> 00:10:50,809
+Enquanto isso, os capacitores de saída
+
+234
+00:10:50,849 --> 00:10:53,272
+continuam entregando energia à carga.
+
+235
+00:10:53,403 --> 00:10:55,310
+Quando a chave de baixo abre,
+
+236
+00:10:55,350 --> 00:10:58,634
+a corrente do indutor
+precisa continuar circulando.
+
+237
+00:10:58,737 --> 00:11:00,739
+A tensão nesse ponto sobe.
+
+238
+00:11:00,779 --> 00:11:03,890
+A chave de cima conduz,
+e a energia chega à saída.
+
+239
+00:11:04,028 --> 00:11:06,935
+A contribuição do indutor
+se soma à da entrada.
+
+240
+00:11:06,975 --> 00:11:10,417
+Assim, a saída pode passar dos 22 V.
+
+241
+00:11:10,487 --> 00:11:13,219
+Entre os dois comandos
+há uma pausa curta.
+
+242
+00:11:13,259 --> 00:11:16,151
+Ela evita que as duas
+chaves conduzam juntas.
+
+243
+00:11:17,480 --> 00:11:19,937
+Dá pra prever o tempo de cada intervalo
+
+244
+00:11:19,977 --> 00:11:22,313
+antes mesmo de abrir o simulador.
+
+245
+00:11:22,445 --> 00:11:25,177
+Num elevador ideal
+em condução contínua,
+
+246
+00:11:25,217 --> 00:11:29,029
+usamos um menos a tensão
+de entrada dividida pela saída.
+
+247
+00:11:29,153 --> 00:11:32,609
+Para elevar 22 V até 54,
+
+248
+00:11:32,649 --> 00:11:37,221
+a chave de baixo conduz
+por cerca de 59% do período.
+
+249
+00:11:37,362 --> 00:11:40,664
+No ensaio, cada ciclo dura
+quatro microssegundos.
+
+250
+00:11:40,704 --> 00:11:43,664
+A corrente sobe e desce,
+formando esse triângulo.
+
+251
+00:11:43,862 --> 00:11:46,469
+Interpretamos a marca 121
+
+252
+00:11:46,509 --> 00:11:48,645
+como 120 µH.
+
+253
+00:11:48,695 --> 00:11:51,202
+Com esse valor,
+a conta prevê uma variação
+
+254
+00:11:51,242 --> 00:11:54,215
+de pouco mais de quatro
+décimos de ampère.
+
+255
+00:11:54,403 --> 00:11:57,355
+E como o controlador
+acompanha essa corrente?
+
+256
+00:11:57,395 --> 00:12:00,004
+Repare nestes dois resistores iguais.
+
+257
+00:12:00,112 --> 00:12:03,143
+Cada um vale 60 mΩ. Em paralelo,
+
+258
+00:12:03,183 --> 00:12:05,508
+eles equivalem a 30 mΩ.
+
+259
+00:12:05,612 --> 00:12:08,493
+Duas pistas finas levam
+a pequena diferença
+
+260
+00:12:08,533 --> 00:12:10,820
+de tensão até o controlador.
+
+261
+00:12:10,945 --> 00:12:14,602
+O limiar típico da ficha é de 75 mV.
+
+262
+00:12:14,642 --> 00:12:18,449
+Dividindo pela resistência,
+chegamos a 2,5 A.
+
+263
+00:12:18,612 --> 00:12:21,579
+Esse é um limite estimado
+de pico no indutor.
+
+264
+00:12:21,619 --> 00:12:24,993
+A corrente disponível
+no conector é outra grandeza.
+
+265
+00:12:26,272 --> 00:12:29,288
+Vamos ver os dois estágios
+trabalhando juntos.
+
+266
+00:12:29,328 --> 00:12:32,303
+Começamos com os
+capacitores já carregados.
+
+267
+00:12:32,403 --> 00:12:37,245
+Na saída de 22 V,
+colocamos uma carga de 44 Ω.
+
+268
+00:12:37,285 --> 00:12:41,154
+Na de 54 V, usamos 180 Ω.
+
+269
+00:12:41,278 --> 00:12:44,235
+Agora entra mais
+um resistor em paralelo.
+
+270
+00:12:44,275 --> 00:12:48,111
+A corrente pedida sobe
+de 0,3 para 0,5 A.
+
+271
+00:12:48,237 --> 00:12:51,149
+Repare na queda.
+Antes de o controle reagir,
+
+272
+00:12:51,189 --> 00:12:53,689
+os capacitores cobrem a diferença.
+
+273
+00:12:53,820 --> 00:12:57,602
+A saída chega a 52,85 V
+
+274
+00:12:57,642 --> 00:12:59,380
+e depois volta a subir.
+
+275
+00:12:59,528 --> 00:13:03,390
+A mudança também aparece
+na saída de 22 V.
+
+276
+00:13:03,430 --> 00:13:07,024
+O elevador está pedindo mais
+energia ao primeiro estágio.
+
+277
+00:13:07,112 --> 00:13:09,224
+Nos dois últimos milissegundos,
+
+278
+00:13:09,264 --> 00:13:14,188
+a primeira saída fica
+em 21,96 V, em média.
+
+279
+00:13:14,362 --> 00:13:18,564
+A outra chega a 53,97 V.
+
+280
+00:13:18,604 --> 00:13:21,576
+Repetimos a experiência
+em dois simuladores.
+
+281
+00:13:21,695 --> 00:13:24,677
+Os dois chegaram
+a resultados muito próximos.
+
+282
+00:13:24,717 --> 00:13:26,852
+Isso ajuda a conferir as contas.
+
+283
+00:13:27,070 --> 00:13:29,852
+Mas os dois também usam
+as mesmas hipóteses
+
+284
+00:13:29,892 --> 00:13:32,364
+sobre o transformador e os controles.
+
+285
+00:13:32,528 --> 00:13:35,633
+Pra saber como a placa real
+responde a essa mudança,
+
+286
+00:13:35,673 --> 00:13:37,532
+ainda faltam medições.
+
+287
+00:13:38,813 --> 00:13:40,800
+Vamos juntar tudo de novo.
+
+288
+00:13:40,840 --> 00:13:43,938
+Agora dá pra reconhecer
+o caminho inteiro da energia.
+
+289
+00:13:44,028 --> 00:13:46,940
+O filtro recebe a rede,
+a ponte retifica
+
+290
+00:13:46,980 --> 00:13:49,603
+e os capacitores
+sustentam o barramento.
+
+291
+00:13:49,737 --> 00:13:52,939
+O transformador transfere
+energia por pulsos.
+
+292
+00:13:52,979 --> 00:13:55,827
+A luz leva de volta
+a informação sobre a saída.
+
+293
+00:13:55,903 --> 00:13:58,710
+E o elevador cria
+o segundo nível de tensão
+
+294
+00:13:58,750 --> 00:14:00,659
+para a alimentação pela rede.
+
+295
+00:14:00,820 --> 00:14:03,827
+O desenho reúne 119 posições.
+
+296
+00:14:03,867 --> 00:14:07,318
+Em 34 terminais,
+a ligação ficou em aberto.
+
+297
+00:14:07,403 --> 00:14:10,010
+Doze deles estão em peças montadas.
+
+298
+00:14:10,050 --> 00:14:13,075
+Uma das dúvidas é a pinagem
+deste controlador.
+
+299
+00:14:13,153 --> 00:14:15,110
+Outra é a identidade da chave
+
+300
+00:14:15,150 --> 00:14:18,637
+sob a qual ficam as três
+soldas cobertas pela resina.
+
+301
+00:14:18,778 --> 00:14:22,390
+Já o terceiro fio, lá do começo,
+ganhou uma explicação.
+
+302
+00:14:22,430 --> 00:14:25,402
+Ele provavelmente liga
+a folha de cobre ao primário.
+
+303
+00:14:25,528 --> 00:14:28,610
+Os outros dois formam o par
+que entrega energia.
+
+304
+00:14:28,650 --> 00:14:32,053
+E o preto, como vimos,
+muda de tensão a cada ciclo.
+
+305
+00:14:32,320 --> 00:14:35,827
+Na descrição, você encontra
+o modelo em três dimensões,
+
+306
+00:14:35,867 --> 00:14:38,723
+o esquema e as curvas
+pra explorar cada etapa.

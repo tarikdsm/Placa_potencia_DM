@@ -10,3 +10,5 @@ moderngl==5.13.0
 glcontext==3.2.0
 skia-python==144.1
 matplotlib==3.11.2
+brotli==1.2.1
+soundfile==0.14.0

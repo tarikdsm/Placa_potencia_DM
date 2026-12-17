@@ -1,0 +1,2913 @@
+{
+ "fps": 24,
+ "total": 21136,
+ "planos": [
+  {
+   "id": "01-01",
+   "cap": 1,
+   "num": 1,
+   "cena": "intro",
+   "titulo": "O terceiro fio",
+   "frases": [
+    "Já reparou nesses dois fios, lá em cima?",
+    "Um é branco. O outro é preto."
+   ],
+   "inicio": 0,
+   "fim": 140,
+   "voz_inicio": 26.88,
+   "voz_fim": 130.486,
+   "marcas": [
+    26.88,
+    86.208
+   ]
+  },
+  {
+   "id": "01-02",
+   "cap": 1,
+   "num": 2,
+   "cena": "ouro",
+   "titulo": "O terceiro fio",
+   "frases": [
+    "Agora olha aqui embaixo.",
+    "Quase escondido na cola, sai um terceiro fio, dourado."
+   ],
+   "inicio": 140,
+   "fim": 273,
+   "voz_inicio": 140.0,
+   "voz_fim": 259.817,
+   "marcas": [
+    140.0,
+    186.489
+   ]
+  },
+  {
+   "id": "01-03",
+   "cap": 1,
+   "num": 3,
+   "cena": "pergunta",
+   "titulo": "O terceiro fio",
+   "frases": [
+    "Se o branco e o preto já formam um par,",
+    "pra que serve o amarelo?"
+   ],
+   "inicio": 273,
+   "fim": 376,
+   "voz_inicio": 273.0,
+   "voz_fim": 359.334,
+   "marcas": [
+    273.0,
+    326.857
+   ]
+  },
+  {
+   "id": "01-04",
+   "cap": 1,
+   "num": 4,
+   "cena": "voo",
+   "titulo": "O terceiro fio",
+   "frases": [
+    "A resposta está numa tira de cobre",
+    "de apenas seis milímetros de largura."
+   ],
+   "inicio": 376,
+   "fim": 491,
+   "voz_inicio": 376.0,
+   "voz_fim": 481.133,
+   "marcas": [
+    376.0,
+    427.529
+   ]
+  },
+  {
+   "id": "01-05",
+   "cap": 1,
+   "num": 5,
+   "cena": "foto",
+   "titulo": "O terceiro fio",
+   "frases": [
+    "Esta é a fonte do UniFi Dream Router.",
+    "De um lado, entram dois fios da tomada."
+   ],
+   "inicio": 491,
+   "fim": 619,
+   "voz_inicio": 491.0,
+   "voz_fim": 611.989,
+   "marcas": [
+    491.0,
+    555.132
+   ]
+  },
+  {
+   "id": "01-06",
+   "cap": 1,
+   "num": 6,
+   "cena": "saidas",
+   "titulo": "O terceiro fio",
+   "frases": [
+    "Do outro, aparecem dois chicotes,",
+    "marcados com 22 V e 54 V."
+   ],
+   "inicio": 619,
+   "fim": 773,
+   "voz_inicio": 619.0,
+   "voz_fim": 762.456,
+   "marcas": [
+    619.0,
+    677.365
+   ]
+  },
+  {
+   "id": "01-07",
+   "cap": 1,
+   "num": 7,
+   "cena": "promessa",
+   "titulo": "O terceiro fio",
+   "frases": [
+    "Vamos seguir a energia pela placa,",
+    "abrir o transformador por camadas."
+   ],
+   "inicio": 773,
+   "fim": 881,
+   "voz_inicio": 773.0,
+   "voz_fim": 873.759,
+   "marcas": [
+    773.0,
+    823.92
+   ]
+  },
+  {
+   "id": "01-08",
+   "cap": 1,
+   "num": 8,
+   "cena": "promessa",
+   "titulo": "O terceiro fio",
+   "frases": [
+    "E ver o que acontece quando o roteador",
+    "pede mais corrente de repente."
+   ],
+   "inicio": 881,
+   "fim": 998,
+   "voz_inicio": 881.0,
+   "voz_fim": 983.574,
+   "marcas": [
+    881.0,
+    933.729
+   ]
+  },
+  {
+   "id": "01-09",
+   "cap": 1,
+   "num": 9,
+   "cena": "alerta",
+   "titulo": "O terceiro fio",
+   "frases": [
+    "Tudo o que você vai ver acontece no computador.",
+    "A placa real trabalha com a tensão da rede."
+   ],
+   "inicio": 998,
+   "fim": 1147,
+   "voz_inicio": 998.0,
+   "voz_fim": 1137.285,
+   "marcas": [
+    998.0,
+    1074.72
+   ]
+  },
+  {
+   "id": "01-10",
+   "cap": 1,
+   "num": 10,
+   "cena": "alerta",
+   "titulo": "O terceiro fio",
+   "frases": [
+    "Mesmo fora da tomada, os capacitores",
+    "podem guardar uma carga perigosa. Não toque nos terminais."
+   ],
+   "inicio": 1147,
+   "fim": 1322,
+   "voz_inicio": 1147.0,
+   "voz_fim": 1296.401,
+   "marcas": [
+    1147.0,
+    1208.247
+   ]
+  },
+  {
+   "id": "02-01",
+   "cap": 2,
+   "num": 1,
+   "cena": "arquivo",
+   "titulo": "As pistas nas duas faces",
+   "frases": [
+    "Vamos começar com a placa de verdade.",
+    "Na frente, o volume das peças chama a atenção."
+   ],
+   "inicio": 1322,
+   "fim": 1472,
+   "voz_inicio": 1337.84,
+   "voz_fim": 1462.302,
+   "marcas": [
+    1337.84,
+    1396.32
+   ]
+  },
+  {
+   "id": "02-02",
+   "cap": 2,
+   "num": 2,
+   "cena": "verso",
+   "titulo": "As pistas nas duas faces",
+   "frases": [
+    "Mas é quando a gente vira a placa",
+    "que os caminhos começam a aparecer."
+   ],
+   "inicio": 1472,
+   "fim": 1580,
+   "voz_inicio": 1472.0,
+   "voz_fim": 1570.869,
+   "marcas": [
+    1472.0,
+    1523.529
+   ]
+  },
+  {
+   "id": "02-03",
+   "cap": 2,
+   "num": 3,
+   "cena": "registro",
+   "titulo": "As pistas nas duas faces",
+   "frases": [
+    "Veja este furo e as duas soldas ao lado.",
+    "Eles aparecem em várias fotografias."
+   ],
+   "inicio": 1580,
+   "fim": 1715,
+   "voz_inicio": 1580.0,
+   "voz_fim": 1705.204,
+   "marcas": [
+    1580.0,
+    1647.727
+   ]
+  },
+  {
+   "id": "02-04",
+   "cap": 2,
+   "num": 4,
+   "cena": "registro",
+   "titulo": "As pistas nas duas faces",
+   "frases": [
+    "Alinhando os mesmos pontos,",
+    "dá pra ver onde uma trilha continua em outra foto."
+   ],
+   "inicio": 1715,
+   "fim": 1836,
+   "voz_inicio": 1715.0,
+   "voz_fim": 1827.257,
+   "marcas": [
+    1715.0,
+    1759.329
+   ]
+  },
+  {
+   "id": "02-05",
+   "cap": 2,
+   "num": 5,
+   "cena": "micro",
+   "titulo": "As pistas nas duas faces",
+   "frases": [
+    "Aí entra o microscópio.",
+    "Esse retângulo preto mede poucos milímetros."
+   ],
+   "inicio": 1836,
+   "fim": 1951,
+   "voz_inicio": 1836.0,
+   "voz_fim": 1943.007,
+   "marcas": [
+    1836.0,
+    1880.569
+   ]
+  },
+  {
+   "id": "02-06",
+   "cap": 2,
+   "num": 6,
+   "cena": "pu",
+   "titulo": "As pistas nas duas faces",
+   "frases": [
+    "De perto, dá pra ler LM5121.",
+    "Esse código vai explicar a segunda saída."
+   ],
+   "inicio": 1951,
+   "fim": 2110,
+   "voz_inicio": 1951.0,
+   "voz_fim": 2099.124,
+   "marcas": [
+    1951.0,
+    2043.088
+   ]
+  },
+  {
+   "id": "02-07",
+   "cap": 2,
+   "num": 7,
+   "cena": "modelagem",
+   "titulo": "As pistas nas duas faces",
+   "frases": [
+    "Cruzando as imagens, chegamos a 106 componentes",
+    "montados e várias posições vazias."
+   ],
+   "inicio": 2110,
+   "fim": 2258,
+   "voz_inicio": 2110.0,
+   "voz_fim": 2249.355,
+   "marcas": [
+    2110.0,
+    2192.723
+   ]
+  },
+  {
+   "id": "02-08",
+   "cap": 2,
+   "num": 8,
+   "cena": "mapa",
+   "titulo": "As pistas nas duas faces",
+   "frases": [
+    "Aqui, um traço contínuo acompanha o cobre visível.",
+    "O pontilhado é um caminho proposto."
+   ],
+   "inicio": 2258,
+   "fim": 2395,
+   "voz_inicio": 2258.0,
+   "voz_fim": 2385.796,
+   "marcas": [
+    2258.0,
+    2340.129
+   ]
+  },
+  {
+   "id": "02-09",
+   "cap": 2,
+   "num": 9,
+   "cena": "resina",
+   "titulo": "As pistas nas duas faces",
+   "frases": [
+    "Onde a resina esconde as soldas,",
+    "uma foto não consegue resolver a ligação."
+   ],
+   "inicio": 2395,
+   "fim": 2515,
+   "voz_inicio": 2395.0,
+   "voz_fim": 2505.857,
+   "marcas": [
+    2395.0,
+    2447.129
+   ]
+  },
+  {
+   "id": "02-10",
+   "cap": 2,
+   "num": 10,
+   "cena": "viagem",
+   "titulo": "As pistas nas duas faces",
+   "frases": [
+    "Com esse mapa em mãos, vamos voltar à entrada.",
+    "A energia chega por aqui."
+   ],
+   "inicio": 2515,
+   "fim": 2648,
+   "voz_inicio": 2515.0,
+   "voz_fim": 2628.336,
+   "marcas": [
+    2515.0,
+    2593.04
+   ]
+  },
+  {
+   "id": "03-01",
+   "cap": 3,
+   "num": 1,
+   "cena": "entrada",
+   "titulo": "Antes da ponte",
+   "frases": [
+    "Os dois fios da tomada entram neste conector.",
+    "Vamos acompanhar primeiro o fio preto."
+   ],
+   "inicio": 2648,
+   "fim": 2800,
+   "voz_inicio": 2663.84,
+   "voz_fim": 2792.484,
+   "marcas": [
+    2663.84,
+    2742.009
+   ]
+  },
+  {
+   "id": "03-02",
+   "cap": 3,
+   "num": 2,
+   "cena": "fusivel",
+   "titulo": "Antes da ponte",
+   "frases": [
+    "A trilha vai até o fusível.",
+    "A letra T indica que ele é temporizado."
+   ],
+   "inicio": 2800,
+   "fim": 2913,
+   "voz_inicio": 2800.0,
+   "voz_fim": 2904.497,
+   "marcas": [
+    2800.0,
+    2849.374
+   ]
+  },
+  {
+   "id": "03-03",
+   "cap": 3,
+   "num": 3,
+   "cena": "fusivel",
+   "titulo": "Antes da ponte",
+   "frases": [
+    "Isso importa porque, ao ligar a fonte,",
+    "os capacitores podem pedir muita corrente por um instante."
+   ],
+   "inicio": 2913,
+   "fim": 3067,
+   "voz_inicio": 2913.0,
+   "voz_fim": 3056.974,
+   "marcas": [
+    2913.0,
+    2973.529
+   ]
+  },
+  {
+   "id": "03-04",
+   "cap": 3,
+   "num": 4,
+   "cena": "tvs",
+   "titulo": "Antes da ponte",
+   "frases": [
+    "Já o disco amarelo está ligado",
+    "de um lado ao outro da entrada."
+   ],
+   "inicio": 3067,
+   "fim": 3169,
+   "voz_inicio": 3067.0,
+   "voz_fim": 3159.383,
+   "marcas": [
+    3067.0,
+    3115.528
+   ]
+  },
+  {
+   "id": "03-05",
+   "cap": 3,
+   "num": 5,
+   "cena": "surto",
+   "titulo": "Antes da ponte",
+   "frases": [
+    "Pela marcação, é um varistor.",
+    "Num surto de tensão, ele passa a conduzir mais corrente."
+   ],
+   "inicio": 3169,
+   "fim": 3307,
+   "voz_inicio": 3169.0,
+   "voz_fim": 3298.783,
+   "marcas": [
+    3169.0,
+    3221.579
+   ]
+  },
+  {
+   "id": "03-06",
+   "cap": 3,
+   "num": 6,
+   "cena": "surto",
+   "titulo": "Antes da ponte",
+   "frases": [
+    "Ao fazer isso, ajuda a limitar o pico",
+    "que chegaria às próximas peças."
+   ],
+   "inicio": 3307,
+   "fim": 3419,
+   "voz_inicio": 3307.0,
+   "voz_fim": 3408.32,
+   "marcas": [
+    3307.0,
+    3365.851
+   ]
+  },
+  {
+   "id": "03-07",
+   "cap": 3,
+   "num": 7,
+   "cena": "xl",
+   "titulo": "Antes da ponte",
+   "frases": [
+    "Logo depois, repare nestas duas bobinas.",
+    "Cada fio passa por uma delas."
+   ],
+   "inicio": 3419,
+   "fim": 3537,
+   "voz_inicio": 3419.0,
+   "voz_fim": 3527.465,
+   "marcas": [
+    3419.0,
+    3486.123
+   ]
+  },
+  {
+   "id": "03-08",
+   "cap": 3,
+   "num": 8,
+   "cena": "modo",
+   "titulo": "Antes da ponte",
+   "frases": [
+    "Com a corrente normal de ida e volta,",
+    "os campos tendem a se cancelar no núcleo."
+   ],
+   "inicio": 3537,
+   "fim": 3660,
+   "voz_inicio": 3537.0,
+   "voz_fim": 3650.812,
+   "marcas": [
+    3537.0,
+    3593.32
+   ]
+  },
+  {
+   "id": "03-09",
+   "cap": 3,
+   "num": 9,
+   "cena": "modo",
+   "titulo": "Antes da ponte",
+   "frases": [
+    "Agora imagine um ruído que aparece",
+    "no mesmo sentido nos dois fios."
+   ],
+   "inicio": 3660,
+   "fim": 3771,
+   "voz_inicio": 3660.0,
+   "voz_fim": 3760.333,
+   "marcas": [
+    3660.0,
+    3710.329
+   ]
+  },
+  {
+   "id": "03-10",
+   "cap": 3,
+   "num": 10,
+   "cena": "modo",
+   "titulo": "Antes da ponte",
+   "frases": [
+    "Os campos se somam.",
+    "O filtro oferece mais oposição a esse ruído."
+   ],
+   "inicio": 3771,
+   "fim": 3883,
+   "voz_inicio": 3771.0,
+   "voz_fim": 3873.955,
+   "marcas": [
+    3771.0,
+    3808.489
+   ]
+  },
+  {
+   "id": "03-11",
+   "cap": 3,
+   "num": 11,
+   "cena": "cinza",
+   "titulo": "Antes da ponte",
+   "frases": [
+    "Os blocos cinza provavelmente ajudam na filtragem.",
+    "Os valores deles ficaram escondidos."
+   ],
+   "inicio": 3883,
+   "fim": 4026,
+   "voz_inicio": 3883.0,
+   "voz_fim": 4017.232,
+   "marcas": [
+    3883.0,
+    3963.331
+   ]
+  },
+  {
+   "id": "03-12",
+   "cap": 3,
+   "num": 12,
+   "cena": "linha",
+   "titulo": "Antes da ponte",
+   "frases": [
+    "Até aqui, a tensão ainda é alternada.",
+    "A próxima peça muda o caminho da corrente."
+   ],
+   "inicio": 4026,
+   "fim": 4170,
+   "voz_inicio": 4026.0,
+   "voz_fim": 4149.108,
+   "marcas": [
+    4026.0,
+    4091.451
+   ]
+  },
+  {
+   "id": "04-01",
+   "cap": 4,
+   "num": 1,
+   "cena": "ponte",
+   "titulo": "Quatro diodos, uma polaridade",
+   "frases": [
+    "Espremida entre a bobina e os capacitores,",
+    "tem uma peça preta com quatro terminais."
+   ],
+   "inicio": 4170,
+   "fim": 4318,
+   "voz_inicio": 4185.84,
+   "voz_fim": 4309.062,
+   "marcas": [
+    4185.84,
+    4252.729
+   ]
+  },
+  {
+   "id": "04-02",
+   "cap": 4,
+   "num": 2,
+   "cena": "ponte_pads",
+   "titulo": "Quatro diodos, uma polaridade",
+   "frases": [
+    "Duas trilhas chegam aos pinos do meio.",
+    "As extremidades seguem para os capacitores."
+   ],
+   "inicio": 4318,
+   "fim": 4449,
+   "voz_inicio": 4318.0,
+   "voz_fim": 4440.708,
+   "marcas": [
+    4318.0,
+    4381.405
+   ]
+  },
+  {
+   "id": "04-03",
+   "cap": 4,
+   "num": 3,
+   "cena": "retifica",
+   "titulo": "Quatro diodos, uma polaridade",
+   "frases": [
+    "Essa disposição combina com uma ponte retificadora.",
+    "Vamos abri-la no desenho."
+   ],
+   "inicio": 4449,
+   "fim": 4575,
+   "voz_inicio": 4449.0,
+   "voz_fim": 4564.942,
+   "marcas": [
+    4449.0,
+    4533.892
+   ]
+  },
+  {
+   "id": "04-04",
+   "cap": 4,
+   "num": 4,
+   "cena": "retifica",
+   "titulo": "Quatro diodos, uma polaridade",
+   "frases": [
+    "Quando o fio de cima está mais positivo,",
+    "a corrente atravessa este par de diodos."
+   ],
+   "inicio": 4575,
+   "fim": 4705,
+   "voz_inicio": 4575.0,
+   "voz_fim": 4697.824,
+   "marcas": [
+    4575.0,
+    4637.92
+   ]
+  },
+  {
+   "id": "04-05",
+   "cap": 4,
+   "num": 5,
+   "cena": "retifica",
+   "titulo": "Quatro diodos, uma polaridade",
+   "frases": [
+    "Meio ciclo depois, a tensão se inverte.",
+    "Agora o outro par conduz."
+   ],
+   "inicio": 4705,
+   "fim": 4820,
+   "voz_inicio": 4705.0,
+   "voz_fim": 4811.07,
+   "marcas": [
+    4705.0,
+    4772.129
+   ]
+  },
+  {
+   "id": "04-06",
+   "cap": 4,
+   "num": 6,
+   "cena": "retifica",
+   "titulo": "Quatro diodos, uma polaridade",
+   "frases": [
+    "Percebeu o detalhe?",
+    "Na carga, a corrente continua no mesmo sentido."
+   ],
+   "inicio": 4820,
+   "fim": 4939,
+   "voz_inicio": 4820.0,
+   "voz_fim": 4927.324,
+   "marcas": [
+    4820.0,
+    4856.723
+   ]
+  },
+  {
+   "id": "04-07",
+   "cap": 4,
+   "num": 7,
+   "cena": "seno",
+   "titulo": "Quatro diodos, uma polaridade",
+   "frases": [
+    "Numa rede de 60 Hz,",
+    "aparecem 120 picos por segundo depois da ponte."
+   ],
+   "inicio": 4939,
+   "fim": 5076,
+   "voz_inicio": 4939.0,
+   "voz_fim": 5068.694,
+   "marcas": [
+    4939.0,
+    4985.249
+   ]
+  },
+  {
+   "id": "04-08",
+   "cap": 4,
+   "num": 8,
+   "cena": "pico",
+   "titulo": "Quatro diodos, uma polaridade",
+   "frases": [
+    "Os 127 V da tomada são um valor eficaz.",
+    "O pico da senoide chega perto de 180 V."
+   ],
+   "inicio": 5076,
+   "fim": 5264,
+   "voz_inicio": 5076.0,
+   "voz_fim": 5254.033,
+   "marcas": [
+    5076.0,
+    5173.129
+   ]
+  },
+  {
+   "id": "04-09",
+   "cap": 4,
+   "num": 9,
+   "cena": "tanque",
+   "titulo": "Quatro diodos, uma polaridade",
+   "frases": [
+    "Quando a tensão sobe o suficiente,",
+    "os diodos conduzem e os capacitores recebem carga."
+   ],
+   "inicio": 5264,
+   "fim": 5404,
+   "voz_inicio": 5264.0,
+   "voz_fim": 5394.98,
+   "marcas": [
+    5264.0,
+    5318.516
+   ]
+  },
+  {
+   "id": "04-10",
+   "cap": 4,
+   "num": 10,
+   "cena": "tanque",
+   "titulo": "Quatro diodos, uma polaridade",
+   "frases": [
+    "Entre um pico e outro,",
+    "eles sustentam o circuito enquanto a tensão cai."
+   ],
+   "inicio": 5404,
+   "fim": 5520,
+   "voz_inicio": 5404.0,
+   "voz_fim": 5509.117,
+   "marcas": [
+    5404.0,
+    5443.172
+   ]
+  },
+  {
+   "id": "04-11",
+   "cap": 4,
+   "num": 11,
+   "cena": "caps",
+   "titulo": "Quatro diodos, uma polaridade",
+   "frases": [
+    "O maior tem 68 µF.",
+    "O menor foi identificado como 33."
+   ],
+   "inicio": 5520,
+   "fim": 5670,
+   "voz_inicio": 5520.0,
+   "voz_fim": 5659.791,
+   "marcas": [
+    5520.0,
+    5596.251
+   ]
+  },
+  {
+   "id": "04-12",
+   "cap": 4,
+   "num": 12,
+   "cena": "caps",
+   "titulo": "Quatro diodos, uma polaridade",
+   "frases": [
+    "Se estiverem em paralelo, as capacitâncias se somam.",
+    "O total dá 101 µF."
+   ],
+   "inicio": 5670,
+   "fim": 5825,
+   "voz_inicio": 5670.0,
+   "voz_fim": 5812.643,
+   "marcas": [
+    5670.0,
+    5757.528
+   ]
+  },
+  {
+   "id": "04-13",
+   "cap": 4,
+   "num": 13,
+   "cena": "comparar",
+   "titulo": "Quatro diodos, uma polaridade",
+   "frases": [
+    "Na simulação com 30 W, isso reduz a oscilação",
+    "de 18 V para pouco mais de 12."
+   ],
+   "inicio": 5825,
+   "fim": 5976,
+   "voz_inicio": 5825.0,
+   "voz_fim": 5964.894,
+   "marcas": [
+    5825.0,
+    5907.129
+   ]
+  },
+  {
+   "id": "04-14",
+   "cap": 4,
+   "num": 14,
+   "cena": "risco",
+   "titulo": "Quatro diodos, uma polaridade",
+   "frases": [
+    "E é por isso que tirar o plugue",
+    "não faz a tensão desaparecer imediatamente."
+   ],
+   "inicio": 5976,
+   "fim": 6113,
+   "voz_inicio": 5976.0,
+   "voz_fim": 6091.172,
+   "marcas": [
+    5976.0,
+    6023.928
+   ]
+  },
+  {
+   "id": "05-01",
+   "cap": 5,
+   "num": 1,
+   "cena": "bus",
+   "titulo": "A chave e o campo",
+   "frases": [
+    "Agora temos uma tensão contínua alta",
+    "e precisamos de uma saída de apenas 22 V."
+   ],
+   "inicio": 6113,
+   "fim": 6282,
+   "voz_inicio": 6128.84,
+   "voz_fim": 6272.67,
+   "marcas": [
+    6128.84,
+    6185.769
+   ]
+  },
+  {
+   "id": "05-02",
+   "cap": 5,
+   "num": 2,
+   "cena": "bus",
+   "titulo": "A chave e o campo",
+   "frases": [
+    "Ligar essa tensão contínua direto num enrolamento",
+    "não daria uma transferência contínua de energia."
+   ],
+   "inicio": 6282,
+   "fim": 6442,
+   "voz_inicio": 6282.0,
+   "voz_fim": 6434.226,
+   "marcas": [
+    6282.0,
+    6365.929
+   ]
+  },
+  {
+   "id": "05-03",
+   "cap": 5,
+   "num": 3,
+   "cena": "chave",
+   "titulo": "A chave e o campo",
+   "frases": [
+    "A pista está nesta peça encostada no transformador,",
+    "com uma aba metálica no alto."
+   ],
+   "inicio": 6442,
+   "fim": 6573,
+   "voz_inicio": 6442.0,
+   "voz_fim": 6563.924,
+   "marcas": [
+    6442.0,
+    6521.129
+   ]
+  },
+  {
+   "id": "05-04",
+   "cap": 5,
+   "num": 4,
+   "cena": "gota",
+   "titulo": "A chave e o campo",
+   "frases": [
+    "Virando a placa, os três terminais",
+    "ficam justamente debaixo da gota azul."
+   ],
+   "inicio": 6573,
+   "fim": 6690,
+   "voz_inicio": 6573.0,
+   "voz_fim": 6680.364,
+   "marcas": [
+    6573.0,
+    6621.525
+   ]
+  },
+  {
+   "id": "05-05",
+   "cap": 5,
+   "num": 5,
+   "cena": "chave",
+   "titulo": "A chave e o campo",
+   "frases": [
+    "O código está escondido. Pela posição,",
+    "a hipótese é um transistor de potência."
+   ],
+   "inicio": 6690,
+   "fim": 6823,
+   "voz_inicio": 6690.0,
+   "voz_fim": 6815.339,
+   "marcas": [
+    6690.0,
+    6761.449
+   ]
+  },
+  {
+   "id": "05-06",
+   "cap": 5,
+   "num": 6,
+   "cena": "fly",
+   "titulo": "A chave e o campo",
+   "frases": [
+    "Ele funciona como uma chave eletrônica.",
+    "Esse arranjo é conhecido como flyback."
+   ],
+   "inicio": 6823,
+   "fim": 6950,
+   "voz_inicio": 6823.0,
+   "voz_fim": 6939.911,
+   "marcas": [
+    6823.0,
+    6883.649
+   ]
+  },
+  {
+   "id": "05-07",
+   "cap": 5,
+   "num": 7,
+   "cena": "on",
+   "titulo": "A chave e o campo",
+   "frases": [
+    "Quando a chave fecha, a corrente no primário",
+    "começa a subir, formando uma rampa."
+   ],
+   "inicio": 6950,
+   "fim": 7067,
+   "voz_inicio": 6950.0,
+   "voz_fim": 7058.976,
+   "marcas": [
+    6950.0,
+    7007.52
+   ]
+  },
+  {
+   "id": "05-08",
+   "cap": 5,
+   "num": 8,
+   "cena": "on",
+   "titulo": "A chave e o campo",
+   "frases": [
+    "O campo magnético ganha energia.",
+    "Do outro lado, o diodo está bloqueado."
+   ],
+   "inicio": 7067,
+   "fim": 7184,
+   "voz_inicio": 7067.0,
+   "voz_fim": 7176.847,
+   "marcas": [
+    7067.0,
+    7123.569
+   ]
+  },
+  {
+   "id": "05-09",
+   "cap": 5,
+   "num": 9,
+   "cena": "off",
+   "titulo": "A chave e o campo",
+   "frases": [
+    "Quando a chave abre,",
+    "a polaridade nos enrolamentos se inverte."
+   ],
+   "inicio": 7184,
+   "fim": 7284,
+   "voz_inicio": 7184.0,
+   "voz_fim": 7275.913,
+   "marcas": [
+    7184.0,
+    7217.04
+   ]
+  },
+  {
+   "id": "05-10",
+   "cap": 5,
+   "num": 10,
+   "cena": "off",
+   "titulo": "A chave e o campo",
+   "frases": [
+    "Agora o diodo conduz",
+    "e a energia armazenada chega à saída."
+   ],
+   "inicio": 7284,
+   "fim": 7385,
+   "voz_inicio": 7284.0,
+   "voz_fim": 7373.268,
+   "marcas": [
+    7284.0,
+    7322.329
+   ]
+  },
+  {
+   "id": "05-11",
+   "cap": 5,
+   "num": 11,
+   "cena": "ciclo",
+   "titulo": "A chave e o campo",
+   "frases": [
+    "No modelo, repetimos esse ciclo",
+    "65 mil vezes por segundo."
+   ],
+   "inicio": 7385,
+   "fim": 7502,
+   "voz_inicio": 7385.0,
+   "voz_fim": 7491.425,
+   "marcas": [
+    7385.0,
+    7432.689
+   ]
+  },
+  {
+   "id": "05-12",
+   "cap": 5,
+   "num": 12,
+   "cena": "ciclo",
+   "titulo": "A chave e o campo",
+   "frases": [
+    "É uma frequência escolhida para o ensaio.",
+    "A frequência da placa real ainda é desconhecida."
+   ],
+   "inicio": 7502,
+   "fim": 7656,
+   "voz_inicio": 7502.0,
+   "voz_fim": 7636.281,
+   "marcas": [
+    7502.0,
+    7570.089
+   ]
+  },
+  {
+   "id": "06-01",
+   "cap": 6,
+   "num": 1,
+   "cena": "nome",
+   "titulo": "O que há dentro do ATQ27",
+   "frases": [
+    "A fita amarela guarda uma pista importante.",
+    "Repare nas duas primeiras linhas."
+   ],
+   "inicio": 7656,
+   "fim": 7800,
+   "voz_inicio": 7671.84,
+   "voz_fim": 7790.693,
+   "marcas": [
+    7671.84,
+    7742.209
+   ]
+  },
+  {
+   "id": "06-02",
+   "cap": 6,
+   "num": 2,
+   "cena": "nome",
+   "titulo": "O que há dentro do ATQ27",
+   "frases": [
+    "ATQ27. 455.",
+    "A combinação leva a uma ficha da Semitel."
+   ],
+   "inicio": 7800,
+   "fim": 7963,
+   "voz_inicio": 7800.0,
+   "voz_fim": 7952.017,
+   "marcas": [
+    7800.0,
+    7896.291
+   ]
+  },
+  {
+   "id": "06-03",
+   "cap": 6,
+   "num": 3,
+   "cena": "ficha",
+   "titulo": "O que há dentro do ATQ27",
+   "frases": [
+    "O desenho do fabricante tem o mesmo espaçamento",
+    "entre os pinos e as mesmas três saídas por fios."
+   ],
+   "inicio": 7963,
+   "fim": 8115,
+   "voz_inicio": 7963.0,
+   "voz_fim": 8106.808,
+   "marcas": [
+    7963.0,
+    8030.729
+   ]
+  },
+  {
+   "id": "06-04",
+   "cap": 6,
+   "num": 4,
+   "cena": "interno",
+   "titulo": "O que há dentro do ATQ27",
+   "frases": [
+    "Vamos tirar a fita e separar as partes do núcleo.",
+    "As cores aqui servem pra distinguir as camadas."
+   ],
+   "inicio": 8115,
+   "fim": 8270,
+   "voz_inicio": 8115.0,
+   "voz_fim": 8258.205,
+   "marcas": [
+    8115.0,
+    8192.92
+   ]
+  },
+  {
+   "id": "06-05",
+   "cap": 6,
+   "num": 5,
+   "cena": "n1",
+   "titulo": "O que há dentro do ATQ27",
+   "frases": [
+    "Primeiro, dezesseis voltas de fio de cobre.",
+    "Cada volta completa é uma espira."
+   ],
+   "inicio": 8270,
+   "fim": 8391,
+   "voz_inicio": 8270.0,
+   "voz_fim": 8383.024,
+   "marcas": [
+    8270.0,
+    8337.565
+   ]
+  },
+  {
+   "id": "06-06",
+   "cap": 6,
+   "num": 6,
+   "cena": "n2",
+   "titulo": "O que há dentro do ATQ27",
+   "frases": [
+    "Por cima vêm quatro espiras",
+    "de um segundo enrolamento, com fio mais grosso."
+   ],
+   "inicio": 8391,
+   "fim": 8503,
+   "voz_inicio": 8391.0,
+   "voz_fim": 8493.697,
+   "marcas": [
+    8391.0,
+    8428.099
+   ]
+  },
+  {
+   "id": "06-07",
+   "cap": 6,
+   "num": 7,
+   "cena": "n3",
+   "titulo": "O que há dentro do ATQ27",
+   "frases": [
+    "Depois aparecem mais quinze espiras.",
+    "Elas continuam aquele primeiro enrolamento."
+   ],
+   "inicio": 8503,
+   "fim": 8637,
+   "voz_inicio": 8503.0,
+   "voz_fim": 8627.543,
+   "marcas": [
+    8503.0,
+    8566.765
+   ]
+  },
+  {
+   "id": "06-08",
+   "cap": 6,
+   "num": 8,
+   "cena": "pino4",
+   "titulo": "O que há dentro do ATQ27",
+   "frases": [
+    "A emenda fica no pino quatro, que é encurtado.",
+    "Por isso a gente vê esse espaço nas soldas."
+   ],
+   "inicio": 8637,
+   "fim": 8779,
+   "voz_inicio": 8637.0,
+   "voz_fim": 8769.327,
+   "marcas": [
+    8637.0,
+    8709.889
+   ]
+  },
+  {
+   "id": "06-09",
+   "cap": 6,
+   "num": 9,
+   "cena": "soma",
+   "titulo": "O que há dentro do ATQ27",
+   "frases": [
+    "Dezesseis mais quinze.",
+    "São 31 espiras no primário."
+   ],
+   "inicio": 8779,
+   "fim": 8877,
+   "voz_inicio": 8779.0,
+   "voz_fim": 8868.254,
+   "marcas": [
+    8779.0,
+    8821.527
+   ]
+  },
+  {
+   "id": "06-10",
+   "cap": 6,
+   "num": 10,
+   "cena": "n4",
+   "titulo": "O que há dentro do ATQ27",
+   "frases": [
+    "Por fora, mais três espiras",
+    "formam um enrolamento auxiliar."
+   ],
+   "inicio": 8877,
+   "fim": 8973,
+   "voz_inicio": 8877.0,
+   "voz_fim": 8963.756,
+   "marcas": [
+    8877.0,
+    8920.099
+   ]
+  },
+  {
+   "id": "06-11",
+   "cap": 6,
+   "num": 11,
+   "cena": "ratio",
+   "titulo": "O que há dentro do ATQ27",
+   "frases": [
+    "A relação entre o primário e o secundário",
+    "é de 31 para quatro."
+   ],
+   "inicio": 8973,
+   "fim": 9086,
+   "voz_inicio": 8973.0,
+   "voz_fim": 9075.117,
+   "marcas": [
+    8973.0,
+    9035.329
+   ]
+  },
+  {
+   "id": "06-12",
+   "cap": 6,
+   "num": 12,
+   "cena": "ratio",
+   "titulo": "O que há dentro do ATQ27",
+   "frases": [
+    "Isso dá 7,75 para um.",
+    "A relação vale para a tensão induzida em cada instante."
+   ],
+   "inicio": 9086,
+   "fim": 9246,
+   "voz_inicio": 9086.0,
+   "voz_fim": 9238.494,
+   "marcas": [
+    9086.0,
+    9163.449
+   ]
+  },
+  {
+   "id": "06-13",
+   "cap": 6,
+   "num": 13,
+   "cena": "ratio",
+   "titulo": "O que há dentro do ATQ27",
+   "frases": [
+    "Já a tensão média na saída também depende",
+    "dos pulsos, da carga e do controle."
+   ],
+   "inicio": 9246,
+   "fim": 9373,
+   "voz_inicio": 9246.0,
+   "voz_fim": 9361.919,
+   "marcas": [
+    9246.0,
+    9311.324
+   ]
+  },
+  {
+   "id": "06-14",
+   "cap": 6,
+   "num": 14,
+   "cena": "foil",
+   "titulo": "O que há dentro do ATQ27",
+   "frases": [
+    "Falta uma camada.",
+    "Ela é fina, tem uma abertura e só um fio sai dela."
+   ],
+   "inicio": 9373,
+   "fim": 9497,
+   "voz_inicio": 9373.0,
+   "voz_fim": 9476.256,
+   "marcas": [
+    9373.0,
+    9406.16
+   ]
+  },
+  {
+   "id": "07-01",
+   "cap": 7,
+   "num": 1,
+   "cena": "folha",
+   "titulo": "Por que há três fios",
+   "frases": [
+    "Essa faixa é uma folha de cobre.",
+    "Na ficha, ela tem seis milímetros de largura."
+   ],
+   "inicio": 9497,
+   "fim": 9645,
+   "voz_inicio": 9512.84,
+   "voz_fim": 9635.27,
+   "marcas": [
+    9512.84,
+    9570.011
+   ]
+  },
+  {
+   "id": "07-02",
+   "cap": 7,
+   "num": 2,
+   "cena": "folha",
+   "titulo": "Por que há três fios",
+   "frases": [
+    "Uma folha assim pode ajudar a desviar",
+    "correntes de ruído que passariam entre os enrolamentos."
+   ],
+   "inicio": 9645,
+   "fim": 9795,
+   "voz_inicio": 9645.0,
+   "voz_fim": 9785.189,
+   "marcas": [
+    9645.0,
+    9699.529
+   ]
+  },
+  {
+   "id": "07-03",
+   "cap": 7,
+   "num": 3,
+   "cena": "fioC",
+   "titulo": "Por que há três fios",
+   "frases": [
+    "A saída fica próxima do pino cinco.",
+    "É ali que aparece o fio dourado na foto."
+   ],
+   "inicio": 9795,
+   "fim": 9925,
+   "voz_inicio": 9795.0,
+   "voz_fim": 9916.679,
+   "marcas": [
+    9795.0,
+    9862.009
+   ]
+  },
+  {
+   "id": "07-04",
+   "cap": 7,
+   "num": 4,
+   "cena": "fioC",
+   "titulo": "Por que há três fios",
+   "frases": [
+    "Do outro lado, dá pra seguir a solda marcada em amarelo",
+    "até a região de retorno do primário."
+   ],
+   "inicio": 9925,
+   "fim": 10070,
+   "voz_inicio": 9925.0,
+   "voz_fim": 10059.173,
+   "marcas": [
+    9925.0,
+    10010.12
+   ]
+  },
+  {
+   "id": "07-05",
+   "cap": 7,
+   "num": 5,
+   "cena": "fioC",
+   "titulo": "Por que há três fios",
+   "frases": [
+    "Tudo aponta para uma conexão da blindagem.",
+    "Isso explica por que esse fio sai sozinho."
+   ],
+   "inicio": 10070,
+   "fim": 10206,
+   "voz_inicio": 10070.0,
+   "voz_fim": 10194.975,
+   "marcas": [
+    10070.0,
+    10139.28
+   ]
+  },
+  {
+   "id": "07-06",
+   "cap": 7,
+   "num": 6,
+   "cena": "fioAB",
+   "titulo": "Por que há três fios",
+   "frases": [
+    "Os dois de cima têm outra função.",
+    "São as pontas do secundário de quatro espiras."
+   ],
+   "inicio": 10206,
+   "fim": 10338,
+   "voz_inicio": 10206.0,
+   "voz_fim": 10329.109,
+   "marcas": [
+    10206.0,
+    10269.769
+   ]
+  },
+  {
+   "id": "07-07",
+   "cap": 7,
+   "num": 7,
+   "cena": "fioAB",
+   "titulo": "Por que há três fios",
+   "frases": [
+    "O condutor claro é a ponta A.",
+    "O de capa preta é a ponta B."
+   ],
+   "inicio": 10338,
+   "fim": 10445,
+   "voz_inicio": 10338.0,
+   "voz_fim": 10436.246,
+   "marcas": [
+    10338.0,
+    10391.809
+   ]
+  },
+  {
+   "id": "07-08",
+   "cap": 7,
+   "num": 8,
+   "cena": "fase",
+   "titulo": "Por que há três fios",
+   "frases": [
+    "Estes pontinhos no diagrama indicam",
+    "quais extremidades mudam de polaridade juntas."
+   ],
+   "inicio": 10445,
+   "fim": 10589,
+   "voz_inicio": 10445.0,
+   "voz_fim": 10579.799,
+   "marcas": [
+    10445.0,
+    10505.529
+   ]
+  },
+  {
+   "id": "07-09",
+   "cap": 7,
+   "num": 9,
+   "cena": "preto",
+   "titulo": "Por que há três fios",
+   "frases": [
+    "No circuito proposto, o branco segue para o positivo.",
+    "O diodo fica no caminho de volta."
+   ],
+   "inicio": 10589,
+   "fim": 10730,
+   "voz_inicio": 10589.0,
+   "voz_fim": 10721.058,
+   "marcas": [
+    10589.0,
+    10674.369
+   ]
+  },
+  {
+   "id": "07-10",
+   "cap": 7,
+   "num": 10,
+   "cena": "preto",
+   "titulo": "Por que há três fios",
+   "frases": [
+    "Com a chave ligada, o preto sobe para cerca de 43 V",
+    "em relação ao retorno do secundário, neste ensaio."
+   ],
+   "inicio": 10730,
+   "fim": 10917,
+   "voz_inicio": 10730.0,
+   "voz_fim": 10907.055,
+   "marcas": [
+    10730.0,
+    10833.72
+   ]
+  },
+  {
+   "id": "07-11",
+   "cap": 7,
+   "num": 11,
+   "cena": "preto",
+   "titulo": "Por que há três fios",
+   "frases": [
+    "Na transferência, ele desce um pouco abaixo de zero.",
+    "É quando o diodo conduz."
+   ],
+   "inicio": 10917,
+   "fim": 11042,
+   "voz_inicio": 10917.0,
+   "voz_fim": 11033.248,
+   "marcas": [
+    10917.0,
+    10997.809
+   ]
+  },
+  {
+   "id": "07-12",
+   "cap": 7,
+   "num": 12,
+   "cena": "duas",
+   "titulo": "Por que há três fios",
+   "frases": [
+    "A cor preta pode sugerir um retorno fixo.",
+    "Olhando a curva, dá pra ver por que isso seria um engano."
+   ],
+   "inicio": 11042,
+   "fim": 11210,
+   "voz_inicio": 11042.0,
+   "voz_fim": 11187.101,
+   "marcas": [
+    11042.0,
+    11114.651
+   ]
+  },
+  {
+   "id": "08-01",
+   "cap": 8,
+   "num": 1,
+   "cena": "fluxo",
+   "titulo": "A energia que escapa",
+   "frases": [
+    "Há um detalhe que o transformador ideal",
+    "deixa de fora dessa história."
+   ],
+   "inicio": 11210,
+   "fim": 11333,
+   "voz_inicio": 11225.84,
+   "voz_fim": 11324.361,
+   "marcas": [
+    11225.84,
+    11279.169
+   ]
+  },
+  {
+   "id": "08-02",
+   "cap": 8,
+   "num": 2,
+   "cena": "fluxo",
+   "titulo": "A energia que escapa",
+   "frases": [
+    "Parte do campo criado pelo primário",
+    "não atravessa todas as espiras do secundário."
+   ],
+   "inicio": 11333,
+   "fim": 11465,
+   "voz_inicio": 11333.0,
+   "voz_fim": 11457.256,
+   "marcas": [
+    11333.0,
+    11392.278
+   ]
+  },
+  {
+   "id": "08-03",
+   "cap": 8,
+   "num": 3,
+   "cena": "dispersao",
+   "titulo": "A energia que escapa",
+   "frases": [
+    "Chamamos esse efeito de dispersão.",
+    "Quando a chave abre, surge um pico de tensão."
+   ],
+   "inicio": 11465,
+   "fim": 11592,
+   "voz_inicio": 11465.0,
+   "voz_fim": 11582.728,
+   "marcas": [
+    11465.0,
+    11521.448
+   ]
+  },
+  {
+   "id": "08-04",
+   "cap": 8,
+   "num": 4,
+   "cena": "clamp",
+   "titulo": "A energia que escapa",
+   "frases": [
+    "É aqui que entram o diodo, o capacitor",
+    "e estes dois resistores do lado de trás."
+   ],
+   "inicio": 11592,
+   "fim": 11720,
+   "voz_inicio": 11592.0,
+   "voz_fim": 11710.63,
+   "marcas": [
+    11592.0,
+    11654.329
+   ]
+  },
+  {
+   "id": "08-05",
+   "cap": 8,
+   "num": 5,
+   "cena": "clamp",
+   "titulo": "A energia que escapa",
+   "frases": [
+    "O diodo oferece um caminho para a corrente,",
+    "o capacitor recebe carga,"
+   ],
+   "inicio": 11720,
+   "fim": 11837,
+   "voz_inicio": 11720.0,
+   "voz_fim": 11826.945,
+   "marcas": [
+    11720.0,
+    11786.289
+   ]
+  },
+  {
+   "id": "08-06",
+   "cap": 8,
+   "num": 6,
+   "cena": "clamp",
+   "titulo": "A energia que escapa",
+   "frases": [
+    "e os resistores dissipam parte da energia em calor.",
+    "É a função provável desse conjunto."
+   ],
+   "inicio": 11837,
+   "fim": 11978,
+   "voz_inicio": 11837.0,
+   "voz_fim": 11968.458,
+   "marcas": [
+    11837.0,
+    11921.529
+   ]
+  },
+  {
+   "id": "08-07",
+   "cap": 8,
+   "num": 7,
+   "cena": "faixa",
+   "titulo": "A energia que escapa",
+   "frases": [
+    "A ficha traz o teste de cinco transformadores.",
+    "A dispersão média ficou em 3,34 µH."
+   ],
+   "inicio": 11978,
+   "fim": 12160,
+   "voz_inicio": 11978.0,
+   "voz_fim": 12151.198,
+   "marcas": [
+    11978.0,
+    12055.329
+   ]
+  },
+  {
+   "id": "08-08",
+   "cap": 8,
+   "num": 8,
+   "cena": "faixa",
+   "titulo": "A energia que escapa",
+   "frases": [
+    "O limite da especificação é bem maior,",
+    "25 µH."
+   ],
+   "inicio": 12160,
+   "fim": 12268,
+   "voz_inicio": 12160.0,
+   "voz_fim": 12259.408,
+   "marcas": [
+    12160.0,
+    12221.131
+   ]
+  },
+  {
+   "id": "08-09",
+   "cap": 8,
+   "num": 9,
+   "cena": "stress",
+   "titulo": "A energia que escapa",
+   "frases": [
+    "Veja o que muda quando trocamos só esse parâmetro,",
+    "mantendo a entrada em 127 V."
+   ],
+   "inicio": 12268,
+   "fim": 12423,
+   "voz_inicio": 12268.0,
+   "voz_fim": 12412.668,
+   "marcas": [
+    12268.0,
+    12337.167
+   ]
+  },
+  {
+   "id": "08-10",
+   "cap": 8,
+   "num": 10,
+   "cena": "stress",
+   "titulo": "A energia que escapa",
+   "frases": [
+    "O pico calculado no dreno salta de 436",
+    "para 656 V."
+   ],
+   "inicio": 12423,
+   "fim": 12594,
+   "voz_inicio": 12423.0,
+   "voz_fim": 12583.007,
+   "marcas": [
+    12423.0,
+    12524.329
+   ]
+  },
+  {
+   "id": "08-11",
+   "cap": 8,
+   "num": 11,
+   "cena": "stress",
+   "titulo": "A energia que escapa",
+   "frases": [
+    "As saídas continuam quase iguais.",
+    "Quem sente a diferença é a chave."
+   ],
+   "inicio": 12594,
+   "fim": 12719,
+   "voz_inicio": 12594.0,
+   "voz_fim": 12698.466,
+   "marcas": [
+    12594.0,
+    12647.931
+   ]
+  },
+  {
+   "id": "09-01",
+   "cap": 9,
+   "num": 1,
+   "cena": "aux",
+   "titulo": "Como a fonte se corrige",
+   "frases": [
+    "E aquelas três espiras auxiliares?",
+    "Elas ajudam a manter o controle funcionando."
+   ],
+   "inicio": 12719,
+   "fim": 12860,
+   "voz_inicio": 12734.84,
+   "voz_fim": 12851.295,
+   "marcas": [
+    12734.84,
+    12794.167
+   ]
+  },
+  {
+   "id": "09-02",
+   "cap": 9,
+   "num": 2,
+   "cena": "aux",
+   "titulo": "Como a fonte se corrige",
+   "frases": [
+    "Cada pulso recarrega um pequeno capacitor",
+    "por este diodo, ao lado do transformador."
+   ],
+   "inicio": 12860,
+   "fim": 12997,
+   "voz_inicio": 12860.0,
+   "voz_fim": 12986.065,
+   "marcas": [
+    12860.0,
+    12921.12
+   ]
+  },
+  {
+   "id": "09-03",
+   "cap": 9,
+   "num": 3,
+   "cena": "aux",
+   "titulo": "Como a fonte se corrige",
+   "frases": [
+    "No nosso modelo, aparecem cerca de 16,5 V",
+    "para alimentar o circuito do primário."
+   ],
+   "inicio": 12997,
+   "fim": 13148,
+   "voz_inicio": 12997.0,
+   "voz_fim": 13139.224,
+   "marcas": [
+    12997.0,
+    13091.367
+   ]
+  },
+  {
+   "id": "09-04",
+   "cap": 9,
+   "num": 4,
+   "cena": "isolamento",
+   "titulo": "Como a fonte se corrige",
+   "frases": [
+    "Mas como ele sabe se os 22 V da saída",
+    "estão certos, lá do outro lado?"
+   ],
+   "inicio": 13148,
+   "fim": 13275,
+   "voz_inicio": 13148.0,
+   "voz_fim": 13266.654,
+   "marcas": [
+    13148.0,
+    13216.329
+   ]
+  },
+  {
+   "id": "09-05",
+   "cap": 9,
+   "num": 5,
+   "cena": "isolamento",
+   "titulo": "Como a fonte se corrige",
+   "frases": [
+    "Olha a faixa livre de cobre.",
+    "Ela ajuda a separar dois domínios elétricos."
+   ],
+   "inicio": 13275,
+   "fim": 13400,
+   "voz_inicio": 13275.0,
+   "voz_fim": 13390.061,
+   "marcas": [
+    13275.0,
+    13326.531
+   ]
+  },
+  {
+   "id": "09-06",
+   "cap": 9,
+   "num": 6,
+   "cena": "opto",
+   "titulo": "Como a fonte se corrige",
+   "frases": [
+    "Bem no meio está uma peça de quatro terminais.",
+    "É um optoacoplador."
+   ],
+   "inicio": 13400,
+   "fim": 13509,
+   "voz_inicio": 13400.0,
+   "voz_fim": 13499.852,
+   "marcas": [
+    13400.0,
+    13471.087
+   ]
+  },
+  {
+   "id": "09-07",
+   "cap": 9,
+   "num": 7,
+   "cena": "opto",
+   "titulo": "Como a fonte se corrige",
+   "frases": [
+    "De um lado, há um emissor de luz.",
+    "No outro, um transistor que reage a essa luz."
+   ],
+   "inicio": 13509,
+   "fim": 13634,
+   "voz_inicio": 13509.0,
+   "voz_fim": 13626.014,
+   "marcas": [
+    13509.0,
+    13562.925
+   ]
+  },
+  {
+   "id": "09-08",
+   "cap": 9,
+   "num": 8,
+   "cena": "ref",
+   "titulo": "Como a fonte se corrige",
+   "frases": [
+    "Perto dele, este componente de três pinos",
+    "é compatível com uma referência ajustável."
+   ],
+   "inicio": 13634,
+   "fim": 13773,
+   "voz_inicio": 13634.0,
+   "voz_fim": 13763.772,
+   "marcas": [
+    13634.0,
+    13701.519
+   ]
+  },
+  {
+   "id": "09-09",
+   "cap": 9,
+   "num": 9,
+   "cena": "ref",
+   "titulo": "Como a fonte se corrige",
+   "frases": [
+    "Uma fração da tensão de saída chega até ela.",
+    "Se a saída sobe, a corrente no emissor pode aumentar."
+   ],
+   "inicio": 13773,
+   "fim": 13934,
+   "voz_inicio": 13773.0,
+   "voz_fim": 13924.247,
+   "marcas": [
+    13773.0,
+    13849.129
+   ]
+  },
+  {
+   "id": "09-10",
+   "cap": 9,
+   "num": 10,
+   "cena": "luz",
+   "titulo": "Como a fonte se corrige",
+   "frases": [
+    "Mais luz muda o sinal que o controlador recebe.",
+    "Ele reduz a energia dos pulsos seguintes."
+   ],
+   "inicio": 13934,
+   "fim": 14072,
+   "voz_inicio": 13934.0,
+   "voz_fim": 14062.995,
+   "marcas": [
+    13934.0,
+    14006.529
+   ]
+  },
+  {
+   "id": "09-11",
+   "cap": 9,
+   "num": 11,
+   "cena": "luz",
+   "titulo": "Como a fonte se corrige",
+   "frases": [
+    "Se a carga aumenta e a tensão cai,",
+    "o controle faz o movimento contrário."
+   ],
+   "inicio": 14072,
+   "fim": 14189,
+   "voz_inicio": 14072.0,
+   "voz_fim": 14179.5,
+   "marcas": [
+    14072.0,
+    14128.341
+   ]
+  },
+  {
+   "id": "09-12",
+   "cap": 9,
+   "num": 12,
+   "cena": "malha",
+   "titulo": "Como a fonte se corrige",
+   "frases": [
+    "Essa é a ideia da realimentação.",
+    "Os ganhos usados aqui são uma aproximação."
+   ],
+   "inicio": 14189,
+   "fim": 14324,
+   "voz_inicio": 14189.0,
+   "voz_fim": 14305.19,
+   "marcas": [
+    14189.0,
+    14247.611
+   ]
+  },
+  {
+   "id": "10-01",
+   "cap": 10,
+   "num": 1,
+   "cena": "ramo",
+   "titulo": "De 22 para 54 volts",
+   "frases": [
+    "A saída se divide em dois caminhos na reconstrução.",
+    "Um passa pelo filtro e vai para o conector inclinado."
+   ],
+   "inicio": 14324,
+   "fim": 14501,
+   "voz_inicio": 14339.84,
+   "voz_fim": 14492.298,
+   "marcas": [
+    14339.84,
+    14422.569
+   ]
+  },
+  {
+   "id": "10-02",
+   "cap": 10,
+   "num": 2,
+   "cena": "ramo",
+   "titulo": "De 22 para 54 volts",
+   "frases": [
+    "O outro alimenta uma segunda etapa,",
+    "que eleva a tensão para 54 V."
+   ],
+   "inicio": 14501,
+   "fim": 14629,
+   "voz_inicio": 14501.0,
+   "voz_fim": 14619.398,
+   "marcas": [
+    14501.0,
+    14554.329
+   ]
+  },
+  {
+   "id": "10-03",
+   "cap": 10,
+   "num": 3,
+   "cena": "poe",
+   "titulo": "De 22 para 54 volts",
+   "frases": [
+    "É a tensão associada ao PoE,",
+    "que leva energia pelo próprio cabo de rede."
+   ],
+   "inicio": 14629,
+   "fim": 14750,
+   "voz_inicio": 14629.0,
+   "voz_fim": 14740.683,
+   "marcas": [
+    14629.0,
+    14681.729
+   ]
+  },
+  {
+   "id": "10-04",
+   "cap": 10,
+   "num": 4,
+   "cena": "poe",
+   "titulo": "De 22 para 54 volts",
+   "frases": [
+    "O controle das portas fica no roteador.",
+    "Aqui estamos olhando a fonte que as alimenta."
+   ],
+   "inicio": 14750,
+   "fim": 14885,
+   "voz_inicio": 14750.0,
+   "voz_fim": 14877.196,
+   "marcas": [
+    14750.0,
+    14820.251
+   ]
+  },
+  {
+   "id": "10-05",
+   "cap": 10,
+   "num": 5,
+   "cena": "lm",
+   "titulo": "De 22 para 54 volts",
+   "frases": [
+    "Lembra daquele código lido no microscópio?",
+    "O LM5121 controla um elevador síncrono."
+   ],
+   "inicio": 14885,
+   "fim": 15053,
+   "voz_inicio": 14885.0,
+   "voz_fim": 15043.249,
+   "marcas": [
+    14885.0,
+    14949.727
+   ]
+  },
+  {
+   "id": "10-06",
+   "cap": 10,
+   "num": 6,
+   "cena": "trio",
+   "titulo": "De 22 para 54 volts",
+   "frases": [
+    "Na frente da placa, encontramos três transistores",
+    "e um bloco cinza marcado 121."
+   ],
+   "inicio": 15053,
+   "fim": 15198,
+   "voz_inicio": 15053.0,
+   "voz_fim": 15189.452,
+   "marcas": [
+    15053.0,
+    15126.249
+   ]
+  },
+  {
+   "id": "10-07",
+   "cap": 10,
+   "num": 7,
+   "cena": "trio",
+   "titulo": "De 22 para 54 volts",
+   "frases": [
+    "Pela aplicação do fabricante, a primeira chave",
+    "pode desconectar a entrada desse estágio."
+   ],
+   "inicio": 15198,
+   "fim": 15339,
+   "voz_inicio": 15198.0,
+   "voz_fim": 15328.831,
+   "marcas": [
+    15198.0,
+    15270.499
+   ]
+  },
+  {
+   "id": "10-08",
+   "cap": 10,
+   "num": 8,
+   "cena": "trio",
+   "titulo": "De 22 para 54 volts",
+   "frases": [
+    "As outras duas se revezam",
+    "em torno do indutor, aqui no meio."
+   ],
+   "inicio": 15339,
+   "fim": 15434,
+   "voz_inicio": 15339.0,
+   "voz_fim": 15425.529,
+   "marcas": [
+    15339.0,
+    15374.932
+   ]
+  },
+  {
+   "id": "10-09",
+   "cap": 10,
+   "num": 9,
+   "cena": "boost1",
+   "titulo": "De 22 para 54 volts",
+   "frases": [
+    "No primeiro intervalo, a chave de baixo conduz.",
+    "A corrente cresce no indutor."
+   ],
+   "inicio": 15434,
+   "fim": 15559,
+   "voz_inicio": 15434.0,
+   "voz_fim": 15549.966,
+   "marcas": [
+    15434.0,
+    15508.569
+   ]
+  },
+  {
+   "id": "10-10",
+   "cap": 10,
+   "num": 10,
+   "cena": "boost1",
+   "titulo": "De 22 para 54 volts",
+   "frases": [
+    "Enquanto isso, os capacitores de saída",
+    "continuam entregando energia à carga."
+   ],
+   "inicio": 15559,
+   "fim": 15683,
+   "voz_inicio": 15559.0,
+   "voz_fim": 15673.492,
+   "marcas": [
+    15559.0,
+    15621.689
+   ]
+  },
+  {
+   "id": "10-11",
+   "cap": 10,
+   "num": 11,
+   "cena": "boost2",
+   "titulo": "De 22 para 54 volts",
+   "frases": [
+    "Quando a chave de baixo abre,",
+    "a corrente do indutor precisa continuar circulando."
+   ],
+   "inicio": 15683,
+   "fim": 15811,
+   "voz_inicio": 15683.0,
+   "voz_fim": 15802.173,
+   "marcas": [
+    15683.0,
+    15729.72
+   ]
+  },
+  {
+   "id": "10-12",
+   "cap": 10,
+   "num": 12,
+   "cena": "boost2",
+   "titulo": "De 22 para 54 volts",
+   "frases": [
+    "A tensão nesse ponto sobe.",
+    "A chave de cima conduz, e a energia chega à saída."
+   ],
+   "inicio": 15811,
+   "fim": 15938,
+   "voz_inicio": 15811.0,
+   "voz_fim": 15928.328,
+   "marcas": [
+    15811.0,
+    15860.011
+   ]
+  },
+  {
+   "id": "10-13",
+   "cap": 10,
+   "num": 13,
+   "cena": "boost2",
+   "titulo": "De 22 para 54 volts",
+   "frases": [
+    "A contribuição do indutor se soma à da entrada.",
+    "Assim, a saída pode passar dos 22 V."
+   ],
+   "inicio": 15938,
+   "fim": 16093,
+   "voz_inicio": 15938.0,
+   "voz_fim": 16084.967,
+   "marcas": [
+    15938.0,
+    16008.729
+   ]
+  },
+  {
+   "id": "10-14",
+   "cap": 10,
+   "num": 14,
+   "cena": "morto",
+   "titulo": "De 22 para 54 volts",
+   "frases": [
+    "Entre os dois comandos há uma pausa curta.",
+    "Ela evita que as duas chaves conduzam juntas."
+   ],
+   "inicio": 16093,
+   "fim": 16245,
+   "voz_inicio": 16093.0,
+   "voz_fim": 16222.573,
+   "marcas": [
+    16093.0,
+    16159.529
+   ]
+  },
+  {
+   "id": "11-01",
+   "cap": 11,
+   "num": 1,
+   "cena": "duty",
+   "titulo": "O que os números revelam",
+   "frases": [
+    "Dá pra prever o tempo de cada intervalo",
+    "antes mesmo de abrir o simulador."
+   ],
+   "inicio": 16245,
+   "fim": 16380,
+   "voz_inicio": 16260.84,
+   "voz_fim": 16370.464,
+   "marcas": [
+    16260.84,
+    16320.768
+   ]
+  },
+  {
+   "id": "11-02",
+   "cap": 11,
+   "num": 2,
+   "cena": "duty",
+   "titulo": "O que os números revelam",
+   "frases": [
+    "Num elevador ideal em condução contínua,",
+    "usamos um menos a tensão de entrada dividida pela saída."
+   ],
+   "inicio": 16380,
+   "fim": 16541,
+   "voz_inicio": 16380.0,
+   "voz_fim": 16531.662,
+   "marcas": [
+    16380.0,
+    16446.527
+   ]
+  },
+  {
+   "id": "11-03",
+   "cap": 11,
+   "num": 3,
+   "cena": "duty",
+   "titulo": "O que os números revelam",
+   "frases": [
+    "Para elevar 22 V até 54,",
+    "a chave de baixo conduz por cerca de 59% do período."
+   ],
+   "inicio": 16541,
+   "fim": 16738,
+   "voz_inicio": 16541.0,
+   "voz_fim": 16728.261,
+   "marcas": [
+    16541.0,
+    16624.899
+   ]
+  },
+  {
+   "id": "11-04",
+   "cap": 11,
+   "num": 4,
+   "cena": "rampa",
+   "titulo": "O que os números revelam",
+   "frases": [
+    "No ensaio, cada ciclo dura quatro microssegundos.",
+    "A corrente sobe e desce, formando esse triângulo."
+   ],
+   "inicio": 16738,
+   "fim": 16894,
+   "voz_inicio": 16738.0,
+   "voz_fim": 16882.902,
+   "marcas": [
+    16738.0,
+    16818.207
+   ]
+  },
+  {
+   "id": "11-05",
+   "cap": 11,
+   "num": 5,
+   "cena": "l121",
+   "titulo": "O que os números revelam",
+   "frases": [
+    "Interpretamos a marca 121",
+    "como 120 µH."
+   ],
+   "inicio": 16894,
+   "fim": 17010,
+   "voz_inicio": 16894.0,
+   "voz_fim": 17002.43,
+   "marcas": [
+    16894.0,
+    16957.529
+   ]
+  },
+  {
+   "id": "11-06",
+   "cap": 11,
+   "num": 6,
+   "cena": "l121",
+   "titulo": "O que os números revelam",
+   "frases": [
+    "Com esse valor, a conta prevê uma variação",
+    "de pouco mais de quatro décimos de ampère."
+   ],
+   "inicio": 17010,
+   "fim": 17147,
+   "voz_inicio": 17010.0,
+   "voz_fim": 17136.115,
+   "marcas": [
+    17010.0,
+    17071.12
+   ]
+  },
+  {
+   "id": "11-07",
+   "cap": 11,
+   "num": 7,
+   "cena": "shunt",
+   "titulo": "O que os números revelam",
+   "frases": [
+    "E como o controlador acompanha essa corrente?",
+    "Repare nestes dois resistores iguais."
+   ],
+   "inicio": 17147,
+   "fim": 17284,
+   "voz_inicio": 17147.0,
+   "voz_fim": 17275.059,
+   "marcas": [
+    17147.0,
+    17218.809
+   ]
+  },
+  {
+   "id": "11-08",
+   "cap": 11,
+   "num": 8,
+   "cena": "shunt",
+   "titulo": "O que os números revelam",
+   "frases": [
+    "Cada um vale 60 mΩ. Em paralelo,",
+    "eles equivalem a 30 mΩ."
+   ],
+   "inicio": 17284,
+   "fim": 17416,
+   "voz_inicio": 17284.0,
+   "voz_fim": 17407.162,
+   "marcas": [
+    17284.0,
+    17357.72
+   ]
+  },
+  {
+   "id": "11-09",
+   "cap": 11,
+   "num": 9,
+   "cena": "kelvin",
+   "titulo": "O que os números revelam",
+   "frases": [
+    "Duas pistas finas levam a pequena diferença",
+    "de tensão até o controlador."
+   ],
+   "inicio": 17416,
+   "fim": 17544,
+   "voz_inicio": 17416.0,
+   "voz_fim": 17534.639,
+   "marcas": [
+    17416.0,
+    17486.123
+   ]
+  },
+  {
+   "id": "11-10",
+   "cap": 11,
+   "num": 10,
+   "cena": "limite",
+   "titulo": "O que os números revelam",
+   "frases": [
+    "O limiar típico da ficha é de 75 mV.",
+    "Dividindo pela resistência, chegamos a 2,5 A."
+   ],
+   "inicio": 17544,
+   "fim": 17728,
+   "voz_inicio": 17544.0,
+   "voz_fim": 17717.746,
+   "marcas": [
+    17544.0,
+    17632.729
+   ]
+  },
+  {
+   "id": "11-11",
+   "cap": 11,
+   "num": 11,
+   "cena": "limite",
+   "titulo": "O que os números revelam",
+   "frases": [
+    "Esse é um limite estimado de pico no indutor.",
+    "A corrente disponível no conector é outra grandeza."
+   ],
+   "inicio": 17728,
+   "fim": 17896,
+   "voz_inicio": 17728.0,
+   "voz_fim": 17874.802,
+   "marcas": [
+    17728.0,
+    17800.169
+   ]
+  },
+  {
+   "id": "12-01",
+   "cap": 12,
+   "num": 1,
+   "cena": "ensaio",
+   "titulo": "Um teste com a carga",
+   "frases": [
+    "Vamos ver os dois estágios trabalhando juntos.",
+    "Começamos com os capacitores já carregados."
+   ],
+   "inicio": 17896,
+   "fim": 18059,
+   "voz_inicio": 17911.84,
+   "voz_fim": 18050.222,
+   "marcas": [
+    17911.84,
+    17985.2
+   ]
+  },
+  {
+   "id": "12-02",
+   "cap": 12,
+   "num": 2,
+   "cena": "ensaio",
+   "titulo": "Um teste com a carga",
+   "frases": [
+    "Na saída de 22 V, colocamos uma carga de 44 Ω.",
+    "Na de 54 V, usamos 180 Ω."
+   ],
+   "inicio": 18059,
+   "fim": 18272,
+   "voz_inicio": 18059.0,
+   "voz_fim": 18262.654,
+   "marcas": [
+    18059.0,
+    18176.169
+   ]
+  },
+  {
+   "id": "12-03",
+   "cap": 12,
+   "num": 3,
+   "cena": "passo",
+   "titulo": "Um teste com a carga",
+   "frases": [
+    "Agora entra mais um resistor em paralelo.",
+    "A corrente pedida sobe de 0,3 para 0,5 A."
+   ],
+   "inicio": 18272,
+   "fim": 18439,
+   "voz_inicio": 18272.0,
+   "voz_fim": 18429.635,
+   "marcas": [
+    18272.0,
+    18343.929
+   ]
+  },
+  {
+   "id": "12-04",
+   "cap": 12,
+   "num": 4,
+   "cena": "queda",
+   "titulo": "Um teste com a carga",
+   "frases": [
+    "Repare na queda. Antes de o controle reagir,",
+    "os capacitores cobrem a diferença."
+   ],
+   "inicio": 18439,
+   "fim": 18573,
+   "voz_inicio": 18439.0,
+   "voz_fim": 18563.487,
+   "marcas": [
+    18439.0,
+    18509.849
+   ]
+  },
+  {
+   "id": "12-05",
+   "cap": 12,
+   "num": 5,
+   "cena": "queda",
+   "titulo": "Um teste com a carga",
+   "frases": [
+    "A saída chega a 52,85 V",
+    "e depois volta a subir."
+   ],
+   "inicio": 18573,
+   "fim": 18710,
+   "voz_inicio": 18573.0,
+   "voz_fim": 18700.087,
+   "marcas": [
+    18573.0,
+    18664.729
+   ]
+  },
+  {
+   "id": "12-06",
+   "cap": 12,
+   "num": 6,
+   "cena": "reflexo",
+   "titulo": "Um teste com a carga",
+   "frases": [
+    "A mudança também aparece na saída de 22 V.",
+    "O elevador está pedindo mais energia ao primeiro estágio."
+   ],
+   "inicio": 18710,
+   "fim": 18892,
+   "voz_inicio": 18710.0,
+   "voz_fim": 18883.538,
+   "marcas": [
+    18710.0,
+    18803.651
+   ]
+  },
+  {
+   "id": "12-07",
+   "cap": 12,
+   "num": 7,
+   "cena": "medias",
+   "titulo": "Um teste com a carga",
+   "frases": [
+    "Nos dois últimos milissegundos,",
+    "a primeira saída fica em 21,96 V, em média."
+   ],
+   "inicio": 18892,
+   "fim": 19066,
+   "voz_inicio": 18892.0,
+   "voz_fim": 19055.483,
+   "marcas": [
+    18892.0,
+    18943.649
+   ]
+  },
+  {
+   "id": "12-08",
+   "cap": 12,
+   "num": 8,
+   "cena": "medias",
+   "titulo": "Um teste com a carga",
+   "frases": [
+    "A outra chega a 53,97 V.",
+    "Repetimos a experiência em dois simuladores."
+   ],
+   "inicio": 19066,
+   "fim": 19242,
+   "voz_inicio": 19066.0,
+   "voz_fim": 19232.772,
+   "marcas": [
+    19066.0,
+    19167.809
+   ]
+  },
+  {
+   "id": "12-09",
+   "cap": 12,
+   "num": 9,
+   "cena": "comparacao",
+   "titulo": "Um teste com a carga",
+   "frases": [
+    "Os dois chegaram a resultados muito próximos.",
+    "Isso ajuda a conferir as contas."
+   ],
+   "inicio": 19242,
+   "fim": 19371,
+   "voz_inicio": 19242.0,
+   "voz_fim": 19359.404,
+   "marcas": [
+    19242.0,
+    19314.529
+   ]
+  },
+  {
+   "id": "12-10",
+   "cap": 12,
+   "num": 10,
+   "cena": "comparacao",
+   "titulo": "Um teste com a carga",
+   "frases": [
+    "Mas os dois também usam as mesmas hipóteses",
+    "sobre o transformador e os controles."
+   ],
+   "inicio": 19371,
+   "fim": 19502,
+   "voz_inicio": 19371.0,
+   "voz_fim": 19491.707,
+   "marcas": [
+    19371.0,
+    19438.729
+   ]
+  },
+  {
+   "id": "12-11",
+   "cap": 12,
+   "num": 11,
+   "cena": "conclusao",
+   "titulo": "Um teste com a carga",
+   "frases": [
+    "Pra saber como a placa real responde a essa mudança,",
+    "ainda faltam medições."
+   ],
+   "inicio": 19502,
+   "fim": 19637,
+   "voz_inicio": 19502.0,
+   "voz_fim": 19615.732,
+   "marcas": [
+    19502.0,
+    19577.483
+   ]
+  },
+  {
+   "id": "13-01",
+   "cap": 13,
+   "num": 1,
+   "cena": "revisao",
+   "titulo": "O que ficou em aberto",
+   "frases": [
+    "Vamos juntar tudo de novo.",
+    "Agora dá pra reconhecer o caminho inteiro da energia."
+   ],
+   "inicio": 19637,
+   "fim": 19778,
+   "voz_inicio": 19652.84,
+   "voz_fim": 19769.471,
+   "marcas": [
+    19652.84,
+    19701.48
+   ]
+  },
+  {
+   "id": "13-02",
+   "cap": 13,
+   "num": 2,
+   "cena": "resumo",
+   "titulo": "O que ficou em aberto",
+   "frases": [
+    "O filtro recebe a rede, a ponte retifica",
+    "e os capacitores sustentam o barramento."
+   ],
+   "inicio": 19778,
+   "fim": 19915,
+   "voz_inicio": 19778.0,
+   "voz_fim": 19905.426,
+   "marcas": [
+    19778.0,
+    19848.849
+   ]
+  },
+  {
+   "id": "13-03",
+   "cap": 13,
+   "num": 3,
+   "cena": "resumo",
+   "titulo": "O que ficou em aberto",
+   "frases": [
+    "O transformador transfere energia por pulsos.",
+    "A luz leva de volta a informação sobre a saída."
+   ],
+   "inicio": 19915,
+   "fim": 20063,
+   "voz_inicio": 19915.0,
+   "voz_fim": 20054.797,
+   "marcas": [
+    19915.0,
+    19992.809
+   ]
+  },
+  {
+   "id": "13-04",
+   "cap": 13,
+   "num": 4,
+   "cena": "resumo",
+   "titulo": "O que ficou em aberto",
+   "frases": [
+    "E o elevador cria o segundo nível de tensão",
+    "para a alimentação pela rede."
+   ],
+   "inicio": 20063,
+   "fim": 20181,
+   "voz_inicio": 20063.0,
+   "voz_fim": 20170.779,
+   "marcas": [
+    20063.0,
+    20131.328
+   ]
+  },
+  {
+   "id": "13-05",
+   "cap": 13,
+   "num": 5,
+   "cena": "pendencias",
+   "titulo": "O que ficou em aberto",
+   "frases": [
+    "O desenho reúne 119 posições.",
+    "Em 34 terminais, a ligação ficou em aberto."
+   ],
+   "inicio": 20181,
+   "fim": 20339,
+   "voz_inicio": 20181.0,
+   "voz_fim": 20330.584,
+   "marcas": [
+    20181.0,
+    20254.129
+   ]
+  },
+  {
+   "id": "13-06",
+   "cap": 13,
+   "num": 6,
+   "cena": "pendencias",
+   "titulo": "O que ficou em aberto",
+   "frases": [
+    "Doze deles estão em peças montadas.",
+    "Uma das dúvidas é a pinagem deste controlador."
+   ],
+   "inicio": 20339,
+   "fim": 20477,
+   "voz_inicio": 20339.0,
+   "voz_fim": 20468.765,
+   "marcas": [
+    20339.0,
+    20402.52
+   ]
+  },
+  {
+   "id": "13-07",
+   "cap": 13,
+   "num": 7,
+   "cena": "pendencias",
+   "titulo": "O que ficou em aberto",
+   "frases": [
+    "Outra é a identidade da chave",
+    "sob a qual ficam as três soldas cobertas pela resina."
+   ],
+   "inicio": 20477,
+   "fim": 20612,
+   "voz_inicio": 20477.0,
+   "voz_fim": 20602.249,
+   "marcas": [
+    20477.0,
+    20524.931
+   ]
+  },
+  {
+   "id": "13-08",
+   "cap": 13,
+   "num": 8,
+   "cena": "final",
+   "titulo": "O que ficou em aberto",
+   "frases": [
+    "Já o terceiro fio, lá do começo, ganhou uma explicação.",
+    "Ele provavelmente liga a folha de cobre ao primário."
+   ],
+   "inicio": 20612,
+   "fim": 20774,
+   "voz_inicio": 20612.0,
+   "voz_fim": 20764.606,
+   "marcas": [
+    20612.0,
+    20699.644
+   ]
+  },
+  {
+   "id": "13-09",
+   "cap": 13,
+   "num": 9,
+   "cena": "final",
+   "titulo": "O que ficou em aberto",
+   "frases": [
+    "Os outros dois formam o par que entrega energia.",
+    "E o preto, como vimos, muda de tensão a cada ciclo."
+   ],
+   "inicio": 20774,
+   "fim": 20937,
+   "voz_inicio": 20774.0,
+   "voz_fim": 20924.226,
+   "marcas": [
+    20774.0,
+    20848.929
+   ]
+  },
+  {
+   "id": "13-10",
+   "cap": 13,
+   "num": 10,
+   "cena": "creditos",
+   "titulo": "O que ficou em aberto",
+   "frases": [
+    "Na descrição, você encontra o modelo em três dimensões,",
+    "o esquema e as curvas pra explorar cada etapa."
+   ],
+   "inicio": 20937,
+   "fim": 21136,
+   "voz_inicio": 20937.0,
+   "voz_fim": 21084.301,
+   "marcas": [
+    20937.0,
+    21022.129
+   ]
+  }
+ ]
+}
