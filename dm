@@ -12,6 +12,24 @@ case ${1:-ajuda} in
   caixa) exec xdg-open "$PWD/_InBOX" ;;
   resultados) mkdir -p resultados; exec xdg-open "$PWD/resultados" ;;
   mapa) exec xdg-open "$PWD/index.html" ;;
+  faces)
+    pasta=revisao09/analise/faces
+    case ${2:-} in
+      "") exec xdg-open "$PWD/revisao09/analise/Frente_e_verso.html" ;;
+      --gerar)
+        python3 "$pasta/medir.py"
+        python3 "$pasta/variacao.py"
+        python3 "$pasta/gerar.py"
+        exec python3 "$pasta/validar.py" --previa
+        ;;
+      --conferir)
+        python3 "$pasta/variacao.py" --conferir
+        python3 "$pasta/gerar.py" --conferir
+        exec python3 "$pasta/validar.py"
+        ;;
+      *) echo "Use ./dm faces [--gerar|--conferir]" >&2; exit 2 ;;
+    esac
+    ;;
   3d) exec xdg-open "$PWD/revisao09/3d/Inspecao_UDR.html" ;;
   3d07) exec xdg-open "$PWD/Fonte-UDR-3D.html" ;;
   inspecao) exec python3 revisao09/inspecao/gerar.py ;;
@@ -23,7 +41,13 @@ case ${1:-ajuda} in
   dados-spice) exec python3 revisao09/simulacao/pacote.py ;;
   laboratorio) exec xdg-open "$PWD/simulacoes/laboratorio.html" ;;
   esquema) exec eeschema "$PWD/revisao09/kicad/UDR_09.kicad_sch" ;;
-  placa) exec pcbnew "$PWD/revisao09/kicad/UDR_09.kicad_pcb" ;;
+  placa)
+    case ${2:-} in
+      "") exec pcbnew "$PWD/revisao09/kicad/UDR_09.kicad_pcb" ;;
+      --comparacao) exec pcbnew "$PWD/revisao09/kicad/UDR_09_Comparacao.kicad_pcb" ;;
+      *) echo "Use ./dm placa [--comparacao]" >&2; exit 2 ;;
+    esac
+    ;;
   simular) exec ltspice "$PWD/revisao09/simulacao/Fonte_LTspice.cir" ;;
   modelo)
     app=${BLENDER:-blender}
@@ -91,6 +115,7 @@ Use ./dm seguido do comando desejado.
   downloads     Conferir os arquivos da publicação por SHA-256 (--todos exige o lote completo)
   resultados    Abrir os vídeos e os pacotes disponíveis localmente
   mapa          Abrir o mapa fotográfico
+  faces         Comparar fotos alinhadas das duas faces (--gerar ou --conferir)
   3d            Abrir a montagem, as trilhas e as curvas da R09 no navegador
   3d07          Abrir o visualizador portátil anterior e seu caderno
   inspecao      Gerar o HTML de inspeção da revisão 09
@@ -103,6 +128,7 @@ Use ./dm seguido do comando desejado.
   laboratorio   Abrir o laboratório no navegador
   esquema       Editar o esquema no KiCad
   placa         Editar a placa no KiCad (Alt + 3 para a vista 3D)
+  placa --comparacao  Abrir a variante óptica de G_PRI e CS_PRI no KiCad
   modelo        Abrir a montagem editável no Blender
   simular       Abrir Fonte_LTspice.cir no LTspice
   conferir      Conferir a paridade do esquema, o DRC, o ERC e o GLB

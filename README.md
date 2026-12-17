@@ -20,6 +20,12 @@ Com o arquivo **Inspecao_UDR.html** salvo no computador, abra-o no Chrome. Busqu
 
 Para ver as 13 ligações em aberto, use **Guia de fotos** no visualizador. As regiões de [U4](revisao09/inspecao/guia_U4.png), [PR11](revisao09/inspecao/guia_PR11.png) e [U9](revisao09/inspecao/guia_U9.png) também estão disponíveis como imagens.
 
+## Comparar as duas faces
+
+[Baixe o comparador offline](https://github.com/tarikdsm/Placa_potencia_DM/raw/refs/heads/main/revisao09/analise/Frente_e_verso.html) ou use `./dm faces`. Deslize entre a frente e o verso, consulte os pontos A a I e busque `M11` a `M14` para ver os dois capacitores cinza e a chave colada ao transformador.
+
+A [análise da diagonal perto de U4](revisao09/analise/faces/README.md) favorece XSM2.1 como origem da faixa que chega a G. Uma [variante do KiCad](revisao09/kicad/UDR_09_Comparacao.kicad_pcb) compara os dois percursos possíveis. A continuidade sob a cola segue em aberto. O complemento está em `main` e preserva os arquivos da edição `placa-09`.
+
 ## Novos materiais
 
 Coloque os arquivos em **`_InBOX/`** na raiz. A [triagem](acervo/README.md) guarda os originais no acervo local e deixa a pasta livre para o próximo lote. `./dm inbox --listar` mostra o que chegou e o que ainda exige análise.

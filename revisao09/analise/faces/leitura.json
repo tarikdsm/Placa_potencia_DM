@@ -1,0 +1,207 @@
+{
+  "pontos": {
+    "A": [
+      "Ao lado de R58",
+      "O furo fica junto à extremidade externa de R58. Uma trilha na frente segue para a região escondida por T1 e pela chave. O ponto de chegada permanece desconhecido.",
+      1,
+      18,
+      0.3,
+      -1
+    ],
+    "B": [
+      "Extremidade de R59",
+      "Esta marca fica entre a borda da placa e R59.2. O anel é mais nítido na frente. A continuidade com a área escura ao redor ainda precisa ser verificada.",
+      12,
+      18,
+      -1,
+      0.45
+    ],
+    "C": [
+      "Debaixo de U4",
+      "Na frente, uma faixa faz três curvas entre este furo e a região do capacitor XC6. O corpo de U4 esconde a outra face. O alinhamento com a fileira de terminais não define a pinagem.",
+      1,
+      8,
+      -0.7,
+      1.2
+    ],
+    "D": [
+      "Antes de R34",
+      "O anel de D é distinto da pista que chega a R34.1. Na frente, a faixa que vem de C passa ao lado. Não há evidência de junção nesse ponto.",
+      1,
+      8,
+      -0.65,
+      1.1
+    ],
+    "E": [
+      "Junto a C38",
+      "A faixa de C38 até a solda redonda de XC6 cruza esta região. A cola limita a visibilidade na frente. A inscrição sobre a máscara dificulta seguir a borda no verso.",
+      1,
+      8,
+      1.17,
+      -0.38
+    ],
+    "F": [
+      "Outra ponta de R34",
+      "Há uma marca escura, possivelmente uma via, encostada na letra R. O reflexo e a cola impedem conferir a continuidade de R34.2 com a frente.",
+      1,
+      18,
+      1.08,
+      0.68
+    ],
+    "G": [
+      "Diagonal de XSM2",
+      "A diagonal no verso sai na direção de XSM2.1 e termina neste anel. A revisão 09 usa a via vizinha no comando da chave. A variante testa aqui a leitura de corrente.",
+      1,
+      21,
+      -0.8,
+      1.1
+    ],
+    "H": [
+      "Sob a posição livre R21",
+      "Na frente, a faixa entra pela esquerda e vira para este ponto. No verso ele cai na região de R21.1, ligada ao lado de R20 voltado para a chave. A parte entre G e H está oculta pela cola.",
+      12,
+      21,
+      0.9,
+      1
+    ],
+    "I": [
+      "Saída de R4",
+      "A trilha curta sai de R4.2 e termina num furo próximo à borda. A cola bloqueia a passagem para a frente. A ligação até U4.6 é uma hipótese da revisão 09.",
+      1,
+      7,
+      0.8,
+      1
+    ]
+  },
+  "faixas": [
+    {
+      "id": "A",
+      "face": "F",
+      "fotos": [
+        1,
+        4
+      ],
+      "p": [
+        [
+          5.36,
+          57.25
+        ],
+        [
+          8.27,
+          57.25
+        ],
+        [
+          9.22,
+          56.3
+        ]
+      ]
+    },
+    {
+      "id": "C",
+      "face": "F",
+      "fotos": [
+        1,
+        3,
+        4,
+        12,
+        14
+      ],
+      "p": [
+        [
+          6.53,
+          60.49
+        ],
+        [
+          8.5,
+          62.46
+        ],
+        [
+          11.1,
+          62.46
+        ],
+        [
+          12.1,
+          63.46
+        ],
+        [
+          12.1,
+          66.12
+        ],
+        [
+          12.74,
+          66.76
+        ]
+      ]
+    },
+    {
+      "id": "H",
+      "face": "F",
+      "fotos": [
+        1,
+        4,
+        12
+      ],
+      "p": [
+        [
+          23.54,
+          61.42
+        ],
+        [
+          26.35,
+          61.42
+        ],
+        [
+          27.31,
+          60.46
+        ]
+      ]
+    },
+    {
+      "id": "G",
+      "face": "B",
+      "fotos": [
+        7,
+        8,
+        18,
+        20,
+        21
+      ],
+      "p": [
+        [
+          12.772,
+          58.02
+        ],
+        [
+          13.3,
+          58.02
+        ],
+        [
+          16.7,
+          61.42
+        ]
+      ]
+    },
+    {
+      "id": "I",
+      "face": "B",
+      "fotos": [
+        7,
+        8
+      ],
+      "p": [
+        [
+          24.57,
+          68.85
+        ],
+        [
+          24.41,
+          68.85
+        ],
+        [
+          22.29,
+          70.97
+        ]
+      ]
+    }
+  ]
+}

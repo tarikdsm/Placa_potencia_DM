@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Frente e verso · Fonte do Dream Router</title>
+    <link rel="icon" href="data:," />
+    <style>
+      @@css@@
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="marca">
+        <span>@@icone:circuit-board@@</span>
+        <div>
+          <small>UDR / FONTE · R09</small>
+          <h1>Frente e verso</h1>
+        </div>
+      </div>
+      <div id="busca">
+        @@icone:search@@
+        <input
+          type="search"
+          id="consulta"
+          placeholder="Buscar C23, S24, T1_BLACK…"
+          aria-label="Buscar componente, solda, rede ou terminal"
+          autocomplete="off"
+          spellcheck="false"
+          maxlength="70"
+          role="combobox"
+          aria-controls="sugestoes"
+          aria-expanded="false"
+          aria-autocomplete="list"
+        />
+        <kbd>/</kbd>
+        <div id="sugestoes" role="listbox" aria-label="Resultados" hidden></div>
+      </div>
+      <div class="acoes">
+        <button id="abrirMicro" title="Consultar as 14 micrografias">
+          @@icone:aperture@@<span>Microscópio</span>
+        </button>
+        <button id="ajuda" title="Como usar (?)" aria-label="Como usar">@@icone:circle-help@@</button>
+      </div>
+    </header>
+    <main>
+      <section id="mesa" aria-label="Comparação fotográfica">
+        <div class="modos">
+          <label class="foto"
+            ><i></i>Verso
+            <select id="fotoB" aria-label="Foto do verso"></select
+            >@@icone:chevron-down@@</label
+          >
+          <div class="grupo" id="modo" role="group" aria-label="Forma de comparar">
+            <button data-modo="corte" aria-pressed="true">Dividir</button>
+            <button data-modo="fusao" aria-pressed="false">Misturar</button>
+          </div>
+          <label class="foto"
+            ><i></i>Frente
+            <select id="fotoF" aria-label="Foto da frente"></select
+            >@@icone:chevron-down@@</label
+          >
+        </div>
+        <div
+          id="vista"
+          tabindex="0"
+          role="group"
+          aria-label="Fotos no plano da placa. Arraste para mover, use as setas ou os botões para ampliar."
+        >
+          <div id="faceF" class="plano"><img id="imgF" alt="Frente da placa" draggable="false" /></div>
+          <div id="faceB" class="plano">
+            <img id="imgB" alt="Verso da placa, alinhado à frente" draggable="false" />
+          </div>
+          <canvas id="grafico" aria-hidden="true"></canvas>
+          <div id="linha" aria-hidden="true"><span>@@icone:grip-vertical@@</span></div>
+          <div id="alerta" hidden><span id="fora"></span><button id="centrarFoto">Ver área</button></div>
+          <div id="escala"><span id="barra"></span><span id="tamanho"></span></div>
+          <output id="medida" hidden></output>
+          <div id="coords" aria-hidden="true"></div>
+        </div>
+        <div class="rodape">
+          <div class="ajustes">
+            <button id="menos" aria-label="Afastar" title="Afastar (−)">@@icone:minus@@</button>
+            <button id="mais" aria-label="Ampliar" title="Ampliar (+)">@@icone:plus@@</button>
+            <button id="toda" title="Enquadrar toda a placa (Início)" aria-label="Enquadrar a placa">
+              @@icone:scan@@
+            </button>
+            <button id="voltar" title="Voltar ao detalhe selecionado" aria-label="Voltar ao detalhe">
+              @@icone:locate-fixed@@
+            </button>
+          </div>
+          <div class="controle">
+            <button id="soF" title="Ver apenas a frente" aria-label="Somente a frente">F</button>
+            <input
+              type="range"
+              id="corte"
+              min="0"
+              max="1000"
+              step="1"
+              value="500"
+              aria-label="Parcela do verso na comparação"
+            />
+            <button id="soB" title="Ver apenas o verso" aria-label="Somente o verso">V</button>
+          </div>
+          <div class="ajustes">
+            <button id="regua" aria-pressed="false" title="Medir no plano da placa (M)" aria-label="Régua">
+              @@icone:ruler@@
+            </button>
+            <button
+              id="ocultar"
+              aria-pressed="false"
+              title="Ocultar o desenho (F)"
+              aria-label="Ocultar o desenho"
+            >
+              @@icone:eye@@
+            </button>
+            <button id="repor" title="Restaurar a vista inicial" aria-label="Restaurar vista inicial">
+              @@icone:rotate-ccw@@
+            </button>
+          </div>
+        </div>
+      </section>
+      <aside aria-label="Leitura das fotografias">
+        <section class="trilhas">
+          <h2>@@icone:layers@@ Traçado</h2>
+          <div id="camadas" class="grupo" role="group" aria-label="Traçado sobre as fotos">
+            <button data-camada="foto" aria-pressed="true">Na foto</button>
+            <button data-camada="r09" aria-pressed="false">R09</button>
+            <button data-camada="alt" aria-pressed="false">Variante</button>
+          </div>
+          <div id="legenda"></div>
+          <p id="interpretacao"></p>
+        </section>
+        <section id="leitura">
+          <div class="linha">
+            <h2>@@icone:map-pin@@ Pontos de referência</h2>
+            <label class="alternar"><input type="checkbox" id="marcas" checked />Exibir</label>
+          </div>
+          <div id="letras" role="group" aria-label="Escolha um ponto"></div>
+          <div id="detalhe" aria-live="polite" aria-atomic="true">
+            <small id="rotulo"></small>
+            <h3 id="titulo"></h3>
+            <div id="xy"></div>
+            <p id="nota"></p>
+          </div>
+          <div id="relacionados"></div>
+          <div id="analise" hidden>
+            <label class="alternar"><input id="perfis" type="checkbox" /> Medir a diagonal</label>
+            <div id="amostras" hidden></div>
+          </div>
+        </section>
+        <section class="registro">
+          <div class="linha">
+            <h2>@@icone:crosshair@@ Alinhamento</h2>
+            <label class="alternar"><input type="checkbox" id="originais" />Centros</label>
+          </div>
+          <p id="erro"></p>
+          <p>As medidas valem para o plano da placa. Peças altas se deslocam pela perspectiva.</p>
+        </section>
+        <footer>11-03259-07 · ESTUDO SEM VALIDAÇÃO FÍSICA</footer>
+      </aside>
+    </main>
+    <dialog id="instrucoes" aria-labelledby="como">
+      <div class="linha">
+        <h3 id="como">Como comparar</h3>
+        <button class="fechar" aria-label="Fechar ajuda">@@icone:x@@</button>
+      </div>
+      <p>
+        A face dos componentes está à direita. O verso foi espelhado para que os mesmos furos caiam nos mesmos
+        pontos. A linha branca move o corte. Em <b>Misturar</b>, use a barra inferior para mudar a
+        transparência.
+      </p>
+      <p>
+        <b>Na foto</b> acompanha cinco faixas visíveis. Os trechos foram desenhados a partir do conjunto de
+        fotos. Algumas vistas têm reflexos ou componentes por cima. <b>R09</b> e <b>Variante</b> comparam dois
+        caminhos possíveis para o comando e a leitura de corrente. Cada lado mostra a sua camada de cobre. Ao
+        buscar um terminal, sua rede também ganha destaque. Planos de cobre não são desenhados.
+      </p>
+      <p>
+        <b>Centros</b> mostra uma cruz na marcação manual da foto escolhida. A letra indica o ponto de
+        referência comum. A separação entre eles dá uma ideia do erro local de posição. Um alinhamento visual
+        não comprova continuidade elétrica.
+      </p>
+      <p>
+        Arraste para mover, use a roda ou a pinça para ampliar. Para comparar duas posições, ative a régua e
+        marque dois pontos. A placa tem cerca de 100 × 75 mm. Não use o estudo para fabricar, ligar ou testar
+        a fonte.
+      </p>
+      <dl>
+        <dt><kbd>/</kbd></dt>
+        <dd>Buscar por nome, terminal, fio, solda ou rede</dd>
+        <dt><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dt>
+        <dd>Foto, R09 e variante</dd>
+        <dt><kbd>F</kbd> <kbd>M</kbd></dt>
+        <dd>Esconder o desenho ou ativar a régua</dd>
+        <dt><kbd>←</kbd> <kbd>→</kbd></dt>
+        <dd>Mover a imagem. Com Shift, mover o corte</dd>
+        <dt><kbd>+</kbd> <kbd>−</kbd></dt>
+        <dd>Ampliar ou afastar</dd>
+        <dt><kbd>Home</kbd> <kbd>0</kbd></dt>
+        <dd>Placa inteira ou detalhe inicial</dd>
+        <dt><kbd>Esc</kbd></dt>
+        <dd>Cancelar medida ou fechar</dd>
+      </dl>
+      <details>
+        <summary>Créditos e licenças</summary>
+        <p>
+          Projeto Placa_potencia_DM. Fotografias e micrografias do acervo da placa. Ícones Lucide. Tipos
+          Manrope e IBM Plex Mono.
+        </p>
+        <pre>@@licencas@@</pre>
+      </details>
+    </dialog>
+    <dialog id="micro" aria-labelledby="microTitulo">
+      <div class="linha">
+        <h3 id="microTitulo">Microscópio</h3>
+        <button class="fechar" aria-label="Fechar microscópio">@@icone:x@@</button>
+      </div>
+      <div class="lupa">
+        <button id="anterior" title="Anterior" aria-label="Micrografia anterior">@@icone:arrow-left@@</button>
+        <img id="ampliada" alt="" />
+        <button id="proxima" title="Próxima" aria-label="Próxima micrografia">@@icone:arrow-right@@</button>
+      </div>
+      <div class="linha">
+        <label
+          >Imagem
+          <select id="microLista"></select
+        ></label>
+        <div id="microRefs"></div>
+      </div>
+      <div aria-live="polite">
+        <h4 id="inscricao"></h4>
+        <p id="microNota"></p>
+      </div>
+    </dialog>
+    <noscript>Ative o JavaScript do navegador para comparar as fotos localmente.</noscript>
+    <script type="application/json" id="dados">
+      @@dados@@
+    </script>
+    <script>
+      @@app@@
+    </script>
+  </body>
+</html>

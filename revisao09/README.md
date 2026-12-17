@@ -13,6 +13,7 @@ A placa traz **11-03259-07** e a etiqueta traz **113-03259-12**. A reconstruçã
 ## Como explorar
 
 - No navegador, baixe o [arquivo de inspeção](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Inspecao_UDR.html). Consulte a montagem, a sobreposição das trilhas a 13 fotos alinhadas, o corte do transformador e as curvas simuladas. O [guia](inspecao/README.md) descreve a busca por pino, foto e sinal de evidência.
+- Em [Frente e verso](analise/faces/README.md), compare 16 fotos alinhadas com a R09 e com a [variante óptica](kicad/UDR_09_Comparacao.kicad_pcb). Use `./dm faces` ou [baixe o arquivo offline](https://github.com/tarikdsm/Placa_potencia_DM/raw/refs/heads/main/revisao09/analise/Frente_e_verso.html). Esse complemento de `main` também permite buscar diretamente as 14 micrografias.
 - No KiCad 10, abra [UDR_09.kicad_pro](kicad/UDR_09.kicad_pro) mantendo as pastas irmãs. Use o [editor de esquemas](kicad/UDR_09.kicad_sch) e o [editor da placa](kicad/UDR_09.kicad_pcb) para selecionar uma referência e localizar o componente correspondente. A folha A1 divide a fonte em seis blocos. Cada símbolo tem campos de evidência, fotografias e atribuições por terminal. A tecla **Alt + 3** abre a montagem. Os 107 modelos VRML estão em [volumes](kicad/volumes).
 - Nas propriedades da placa, as camadas de usuário separam os eixos observados nas fotos, as soldas S1 a S42, os contornos aproximados do cobre e as anotações. F.Cu e B.Cu representam uma solução de interligação com duas faces. A quantidade de camadas do original permanece indeterminada.
 - No FreeCAD, abra o [STEP](3d/Placa_UDR_09.step) com `./dm mecanica`. Os 110 grupos incluem o cobre exportado pelo KiCad e os componentes como sólidos. O [guia de mecânica](modelo/MECANICA.md) indica as convenções de medida e as simplificações.
@@ -55,6 +56,10 @@ A revisão usou as 23 fotos, as [14 micrografias](../fotos/microscopia.csv) e as
 | [IMG_9554](../fotos/filmagens/IMG_9554.mov), 1 e 5–11 s | C23 e perfis das peças pretas. O enquadramento não fornece o código de XQ1. |
 | [IMG_9556](../fotos/filmagens/IMG_9556.mov), 10–13 s | Alturas relativas, fita, cola e eletrolíticos na frente. |
 | [WhatsApp](../fotos/originais/WhatsApp_170105.mp4), 11–35 s | Gota, U4, optoacoplador, U9, L7, PU1, saídas, ponte e T1 em sequência. |
+
+### A diagonal próxima à gota azul
+
+Em cinco imagens, [124 perfis de brilho](analise/faces/eixos.csv) favorecem o alinhamento da pista com XSM2.1. O [estudo das duas faces](analise/faces/README.md) explica por que vale testar a via próxima a G na rede de leitura de corrente, em vez de atribuí-la ao comando de XQ1. A segunda solução permite comparar os caminhos de `CS_PRI` e `G_PRI` sem mudar o esquema nem os 13 terminais em aberto. O trecho de 6,84 mm sob a cola continua hipotético.
 
 ## O que a documentação externa acrescenta
 
