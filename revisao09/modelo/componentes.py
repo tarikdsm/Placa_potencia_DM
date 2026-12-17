@@ -249,7 +249,10 @@ def discreto(s,d):
         s.place((0,0,0),(0,0,-55 if t=='ycap' else -12))
         s.turn([(w*.38,0),(w*.45,h*.036),(w*.475,.38),(w*.5,h*.39),
                 (w*.5,h*.61),(w*.477,h-.43),(w*.42,h)],'epoxi' if t=='ycap' else 'ocre',0,h*.5,z-w*.50,[90,0,0],n=56)
-        if r=='MOV1':s.label('TVR 10511',0,h*.5+.02,7.6,8.6,.99,'laser',[-90,0,0])
+        if r=='MOV1':
+            # Foto 11, inscrição lida olhando do lado do transformador para a entrada.
+            s.label('TVR',0,h*.5+.02,7.92,3.57,1.13,'laser',[90,0,180])
+            s.label('10511',0,h*.5+.02,6.15,5.45,1.09,'laser',[90,0,180])
         return
     if t=='film':
         pernas(s,d,1.3)
