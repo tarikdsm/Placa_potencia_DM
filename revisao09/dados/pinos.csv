@@ -82,8 +82,8 @@ R22.2;2;;6.91;53.3468;;SNS_F;hipótese
 C21.1;1;;7.94;53.3468;;HOT;hipótese
 C21.2;2;;7.94;54.1532;;SNS_F;hipótese
 R58.1;1;;4.53;57.564;;;em aberto
-R58.2;2;;4.53;58.356;;;em aberto
-R59.1;1;;4.53;59.684;;;em aberto
+R58.2;2;;4.53;58.356;;R58_59;cobre aparente
+R59.1;1;;4.53;59.684;;R58_59;cobre aparente
 R59.2;2;;4.53;60.476;;;em aberto
 C38.1;1;;12.34;60.4037;;VCC_PRI;cobre aparente
 C38.2;2;;12.34;62.0963;;HOT;cobre aparente
@@ -104,48 +104,48 @@ U8.4;C;;6.48;42.84;;VCC_PRI;hipótese
 U7.1;REF;;10.73;28.6;;REF22;inferência
 U7.2;K;;8.83;28.6;;LED_K;inferência
 U7.3;A;;9.78;26.6;;SEC;inferência
-R41.1;1;;6.19;25.9468;;V22_BR;hipótese
-R41.2;2;;6.19;26.7532;;REF22;hipótese
-R42.1;1;;6.19;28.1168;;REF22;hipótese
-R42.2;2;;6.19;28.9232;;SEC;hipótese
-R47.1;1;;7.26;28.1168;;REF22;hipótese
-R47.2;2;;7.26;28.9232;;COMP22;hipótese
-R39.1;1;;8.9072;31.94;;LED_A;hipótese
-R39.2;2;;9.9728;31.94;;LED_K;hipótese
-R46.1;1;;6.2772;31.94;;V22_BR;hipótese
-R46.2;2;;7.3428;31.94;;LED_A;hipótese
+R41.1;1;;6.19;25.9468;;SEC;inferência
+R41.2;2;;6.19;26.7532;;REF22;inferência
+R42.1;1;;6.19;28.1168;;REF22;inferência
+R42.2;2;;6.19;28.9232;;V22_BR;hipótese
+R47.1;1;;7.26;28.1168;;REF22;inferência
+R47.2;2;;7.26;28.9232;;COMP22;cobre aparente
+R39.1;1;;8.9072;31.94;;V22_BR;hipótese
+R39.2;2;;9.9728;31.94;;LED_K;inferência
+R46.1;1;;6.2772;31.94;;LED_A;inferência
+R46.2;2;;7.3428;31.94;;V22_BR;hipótese
 D6.1;A1;;26.26;30.03;;SEC;cobre aparente
 D6.2;A2;;28.24;30.03;;SEC;cobre aparente
 D6.3;K;;27.25;26.03;;RET_SW;cobre aparente
 D11.1;A;;32.32;29.4262;;SEC;cobre aparente
 D11.2;K;;32.32;25.1338;;RET_SW;cobre aparente
-C25.1;1;;22.94;27.3058;;RET_SW;hipótese
-C25.2;2;;22.94;25.5742;;SEC;hipótese
-C33.1;1;;21.46;26.0168;;;em aberto
-C33.2;2;;21.46;26.8232;;;em aberto
-U9.1;P1;;14.9;31.885;;;em aberto
-U9.2;P2;;14.9;30.615;;;em aberto
-U9.3;P3;;14.9;29.345;;;em aberto
-U9.4;P4;;14.9;28.075;;;em aberto
-U9.5;P5;;20.14;28.075;;;em aberto
-U9.6;P6;;20.14;29.345;;;em aberto
-U9.7;P7;;20.14;30.615;;;em aberto
-U9.8;P8;;20.14;31.885;;;em aberto
-D13.1;A;;18.4175;25.14;;SEC;inferência
-D13.2;K;;15.7825;25.14;;V22_BR;inferência
-R63.1;1;;12.5004;31.95;;;em aberto
-R63.2;2;;13.4796;31.95;;;em aberto
-XSM4.1;1;;12.5004;30.68;;;em aberto
-XSM4.2;2;;13.4796;30.68;;;em aberto
+C25.1;1;;22.94;27.3058;;SEC;inferência
+C25.2;2;;22.94;25.5742;;V22_BR;inferência
+C33.1;1;;21.46;26.0168;;V22_BR;inferência
+C33.2;2;;21.46;26.8232;;SEC;inferência
+U9.1;P1;;14.9;31.885;;U9_1;cobre aparente
+U9.2;P2;;14.9;30.615;;U9_2;cobre aparente
+U9.3;P3;;14.9;29.345;;U9_3;cobre aparente
+U9.4;P4;;14.9;28.075;;U9_4;cobre aparente
+U9.5;P5;;20.14;28.075;;SEC;inferência
+U9.6;P6;;20.14;29.345;;U9_6;cobre aparente
+U9.7;P7;;20.14;30.615;;U9_7;cobre aparente
+U9.8;P8;;20.14;31.885;;U9_8;cobre aparente
+D13.1;A;;15.7825;25.14;;SEC;inferência
+D13.2;K;;18.4175;25.14;;V22_BR;inferência
+R63.1;1;;12.5004;31.95;;U9_L;inferência
+R63.2;2;;13.4796;31.95;;U9_1;cobre aparente
+XSM4.1;1;;12.5004;30.68;;U9_L;inferência
+XSM4.2;2;;13.4796;30.68;;U9_2;cobre aparente
 XSM5.1;1;;12.5004;29.41;;;em aberto
-XSM5.2;2;;13.4796;29.41;;;em aberto
+XSM5.2;2;;13.4796;29.41;;U9_3;cobre aparente
 R66.1;1;;12.5004;28.14;;;em aberto
-R66.2;2;;13.4796;28.14;;;em aberto
-R61.1;1;;22.2304;31.95;;;em aberto
+R66.2;2;;13.4796;28.14;;U9_4;cobre aparente
+R61.1;1;;22.2304;31.95;;U9_8;cobre aparente
 R61.2;2;;23.2096;31.95;;;em aberto
-XSM6.1;1;;22.2304;30.68;;;em aberto
+XSM6.1;1;;22.2304;30.68;;U9_7;cobre aparente
 XSM6.2;2;;23.2096;30.68;;;em aberto
-XSM7.1;1;;22.2304;29.41;;;em aberto
+XSM7.1;1;;22.2304;29.41;;U9_6;cobre aparente
 XSM7.2;2;;23.2096;29.41;;;em aberto
 XC3.1;+;;12.6;5.69;;V22_F;inferência
 XC3.2;-;;12.6;14.61;;SEC;inferência
@@ -175,7 +175,7 @@ J3.1;1;S42;76.45;4.9;0.65;V22;cobre aparente
 J3.2;2;S41;77.5;5.61;0.65;V22;cobre aparente
 J3.3;3;S40;78.55;6.32;0.65;G22;cobre aparente
 J3.4;4;S39;79.6;7.03;0.65;G22;cobre aparente
-XSM12.1;1;;8.9072;30.74;;COMP22;hipótese
+XSM12.1;1;;8.9072;30.74;;COMP22;cobre aparente
 XSM12.2;2;;9.9728;30.74;;LED_K;inferência
 PC56.1;+;;34.1;8.44;;V22_BR;inferência
 PC56.2;-;;34.1;2.56;;SEC;inferência

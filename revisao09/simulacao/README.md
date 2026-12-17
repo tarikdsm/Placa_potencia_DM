@@ -1,6 +1,6 @@
 # O que as simulações permitem testar
 
-[Resumo numérico](resultados/resumo.json) · [Fonte no LTspice](Fonte_LTspice.cir) · [Fonte no ngspice](fonte.cir) · [Modelo de rede](rede.cir) · [162 combinações analíticas](resultados/limites_dcm.csv)
+[Curvas brutas, arquivos de entrada e registros em ZIP](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Simulacoes_UDR.zip) · [Resumo numérico](resultados/resumo.json) · [Fonte no LTspice](Fonte_LTspice.cir) · [Fonte no ngspice](fonte.cir) · [Modelo de rede](rede.cir) · [162 combinações analíticas](resultados/limites_dcm.csv)
 
 A hipótese de um flyback com 31, 4 e 3 espiras, retificador no retorno e um elevador síncrono sustenta as duas saídas no cenário simulado. As referências de 22 V e 54 V foram impostas aos controladores substitutos. Obter tensões próximas delas demonstra a coerência desse cenário e não identifica o circuito de fábrica.
 
@@ -57,7 +57,7 @@ O [elevador](resultados/elevador.csv) usa 250 kHz e XL2 de 120 µH. O caso ideal
 
 ## 4 · Controles, hipóteses e comparação numérica
 
-O arquivo [fonte.cir](fonte.cir) é uma redução funcional da placa. O modelo não é exportado automaticamente do esquema. O circuito do primário usa regulação matemática do pico de corrente, filtro de atraso de 3,3 kΩ e 22 nF, integrador e antecipação da tensão do barramento. U7, U8 e U4 estão representados pela função de controle. O elevador usa um divisor ilustrativo de 440 kΩ e 10 kΩ, compensação proporcional e integral, uma realimentação da corrente e duas portas com resposta suavizada. Não se inferiram os ganhos reais. O fio preto tem um retificador equivalente e uma capacitância de teste de 150 pF. A opção U9 e o supressor D11 não entram no ensaio.
+O arquivo [fonte.cir](fonte.cir) é uma redução funcional da placa. O modelo não é exportado automaticamente do esquema. O circuito do primário usa regulação matemática do pico de corrente, filtro de atraso de 3,3 kΩ e 22 nF, integrador e antecipação da tensão do barramento. U7, U8 e U4 estão representados pela função de controle. O elevador usa um divisor ilustrativo de 440 kΩ e 10 kΩ, compensação proporcional e integral, uma realimentação da corrente e duas portas com resposta suavizada. Não se inferiram os ganhos reais. O fio preto tem um retificador equivalente e uma capacitância parasita de teste `Cpar` de 150 pF. A capacitância `Cdesac` de 100 nF representa de forma agregada os três cerâmicos C25, C33 e C34 entre o fio branco e SEC. O valor individual de cada um é desconhecido. A opção U9 e o supressor D11 não entram no ensaio.
 
 C2 de 2,2 nF, C17 de 470 pF, capacitância efetiva da chave de 60 pF, resistências parasitas, tempos mortos, carga auxiliar, características dos diodos e indutâncias dos filtros são aproximações. O resistor de 1 GΩ referencia o lado isolado apenas para o cálculo. PL2 e o filtro final são representados por equivalentes diferenciais. L6, L9 e PL1 não têm modelo de modo comum. Os valores constam nos dois arquivos de simulação. Os modelos de partida, a frequência e os controles proprietários não estão disponíveis.
 
@@ -75,5 +75,7 @@ A diferença entre os dois simuladores fica abaixo de 0,30% nas oito comparaçõ
 ## Repetir
 
 Na raiz, `./dm bancada --lt` roda o ngspice, compara o LTspice e recria os gráficos. Sem o parâmetro `--lt`, só a comparação externa é omitida. `--reaproveitar` permite reusar dados completos com circuitos idênticos em `.local/r09/validacao`. Os CSV usam ponto decimal, separador ponto e vírgula, segundos, volts e ampères. Os CSV compactos foram reamostrados para apresentação. As estatísticas usam os passos adaptativos originais com integração no tempo.
+
+Depois da execução com os dois simuladores, `./dm dados-spice` cria `resultados/Simulacoes_UDR.zip`. O [empacotador](pacote.py) preserva os pontos em passo adaptativo de cada arquivo RAW, os circuitos e os registros dos 11 ensaios do ngspice e do ensaio no LTspice. Ele retira o caminho pessoal do cabeçalho e dos registros e verifica por SHA-256 a releitura de todos os arquivos reunidos no ZIP.
 
 As equações de referência podem ser confrontadas com a [nota de aplicação do elevador da TI](https://www.ti.com/lit/an/slva372d/slva372d.pdf) e a [análise de conversores flyback da TI](https://www.ti.com/lit/ab/slvafj5/slvafj5.pdf). A [documentação da revisão](../README.md) explica as ligações e os outros diagramas consultados.

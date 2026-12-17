@@ -110,7 +110,7 @@ def symbols(kind,pp):
     if kind=='RS':return box(11,4,c=BLUE)+gt('XG1',0,0,1.46,BLUE),[]
     if kind in ('U4','U9','PU1'):
         qty={'U4':5,'U9':4,'PU1':10}[kind]
-        sp=6 if qty==10 else 7
+        sp=6 if qty==10 else 8 if qty==4 else 7
         Y=(qty-1)*sp/2
         x=16 if qty==10 else 12
         g=box(x,Y+4)+gl((-x+1,Y+.8),(-x+1,Y+2.8),(-x+3.1,Y+2.8),c=SEA,w=.57)

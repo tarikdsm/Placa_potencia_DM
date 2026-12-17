@@ -1,5 +1,5 @@
 (footprint "R58" (version 20241229) (generator "udr09") (layer "F.Cu")
-(descr "R09 • montado • ")
+(descr "R09 • montado • Fotos 08 e 18. Uma faixa sai da junção sob U4. O corpo encobre o destino. Há uma via junto à outra ponta.")
 (attr smd)
 (property "Reference" "REF**" (at 0 0 90) (layer "F.Fab")   (effects (font (size 0.2667 0.2667) (thickness 0.0403))))
 (property "Value" "R?" (at 0 0 90) (layer "F.Fab") (hide yes)  (effects (font (size 0.2667 0.2667) (thickness 0.0403))))

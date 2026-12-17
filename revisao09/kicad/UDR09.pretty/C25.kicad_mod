@@ -1,5 +1,5 @@
 (footprint "C25" (version 20241229) (generator "udr09") (layer "F.Cu")
-(descr "R09 • montado • ")
+(descr "R09 • montado • O corredor escuro da foto 07 separa C25 do cobre de T1_BLACK. Há uma divisão horizontal no lado de T1_WHITE.")
 (attr smd)
 (property "Reference" "REF**" (at 0 0 90) (layer "F.Fab")   (effects (font (size 0.5382 0.5382) (thickness 0.0813))))
 (property "Value" "C?" (at 0 0 90) (layer "F.Fab") (hide yes)  (effects (font (size 0.5382 0.5382) (thickness 0.0813))))

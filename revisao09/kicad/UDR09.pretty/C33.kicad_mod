@@ -1,5 +1,5 @@
 (footprint "C33" (version 20241229) (generator "udr09") (layer "F.Cu")
-(descr "R09 • montado • ")
+(descr "R09 • montado • Os dois terminais flanqueiam a separação horizontal vista nas fotos 07, 08 e 22. Paralelo com C25 proposto.")
 (attr smd)
 (property "Reference" "REF**" (at 0 0 90) (layer "F.Fab")   (effects (font (size 0.2715 0.2715) (thickness 0.0410))))
 (property "Value" "C?" (at 0 0 90) (layer "F.Fab") (hide yes)  (effects (font (size 0.2715 0.2715) (thickness 0.0410))))

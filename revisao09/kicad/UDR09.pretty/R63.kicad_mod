@@ -1,5 +1,5 @@
 (footprint "R63" (version 20241229) (generator "udr09") (layer "F.Cu")
-(descr "R09 • montagem a rever • ")
+(descr "R09 • montagem a rever • Retângulo de cobre aparentemente comum com XSM4.1. Destino além desse trecho desconhecido.")
 (attr smd dnp)
 (property "Reference" "REF**" (at 0 0 0) (layer "F.Fab")   (effects (font (size 0.3297 0.3297) (thickness 0.0498))))
 (property "Value" "Mont.?" (at 0 0 0) (layer "F.Fab") (hide yes)  (effects (font (size 0.3297 0.3297) (thickness 0.0498))))

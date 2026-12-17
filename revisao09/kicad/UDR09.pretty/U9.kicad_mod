@@ -1,5 +1,5 @@
 (footprint "U9" (version 20241229) (generator "udr09") (layer "F.Cu")
-(descr "R09 • ilha livre • Local livre de oito terminais junto a D6. Uma opção de retificação síncrona é apenas uma possibilidade.")
+(descr "R09 • ilha livre • Local livre. Os nomes U9_n delimitam trechos locais visíveis nas fotos 08 e 22. A função de U9 é desconhecida.")
 (attr smd dnp)
 (property "Reference" "REF**" (at 0 0 90) (layer "F.Fab")   (effects (font (size 1.1000 1.1000) (thickness 0.1661))))
 (property "Value" "DNP" (at 0 0 90) (layer "F.Fab") (hide yes)  (effects (font (size 1.1000 1.1000) (thickness 0.1661))))

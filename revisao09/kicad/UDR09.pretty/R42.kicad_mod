@@ -1,5 +1,5 @@
 (footprint "R42" (version 20241229) (generator "udr09") (layer "F.Cu")
-(descr "R09 • montado • ")
+(descr "R09 • montado • A saída diagonal acima de R42 aponta para a junção de R46 e R39. O ponto exato de amostragem dos 22 V está oculto.")
 (attr smd)
 (property "Reference" "REF**" (at 0 0 90) (layer "F.Fab")   (effects (font (size 0.2715 0.2715) (thickness 0.0410))))
 (property "Value" "R?" (at 0 0 90) (layer "F.Fab") (hide yes)  (effects (font (size 0.2715 0.2715) (thickness 0.0410))))

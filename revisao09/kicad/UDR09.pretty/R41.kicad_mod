@@ -1,5 +1,5 @@
 (footprint "R41" (version 20241229) (generator "udr09") (layer "F.Cu")
-(descr "R09 • montado • ")
+(descr "R09 • montado • Na foto 08, a ilha inferior fica na borda da área de retorno. Resistor inferior do divisor na hipótese atual.")
 (attr smd)
 (property "Reference" "REF**" (at 0 0 90) (layer "F.Fab")   (effects (font (size 0.2715 0.2715) (thickness 0.0410))))
 (property "Value" "R?" (at 0 0 90) (layer "F.Fab") (hide yes)  (effects (font (size 0.2715 0.2715) (thickness 0.0410))))

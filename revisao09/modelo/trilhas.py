@@ -17,7 +17,7 @@ I=ct.c_int;D=ct.c_double;P=ct.POINTER(D)
 lib.route.argtypes=[P,I,I,I,D,D,I,D,D,I,D,P,I,I]
 lib.route.restype=I
 NUM={n:i+1 for i,n in enumerate(NETS)}
-PRIMARY=set('AC_A AC_B AC_F AC_X AC_Y DESC BUS HOT HV_START PART DRENO CS_PRI CLAMP G_PRI AUX AUX_R VCC_PRI OPTO_FB OPTO_E SNS SNS_F G_CTRL'.split())
+PRIMARY=set('AC_A AC_B AC_F AC_X AC_Y DESC BUS HOT HV_START R58_59 PART DRENO CS_PRI CLAMP G_PRI AUX AUX_R VCC_PRI OPTO_FB OPTO_E SNS SNS_F G_CTRL'.split())
 BOTH=3
 def xy(n):return (PADS[n]['x'],PADS[n]['y']) if isinstance(n,str) else n
 def layer(p):return BOTH if PADS[p]['drill'] else {'F':1,'B':2}[PECAS[p.split('.')[0]]['face']]
@@ -177,6 +177,7 @@ def primario(m):
     t(.29,'U4.3',(8.17,54.55),'C21.2')
     t(.32,'U4.5',(10.17,55.20),(8.29,53.32),'C21.1')
     t(.32,'U4.6',(10.17,62.36),'R34.1')
+    t(.29,'R58.2','R59.1')
     t(.38,'C38.1',(13.65,60.4037),(17.79,64.55),'XC6.1')
     t(.38,'C38.2',(13.65,62.0963),(16.7,65.15),(16.7,65.69),'XC6.2')
     m.infer(.34,'R1.2',(7.95,51.50),(11.23,54.78),(12.51,54.78),(18.48,60.75),'XC6.1')
@@ -191,6 +192,27 @@ def secundario(m):
     t(1.88,'T1.B',(32.32,22.46),'D11.2')
     t(1.22,'D6.1','D6.2',(29.54,30.03),(32.32,30.03),'D11.1')
     t(1.45,'D11.1',(33.43,29.43),(39.36,23.50),'C17.2')
+    # Fotos 07, 08 e 22. Cada faixa lateral de U9 termina numa ilha
+    # adjacente. Não completar o destino das vias sem apoio nas imagens.
+    for i,r in enumerate(('R63','XSM4','XSM5','R66',None,'XSM7','XSM6','R61'),1):
+        if r:t(.32,'U9.'+str(i),r+('.2' if i<5 else '.1'))
+    m.infer(.43,'R63.1','XSM4.1')
+    m.infer(.46,'U9.5',(20.14,27.48),(20.80,26.8232),'C33.2','C25.1')
+    # O corredor escuro passa à direita dos dois cerâmicos, entre eles e D6.
+    t(.91,'T1.A',(18.25,24.9725),'D13.2')
+    m.infer(.57,'D13.2',(20.5832,25.14),'C33.1',(22.4974,26.0168),'C25.2')
+    m.infer(.83,'D13.1',(12.42,25.14),(10.96,26.6),'U7.3')
+    m.infer(.43,'D13.1',(15.7825,26.7),(16.5225,27.44),(19.505,27.44),'U9.5')
+    m.infer(.51,'C25.1',(23.70,27.3058),(26.26,29.8658),'D6.1')
+    # Leitura visual da malha óptica. A linha dos 22 V entra por
+    # hipótese. As duas diagonais saindo de R42 e R47 aparecem na foto 08.
+    t(.28,'R42.2',(6.19,29.64),(7.3428,30.7928),'R46.2','R39.1')
+    t(.28,'R47.2',(7.26,29.35),(8.65,30.74),'XSM12.1')
+    t(.26,'R41.2','R42.1')
+    m.infer(.28,'R42.1','R47.1',(7.26,27.78),(7.50,27.54),(10.48,27.54),(10.73,27.79),'U7.1')
+    m.infer(.34,'R41.1',(6.19,25.48),(6.78,24.89),(8.07,24.89),'U7.3')
+    m.infer(.28,'U8.1','R46.1')
+    m.infer(.28,'U8.2',(9.9728,32.6072),'R39.2','XSM12.2',(9.9728,30.48),(8.83,29.3372),'U7.2')
     t(1.32,'PC59.1','PC60.1','PC61.1')
     t(1.32,'PC59.2','PC60.2','PC61.2')
     t(1.25,'PR22.1','PR78.1')
@@ -240,8 +262,8 @@ def secundario(m):
 def planos(m):
     # Limites aproximados por contraste da máscara e caminhos de corrente.
     # A associação de uma área a uma rede continua sendo uma hipótese.
-    m.poly('B','V22_BR',[(16.9,14.15),(19.8,14.15),(21.6,11.1),(21.6,7.1),(31.5,7.1),(31.5,16.4),(24.1,16.4),(24.1,25.5),(17,25.5)])
-    m.poly('B','SEC',[(2.1,15.1),(14.95,15.1),(16.4,16.4),(16.4,25.9),(23.03,25.9),(23.03,32.82),(2.1,32.82)])
+    m.poly('B','V22_BR',[(16.9,14.15),(19.8,14.15),(21.6,11.1),(21.6,7.1),(31.5,7.1),(31.5,16.4),(24.1,16.4),(24.1,25.98),(17,25.98)])
+    m.poly('B','SEC',[(2.1,15.1),(14.95,15.1),(16.4,16.4),(16.4,26.46),(23.45,26.46),(23.45,32.82),(2.1,32.82)])
     m.poly('B','P_RET',[(43.52,2.15),(68.75,2.15),(71.95,5.35),(71.95,10.15),(64.28,10.15),(64.28,19.84),(76.54,19.84),(76.54,24.42),(43.52,24.42)])
     m.poly('B','P_OUT',[(64.9,10.94),(70.49,10.94),(71.46,11.91),(71.46,16.35),(64.9,16.35)])
     m.poly('B','P_LC',[(66.95,18.04),(73.2,18.04),(73.2,17.04),(77.5,17.04),(77.5,20.79),(66.95,20.79)])

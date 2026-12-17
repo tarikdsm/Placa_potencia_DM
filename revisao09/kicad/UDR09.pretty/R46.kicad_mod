@@ -1,5 +1,5 @@
 (footprint "R46" (version 20241229) (generator "udr09") (layer "F.Cu")
-(descr "R09 • montado • ")
+(descr "R09 • montado • Ilha esquerda próxima do ânodo de U8. A direita se aproxima de R39.1 e R42.2.")
 (attr smd)
 (property "Reference" "REF**" (at 0 0 0) (layer "F.Fab")   (effects (font (size 0.3588 0.3588) (thickness 0.0542))))
 (property "Value" "R?" (at 0 0 0) (layer "F.Fab") (hide yes)  (effects (font (size 0.3588 0.3588) (thickness 0.0542))))

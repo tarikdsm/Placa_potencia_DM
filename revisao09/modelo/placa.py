@@ -100,7 +100,7 @@ def ilhas(r,t,x,y,w,h):
         if r=='PL10':return [p(0,-1.82,3.46,1.43),p(0,1.82,3.46,1.43)]
         return [p(1.97,0,1.27,3.28),p(-1.97,0,1.27,3.28)]
     # Número local 1. Posição da ilha ajustada aos traços visíveis.
-    inv=r in {'R72','R4','C2','R37','R38','D1','D2','D9','D10','D11','D13',
+    inv=r in {'R72','R4','C2','R37','R38','D1','D2','D9','D10','D11',
               'PD16','PD108','PC59','PC60','PC61','PC57',
               'C41','C42','PC6','PC7','PC8','PC9','C34','XSM2','XSM11','PD14','R22','C25','PR30','PR31','PC97','PC17'}
     if t in ('r','d','c','unk'):

@@ -37,8 +37,8 @@ U4    8.17 59.08 5.0 4.0 1.75 so10 uP9307PSAA ~OPTO_FB ?SNS ?SNS_F - ?HOT ?HV_ST
 R23   5.84 53.75 .56 1.12 .48 r R? +OPTO_E ~OPTO_FB
 R22   6.91 53.75 .56 1.12 .48 r R? ?SNS ?SNS_F
 C21   7.94 53.75 .56 1.12 .48 c C? ?HOT ?SNS_F | Foto 8. A pista diagonal parte da região do pino 5 até o lado de C21 voltado para R1.
-R58   4.53 57.96 .56 1.1 .48 r R? - -
-R59   4.53 60.08 .56 1.1 .48 r R? - -
+R58   4.53 57.96 .56 1.1 .48 r R? - +R58_59 | Fotos 08 e 18. Uma faixa sai da junção sob U4. O corpo encobre o destino. Há uma via junto à outra ponta.
+R59   4.53 60.08 .56 1.1 .48 r R? +R58_59 - | Ligação local proposta com R58. A finalidade do par não está identificada.
 C38   12.34 61.25 1.2 2.17 1 c C? +VCC_PRI +HOT
 R34   12.33 63.93 1.52 .79 .55 r R? ?HV_START - | O traço que contorna R34 e chega ao eletrolítico não prova uma conexão ao resistor.
 XSM1  12.34 59.14 1.2 .57 .47 r R7…? ?G_CTRL ?G_PRI | Peça escura. A serigrafia parcialmente encoberta parece começar com R7.
@@ -48,24 +48,24 @@ XSM3  12.34 56.91 1.2 .57 .47 c C? ?SNS ?HOT
 C17   42.1 26.8 11.4 4 11 ycap Classe? +HOT +SEC | Disco azul. S21 e S31 ficam nos extremos de uma faixa livre. Conexão entre domínios provável, sem identificação da classe de segurança.
 U8    7.75 38.2 4.25 7.1 2.5 opto LTV-1008? ~LED_A ~LED_K ~OPTO_E ?VCC_PRI | M02, ponto no lado do LED. A atribuição do par no primário requer confirmação. A alimentação do coletor é uma hipótese.
 U7    9.78 27.6 2.88 1.46 1.1 sot23 T4A3 ~REF22 ~LED_K ~SEC | Hipótese TL432AI em DBZ, com 1 REF, 2 K, 3 A. TL431 em DBZ troca 1 e 2.
-R41   6.19 26.35 .57 1.12 .46 r R? ?V22_BR ?REF22
-R42   6.19 28.52 .57 1.12 .46 r R? ?REF22 ?SEC
-R47   7.26 28.52 .57 1.12 .46 r R? ?REF22 ?COMP22
-R39   9.44 31.94 1.48 .73 .52 r R? ?LED_A ?LED_K
-R46   6.81 31.94 1.48 .73 .52 r R? ?V22_BR ?LED_A
+R41   6.19 26.35 .57 1.12 .46 r R? ~SEC ~REF22 | Na foto 08, a ilha inferior fica na borda da área de retorno. Resistor inferior do divisor na hipótese atual.
+R42   6.19 28.52 .57 1.12 .46 r R? ~REF22 ?V22_BR | A saída diagonal acima de R42 aponta para a junção de R46 e R39. O ponto exato de amostragem dos 22 V está oculto.
+R47   7.26 28.52 .57 1.12 .46 r R? ~REF22 +COMP22
+R39   9.44 31.94 1.48 .73 .52 r R? ?V22_BR ~LED_K | Provável polarização do regulador em paralelo com o ramo de R46 e do LED.
+R46   6.81 31.94 1.48 .73 .52 r R? ~LED_A ?V22_BR | Ilha esquerda próxima do ânodo de U8. A direita se aproxima de R39.1 e R42.2.
 D6    27.25 27.34 3.9 5.1 1.3 dual 10T100 +SEC +SEC +RET_SW | Dois terminais no lado das vias. A aba no lado de T1_BLACK é o cátodo proposto. Tipo de junção incerto.
 D11   32.32 27.28 3.65 5.05 2.25 d DX +SEC +RET_SW | Dois terminais junto aos de D6. A hipótese de supressor bidirecional não fixa o componente nem sua tensão.
-C25   22.94 26.44 1.19 2.22 .81 c C? ?RET_SW ?SEC
-C33   21.46 26.42 .56 1.12 .48 c C? - -
-U9    17.52 29.98 3.55 4.9 0 so8 - - - - - - - - - | Local livre de oito terminais junto a D6. Uma opção de retificação síncrona é apenas uma possibilidade.
-D13   17.1 25.14 3.1 1.55 0 d - ~SEC ~V22_BR
-R63   12.99 31.95 1.36 .67 0 r - - -
-XSM4  12.99 30.68 1.36 .67 0 unk - - -
-XSM5  12.99 29.41 1.36 .67 0 unk - - -
-R66   12.99 28.14 1.36 .67 0 r - - -
-R61   22.72 31.95 1.36 .67 0 r - - -
-XSM6  22.72 30.68 1.36 .67 0 unk - - -
-XSM7  22.72 29.41 1.36 .67 0 unk - - -
+C25   22.94 26.44 1.19 2.22 .81 c C? ~SEC ~V22_BR | O corredor escuro da foto 07 separa C25 do cobre de T1_BLACK. Há uma divisão horizontal no lado de T1_WHITE.
+C33   21.46 26.42 .56 1.12 .48 c C? ~V22_BR ~SEC | Os dois terminais flanqueiam a separação horizontal vista nas fotos 07, 08 e 22. Paralelo com C25 proposto.
+U9    17.52 29.98 3.55 4.9 0 so8 - +U9_1 +U9_2 +U9_3 +U9_4 ~SEC +U9_6 +U9_7 +U9_8 | Local livre. Os nomes U9_n delimitam trechos locais visíveis nas fotos 08 e 22. A função de U9 é desconhecida.
+D13   17.1 25.14 3.1 1.55 0 d - ~SEC ~V22_BR | A ilha à esquerda na vista com o texto legível está sobre o retorno. Polaridade hipotética, sem diodo instalado.
+R63   12.99 31.95 1.36 .67 0 r - ~U9_L +U9_1 | Retângulo de cobre aparentemente comum com XSM4.1. Destino além desse trecho desconhecido.
+XSM4  12.99 30.68 1.36 .67 0 unk - ~U9_L +U9_2
+XSM5  12.99 29.41 1.36 .67 0 unk - - +U9_3
+R66   12.99 28.14 1.36 .67 0 r - - +U9_4
+R61   22.72 31.95 1.36 .67 0 r - +U9_8 -
+XSM6  22.72 30.68 1.36 .67 0 unk - +U9_7 -
+XSM7  22.72 29.41 1.36 .67 0 unk - +U9_6 -
 XC3   12.6 10.15 10.2 10.2 12.5 alu 330u_35V ~V22_F ~SEC | Eletrolítico SMD de topo prateado. Atribuição antes/depois de L7 sujeita a confirmação.
 XC4   24.0 10.15 10.2 10.2 12.5 alu 330u_35V ~V22_BR ~SEC | A foto 6 permite ler C20 parcialmente na área de cola. Mantido o identificador local.
 C34   19.43 14 .6 1.18 .48 c C? ~V22_BR ~SEC
@@ -77,7 +77,7 @@ C40   24.37 3.94 .56 1.12 .5 c C? ?V22_F ?SEC
 C41   11.55 3.18 .56 1.12 .5 c C? ?V22 ?G22
 C42   10.45 3.18 .56 1.12 .5 c C? ?V22 ?G22
 J3    78.02 5.89 6.85 4.25 6.7 oblique 22V +V22 +V22 +G22 +G22 | Observam-se duas duplas de ilhas. A ordem local acompanha o eixo da foto de frente. Tensões e cores não constituem pinagem verificada.
-XSM12  9.44 30.74 1.48 .73 .55 c C? ?COMP22 ~LED_K | Cerâmico sem designador legível entre R39 e U7 na foto 8. Compensação RC provável.
+XSM12  9.44 30.74 1.48 .73 .55 c C? +COMP22 ~LED_K | Cerâmico sem designador legível entre R39 e U7 na foto 8. Compensação RC provável.
 [4 Elevação]
 PC56   34.1 5.5 2.42 8.05 0 spare - ~V22_BR ~SEC | Ilhas grandes sem corpo visível junto de PC58.
 PC58   40.3 5.56 6.6 6.6 8 alu 47u_35V ~P_IN ~P_RET | Positivo indicado por um sinal + junto à ilha inferior da foto 5.

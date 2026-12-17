@@ -1955,7 +1955,7 @@
     "18",
     "20"
    ],
-   "note": "",
+   "note": "Fotos 08 e 18. Uma faixa sai da junção sob U4. O corpo encobre o destino. Há uma via junto à outra ponta.",
    "pads": [
     {
      "num": "1",
@@ -1973,8 +1973,8 @@
     {
      "num": "2",
      "name": "2",
-     "net": "",
-     "grade": "-",
+     "net": "R58_59",
+     "grade": "+",
      "x": 4.53,
      "y": 58.356,
      "w": 0.61,
@@ -2004,13 +2004,13 @@
     "18",
     "20"
    ],
-   "note": "",
+   "note": "Ligação local proposta com R58. A finalidade do par não está identificada.",
    "pads": [
     {
      "num": "1",
      "name": "1",
-     "net": "",
-     "grade": "-",
+     "net": "R58_59",
+     "grade": "+",
      "x": 4.53,
      "y": 59.684,
      "w": 0.61,
@@ -2491,13 +2491,13 @@
     "17",
     "22"
    ],
-   "note": "",
+   "note": "Na foto 08, a ilha inferior fica na borda da área de retorno. Resistor inferior do divisor na hipótese atual.",
    "pads": [
     {
      "num": "1",
      "name": "1",
-     "net": "V22_BR",
-     "grade": "?",
+     "net": "SEC",
+     "grade": "~",
      "x": 6.19,
      "y": 25.9468,
      "w": 0.62,
@@ -2510,7 +2510,7 @@
      "num": "2",
      "name": "2",
      "net": "REF22",
-     "grade": "?",
+     "grade": "~",
      "x": 6.19,
      "y": 26.7532,
      "w": 0.62,
@@ -2540,13 +2540,13 @@
     "17",
     "22"
    ],
-   "note": "",
+   "note": "A saída diagonal acima de R42 aponta para a junção de R46 e R39. O ponto exato de amostragem dos 22 V está oculto.",
    "pads": [
     {
      "num": "1",
      "name": "1",
      "net": "REF22",
-     "grade": "?",
+     "grade": "~",
      "x": 6.19,
      "y": 28.1168,
      "w": 0.62,
@@ -2558,7 +2558,7 @@
     {
      "num": "2",
      "name": "2",
-     "net": "SEC",
+     "net": "V22_BR",
      "grade": "?",
      "x": 6.19,
      "y": 28.9232,
@@ -2595,7 +2595,7 @@
      "num": "1",
      "name": "1",
      "net": "REF22",
-     "grade": "?",
+     "grade": "~",
      "x": 7.26,
      "y": 28.1168,
      "w": 0.62,
@@ -2608,7 +2608,7 @@
      "num": "2",
      "name": "2",
      "net": "COMP22",
-     "grade": "?",
+     "grade": "+",
      "x": 7.26,
      "y": 28.9232,
      "w": 0.62,
@@ -2638,12 +2638,12 @@
     "18",
     "22"
    ],
-   "note": "",
+   "note": "Provável polarização do regulador em paralelo com o ramo de R46 e do LED.",
    "pads": [
     {
      "num": "1",
      "name": "1",
-     "net": "LED_A",
+     "net": "V22_BR",
      "grade": "?",
      "x": 8.9072,
      "y": 31.94,
@@ -2657,7 +2657,7 @@
      "num": "2",
      "name": "2",
      "net": "LED_K",
-     "grade": "?",
+     "grade": "~",
      "x": 9.9728,
      "y": 31.94,
      "w": 0.57,
@@ -2687,13 +2687,13 @@
     "18",
     "22"
    ],
-   "note": "",
+   "note": "Ilha esquerda próxima do ânodo de U8. A direita se aproxima de R39.1 e R42.2.",
    "pads": [
     {
      "num": "1",
      "name": "1",
-     "net": "V22_BR",
-     "grade": "?",
+     "net": "LED_A",
+     "grade": "~",
      "x": 6.2772,
      "y": 31.94,
      "w": 0.57,
@@ -2705,7 +2705,7 @@
     {
      "num": "2",
      "name": "2",
-     "net": "LED_A",
+     "net": "V22_BR",
      "grade": "?",
      "x": 7.3428,
      "y": 31.94,
@@ -2855,13 +2855,13 @@
     "22",
     "23"
    ],
-   "note": "",
+   "note": "O corredor escuro da foto 07 separa C25 do cobre de T1_BLACK. Há uma divisão horizontal no lado de T1_WHITE.",
    "pads": [
     {
      "num": "1",
      "name": "1",
-     "net": "RET_SW",
-     "grade": "?",
+     "net": "SEC",
+     "grade": "~",
      "x": 22.94,
      "y": 27.3058,
      "w": 1.31,
@@ -2873,8 +2873,8 @@
     {
      "num": "2",
      "name": "2",
-     "net": "SEC",
-     "grade": "?",
+     "net": "V22_BR",
+     "grade": "~",
      "x": 22.94,
      "y": 25.5742,
      "w": 1.31,
@@ -2905,13 +2905,13 @@
     "22",
     "23"
    ],
-   "note": "",
+   "note": "Os dois terminais flanqueiam a separação horizontal vista nas fotos 07, 08 e 22. Paralelo com C25 proposto.",
    "pads": [
     {
      "num": "1",
      "name": "1",
-     "net": "",
-     "grade": "-",
+     "net": "V22_BR",
+     "grade": "~",
      "x": 21.46,
      "y": 26.0168,
      "w": 0.61,
@@ -2923,8 +2923,8 @@
     {
      "num": "2",
      "name": "2",
-     "net": "",
-     "grade": "-",
+     "net": "SEC",
+     "grade": "~",
      "x": 21.46,
      "y": 26.8232,
      "w": 0.61,
@@ -2956,13 +2956,13 @@
     "21",
     "22"
    ],
-   "note": "Local livre de oito terminais junto a D6. Uma opção de retificação síncrona é apenas uma possibilidade.",
+   "note": "Local livre. Os nomes U9_n delimitam trechos locais visíveis nas fotos 08 e 22. A função de U9 é desconhecida.",
    "pads": [
     {
      "num": "1",
      "name": "P1",
-     "net": "",
-     "grade": "-",
+     "net": "U9_1",
+     "grade": "+",
      "x": 14.9,
      "y": 31.885,
      "w": 1.42,
@@ -2974,8 +2974,8 @@
     {
      "num": "2",
      "name": "P2",
-     "net": "",
-     "grade": "-",
+     "net": "U9_2",
+     "grade": "+",
      "x": 14.9,
      "y": 30.615,
      "w": 1.42,
@@ -2987,8 +2987,8 @@
     {
      "num": "3",
      "name": "P3",
-     "net": "",
-     "grade": "-",
+     "net": "U9_3",
+     "grade": "+",
      "x": 14.9,
      "y": 29.345,
      "w": 1.42,
@@ -3000,8 +3000,8 @@
     {
      "num": "4",
      "name": "P4",
-     "net": "",
-     "grade": "-",
+     "net": "U9_4",
+     "grade": "+",
      "x": 14.9,
      "y": 28.075,
      "w": 1.42,
@@ -3013,8 +3013,8 @@
     {
      "num": "5",
      "name": "P5",
-     "net": "",
-     "grade": "-",
+     "net": "SEC",
+     "grade": "~",
      "x": 20.14,
      "y": 28.075,
      "w": 1.42,
@@ -3026,8 +3026,8 @@
     {
      "num": "6",
      "name": "P6",
-     "net": "",
-     "grade": "-",
+     "net": "U9_6",
+     "grade": "+",
      "x": 20.14,
      "y": 29.345,
      "w": 1.42,
@@ -3039,8 +3039,8 @@
     {
      "num": "7",
      "name": "P7",
-     "net": "",
-     "grade": "-",
+     "net": "U9_7",
+     "grade": "+",
      "x": 20.14,
      "y": 30.615,
      "w": 1.42,
@@ -3052,8 +3052,8 @@
     {
      "num": "8",
      "name": "P8",
-     "net": "",
-     "grade": "-",
+     "net": "U9_8",
+     "grade": "+",
      "x": 20.14,
      "y": 31.885,
      "w": 1.42,
@@ -3084,14 +3084,14 @@
     "18",
     "22"
    ],
-   "note": "",
+   "note": "A ilha à esquerda na vista com o texto legível está sobre o retorno. Polaridade hipotética, sem diodo instalado.",
    "pads": [
     {
      "num": "1",
      "name": "A",
      "net": "SEC",
      "grade": "~",
-     "x": 18.4175,
+     "x": 15.7825,
      "y": 25.14,
      "w": 1.25,
      "h": 1.67,
@@ -3104,7 +3104,7 @@
      "name": "K",
      "net": "V22_BR",
      "grade": "~",
-     "x": 15.7825,
+     "x": 18.4175,
      "y": 25.14,
      "w": 1.25,
      "h": 1.67,
@@ -3134,13 +3134,13 @@
     "21",
     "22"
    ],
-   "note": "",
+   "note": "Retângulo de cobre aparentemente comum com XSM4.1. Destino além desse trecho desconhecido.",
    "pads": [
     {
      "num": "1",
      "name": "1",
-     "net": "",
-     "grade": "-",
+     "net": "U9_L",
+     "grade": "~",
      "x": 12.5004,
      "y": 31.95,
      "w": 0.57,
@@ -3152,8 +3152,8 @@
     {
      "num": "2",
      "name": "2",
-     "net": "",
-     "grade": "-",
+     "net": "U9_1",
+     "grade": "+",
      "x": 13.4796,
      "y": 31.95,
      "w": 0.57,
@@ -3188,8 +3188,8 @@
     {
      "num": "1",
      "name": "1",
-     "net": "",
-     "grade": "-",
+     "net": "U9_L",
+     "grade": "~",
      "x": 12.5004,
      "y": 30.68,
      "w": 0.57,
@@ -3201,8 +3201,8 @@
     {
      "num": "2",
      "name": "2",
-     "net": "",
-     "grade": "-",
+     "net": "U9_2",
+     "grade": "+",
      "x": 13.4796,
      "y": 30.68,
      "w": 0.57,
@@ -3250,8 +3250,8 @@
     {
      "num": "2",
      "name": "2",
-     "net": "",
-     "grade": "-",
+     "net": "U9_3",
+     "grade": "+",
      "x": 13.4796,
      "y": 29.41,
      "w": 0.57,
@@ -3299,8 +3299,8 @@
     {
      "num": "2",
      "name": "2",
-     "net": "",
-     "grade": "-",
+     "net": "U9_4",
+     "grade": "+",
      "x": 13.4796,
      "y": 28.14,
      "w": 0.57,
@@ -3337,8 +3337,8 @@
     {
      "num": "1",
      "name": "1",
-     "net": "",
-     "grade": "-",
+     "net": "U9_8",
+     "grade": "+",
      "x": 22.2304,
      "y": 31.95,
      "w": 0.57,
@@ -3386,8 +3386,8 @@
     {
      "num": "1",
      "name": "1",
-     "net": "",
-     "grade": "-",
+     "net": "U9_7",
+     "grade": "+",
      "x": 22.2304,
      "y": 30.68,
      "w": 0.57,
@@ -3435,8 +3435,8 @@
     {
      "num": "1",
      "name": "1",
-     "net": "",
-     "grade": "-",
+     "net": "U9_6",
+     "grade": "+",
      "x": 22.2304,
      "y": 29.41,
      "w": 0.57,
@@ -4095,7 +4095,7 @@
      "num": "1",
      "name": "1",
      "net": "COMP22",
-     "grade": "?",
+     "grade": "+",
      "x": 8.9072,
      "y": 30.74,
      "w": 0.57,

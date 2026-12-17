@@ -375,6 +375,10 @@ def construir():
     s=Book()
     plano_placa(s)
     fixacao(s)
+    return montar_corpos(s)
+
+def montar_corpos(s):
+    """A mesma sequência de primitivas para a malha e os sólidos de intercâmbio."""
     for r,d in PECAS.items():
         if d['status'] not in (1,3):continue
         s.obj(r)

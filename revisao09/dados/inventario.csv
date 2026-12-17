@@ -32,8 +32,8 @@ U4;B;2 Primário;montado;uP9307PSAA;so10;8.17;59.08;5.0;4.0;1.75;0;7,8,18,20,21,
 R23;B;2 Primário;montado;R?;r;5.84;53.75;0.56;1.12;0.48;0;7,8,18,20,21,22;
 R22;B;2 Primário;montado;R?;r;6.91;53.75;0.56;1.12;0.48;0;7,8,18,20,21,22;
 C21;B;2 Primário;montado;C?;c;7.94;53.75;0.56;1.12;0.48;0;7,8,18,20,21,22;Foto 8. A pista diagonal parte da região do pino 5 até o lado de C21 voltado para R1.
-R58;B;2 Primário;montado;R?;r;4.53;57.96;0.56;1.1;0.48;0;7,8,18,20;
-R59;B;2 Primário;montado;R?;r;4.53;60.08;0.56;1.1;0.48;0;7,8,18,20;
+R58;B;2 Primário;montado;R?;r;4.53;57.96;0.56;1.1;0.48;0;7,8,18,20;Fotos 08 e 18. Uma faixa sai da junção sob U4. O corpo encobre o destino. Há uma via junto à outra ponta.
+R59;B;2 Primário;montado;R?;r;4.53;60.08;0.56;1.1;0.48;0;7,8,18,20;Ligação local proposta com R58. A finalidade do par não está identificada.
 C38;B;2 Primário;montado;C?;c;12.34;61.25;1.2;2.17;1.0;0;7,8,18,19,20,21;
 R34;B;2 Primário;montado;R?;r;12.33;63.93;1.52;0.79;0.55;0;7,8,18,20,21;O traço que contorna R34 e chega ao eletrolítico não prova uma conexão ao resistor.
 XSM1;B;2 Primário;montado;R7…?;r;12.34;59.14;1.2;0.57;0.47;0;8,18,20,21;Peça escura. A serigrafia parcialmente encoberta parece começar com R7.
@@ -42,18 +42,18 @@ XSM3;B;2 Primário;montado;C?;c;12.34;56.91;1.2;0.57;0.47;0;8,18,20,21;
 C17;F;3 Isolamento e secundário;montado;Classe?;ycap;42.1;26.8;11.4;4.0;11.0;55;1,5,6;Disco azul. S21 e S31 ficam nos extremos de uma faixa livre. Conexão entre domínios provável, sem identificação da classe de segurança.
 U8;B;3 Isolamento e secundário;montado;LTV-1008?;opto;7.75;38.2;4.25;7.1;2.5;0;7,8,18,19,21,22,M02;M02, ponto no lado do LED. A atribuição do par no primário requer confirmação. A alimentação do coletor é uma hipótese.
 U7;B;3 Isolamento e secundário;montado;T4A3;sot23;9.78;27.6;2.88;1.46;1.1;0;7,8,17,18,22,M06;Hipótese TL432AI em DBZ, com 1 REF, 2 K, 3 A. TL431 em DBZ troca 1 e 2.
-R41;B;3 Isolamento e secundário;montado;R?;r;6.19;26.35;0.57;1.12;0.46;0;7,8,17,22;
-R42;B;3 Isolamento e secundário;montado;R?;r;6.19;28.52;0.57;1.12;0.46;0;7,8,17,22;
+R41;B;3 Isolamento e secundário;montado;R?;r;6.19;26.35;0.57;1.12;0.46;0;7,8,17,22;Na foto 08, a ilha inferior fica na borda da área de retorno. Resistor inferior do divisor na hipótese atual.
+R42;B;3 Isolamento e secundário;montado;R?;r;6.19;28.52;0.57;1.12;0.46;0;7,8,17,22;A saída diagonal acima de R42 aponta para a junção de R46 e R39. O ponto exato de amostragem dos 22 V está oculto.
 R47;B;3 Isolamento e secundário;montado;R?;r;7.26;28.52;0.57;1.12;0.46;0;7,8,17,22;
-R39;B;3 Isolamento e secundário;montado;R?;r;9.44;31.94;1.48;0.73;0.52;0;7,8,18,22;
-R46;B;3 Isolamento e secundário;montado;R?;r;6.81;31.94;1.48;0.73;0.52;0;7,8,18,22;
+R39;B;3 Isolamento e secundário;montado;R?;r;9.44;31.94;1.48;0.73;0.52;0;7,8,18,22;Provável polarização do regulador em paralelo com o ramo de R46 e do LED.
+R46;B;3 Isolamento e secundário;montado;R?;r;6.81;31.94;1.48;0.73;0.52;0;7,8,18,22;Ilha esquerda próxima do ânodo de U8. A direita se aproxima de R39.1 e R42.2.
 D6;B;3 Isolamento e secundário;montado;10T100;dual;27.25;27.34;3.9;5.1;1.3;0;7,8,17,19,22,23,M03;Dois terminais no lado das vias. A aba no lado de T1_BLACK é o cátodo proposto. Tipo de junção incerto.
 D11;B;3 Isolamento e secundário;montado;DX;d;32.32;27.28;3.65;5.05;2.25;0;7,8,17,19,22,23,M04;Dois terminais junto aos de D6. A hipótese de supressor bidirecional não fixa o componente nem sua tensão.
-C25;B;3 Isolamento e secundário;montado;C?;c;22.94;26.44;1.19;2.22;0.81;0;7,8,17,19,22,23;
-C33;B;3 Isolamento e secundário;montado;C?;c;21.46;26.42;0.56;1.12;0.48;0;7,8,17,22,23;
-U9;B;3 Isolamento e secundário;ilha livre;-;so8;17.52;29.98;3.55;4.9;0.0;0;7,8,17,18,21,22;Local livre de oito terminais junto a D6. Uma opção de retificação síncrona é apenas uma possibilidade.
-D13;B;3 Isolamento e secundário;ilha livre;-;d;17.1;25.14;3.1;1.55;0.0;0;7,8,17,18,22;
-R63;B;3 Isolamento e secundário;montagem a rever;-;r;12.99;31.95;1.36;0.67;0.0;0;7,8,18,21,22;
+C25;B;3 Isolamento e secundário;montado;C?;c;22.94;26.44;1.19;2.22;0.81;0;7,8,17,19,22,23;O corredor escuro da foto 07 separa C25 do cobre de T1_BLACK. Há uma divisão horizontal no lado de T1_WHITE.
+C33;B;3 Isolamento e secundário;montado;C?;c;21.46;26.42;0.56;1.12;0.48;0;7,8,17,22,23;Os dois terminais flanqueiam a separação horizontal vista nas fotos 07, 08 e 22. Paralelo com C25 proposto.
+U9;B;3 Isolamento e secundário;ilha livre;-;so8;17.52;29.98;3.55;4.9;0.0;0;7,8,17,18,21,22;Local livre. Os nomes U9_n delimitam trechos locais visíveis nas fotos 08 e 22. A função de U9 é desconhecida.
+D13;B;3 Isolamento e secundário;ilha livre;-;d;17.1;25.14;3.1;1.55;0.0;0;7,8,17,18,22;A ilha à esquerda na vista com o texto legível está sobre o retorno. Polaridade hipotética, sem diodo instalado.
+R63;B;3 Isolamento e secundário;montagem a rever;-;r;12.99;31.95;1.36;0.67;0.0;0;7,8,18,21,22;Retângulo de cobre aparentemente comum com XSM4.1. Destino além desse trecho desconhecido.
 XSM4;B;3 Isolamento e secundário;montagem a rever;-;unk;12.99;30.68;1.36;0.67;0.0;0;8,17,18,22;
 XSM5;B;3 Isolamento e secundário;montagem a rever;-;unk;12.99;29.41;1.36;0.67;0.0;0;8,17,18,22;
 R66;B;3 Isolamento e secundário;montagem a rever;-;r;12.99;28.14;1.36;0.67;0.0;0;7,8,18,22;

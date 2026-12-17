@@ -60,10 +60,12 @@ Rnumeric sec 0 1G
 C17 sec 0 470p
 D6 sec preto Dret
 .model Dret D(Is=1u N=1.18 Rs=.021 Cjo=95p Vj=.48 M=.38)
-C25 preto sec 150p IC=22
+* Capacitancia parasita de teste em paralelo com o retificador.
+Cpar preto sec 150p IC=22
 Rxc4 branco f4 .045
 Cxc4 f4 sec 330u IC=22
-C34 branco sec .10u IC=22
+* Equivalente ilustrativo dos ceramicos C25, C33 e C34 em paralelo.
+Cdesac branco sec .10u IC=22
 L7 branco lc7 1u IC={22/R22}
 Rl7 lc7 v22 .035
 Rxc3 v22 f3 .045
