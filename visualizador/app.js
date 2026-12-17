@@ -5,6 +5,8 @@ const ico=n=>'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none
 all('[data-i]').forEach(el=>el.innerHTML=ico(el.dataset.i));
 const pad=n=>String(n).padStart(2,'0'),face=f=>f==='F'?'Frente':'Verso',mm=x=>x.toFixed(1).replace('.',',');
 const indexed=list=>Object.fromEntries(list.map(p=>[p.id,p])),parts=indexed(D.parts),pins=indexed(D.pins);
+const fios=D.pins.filter(p=>p.wire);
+const nomeFio=w=>w.color+' · saída '+w.side;
 const areas=D.areas.map((v,i)=>({...v,key:'@'+v.id,num:pad(i+1)})),areaOf={};
 for(const a of areas)for(const p of a.refs)areaOf[p]=a;
 const networks=D.nets.map((pads,i)=>({key:'N'+pad(i+1),pads,refs:pads.map(p=>p.split('.')[0])}));
@@ -31,7 +33,7 @@ const nearest=(x,y,f,n=4)=>D.parts.filter(p=>p.face===f).sort((a,b)=>Math.hypot(
 const trackPts=k=>D.tracks[+k.slice(2)-1];
 const tracksFor=(x,y,d=1.05)=>D.tracks.map((pts,i)=>pts.some(([a,b])=>Math.hypot(x-a,y-b)<d)?trackId(i):'').filter(Boolean);
 const areaTitle={CH:'Chave',PWM:'Controle PWM',TR:'Transformador',BR:'Ponte',RET:'Retificação',FB:'Realimentação',BST:'Elevador',IO:'Saídas',CTL:'Controle PoE',CA:'Entrada CA',RC:'Proteção',F22:'Filtro',SEN:'Medição',AJ:'Ajustes',F54:'Filtro PoE',SM:'Passivos',OP:'Opções'};
-const partName=id=>parts[id]?(parts[id].kind==='empty'?'Posição livre':areaOf[id].title):pins[id]?'Ponto de solda':/^TR\d+$/.test(id)?'Trilha aparente':'Furo de fixação';
+const partName=id=>parts[id]?(parts[id].kind==='empty'?'Posição livre':areaOf[id].title):pins[id]?.wire?.name||(pins[id]?'Ponto de solda':/^TR\d+$/.test(id)?'Trilha aparente':'Furo de fixação');
 const label=k=>groups[k]?.title||nets[k]?.pads.join(' · ')||hyp[k]?.label||(parts[k]?.desc)||partName(k);
 const gapRow=a=>row(a.key,book.done[a.key]?ico('check'):a.num,a.title,priority[a.priority]+'  ·  '+a.refs.slice(0,3).join('  ')+(a.refs.length>3?'  +'+(a.refs.length-3):''),'p'+a.priority+(book.done[a.key]?' done':''));
 const filterArea=a=>ui.filter==='all'||(ui.filter==='critical'?a.priority===1:ui.filter==='done'?!!book.done[a.key]:!book.done[a.key]);
@@ -68,7 +70,7 @@ function lists(){
    return '<h2>Posições da placa</h2><p class="lead">26 na frente e 87 no verso. Os nomes iniciados por X são referências locais.</p>'+filter([['all','Todas'],['F','Frente'],['B','Verso'],['empty','Livres']])+rows.map(partRow).join('')
  }
  let text='<h2>Ligações e pistas</h2><p class="lead">As curvas unem referências de forma esquemática. As trilhas observadas acompanham a superfície do verso.</p>'+filter([['all','17 redes'],['links','45 hipóteses'],['tracks','31 trilhas'],['pins','42 soldas']]);
- if(ui.filter==='pins')return text+D.pins.map(p=>row(p.id,p.id,coord(...p.pos),p.bridge?'Região da ponte':'Solda observada','slim')).join('');
+ if(ui.filter==='pins')return text+D.pins.map(p=>rowPin(p.id)).join('');
  if(ui.filter==='tracks')return text+D.tracks.map((pts,i)=>row(trackId(i),'T'+pad(i+1),coord(...pts[0]),'Até '+coord(...pts.at(-1)),'slim')).join('');
  return text+(ui.filter==='links'?describe('Linhas lilás tracejadas indicam relações funcionais propostas, inclusive transferências isoladas.')+links.map(relRow).join(''):describe('N01 a N17 são grupos locais de dois ou mais terminais. A numeração do esquema é provisória.')+networks.map(relRow).join(''))
 }
@@ -124,6 +126,7 @@ function detail(k){
    const t=D.individual[k];
    return `<div class="row between"><strong class="partid">${k}</strong><span class="eyebrow">${face(p.face)} · ${p.kind==='empty'?'Livre':'Posição'}</span></div><div class="desc">${esc(p.desc)}</div>`+describe(t.role)+box('O que falta',t.need)+
    `<div class="row">${action('focus','focus','Enquadrar')}${action('opp','flip-horizontal','Face oposta')}</div>`+
+   (k==='T1'?section('Fios de T1 · soldas no verso')+describe('Correspondências confirmadas pelo proprietário. Selecione uma solda para localizá-la.')+fios.map(p=>rowPin(p.id)).join(''):'')+
    summaryLinks(k)+section('Área de investigação')+gapRow(areaOf[k])+section('Evidências fotográficas')+shots(relatedPhotos([k]))+
    termInfo(k)+'<div id="linksheet">'+connected(k)+'</div>'+section('Centro aproximado · origem na frente')+`<div class="mono">${coord(p.x,p.y)}<br>Corpo ≈ ${mm(p.w)} × ${mm(p.h)} mm</div>`+textNote(k)
  }
@@ -136,7 +139,9 @@ function detail(k){
  }
  if(pin){
    const [x,y]=pin.pos,ts=tracksFor(x,y),spec=pin.bridge?'Um dos quatro pontos atribuídos à provável ponte XBR1. A ordem e a polaridade não foram verificadas.':/^XS/.test(k)?'Solda da fileira visível junto a T1. As três soldas do componente XQ1 ficam sob a gota azul.':'Identificador local de uma solda observada no verso. A atribuição ao componente frontal precisa de confirmação.';
-   return `<h2>Solda · ${k}</h2><div class="mono teal">${coord(x,y)}</div>`+box('Identificação',spec)+section('Trilhas com extremo próximo')+(ts.length?refs(ts):describe('Não há trilha mapeada até esta solda.'))+section('Na frente, por proximidade')+refs(nearest(x,y,'F',3))+connected(k)+shots(['7','15',pin.bridge?'23':'22'])+textNote(k)
+   const w=pin.wire;
+   const origem=w?describe(nomeFio(w)+' do transformador T1. Solda confirmada pelo proprietário. A função do enrolamento permanece em aberto.')+refButton('T1','Ver T1 na frente'):box('Identificação',spec);
+   return `<h2>${w?w.name:'Solda'} · ${k}</h2><div class="mono teal">${coord(x,y)}</div>`+origem+section('Trilhas com extremo próximo')+(ts.length?refs(ts):describe('Não há trilha mapeada até esta solda.'))+(w?'':section('Na frente, por proximidade')+refs(nearest(x,y,'F',3)))+connected(k)+shots(w?[w.photo,'2','7','3']:['7','15',pin.bridge?'23':'22'])+textNote(k)
  }
  if(/^TR\d+$/.test(k)){
    const pts=trackPts(k);
@@ -152,7 +157,10 @@ function detail(k){
  box('Sem identificação elétrica','A origem das coordenadas fica no canto superior esquerdo da frente. Vizinhança e alinhamento entre faces não comprovam nenhuma ligação.')+
  nearGaps(x,y,f)+section('Frente próxima')+refs(nearest(x,y,'F'))+section('Verso próximo')+refs(nearest(x,y,'B'))+section('Fotos gerais')+shots(['1','7','15'])+textNote(k)
 }
-function rowPin(k){return row(k,k,'Solda observada',coord(...pointOf(k)),'slim')}
+function rowPin(k){
+ const {wire,bridge,pos}=pins[k];
+ return row(k,k,wire?wire.name:bridge?'Região da ponte':'Solda observada',wire?nomeFio(wire):coord(...pos),'slim')
+}
 
 let viewer,historyList=[],listTop=0;
 function updatePanel(top=0){
@@ -225,7 +233,7 @@ function clickAt(h){
  if(!h){if(ui.sel)dismiss(false);return}
  if(h.id==='board'){
    ui.point=h;select('xy-'+h.face+'-'+Math.round(h.x*10)+'-'+Math.round(h.y*10),false);
- }else select(h.id,false)
+ }else select(h.id,!!pins[h.id]?.wire)
 }
 function tip(h,x,y){
  const tip=$('tip');if(!h){tip.hidden=true;return}
@@ -315,7 +323,8 @@ function overlay(v){
      if(a&&!vis)continue;
      const pos=vis?project(id):onBoard(...pointOf(id),side==='B');
      const clr=a?orange:mint;
-     dot(pos,clr,4);addTag(id,pos,vis?id:id+' ↕',clr,'',true)
+     const titulo=pins[id]?.wire?.name||id;
+     dot(pos,clr,4);addTag(id,pos,vis?titulo:titulo+' ↕',clr,'',true)
    }
    if(selected.startsWith('xy-')||selected.startsWith('Furo'))dot(onBoard(...pointOf(selected),side==='B'),mint,5);
  }else if(!selected&&ui.layer==='gaps'&&!ui.labels){
@@ -364,8 +373,12 @@ function search(){
  const s=clean($('search').value),results=$('matches');
  const list=[...D.parts.map(p=>[p.id,p.desc,areaOf[p.id].title+' '+D.individual[p.id].role+' '+p.pics.join(' ')]),
    ...areas.map(a=>[a.key,a.title,a.need]),...relations.map(r=>[r.key,label(r.key),r.refs.join(' ')]),
-   ...D.pins.map(p=>[p.id,'Solda · '+coord(...p.pos),'']),...D.tracks.map((_,i)=>[trackId(i),'Trilha aparente '+(i+1),''])];
- const rank=k=>clean(k)===s?0:clean(k).startsWith(s)?1:2;
+   ...D.pins.map(p=>[p.id,p.wire?p.wire.name+' · '+nomeFio(p.wire):'Solda · '+coord(...p.pos),'']),...D.tracks.map((_,i)=>[trackId(i),'Trilha aparente '+(i+1),''])];
+ const rank=k=>{
+   const ids=[clean(k)];
+   if(pins[k]?.wire)ids.push(clean(pins[k].wire.name));
+   return ids.includes(s)?0:ids.some(id=>id.startsWith(s))?1:2
+ };
  const filtered=list.filter(r=>clean(r.join(' ')).includes(s)).sort((a,b)=>rank(a[0])-rank(b[0]));
  results.innerHTML=filtered.map(([k,t])=>`<button data-pick="${k}"><b>${k}</b>${esc(t)}</button>`).join('')||'<div class="muted">Nenhuma ocorrência</div>';
  results.hidden=false;results.scrollTop=0
@@ -506,7 +519,9 @@ document.addEventListener('keydown',e=>{
 function start(){
  try{
    viewer=criarCena(THREE,D,{draw:overlay,click:clickAt,tip});persist();updatePanel();
-   const startKey=location.hash.slice(1).toUpperCase();if(valid(startKey))select(startKey);
+   const startKey=location.hash.slice(1).toUpperCase();
+   const key=fios.find(p=>p.wire.name===startKey)?.id||startKey;
+   if(valid(key))select(key);
  }catch(error){$('starter').textContent='Falha ao montar a placa. '+error.message;console.error(error)}
 }
 start();

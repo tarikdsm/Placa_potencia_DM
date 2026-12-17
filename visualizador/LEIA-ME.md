@@ -16,6 +16,8 @@ A cena usa WebGL quando disponível. Em uma sessão remota sem aceleração, o v
 4. Para guardar descobertas, escreva no fim da ficha. Marque uma área revisada para acompanhar o progresso. O registro manual não altera o esquema KiCad nem o grau de evidência das ligações.
 5. Em **Caderno**, exporte o **JSON** para preservar as notas ao mudar de nome, pasta, computador ou perfil do Chrome. Importe esse arquivo para reunir registros. O **CSV** lista as 113 posições com suas lacunas e as notas das peças e áreas.
 
+Selecione **T1** para localizar seus três fios. Clique no fio ou pesquise a inscrição da solda para ver o verso. O dourado (amarelo) sai por baixo para **T1_YELLOW** (S24). Em cima, o branco vai a **T1_WHITE** (S33) e o preto a **T1_BLACK** (S32). As notas continuam associadas aos códigos S24, S33 e S32.
+
 Arraste para girar, role para ampliar e use Shift com o arraste para deslocar. As teclas 1 a 4 alternam entre 3D, frente, verso e vista explodida. F enquadra a placa, R alterna referências, / abre a busca e Esc volta.
 
 ## Alcance e limites

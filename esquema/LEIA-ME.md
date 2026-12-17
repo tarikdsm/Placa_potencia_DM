@@ -11,6 +11,12 @@ Abra `Fonte_DM.kicad_pro` no KiCad 10 e, em seguida, `Fonte_DM.kicad_sch`. Para 
 
 O arquivo `redes_locais.csv` reúne as 17 redes com pelo menos dois terminais exportadas do esquema. Por exemplo, `R37.1` designa o terminal 1 do símbolo R37. Os grupos podem se juntar a outras redes por trajetos ocultos.
 
+## Revisão 08 · Fios de T1
+
+O proprietário confirmou as três soldas do ATQ27 / 455 / 2223 M. Na orientação da [foto 3](../fotos/originais/03.jpg), o fio dourado (amarelo) sai pela parte inferior e termina em [T1_YELLOW](../index.html#T1_YELLOW), visível na [foto 20](../fotos/originais/20.jpg). Na parte superior saem o branco para [T1_WHITE](../index.html#T1_WHITE) e o preto para [T1_BLACK](../index.html#T1_BLACK). A [foto 22](../fotos/originais/22.jpg) mostra essas duas inscrições no verso.
+
+O bloco 03 registra as correspondências físicas. Continuam em aberto os pares de terminais de cada enrolamento, a fase, a relação de espiras e os destinos das trilhas. O símbolo de T1 permanece funcional e a lista de redes locais não mudou.
+
 ## Revisão 07 · Microscopia
 
 As [dez micrografias do mapa](../index.html#microscopia) esclarecem as inscrições nos componentes. Os links M01 a M10 abaixo abrem os originais na ordem de captura. A revisão mantém os 53 símbolos e as 17 redes locais da revisão 06. As funções desenhadas em laranja ainda dependem da identificação das trilhas.

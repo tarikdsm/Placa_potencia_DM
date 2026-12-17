@@ -10,7 +10,7 @@ import json
 
 BASE = Path(__file__).resolve().parent
 NAME = "Fonte_DM"
-REV = "07"
+REV = "08"
 navy, ink, teal, amber, rule, muted = ("15324B", "223E52", "007A73", "AD540B", "B9CAD1", "50677A")
 def mm(n):
     return f"{n*1.27:.4f}".rstrip("0").rstrip(".")
@@ -159,7 +159,7 @@ guess((155,54),(241,54));guess((155,78),(212,78));guess((212,66),(212,68))
 for x in (166,188):
     guess((x,54),(x,61));guess((x,71),(x,78))
 guess((241,66),(233,66),(233,56.5),(212,56.5),(212,58))
-component("Trafo","T1","ATQ27",249,60,0,-15,ev="Fotos 3, 4, 7 e 12. 455 e 2223 M. Enrolamentos não reconstruídos.")
+component("Trafo","T1","ATQ27",249,60,0,-15,ev="ATQ27 / 455 / 2223 M. Fotos 2, 3, 4, 7, 12, 20 e 22. O proprietário confirmou as soldas no verso. Na frente, o fio dourado (amarelo) sai por baixo e vai a T1_YELLOW. Por cima saem o branco para T1_WHITE e o preto para T1_BLACK. Enrolamentos não reconstruídos.")
 component("Retificador","D6","10T100",272,54,ev="M03 e fotos 8, 17, 19 e 22. D6 traz 10T100. D11 traz DX e o mesmo emblema em M04. Modelos e fabricante em aberto.")
 component("C","XC3","330 µF / 35 V",284,66,3,-1.5,"left","Fotos 1, 3 e 12")
 component("C","XC4","330 µF / 35 V",304,66,3,-1.5,"left","Fotos 1, 3 e 12")
@@ -176,9 +176,9 @@ info(139,86,"O proprietário confirma que a gota azul XG1 (foto 20) cobre os",
     "três terminais de XQ1, peça preta colada a T1. Pinagem incerta.",
     "XQ1 como chave e R20 como sensor de corrente são hipóteses.",
     "O paralelo de XC2 (CapXon, segundo o proprietário) com XC1 é incerto.")
-info(237,87,"Flyback é a hipótese de trabalho. Fase de T1 incerta.",
-    "D6 (M03) e D11 (DX, M04) têm o mesmo emblema.",
-    "Modelos e função de D11 ainda em aberto.")
+info(237,87,"T1 (topo)   Branco em T1_WHITE e preto em T1_BLACK.",
+    "T1 (base)   Dourado (amarelo) em T1_YELLOW.",
+    "Soldas informadas pelo proprietário. Fase de T1 incerta.")
 
 # Malha isolada e conversor secundário
 bar(11,104,123,"04    Retorno do sinal de regulação")

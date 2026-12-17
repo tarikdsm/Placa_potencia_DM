@@ -76,7 +76,7 @@ f('XC1',528,605,208,208,'CapXon 68 µF 400 V','can','1,11,13','68 µF / 400 V')
 f('XC2',520,805,149,149,'CapXon 33 µF 400 V, informado pelo proprietário','can','1,3,13','33 µF / 400 V')
 f('XC6',272,826,57,57,'Eletrolítico auxiliar provável','can','1,4,12,13')
 f('XQ1',271,737,114,43,'Componente com aba junto a T1. Três terminais sob XG1 segundo o proprietário','body','1,4,12,20')
-f('T1',274,567,292,285,'ATQ27 / 455 / 2223 M','trafo','1,3,4,12','ATQ27')
+f('T1',274,567,292,285,'ATQ27 / 455 / 2223 M','trafo','1,2,3,4,7,12,20,22','ATQ27')
 f('C17',497,427,97,45,'Disco azul, classe a confirmar','disc','1,5,6','',38)
 f('XC3',213,311,104,104,'CapXon 330 µF 35 V','can','1,3,12','330 / 35 V')
 f('XC4',325,311,104,104,'CapXon 330 µF 35 V','can','1,3,12','330 / 35 V')
@@ -192,6 +192,27 @@ assert len({part[1] for part in parts}) == len(parts)
 sx,sy = W/90,H/67.5
 def mm(x,y):
     return x*sx,y*sy
+
+# Saídas confirmadas pelo proprietário. Coordenadas das soldas na foto 7.
+# Os pontos intermediários são ilustrativos, relativos ao centro de T1 (Y para cima).
+def fios_t1():
+    _,_,x,y,w,h,*_ = next(part for part in parts if part[1]=='T1')
+    def fio(nome,cor,lado,foto,rgb,raio,solda,curva):
+        u,v=verso(*solda)
+        dx,dy=mm(u-x,y-v)
+        pontos=[(a*w*sx,b*h*sy,z) for a,b,z in curva]+[(dx,dy,4),(dx,dy,0)]
+        return dict(name=nome,color=cor,side=lado,photo=str(foto),rgb=rgb,radius=raio,
+                    pos=solda,path=pontos)
+    return [
+        fio('T1_YELLOW','Dourado (amarelo)','inferior',20,'e5a321',.66,(1655,2550),
+            [(.26,-.42,5),(.34,-.48,6),(.48,-.55,6)]),
+        fio('T1_WHITE','Branco','superior',22,'f4f2e9',.93,(2078,1605),
+            [(.05,.34,22),(.05,.40,25),(.05,.52,25),(.05,.60,19)]),
+        fio('T1_BLACK','Preto','superior',22,'17181b',.94,(1795,1605),
+            [(-.03,.34,22),(-.03,.40,25),(-.03,.52,25),(.08,.61,23),(.34,.62,17)])]
+
+fios = fios_t1()
+assert all(f['pos'] in pins for f in fios)
 def xy(x,y):
     return f'{x:.4f} {y:.4f}'
 def board(x,y):
@@ -253,7 +274,10 @@ def make_board():
         shape=outline_shape(w,h,kind)
         local=lambda a,b: xy(*mm(*rotate(a,b,-angle if back else angle)))
         k.append(f'(footprint "FotoDM_{kind}" (layer "{side}.Cu") {uid(ref)} (at {board(x,y)})')
-        k.append(f'(descr "Fotos {photos} | {desc} | Posição aproximada")')
+        obs=''
+        if ref=='T1':
+            obs=' | Segundo o proprietário: '+', '.join(f"{f['color']} ({f['side']}) em {f['name']}" for f in fios)
+        k.append(f'(descr "Fotos {photos} | {desc} | Posição aproximada{obs}")')
         label_h=min(1.45 if side=='F' else .94, max(w,h)*.72/(.95*len(ref)), min(w,h)*.61)*S
         orient=90 if h>w*1.2 and not caption else 0
         shift=-min(1.12,h*.213) if caption and not orient else 0
@@ -270,7 +294,7 @@ def make_board():
         for i,(a,c) in enumerate(zip(shape,shape[1:]+shape[:1])):
             line=stroke((.15 if side=='F' else .067)*S, 'dash' if kind=='empty' else 'solid')
             k.append(f'(fp_line (start {local(*a)}) (end {local(*c)}) {line} (layer "{side}.Fab") {uid(ref+"e"+str(i))})')
-        k.append(model(HERE,ref,kind,w*sx,h*sy,angle))
+        k.append(model(HERE,ref,kind,w*sx,h*sy,angle,fios if ref=='T1' else []))
         k.append(')')
     for side in ('F','B'):
         k.append(f'(footprint "Anotacao3D_{side}" (locked yes) (layer "{side}.Cu") {uid("anotacao"+side)} (at 148.5 105)')
@@ -331,9 +355,12 @@ def make_svg(side):
             color=gold if (a,c) in bridge_points else '#bae6dd'
             doc.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{5 if c<1500 else 10}" fill="#0e222a" stroke="{color}" stroke-width="3"/>')
         label(*xyview(*verso(1110,2375)),'XBR1 ?',19,gold,True,'middle')
-        for x,y,t in [(1795,1605,'T1_BLACK'),(2078,1605,'T1_WHITE'),(1655,2550,'T1_YELLOW')]:
-            px,py=xyview(*verso(x,y))
-            label(px,py-20 if t=='T1_YELLOW' else py+34,t,18,muted,True,'middle')
+        for fio in fios:
+            px,py=xyview(*verso(*fio['pos']))
+            doc.append(f'<g><title>T1 · {fio["color"]} · saída {fio["side"]} segundo o proprietário</title>')
+            doc.append(f'<circle cx="{px:.2f}" cy="{py:.2f}" r="8" fill="#{fio["rgb"]}"/>')
+            label(px,py-20 if fio['side']=='inferior' else py+34,fio['name'],18,muted,True,'middle')
+            doc.append('</g>')
     for face,ref,x,y,w,h,desc,kind,photos,caption,angle in parts:
         if face!=side:
             continue

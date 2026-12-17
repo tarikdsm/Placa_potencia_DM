@@ -1,5 +1,5 @@
 """Volumes ilustrativos para o visualizador do KiCad. Dimensões Z supostas, em mm."""
-from math import pi,cos,sin
+from math import pi,cos,sin,hypot,atan2
 from pathlib import Path
 
 CINZA='676d79'
@@ -42,6 +42,18 @@ class Volume:
     def rod(self,r,b,t,cor,x=0,y=0,e='z',n=48):
         self.extrusao([(x+r*cos(i*2*pi/n),y+r*sin(i*2*pi/n)) for i in range(n)],b,t,cor,e)
 
+    def fio(self,path,r,cor):
+        # Gira cada cilindro do eixo Z para o segmento entre dois pontos.
+        for a,b in zip(path,path[1:]):
+            dx,dy,dz=(v-u for u,v in zip(a,b))
+            d=hypot(dx,dy)
+            eixo=(-dy/d,dx/d,0) if d else (1,0,0)
+            rot=' '.join(f'{v:.6f}' for v in (*eixo,atan2(d,dz)))
+            origem=' '.join(f'{v/2.54:.5f}' for v in a)
+            self.shapes.append(f'Transform {{ translation {origem} rotation {rot} children [')
+            self.rod(r,-r*.4,hypot(d,dz)+(r*.4 if b!=path[-1] else 0),cor,n=16)
+            self.shapes.append('] }')
+
     def trilha(self,a,b,w,z,t,cor):
         x,y=a
         u,v=b
@@ -77,7 +89,7 @@ def overlay(here,face,holes,tracks,pins,bridge_points,sx,sy,verso):
     (pasta/('desenho_'+face+'.wrl')).write_text('\n'.join(v.shapes)+'\n',encoding='ascii')
     return '(model "$'+'{KIPRJMOD}/volumes/desenho_'+face+'.wrl" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))'
 
-def model(here,ref,kind,w,h,angle):
+def model(here,ref,kind,w,h,angle,fios=()):
     if kind=='empty':return ''
     v=Volume()
     box,rod=v.box,v.rod
@@ -104,6 +116,8 @@ def model(here,ref,kind,w,h,angle):
         box(w*.93,h*.93,2.5,'35363a',b=21,r=1.8)
         box(w*.95,h*.54,.35,FITA,b=23.5)
         for i in (-1,1):box(.48,h*.54,21.5,FITA,x=i*w*.47,b=2)
+        for fio in fios:
+            v.fio(fio['path'],fio['radius'],fio['rgb'])
     elif kind=='coil':
         box(w*.90,h*.96,2,PRETO)
         for i in (-1,1):

@@ -471,7 +471,7 @@
 (model "${KIPRJMOD}/volumes/XQ1.wrl" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )
 (footprint "FotoDM_trafo" (layer "F.Cu") (uuid "3a5f0ff5-8c9b-5a97-9600-7d758a424636") (at 115.4274 106.6375)
-(descr "Fotos 1,3,4,12 | ATQ27 / 455 / 2223 M | Posição aproximada")
+(descr "Fotos 1,2,3,4,7,12,20,22 | ATQ27 / 455 / 2223 M | Posição aproximada | Segundo o proprietário: Dourado (amarelo) (inferior) em T1_YELLOW, Branco (superior) em T1_WHITE, Preto (superior) em T1_BLACK")
 (property "Reference" "T1" (at 0.0000 -1.2444 0) (layer "F.SilkS") (uuid "e0c7ea63-c814-5c96-8382-f08d0e8141c3") (effects (font (size 1.6111 1.6111) (thickness 0.2417))))
 (property "Value" "ATQ27 / 455 / 2223 M" (at 0 0) (layer "F.Fab") (hide yes) (uuid "9ce81704-8adc-5bbc-b716-172509c3b128") (effects (font (size 0.8000 0.8000) (thickness 0.1200))))
 (attr board_only exclude_from_pos_files exclude_from_bom)

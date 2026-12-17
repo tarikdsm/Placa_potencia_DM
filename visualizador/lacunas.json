@@ -43,7 +43,7 @@
         "C17"
       ],
       "focus": "T1",
-      "need": "Não há correspondência entre os terminais de T1 e os enrolamentos, nem identificação completa do disco azul.",
+      "need": "As soldas dos três fios de T1 estão identificadas. Faltam a correspondência com os enrolamentos e a identificação completa do disco azul.",
       "how": "Desenho do ATQ27 desta revisão, com fases e relação de espiras, e inscrição completa de C17."
     },
     {
@@ -562,7 +562,7 @@
     },
     "T1": {
       "role": "Transformador principal. A hipótese flyback prevê transferência magnética entre os enrolamentos.",
-      "need": "Relacionar as soldas aos enrolamentos, com início, fim, fase, relação de espiras e eventual auxiliar."
+      "need": "Identificar os enrolamentos dos três fios, o início e o fim de cada bobina, a fase, a relação de espiras e a existência de um auxiliar."
     },
     "C17": {
       "role": "Disco azul inclinado junto a T1 na frente. A composição e a classe de isolação estão em aberto.",

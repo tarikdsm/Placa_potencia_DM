@@ -105,6 +105,7 @@ function criarCena(T,D,events){
    })
  }
  const silver=material(0xc3c5bf,.55,.28);
+ const fios=D.pins.filter(pin=>pin.wire);
  for(const pin of D.pins){
    const [x,y]=pin.pos,r=y<16?.39:.8,v=wp(x,y,-.81);
    const m=piece(surface,new T.SphereGeometry(r,16,9),silver,v,pin.id);m.scale.z=.69;
@@ -112,12 +113,12 @@ function criarCena(T,D,events){
    all[pin.id]={obj:surface,local:wp(x,y,-1.73)}
  }
  for(const p of D.parts){
-   const g=criarComponente(T,p),sg=p.face==='F'?1:-1;
+   const g=criarComponente(T,p,fios),sg=p.face==='F'?1:-1;
    const box=new T.Box3().setFromObject(g);
    const top=Math.max(.24,Math.min(box.max.z,p.kind==='conn'?5.5:30));
    (sg>0?F:B).add(g);g.position.copy(wp(p.x,p.y,.832*sg));
    g.rotation.set(0,sg<0?pi:0,-p.angle*pi/180,'YXZ');
-   g.traverse(mesh=>{if(mesh.isMesh){mesh.userData.key=p.id;objects.push(mesh)}});
+   g.traverse(mesh=>{if(mesh.isMesh){mesh.userData.key??=p.id;objects.push(mesh)}});
    all[p.id]={obj:g,local:new V(0,0,top)};parts[p.id]=g
  }
  let W=1,H=1,scale=1,baseScale=1,zoom=1,ox=0,oy=0,raf=0,active=false,view='3D',explode=false;
@@ -198,7 +199,7 @@ function criarCena(T,D,events){
    for(const [m,saved] of glowed)m.emissive.copy(saved);
    glowed=[];const seen=new Set();
    ids.forEach(id=>parts[id]?.traverse(m=>{
-     if(m.material?.emissive&&!seen.has(m.material)){
+     if(m.userData.key===id&&m.material?.emissive&&!seen.has(m.material)){
        glowed.push([m.material,m.material.emissive.clone()]);seen.add(m.material);
        m.material.emissive.setHex(color).multiplyScalar(.56)
      }

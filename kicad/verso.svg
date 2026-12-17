@@ -85,9 +85,18 @@
 <circle cx="404.56" cy="105.54" r="5" fill="#0e222a" stroke="#bae6dd" stroke-width="3"/>
 <circle cx="424.76" cy="89.86" r="5" fill="#0e222a" stroke="#bae6dd" stroke-width="3"/>
 <text transform="translate(772.40 911.55) rotate(0)" text-anchor="middle" font-size="19.00" font-weight="700" fill="#ffca72">XBR1 ?</text>
-<text transform="translate(1265.72 389.80) rotate(0)" text-anchor="middle" font-size="18.00" font-weight="700" fill="#b9d1d6">T1_BLACK</text>
-<text transform="translate(1471.02 389.80) rotate(0)" text-anchor="middle" font-size="18.00" font-weight="700" fill="#b9d1d6">T1_WHITE</text>
+<g><title>T1 · Dourado (amarelo) · saída inferior segundo o proprietário</title>
+<circle cx="1160.16" cy="1035.06" r="8" fill="#e5a321"/>
 <text transform="translate(1160.16 1015.06) rotate(0)" text-anchor="middle" font-size="18.00" font-weight="700" fill="#b9d1d6">T1_YELLOW</text>
+</g>
+<g><title>T1 · Branco · saída superior segundo o proprietário</title>
+<circle cx="1471.02" cy="355.80" r="8" fill="#f4f2e9"/>
+<text transform="translate(1471.02 389.80) rotate(0)" text-anchor="middle" font-size="18.00" font-weight="700" fill="#b9d1d6">T1_WHITE</text>
+</g>
+<g><title>T1 · Preto · saída superior segundo o proprietário</title>
+<circle cx="1265.72" cy="355.80" r="8" fill="#17181b"/>
+<text transform="translate(1265.72 389.80) rotate(0)" text-anchor="middle" font-size="18.00" font-weight="700" fill="#b9d1d6">T1_BLACK</text>
+</g>
 <g class="item" transform="translate(846.99 133.87)"><title>PU1 • LM5121 / MH, Texas Instruments, HTSSOP de 20 terminais • fotos 7,9,16,23,M05</title>
 <g transform="rotate(0)"><polygon class="corpo" points="-39.29,-55.88 -38.74,-56.43 38.74,-56.43 39.29,-55.88 39.29,55.88 38.74,56.43 -38.74,56.43 -39.29,55.88" fill="#152333" stroke="#94b5ee" stroke-width="3.2"/>
 <path d="M-43.2143 -50.7857 L-38.5 -50.7857" stroke="#b1bed7" stroke-width="3"/>

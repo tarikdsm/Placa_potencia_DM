@@ -24,6 +24,8 @@ O [inventário de posições](posicoes.csv) contém 113 registros, 26 da frente 
 
 O prefixo **X** identifica nomes locais. XG1 localiza uma área coberta por resina azul. O tracejado assinala cinco posições aparentemente livres, PC56, U9, D13, D2 e R21. Uma interrogação indica leitura ou identificação pendente. A ausência de uma peça no desenho pode decorrer de oclusão ou de falta de detalhe.
 
+**T1 (ATQ27)** tem três fios identificados pelo proprietário. Com a entrada CA à direita, o dourado (amarelo) sai por baixo para T1_YELLOW. O branco e o preto saem por cima para T1_WHITE e T1_BLACK, respectivamente. Os trajetos 3D até as soldas são aproximados. Passe o ponteiro sobre os três pontos no [verso](verso.svg) para conferir cada cor.
+
 **XBR1** indica uma provável ponte retificadora. O proprietário informou a terminação 406 no corpo preto fino, com quatro terminais. A fileira destacada em amarelo no verso corresponde às quatro soldas alinhadas das fotos 7 e 15. Na escala provisória, os três intervalos juntos medem cerca de 15,7 mm, com passo médio de aproximadamente 5,2 mm. A foto não permite escolher entre GBL406, GBU406 e outras possibilidades nem definir a ordem dos terminais.
 
 O mapa é documental e não serve para fabricação. Os segmentos mostram percursos parciais vistos na foto 7. Não há pinagem, ilhas elétricas, redes ou planos de cobre. A validação do arquivo no KiCad verifica a geometria representada e não atesta continuidade, isolamento ou funcionamento.

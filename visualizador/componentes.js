@@ -1,7 +1,7 @@
 /* Reconstrução visual da 11-03259-07. Todas as medidas estão em mm.
    A superfície da placa é Z = 0. Os terminais são representações mecânicas
    aproximadas e não fornecem pinagem nem criam ligações no esquema. */
-function criarComponente(THREE, p) {
+function criarComponente(THREE, p, fios) {
   const T=THREE, {id,kind,w,h}=p, g=new T.Group(), pi=Math.PI;
   const ink=0xb7b8b5, black=0x222429, ceramic=0xbe9468, ferrite=0x38383a;
   const tape=0xffdd40, tin=0xc5cbcb, copper=0xc26a32, ivory=0xebe8db;
@@ -170,9 +170,10 @@ function criarComponente(THREE, p) {
       box(w*.91,.23,19.8,paint(0xeabf49,.42),0,s*h*.446,2.12,.10);
     }
     print('ATQ27|455|2223 M',18,12.3,23.906,0x6b5535);
-    tube([[.2,10.6,22],[0,11.9,24.2],[1,14.9,24.5],[5,16.2,19],[7,17,5]],.94,0x17181b);
-    tube([[1.4,10.9,22],[1.8,12.6,25],[2.6,16,24.7],[4,17,17],[4,17.6,.6]],.93,0xd1a182);
-    tube([[8,-13.4,5],[10,-14.3,6],[14,-17,3.2],[15,-17.6,.25]],.66,0xd99430);
+    for(const {id,wire} of fios){
+      const fio=tube(wire.path,wire.radius,parseInt(wire.rgb,16),32);
+      fio.userData.key=id;
+    }
   } else if(id==='XL1'){
     const body=paint(0x27272a,.39), spool=paint(0xe9dbc2,.58);
     box(w*.92,h*.93,2.3,body,0,0,.62,.44);

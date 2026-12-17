@@ -47,6 +47,11 @@ assert all(s in photo for p in parts for s in p['pics'])
 assert len(parts)==113 and len(nets)==17 and len(photo)==33
 special={16:'XBA1',15:'XBA2',25:'XS4',26:'XS3',27:'XS2'}
 pins=[dict(id=special.get(i,f'S{i:02}'),pos=at(*xy),bridge=xy in k.bridge_points) for i,xy in enumerate(k.pins,1)]
+for fio in k.fios:
+    pin=pins[k.pins.index(fio['pos'])]
+    pin['wire']={key:value for key,value in fio.items() if key!='pos'}
+    assert fio['photo'] in photo
+assert len({p['wire']['name'] for p in pins if 'wire' in p})==3
 if __name__=='__main__':
     spec=json.loads(read(base/'lacunas.json'))
     refs={p['id'] for p in parts}

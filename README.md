@@ -1,6 +1,6 @@
 # A fonte do UniFi Dream Router
 
-**[Baixar o visualizador 3D](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-07/Fonte-UDR-3D.html)** · [Projeto completo em ZIP](https://github.com/tarikdsm/Placa_potencia_DM/archive/refs/heads/main.zip) · [Vídeo narrado de 2min27s](video/Fonte_UDR.mp4) · [Esquema em PDF](esquema/Fonte_DM.pdf)
+**[Baixar o visualizador 3D](https://github.com/tarikdsm/Placa_potencia_DM/raw/refs/heads/main/Fonte-UDR-3D.html)** · [Projeto completo em ZIP](https://github.com/tarikdsm/Placa_potencia_DM/archive/refs/heads/main.zip) · [Vídeo narrado de 2min27s](video/Fonte_UDR.mp4) · [Esquema em PDF](esquema/Fonte_DM.pdf)
 
 ![Visualizador 3D com os componentes da fonte e o painel de pendências](visualizador/previas/placa.png)
 
@@ -10,7 +10,7 @@ O proprietário identificou o equipamento como **Dream Router com PoE**. A placa
 
 ## Por onde começar
 
-No Linux ou Windows, baixe [Fonte-UDR-3D.html](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-07/Fonte-UDR-3D.html) e abra o arquivo no Chrome com **Ctrl + O**. A placa, as 33 fotos de consulta e o PDF funcionam offline. A aba **Pendências** situa 17 áreas de investigação na placa. Clique na peça para ver o que falta, consultar imagens e seguir as ligações. Use o **Caderno** para exportar notas e progresso em JSON. O [guia do visualizador](visualizador/LEIA-ME.md) inclui os atalhos, uma [vista explodida](visualizador/previas/explodida.png) e instruções para gerar o HTML.
+No Linux ou Windows, baixe [Fonte-UDR-3D.html](https://github.com/tarikdsm/Placa_potencia_DM/raw/refs/heads/main/Fonte-UDR-3D.html) e abra o arquivo no Chrome com **Ctrl + O**. A placa, as 33 fotos de consulta e o PDF funcionam offline. A aba **Pendências** situa 17 áreas de investigação na placa. Clique na peça para ver o que falta, consultar imagens e seguir as ligações. Use o **Caderno** para exportar notas e progresso em JSON. O [guia do visualizador](visualizador/LEIA-ME.md) inclui os atalhos, uma [vista explodida](visualizador/previas/explodida.png) e instruções para gerar o HTML.
 
 Para consultar os vídeos, o [mapa fotográfico](index.html) e o [laboratório virtual](simulacoes/laboratorio.html), extraia o ZIP do projeto e abra `index.html`. Alternativamente, use `git clone https://github.com/tarikdsm/Placa_potencia_DM.git`.
 
@@ -41,7 +41,15 @@ Na [galeria Dino-Lite](index.html#microscopia), clique na imagem para ampliar a 
 
 **3. Armazenamento.** O CapXon maior é de [68 µF / 400 V](fotos/originais/13.jpg). O menor é de 33 µF / 400 V conforme a leitura do proprietário. Os 400 V são a tensão nominal de cada peça. A associação ainda não foi verificada. Se estivessem em paralelo, seriam 101 µF. No [ensaio A](simulacoes/entrada.cir), com 68 µF e carga fictícia de 1 kΩ, o barramento atingiu 153,52 V de pico e 146,23 V de média.
 
-**4. Chaveamento.** O transformador central T1 é o bloco com a inscrição ATQ27 / 455 / 2223 M. O proprietário informou que a [gota azul no verso](index.html#XG1) cobre os três terminais da [peça preta colada a T1](index.html#XQ1). A aba metálica, a posição e a proximidade de R20 (R470, 0,47 Ω) e de U4 favorecem a hipótese de chave do primário. Não se vê o código da peça nem o destino de cada terminal. A [foto 18](fotos/originais/18.jpg) permite ler uP9307PSAA em U4. A [micrografia M01](index.html#M01) mostra também DFCG000.01 e 2210. Um [registro comercial de 26/05/2025](https://www.volza.com/p/pwm-controller/hsn-code-8542/export-data/) lista o uP9307PSAA como controlador PWM. Não foi localizada uma ficha primária de pinagem. A [foto 20](fotos/originais/20.jpg) documenta U4, a gota, R20, D1 e o local vazio D2.
+**4. Chaveamento.** O transformador central [T1](index.html#T1) traz a inscrição **ATQ27 / 455 / 2223 M**. O proprietário confirmou os três fios e suas soldas no verso. As posições de saída seguem a orientação da [foto 1](fotos/originais/01.jpg), com a entrada da rede à direita.
+
+| Saída de T1 | Fio | Solda no verso | Foto |
+| --- | --- | --- | --- |
+| Inferior | Dourado (amarelo) | [T1_YELLOW](index.html#T1_YELLOW) · S24 | [20](fotos/originais/20.jpg) |
+| Superior | Branco | [T1_WHITE](index.html#T1_WHITE) · S33 | [22](fotos/originais/22.jpg) |
+| Superior | Preto | [T1_BLACK](index.html#T1_BLACK) · S32 | [22](fotos/originais/22.jpg) |
+
+A função de cada fio e a polaridade dos enrolamentos permanecem em aberto. O proprietário informou que a [gota azul no verso](index.html#XG1) cobre os três terminais da [peça preta colada a T1](index.html#XQ1). A aba metálica, a posição e a proximidade de R20 (R470, 0,47 Ω) e de U4 favorecem a hipótese de chave do primário. Não se vê o código da peça nem o destino de cada terminal. A [foto 18](fotos/originais/18.jpg) permite ler uP9307PSAA em U4. A [micrografia M01](index.html#M01) mostra também DFCG000.01 e 2210. Um [registro comercial de 26/05/2025](https://www.volza.com/p/pwm-controller/hsn-code-8542/export-data/) lista o uP9307PSAA como controlador PWM. Não foi localizada uma ficha primária de pinagem. A [foto 20](fotos/originais/20.jpg) documenta U4, a gota, R20, D1 e o local vazio D2.
 
 A arquitetura provável é [flyback](https://www.ti.com/document-viewer/lit/html/SSZTCW6). Enquanto a chave conduz, cresce a energia no campo magnético. Quando ela abre, o secundário entrega energia através de um retificador. As fotos não revelam a relação de espiras nem a fase dos enrolamentos. R37 e R38 trazem 2613, ou 261 kΩ cada. A ligação aparente em paralelo com C2 pode integrar uma rede que limita transientes. Faltam os valores de C2, C31, C35 e C36 e as ligações completas dos diodos.
 
