@@ -1263,3 +1263,36 @@ dialog::backdrop {
     animation: none !important;
   }
 }
+
+.registros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.registros button {
+  font: 500 12px var(--mono);
+  border-radius: 7px;
+  color: #213749;
+  background: #edf2f6;
+  padding: 8px 10px;
+}
+.registros button:hover {
+  background: #d4ebe6;
+}
+.registros button.atual {
+  color: white;
+  background: #066956;
+}
+#navbaixo #tomada {
+  padding-left: 6px;
+  padding-right: 1px;
+}
+@media (max-width: 394px) {
+  #navbaixo #tomada {
+    font-size: 11px;
+    max-width: 70px;
+  }
+  #navbaixo input#foto07 {
+    width: 54px;
+  }
+}

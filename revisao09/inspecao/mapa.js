@@ -16,9 +16,7 @@ class Tracado {
     this.x = 50;
     this.y = 37.5;
     this.zoom = 1;
-    this.foto = new Image();
-    this.foto.onload = () => this.pedir();
-    this.foto.src = D.verso;
+    this.carregarImagem(u.tomada);
     this.ilhas = Object.values(pecas).flatMap((v) =>
       v.pads.map((z) => ({ ...z, ref: v.ref, face: v.face, key: v.ref + '.' + z.num })),
     );
@@ -47,6 +45,13 @@ class Tracado {
         }
       },
     });
+  }
+  carregarImagem(n) {
+    if (n === this.numero) return;
+    this.numero = n;
+    this.foto = new Image();
+    this.foto.onload = () => this.pedir();
+    this.foto.src = D.alinhadas[n].imagem;
   }
   pedir() {
     if (!this.raf)
@@ -89,6 +94,7 @@ class Tracado {
     return p.drill || p.face === u.face;
   }
   proximo(x, y) {
+    if (u.traco === 'original') return null;
     const px = this.x + (x - this.w / 2) / this.s,
       py = this.sy(this.y + (y - this.h / 2) / this.s);
     let min = Infinity,
@@ -104,6 +110,7 @@ class Tracado {
     return resp;
   }
   trilha(x, y) {
+    if (u.traco === 'original') return null;
     const px = this.x + (x - this.w / 2) / this.s,
       py = this.sy(this.y + (y - this.h / 2) / this.s);
     let min = Infinity,
@@ -127,7 +134,8 @@ class Tracado {
       h = this.h,
       w = this.w,
       verso = u.face === 'B',
-      comFoto = verso && u.foto > 0.01;
+      soFoto = verso && u.traco === 'original',
+      comFoto = verso && (u.foto > 0.01 || soFoto);
     const margem = h < 550 ? 104 : 161;
     const s = (this.s = Math.min((w - 24) / 100, (h - margem) / 75) * this.zoom);
     if (s <= 0) return;
@@ -164,7 +172,9 @@ class Tracado {
       const largo = g.measureText(t).width + 10;
       const q = { x: px, y: py - r, a: largo, b: n + 6 };
       if (
-        textos.some((z) => Math.abs(z.x - q.x) < (z.a + q.a) / 2 + 2 && Math.abs(z.y - q.y) < (z.b + q.b) / 2 + 1)
+        textos.some(
+          (z) => Math.abs(z.x - q.x) < (z.a + q.a) / 2 + 2 && Math.abs(z.y - q.y) < (z.b + q.b) / 2 + 1,
+        )
       )
         return;
       textos.push(q);
@@ -187,10 +197,35 @@ class Tracado {
     g.fillStyle = '#0d302f';
     g.fill();
     g.clip();
+    this.carregarImagem(u.tomada);
+    const mm = [0.2, 0.5, 1, 2, 5, 10, 20, 50].filter((i) => i * s < 108).pop() || 0.1;
+    $('escala').innerHTML = `<span style="width:${s * mm}px"></span>≈ ${num(mm)} mm`;
     if (comFoto && this.foto.complete && this.foto.naturalWidth) {
-      g.globalAlpha = u.foto;
-      g.drawImage(this.foto, X(0), Y(75), 100 * s, 75 * s);
-      g.globalAlpha = 1;
+      const {
+        caixa: [x, y, dx, dy],
+        borda,
+      } = D.alinhadas[u.tomada];
+      g.save();
+      path(borda);
+      g.closePath();
+      g.clip();
+      g.globalAlpha = soFoto ? 1 : u.foto;
+      g.drawImage(this.foto, X(x), Y(y), dx * s, dy * s);
+      if (u.tomada !== '7') {
+        g.globalAlpha = 0.82;
+        g.strokeStyle = '#d4ebee';
+        g.lineWidth = 2;
+        g.setLineDash([7, 7]);
+        g.stroke();
+      }
+      g.restore();
+      if (this.zoom > 2 && !contemFoto(u.tomada, this.x, this.sy(this.y))) {
+        $('escala').textContent = 'Centro fora da ' + fotoId(u.tomada).toLowerCase();
+      }
+    }
+    if (soFoto) {
+      g.restore();
+      return;
     }
     const destaque = !!(u.rede || u.abertos || u.pino || u.marca);
     if (u.traco === 'tudo' && u.zonas) {
@@ -210,7 +245,8 @@ class Tracado {
     if (u.traco !== 'nada') {
       for (let atual of [false, true])
         for (const [face, net, esp, a, b, grau] of D.rota.tracks) {
-          if (face !== u.face || atual !== (net === u.rede) || (u.traco === 'foto' && grau !== 'foto')) continue;
+          if (face !== u.face || atual !== (net === u.rede) || (u.traco === 'foto' && grau !== 'foto'))
+            continue;
           g.globalAlpha = atual ? 0.99 : destaque ? 0.22 : comFoto ? 0.78 : 0.87;
           const wid = Math.max(1.2, esp * s);
           path([a, b]);
@@ -257,7 +293,8 @@ class Tracado {
       g.rotate(((verso ? -1 : 1) * p.rot * Math.PI) / 180);
       g.fillStyle = col;
       if (p.drill) {
-        if (['S19', 'S28', 'S29'].includes(p.spot)) g.fillRect(-p.w * s * 0.5, -p.h * s * 0.5, p.w * s, p.h * s);
+        if (['S19', 'S28', 'S29'].includes(p.spot))
+          g.fillRect(-p.w * s * 0.5, -p.h * s * 0.5, p.w * s, p.h * s);
         else {
           g.beginPath();
           g.arc(0, 0, p.w * s * 0.5, 0, Math.PI * 2);
@@ -306,7 +343,5 @@ class Tracado {
         nota(p.x, p.y, p.ref, '#f5fbff', w > 680 ? 11 : 10);
       }
     }
-    const mm = [0.2, 0.5, 1, 2, 5, 10, 20, 50].filter((i) => i * s < 108).pop() || 0.1;
-    $('escala').innerHTML = `<span style="width:${s * mm}px"></span>≈ ${num(mm)} mm`;
   }
 }

@@ -2,8 +2,13 @@
 const $ = (id) => document.getElementById(id),
   lim = (v, a, b) => Math.max(a, Math.min(b, v));
 const esc = (s) =>
-  String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-const num = (n, dec = 2) => (Number(n.toFixed(dec)) || 0).toLocaleString('pt-BR', { maximumFractionDigits: dec });
+  String(s)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+const num = (n, dec = 2) =>
+  (Number(n.toFixed(dec)) || 0).toLocaleString('pt-BR', { maximumFractionDigits: dec });
 const ic = (k) =>
   `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${D.icones[k] || D.icones['info']}</svg>`;
 const divisor = '<i class="risco"></i>';
@@ -21,6 +26,9 @@ for (const p of Object.values(pinos)) if (p.net) (redes[p.net] ??= []).push(p);
 const pendentes = nomes
   .filter((n) => pecas[n].pads.some((p) => p.grade === '-'))
   .sort((a, b) => (pecas[b].status === 1) - (pecas[a].status === 1));
+const porGrau = (g) => Object.values(pinos).filter((p) => p.grade === g).length;
+const numCorpos = nomes.filter((k) => pecas[k].status === 1).length;
+const semRede = porGrau('-');
 const borda = D.pontos.find((v) => v.solda === '34');
 const apodos = {
   T1: 'Transformador',
@@ -142,6 +150,7 @@ const estadoInicial = () => ({
   traco: 'tudo',
   zonas: false,
   foto: 0.27,
+  tomada: '7',
   abertura: 0.89,
   camada: 'N2',
   exp: 'carga',
@@ -164,6 +173,54 @@ const display = (p) =>
         : p.val.replace(/(\d)u /g, '$1 µF ');
 const fotoId = (x) => (x.startsWith('M') ? x : 'Foto ' + x.padStart(2, '0'));
 const estado = (k) => D.cad.states[k];
+function contemFoto(n, x, y) {
+  const pts = D.alinhadas[n].borda;
+  // Os recortes são polígonos convexos com orientação variável.
+  const lados = pts.map(([a, b], i) => {
+    const [c, d] = pts[(i + 1) % pts.length];
+    return (c - a) * (y - b) - (d - b) * (x - a);
+  });
+  return lados.every((z) => z >= -1e-7) || lados.every((z) => z <= 1e-7);
+}
+const fotosSobre = (x, y) => Object.keys(D.alinhadas).filter((n) => contemFoto(n, x, y));
+function comparar(p) {
+  if (u.face !== 'B') return '';
+  const ids = fotosSobre(p.x, p.y);
+  return secao(
+    'Fotos sobre a ilha',
+    `<div class="registros">${ids
+      .map(
+        (n) =>
+          `<button class="${n === u.tomada ? 'atual' : ''}" data-alinhar="${n}" title="${fotoId(n)} · alinhar com ${p.key}">${n.padStart(2, '0')}</button>`,
+      )
+      .join('')}</div>
+    <p class="obs">Escolha uma tomada para aproximar a mesma ilha. A perspectiva foi corrigida no plano do cobre. Peças altas podem aparecer deslocadas.</p>`,
+  );
+}
+function trocarFoto(n, centralizar = false) {
+  if (!D.alinhadas[n]) return;
+  u.tomada = n;
+  if (centralizar) {
+    u.foto = Math.max(0.72, u.foto);
+    mapa.focar(u.ref);
+    mapa.zoom = Math.max(mapa.zoom, 6);
+  } else if (u.foto < 0.02) u.foto = 0.64;
+  if ($('tomada')) $('tomada').value = n;
+  if ($('foto07')) $('foto07').value = Math.round(u.foto * 100);
+  for (const el of document.querySelectorAll('[data-alinhar]'))
+    el.classList.toggle('atual', el.dataset.alinhar === n);
+  mapa.pedir();
+}
+function alternarFoto() {
+  if (u.modo !== 'mapa' || u.face !== 'B') return;
+  if (u.traco === 'original') u.traco = u.anterior || 'tudo';
+  else {
+    u.anterior = u.traco;
+    u.traco = 'original';
+  }
+  barras();
+  mapa.pedir();
+}
 const faceDe = (p) => (p.face === 'F' ? 'Frente' : 'Verso');
 const pesquisar = (s) =>
   s
@@ -260,7 +317,8 @@ function gestos(el, evento) {
   });
   el.addEventListener('pointerup', (e) => {
     const p = local(e);
-    if (!mover && pontos.size === 1 && e.button === 0 && pontos.has(e.pointerId)) evento.selecionar?.(p.x, p.y);
+    if (!mover && pontos.size === 1 && e.button === 0 && pontos.has(e.pointerId))
+      evento.selecionar?.(p.x, p.y);
     pontos.delete(e.pointerId);
   });
   for (const k of ['pointercancel', 'lostpointercapture'])
@@ -311,11 +369,11 @@ function inicioPainel() {
   return (
     titulo('Reconstrução · R09', 'Fonte do UDR', 'UniFi Dream Router · 11-03259-07', false) +
     dados([
-      [106, 'componentes'],
-      [313, 'terminais'],
-      [60, 'redes'],
+      [numCorpos, 'componentes'],
+      [Object.keys(pinos).length, 'terminais'],
+      [Object.keys(redes).length, 'redes'],
     ]) +
-    `<div class="horizontal">${acao('todas', '119 posições', 'list-checks', 'viva')}${acao('abertos', '34 em aberto', 'circle-dashed')}</div>` +
+    `<div class="horizontal">${acao('todas', nomes.length + ' posições', 'list-checks', 'viva')}${acao('abertos', semRede + ' em aberto', 'circle-dashed')}</div>` +
     caixaFios() +
     secao(
       'Caminho da energia',
@@ -336,15 +394,15 @@ function painelMapa() {
     false,
   );
   txt += dados([
-    [572, 'segmentos'],
-    [58, 'vias'],
-    [26, 'zonas'],
+    [D.rota.tracks.length, 'segmentos'],
+    [D.rota.vias.length, 'vias'],
+    [D.rota.planes.length, 'zonas'],
   ]);
-  txt += `<div class="horizontal">${acao('todas', '119 posições', 'list-checks', 'viva')}${acao('abertos', '34 em aberto', 'circle-dashed')}</div>`;
+  txt += `<div class="horizontal">${acao('todas', nomes.length + ' posições', 'list-checks', 'viva')}${acao('abertos', semRede + ' em aberto', 'circle-dashed')}</div>`;
   txt += secao(
     'Origem do percurso',
     trilhasLegenda() +
-      `<p class="obs">Clique no traçado ou em uma ilha para seguir a rede. Use a roda para ampliar. A transparência no verso revela a foto 07 retificada.</p>`,
+      `<p class="obs">Clique no traçado ou em uma ilha para seguir a rede. Use a roda para ampliar. No verso, escolha uma das 13 fotos alinhadas. A tecla F alterna entre o traçado e a foto.</p>`,
   );
   txt += secao(
     'Redes do modelo',
@@ -355,11 +413,12 @@ function painelMapa() {
   );
   return txt;
 }
-function trilhasLegenda() {
+function trilhasLegenda(trechos = D.rota.tracks) {
+  const soma = (classe) => trechos.filter((t) => t[5] === classe).length;
   const lista = [
-    ['#cb8521', '138', 'guiados pela foto', 'solid'],
-    ['#11836e', '90', 'inferidos à mão', 'dashed'],
-    ['#477fcd', '344', 'calculados por A*', 'dotted'],
+    ['#cb8521', soma('foto'), 'guiados pelas fotos', 'solid'],
+    ['#11836e', soma('manual'), 'inferidos à mão', 'dashed'],
+    ['#477fcd', soma('busca'), 'calculados por A*', 'dotted'],
   ];
   return (
     lista
@@ -383,12 +442,17 @@ function painelAbertos() {
   const lista = pendentes.flatMap((k) =>
     pecas[k].pads.filter((p) => p.grade === '-').map((p) => pinos[k + '.' + p.num]),
   );
-  let r = titulo('Lacunas do desenho', '34 terminais', '12 em componentes com corpo visível');
+  const emCorpos = lista.filter((p) => pecas[p.ref].status === 1).length;
+  let r = titulo(
+    'Lacunas do desenho',
+    lista.length + ' terminais',
+    emCorpos + ' em componentes com corpo visível',
+  );
   r += `<p class="nota">Uma ilha sem destino no desenho pode ter ligação na placa física. O X do esquema registra essa incerteza.</p>`;
   for (const montado of [true, false]) {
     const parte = lista.filter((p) => (pecas[p.ref].status === 1) === montado);
     r += secao(
-      montado ? 'Peças montadas · 12' : 'U9 e locais vizinhos · 22',
+      (montado ? 'Peças montadas' : 'Montagem a conferir') + ' · ' + parte.length,
       parte.map((p) => itemPino(p, true)).join(''),
     );
   }
@@ -441,10 +505,13 @@ function painelRede() {
   let r = titulo(
     campo,
     u.rede || 'Em aberto',
-    p ? D.cad.grades[p.grade] + ' · ' + (p.drill ? 'Passante' : faceDe(pecas[p.ref])) : 'Atribuições do modelo',
+    p
+      ? D.cad.grades[p.grade] + ' · ' + (p.drill ? 'Passante' : faceDe(pecas[p.ref]))
+      : 'Atribuições do modelo',
   );
   if (p)
     r += `<div class="horizontal">${acao('foco', 'Enquadrar', 'crosshair', 'viva')}${acao('origem', 'Ver ' + p.ref, 'cpu')}</div>`;
+  if (p) r += comparar(p);
   if (fio) r += `<div class="nota">${esc(fio.nota)}</div>`;
   if (!u.rede) {
     r +=
@@ -453,6 +520,9 @@ function painelRede() {
       acao('abertos', 'Todos os terminais em aberto', 'list-checks', 'inteira');
     return r;
   }
+  if (u.rede.startsWith('U9_') || u.rede === 'R58_59') {
+    r += `<p class="nota">Trecho local. O ponto final da ligação e sua função na placa são desconhecidos.</p>`;
+  }
   const trechos = D.rota.tracks.filter((t) => t[1] === u.rede);
   r += dados([
     [lista.length, 'terminais'],
@@ -460,7 +530,7 @@ function painelRede() {
     [D.rota.vias.filter((v) => v[2] === u.rede).length, 'vias'],
   ]);
   r += secao('Nesta rede', lista.map((q) => itemPino(q, true)).join('') + legenda());
-  r += secao('Percursos no modelo', trilhasLegenda());
+  r += secao('Percursos nesta rede', trilhasLegenda(trechos));
   return r;
 }
 function painelTransformador() {
@@ -514,6 +584,7 @@ function painelCurvas() {
   return html;
 }
 function barras() {
+  if (u.face === 'F' && u.traco === 'original') u.traco = u.anterior || 'tudo';
   const zoom =
     bot('menos', 'Afastar', 'minus') +
     bot('ajustar', 'Restaurar o enquadramento', 'scan') +
@@ -553,7 +624,12 @@ function barras() {
       select(
         'percursos',
         'Filtrar percursos',
-        { tudo: 'Todos os trechos', foto: 'Guiados pela foto', nada: 'Sem traçado' },
+        {
+          tudo: 'Todos os trechos',
+          foto: 'Guiados pela foto',
+          nada: 'Sem traçado',
+          ...(u.face === 'B' ? { original: 'Só a foto' } : {}),
+        },
         u.traco,
         'compacta',
       ) +
@@ -562,7 +638,15 @@ function barras() {
     if (u.face === 'B')
       baixo +=
         divisor +
-        `<label class="controle">Foto ${barra('foto07', 'Opacidade da foto alinhada', Math.round(u.foto * 100))}</label>`;
+        select(
+          'tomada',
+          'Foto alinhada com o verso',
+          Object.fromEntries(Object.keys(D.alinhadas).map((n) => [n, fotoId(n)])),
+          u.tomada,
+        ) +
+        (u.traco === 'original'
+          ? bot('voltar-foto', 'Voltar ao traçado', 'layers')
+          : `<label class="controle">${barra('foto07', 'Opacidade da foto alinhada', Math.round(u.foto * 100))}</label>`);
     canto = u.rede ? 'Rede · ' + u.rede : 'Cobre proposto';
   } else {
     const e = experiencias[u.exp];
@@ -583,7 +667,13 @@ function barras() {
   }
   if (montagem.semWebGL && ['placa', 't1'].includes(u.modo)) {
     cima = u.modo === 't1' ? '' : cima;
-    baixo = bot('ver-mapa', 'Imagem fixa · abra o mapa interativo', 'route', false, 'Imagem fixa · ver trilhas');
+    baixo = bot(
+      'ver-mapa',
+      'Imagem fixa · abra o mapa interativo',
+      'route',
+      false,
+      'Imagem fixa · ver trilhas',
+    );
     canto = 'Sem WebGL';
   }
   $('estados').innerHTML = cima;
@@ -665,6 +755,8 @@ function selecionarRef(ref, centralizar = true) {
   if (p.status === 0 || p.status === 2 || map) {
     u.modo = 'mapa';
     u.face = p.pads.some((p) => p.drill) && map ? u.face : p.face;
+    if (u.traco === 'original') u.traco = u.anterior || 'tudo';
+    if (u.face === 'B' && !contemFoto(u.tomada, p.x, p.y)) u.tomada = '7';
     tela(centralizar, false);
     if (centralizar) mapa.focar(ref);
   } else {
@@ -706,7 +798,8 @@ function selecionarPino(key, preservar = false) {
   u.pino = key;
   u.rede = p.net;
   u.face = p.drill ? (manter ? era : 'B') : pecas[p.ref].face;
-  if (u.traco === 'nada' && !preservar) u.traco = 'tudo';
+  if ((u.traco === 'nada' && !preservar) || u.traco === 'original') u.traco = 'tudo';
+  if (u.face === 'B' && !contemFoto(u.tomada, p.x, p.y)) u.tomada = '7';
   u.modo = 'mapa';
   tela(!manter, false);
   if (!manter && !p.net) mapa.focar(p.ref);
@@ -886,12 +979,12 @@ function ajuda() {
  <p class="nota"><b>Não fabricar ou energizar.</b> A placa real se conecta à rede. Os capacitores podem manter energia perigosa. O modelo não tem validação elétrica, térmica, mecânica ou de isolamento.</p>
  <h2>Explorar a placa</h2>
  <p><b>Placa 3D.</b> Arraste para girar. A roda ou o gesto de pinça muda o zoom. Arraste com Shift ou use dois dedos para deslocar. Selecione uma peça para abrir a ficha, as imagens e a lista de pinos. Sem WebGL, as vistas de referência substituem o modelo móvel.</p>
- <p><b>Trilhas.</b> O verso gira em torno do eixo horizontal. O controle Foto regula a sobreposição da fotografia 07 retificada. Selecione um pino ou um trecho para seguir uma rede. O seletor de percursos filtra os segmentos. O ícone de camadas mostra os contornos propostos das zonas antes do preenchimento pelo KiCad.</p>
+ <p><b>Trilhas.</b> O verso gira em torno do eixo horizontal. O seletor de fotos permite comparar 13 vistas alinhadas com o desenho. A linha pontilhada delimita o enquadramento disponível. Mova a barra para ajustar a transparência. Use F ou “Só a foto” para esconder as marcações. Ao escolher uma ilha, o painel oferece as tomadas que contêm sua posição. Selecione um pino ou um trecho para seguir uma rede. O seletor de percursos filtra os segmentos. O ícone de camadas mostra os contornos propostos das zonas antes do preenchimento pelo KiCad.</p>
  <p><b>Busca.</b> Use uma referência como U4, um pino como PU1.3, uma solda como S24 ou uma rede como RET_SW. O prefixo X indica uma referência local. A tecla / abre a busca. Esc fecha a galeria ou o índice.</p>
  <p><b>T1.</b> As quatro seções da bobina e a folha de cobre podem ser afastadas para leitura. A ordem de separação vertical é ilustrativa. Os botões de cor levam aos três fios confirmados pelo proprietário.</p>
  <p><b>Simulação.</b> Os gráficos apresentam amostras dos CSV exportados do ngspice. A seta esquerda e a direita movem o cursor entre amostras. Os comandos são normalizados. Consulte os controles substitutos e os valores adotados antes de interpretar as tensões.</p>
  <h2>Evidência local e roteiro proposto</h2>${legenda()}
- <p style="margin-top:12px">86 terminais com cobre local aparente, 120 inferências, 73 hipóteses e 34 em aberto. Uma classificação local não comprova toda a rede. As 119 posições incluem 106 componentes, cinco locais livres, sete a rever e a área de resina. Os 572 segmentos, 58 vias e 26 zonas descrevem uma alternativa de roteamento em duas faces.</p>
+ <p style="margin-top:12px">${porGrau('+')} terminais com cobre local aparente, ${porGrau('~')} inferências, ${porGrau('?')} hipóteses e ${semRede} em aberto. Uma classificação local não comprova toda a rede. As 119 posições incluem 106 componentes, cinco locais livres, sete a rever e a área de resina. Os ${D.rota.tracks.length} segmentos, ${D.rota.vias.length} vias e ${D.rota.planes.length} zonas descrevem uma alternativa de roteamento em duas faces.</p>
  <h2>Referências e arquivos</h2>
  <p><a target="_blank" rel="noreferrer" href="${urlT1}">Semitel · ATQ27-455</a> · <a target="_blank" rel="noreferrer" href="https://www.ti.com/lit/ds/symlink/lm5121.pdf">TI · LM5121</a> · <a target="_blank" rel="noreferrer" href="https://techspecs.ui.com/unifi/cloud-gateways/udr">Ubiquiti · UDR</a> · <a target="_blank" rel="noreferrer" href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333">Energia armazenada</a>.</p>
  <p><a target="_blank" rel="noreferrer" href="${urlBase}/tree/main/revisao09">Modelo, hipóteses, biblioteca de dados e KiCad</a> · <a target="_blank" rel="noreferrer" href="${urlBase}/releases/tag/placa-09">Filme e downloads</a>.</p>
@@ -930,12 +1023,13 @@ function acionar(id) {
     const f = id.slice(5);
     if (u.face !== f) {
       u.face = f;
+      if (f === 'F' && u.traco === 'original') u.traco = u.anterior || 'tudo';
       mapa.y = 75 - mapa.y;
     }
     barras();
     mapa.pedir();
     if (u.marca && u.face === 'F') u.marca = false;
-    if (!u.ref && !u.rede && !u.abertos) painel();
+    if (!u.abertos) painel();
     return;
   }
   const zona = u.modo === 'mapa' ? mapa : montagem;
@@ -952,6 +1046,9 @@ function acionar(id) {
         barras();
       }
       zona.padrao();
+      break;
+    case 'voltar-foto':
+      alternarFoto();
       break;
     case 'rotulos':
       u.rotulos = !u.rotulos;
@@ -1009,6 +1106,8 @@ function acionar(id) {
       u.modo = 'mapa';
       u.face = 'B';
       u.foto = 0.67;
+      u.tomada = '7';
+      u.traco = 'tudo';
       u.marca = true;
       tela();
       break;
@@ -1069,6 +1168,7 @@ function iniciar() {
     else if (a.fio) selecionarFio(a.fio);
     else if (a.camada) selecionarCamada(a.camada);
     else if (a.rede) selecionarRede(a.rede);
+    else if (a.alinhar) trocarFoto(a.alinhar, true);
     else if (a.foto) mostrarFoto(a.foto);
     else acionar(a.acao);
   });
@@ -1119,7 +1219,12 @@ function iniciar() {
   });
   document.addEventListener('change', (e) => {
     const el = e.target;
+    if (el.id === 'tomada') {
+      trocarFoto(el.value);
+      el.blur();
+    }
     if (el.id === 'percursos') {
+      if (el.value === 'original') u.anterior = u.traco;
       u.traco = el.value;
       barras();
       mapa.pedir();
@@ -1151,6 +1256,7 @@ function iniciar() {
         $('catalogo').querySelector('[data-pino],[data-rede],[data-ref],[data-acao="s34"]')?.click();
       return;
     }
+    if (e.key.toLowerCase() === 'f' && !e.repeat && !e.target.matches('select')) alternarFoto();
     if (e.target.matches('select,input')) return;
     if (e.key === '/') {
       e.preventDefault();

@@ -81,18 +81,42 @@ def acervo():
     return fotos, {m["id"]: m["referencias"] + " · " + m["marcacao"] for m in micros}
 
 
-def verso():
-    # Foto 07 retificada. O verso é mostrado virando a placa em torno do eixo X.
+def alinhadas():
+    """Recortes reais de cada tomada, em coordenadas do CAD. Não fundir fotos distintas."""
     with (DADOS / "registro.csv").open() as f:
-        dados7 = next(d for d in csv.DictReader(f, delimiter=";") if d["foto"] == "7")
-    p = 28
-    h = np.float64(json.loads(dados7["H_pixel_para_mm"]))
-    matriz = np.array([[p, 0, 0], [0, -p, p * 75], [0, 0, 1]]) @ h
-    orig = cv.imread(str(FOTOS / "07.jpg"))
-    aligned = cv.warpPerspective(orig, matriz, (100 * p, 75 * p), flags=cv.INTER_CUBIC)
-    temp = io.BytesIO()
-    Image.fromarray(cv.cvtColor(aligned, cv.COLOR_BGR2RGB)).save(temp, format="WEBP", quality=92)
-    return "data:image/webp;base64," + b64(temp.getvalue())
+        matrizes = list(csv.DictReader(f, delimiter=";"))
+    contorno = np.float32([[0, 0], [100, 0], [100, 75], [0, 75]])
+    dados = {}
+    for r in matrizes:
+        n = r["foto"]
+        orig = cv.imread(str(FOTOS / f"{int(n):02d}.jpg"))
+        h = np.float64(json.loads(r["H_pixel_para_mm"]))
+        b, a = np.array(orig.shape[:2]) - 2
+        cantos = np.float64([[1, 1], [a, 1], [a, b], [1, b]])
+        proj = cv.perspectiveTransform(cantos[None], h)[0].astype(np.float32)
+        area, inter = cv.intersectConvexConvex(contorno, proj)
+        assert area > 40 and inter is not None, n
+        borda = inter.reshape(-1, 2).astype("float64")
+        x0, y0 = borda.min(axis=0)
+        x1, y1 = borda.max(axis=0)
+        # Cada recorte tem seus próprios limites. Os vazios ficam sem foto no navegador.
+        densidade = np.sqrt(a * b / abs(cv.contourArea(proj)))
+        ppm = min(50, max(10, round(densidade)), np.sqrt(6700000 / ((x1 - x0) * (y1 - y0))))
+        w, hpx = np.ceil(np.array([x1 - x0, y1 - y0]) * ppm).astype(int)
+        sx, sy = w / (x1 - x0), hpx / (y1 - y0)
+        matriz = np.array([[sx, 0, -sx * x0], [0, -sy, sy * y1], [0, 0, 1]]) @ h
+        foto = cv.warpPerspective(orig, matriz, (int(w), int(hpx)), flags=cv.INTER_CUBIC)
+        ok, bloco = cv.imencode(".webp", foto, [cv.IMWRITE_WEBP_QUALITY, 91 if n in ("7", "8", "9") else 86])
+        assert ok
+        dados[n] = dict(
+            imagem="data:image/webp;base64," + b64(bloco.tobytes()),
+            caixa=[round(float(v), 5) for v in (x0, y1, x1 - x0, y1 - y0)],
+            borda=borda.round(5).tolist(),
+            pares=int(r["inliers"]),
+            erro=float(r["erro_mediano_mm"]),
+        )
+    assert len(dados) == 13 and "7" in dados
+    return dados
 
 
 def principal():
@@ -102,7 +126,7 @@ def principal():
     fotos, micro = acervo()
     assert len(fotos) == 33 and len(cad["parts"]) == 119
     assert all((set(p["photos"]) <= set(fotos)) for p in cad["parts"].values())
-    assert len(rota["tracks"]) == 572
+    assert len(rota["tracks"]) == 584 and len(rota["vias"]) == 54
     icones = json.loads((LIB / "icons.json").read_text())
     with (DADOS / "terminais.csv").open() as f:
         pontos = list(csv.DictReader(f, delimiter=";"))
@@ -116,7 +140,7 @@ def principal():
         ensaios=amostras(),
         fotos=fotos,
         micro=micro,
-        verso=verso(),
+        alinhadas=alinhadas(),
         pontos=pontos,
         imagens=reservas,
         icones=icones,

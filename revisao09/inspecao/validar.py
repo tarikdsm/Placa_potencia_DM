@@ -46,12 +46,12 @@ def testar(browser, sem_gpu):
         assert t.is_visible("#curva")
         assert not paginas and not web, (paginas, web)
         return
-    t.wait_for_function("montagem.r.info.render.triangles===383466")
+    t.wait_for_function("montagem.r.info.render.triangles===381644")
     assert calc("montagem.obj.length") == 517
-    assert calc("nomes.length===119 && Object.keys(pinos).length===313 && Object.keys(redes).length===60")
-    assert calc("Object.values(pinos).filter(p=>p.grade==='-').length===34")
-    assert calc("Object.values(pinos).filter(p=>p.grade==='-'&&pecas[p.ref].status===1).length===12")
-    assert calc("Object.keys(D.fotos).length===33 && D.rota.tracks.length===572")
+    assert calc("nomes.length===119 && Object.keys(pinos).length===313 && Object.keys(redes).length===69")
+    assert calc("Object.values(pinos).filter(p=>p.grade==='-').length===13")
+    assert calc("Object.values(pinos).filter(p=>p.grade==='-'&&pecas[p.ref].status===1).length===8")
+    assert calc("Object.keys(D.fotos).length===33 && D.rota.tracks.length===584")
     assert calc("Object.values(pinos).filter(p=>p.net).every(p=>redes[p.net].some(z=>z.key===p.key))")
     glb = t.evaluate("""async()=>{const x=Uint8Array.from(atob(GLB),a=>a.charCodeAt(0));
       const sha=await crypto.subtle.digest('SHA-256',x);
@@ -71,11 +71,34 @@ def testar(browser, sem_gpu):
         assert calc("[u.modo,u.pino,u.rede,pinos[u.pino].spot]") == ["mapa", "T1." + pino, net, solda]
         buscar(solda)
         assert calc("u.pino") == "T1." + pino
+    assert calc("Object.keys(D.alinhadas).length===13")
+    for n in calc("Object.keys(D.alinhadas)"):
+        t.select_option("#tomada", n)
+        t.wait_for_function(f"mapa.numero==='{n}' && mapa.foto.complete && mapa.foto.naturalWidth > 180")
+        assert calc(f"contemFoto('{n}',...D.alinhadas['{n}'].borda[0])")
+    buscar("C25.2")
+    assert calc("u.pino==='C25.2' && u.rede==='V22_BR'")
+    for n in ["7", "8", "22"]:
+        clicar(f'#detalhes [data-alinhar="{n}"]')
+        t.wait_for_function(f"mapa.numero==='{n}' && mapa.foto.complete")
+        assert calc("mapa.zoom>=6 && mapa.x === pinos['C25.2'].x")
+    t.keyboard.press("f")
+    assert calc("u.traco==='original'")
+    acao("voltar-foto")
+    assert calc("u.traco==='tudo'")
+    buscar("U9.3")
+    assert calc("u.rede==='U9_3' && redes[u.rede].length===2")
+    buscar("R58.2")
+    assert calc("u.rede==='R58_59'")
+    t.select_option("#percursos", "original")
+    acao("face-F")
+    assert calc("u.face==='F' && u.traco==='tudo'")
+    acao("face-B")
     buscar("S34")
     assert calc("u.marca")
     acao("limpar")
     acao("abertos")
-    assert t.locator("#detalhes [data-pino]").count() == 34
+    assert t.locator("#detalhes [data-pino]").count() == 13
     clicar('#detalhes [data-pino="U4.4"]')
     assert calc("!u.rede && u.face==='B' && u.ref==='U4'")
     acao("origem")
@@ -116,7 +139,7 @@ def testar(browser, sem_gpu):
         clicar("#inicio")
         recortes()
     assert not paginas and not web, (paginas, web)
-    print("517 malhas · 383.466 triângulos · 3 fios · 34 pendências · 12 séries · 5 tamanhos de tela")
+    print("517 malhas · 381.644 triângulos · 3 fios · 13 pendências · 12 séries · 5 tamanhos de tela")
 
 
 def main():
