@@ -154,8 +154,18 @@ def ler():
                              w=round(sx,4),h=round(sy,4),rot=rot,drill=drill,spot=solda))
         parts[r]=dict(ref=r,stage=area,face=face,x=x,y=y,w=w,h=h,z=z,rot=angle,pkg=pkg,
                       val=val.replace('_',' '),status=status,photos=fts.split(','),note=nota.strip(),pads=pads)
+        if pkg=='fet':
+            # Face metálica de dreno do DFN H8. É uma extensão do terminal 5,
+            # e não um nono terminal independente. Posição no cobre estimada.
+            du,dv={'PQ9':(-1,0),'PQ16':(1,0),'PQ17':(0,1)}[r]
+            dx,dy=(3.475,4.01) if du else (4.01,3.475)
+            parts[r]['aba']=dict(pads[4],x=round(x+.76*du,4),y=round(y+.76*dv,4),
+                                 w=dx,h=dy,grade='?',termica=True)
     assert set(parts)==set(photos), set(photos)-set(parts)
     return parts
+
+def areas_de_solda(c):
+    return c['pads']+([c['aba']] if 'aba' in c else [])
 
 PECAS=ler()
 PADS={r+'.'+p['num']:p for r,c in PECAS.items() for p in c['pads']}

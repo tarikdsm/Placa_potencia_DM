@@ -14,6 +14,7 @@ case ${1:-ajuda} in
   inspecao) exec python3 revisao09/inspecao/gerar.py ;;
   mecanica) exec freecad "$PWD/revisao09/3d/Placa_UDR_09.step" ;;
   step) shift; exec python3 revisao09/modelo/mecanica.py "$@" ;;
+  micro) shift; exec python3 revisao09/simulacao/microscopia/ensaiar.py "$@" ;;
   fabricante) shift; exec python3 revisao09/simulacao/fabricante/ensaiar.py "$@" ;;
   dados-spice) exec python3 revisao09/simulacao/pacote.py ;;
   laboratorio) exec xdg-open "$PWD/simulacoes/laboratorio.html" ;;
@@ -83,6 +84,7 @@ Use ./dm seguido do comando desejado.
   mecanica      Abrir o arquivo STEP da montagem no FreeCAD
   step          Gerar o STEP (--conferir só verifica, --pacote inclui um ZIP)
   dados-spice   Reunir as curvas brutas em ZIP depois de bancada --lt
+  micro         Simular C23, XC5 e o provável HCI70R600 (--conferir ou --pacote)
   fabricante    Ensaiar os modelos da TI (--instalar para a primeira execução)
   laboratorio   Abrir o laboratório no navegador
   esquema       Editar o esquema no KiCad

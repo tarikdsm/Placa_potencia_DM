@@ -46,12 +46,17 @@ def testar(browser, sem_gpu):
         assert t.is_visible("#curva")
         assert not paginas and not web, (paginas, web)
         return
-    t.wait_for_function("montagem.r.info.render.triangles===385591")
+    t.wait_for_function("montagem.r.info.render.triangles===387126")
     assert calc("montagem.obj.length") == 520
     assert calc("nomes.length===119 && Object.keys(pinos).length===313 && Object.keys(redes).length===69")
     assert calc("Object.values(pinos).filter(p=>p.grade==='-').length===13")
+    assert calc("""['PQ9','PQ16','PQ17'].every(r=>{
+       const p=pecas[r];
+       return p.aba.termica && p.aba.num==='5' && p.aba.net===p.pads[4].net &&
+          p.pads.length===8 && p.pads.every((pin,i)=>pin.name===(i<3?'S':i===3?'G':'D'))
+    })""")
     assert calc("Object.values(pinos).filter(p=>p.grade==='-'&&pecas[p.ref].status===1).length===8")
-    assert calc("Object.keys(D.fotos).length===23+Object.keys(D.micro).length && D.rota.tracks.length===584")
+    assert calc("Object.keys(D.fotos).length===23+Object.keys(D.micro).length && D.rota.tracks.length===583")
     assert calc("['M11','M12','M13','M14'].every(id=>D.fotos[id] && D.micro[id])")
     assert calc("Object.values(pinos).filter(p=>p.net).every(p=>redes[p.net].some(z=>z.key===p.key))")
     glb = t.evaluate("""async()=>{const x=Uint8Array.from(atob(GLB),a=>a.charCodeAt(0));
@@ -95,6 +100,9 @@ def testar(browser, sem_gpu):
     acao("face-F")
     assert calc("u.face==='F' && u.traco==='tudo'")
     acao("face-B")
+    buscar("PQ17.5")
+    assert calc("u.rede==='SW' && u.face==='F' && mapa.ilhas.filter(p=>p.termica).length===3")
+    assert "extensão da ilha 5" in t.inner_text("#detalhes")
     buscar("S34")
     assert calc("u.marca")
     acao("limpar")
@@ -106,7 +114,7 @@ def testar(browser, sem_gpu):
     clicar("#detalhes [data-foto=M01]")
     assert t.is_visible("#modal img")
     t.keyboard.press("Escape")
-    for ref, micro in [("C23","M11"),("XC5","M12"),("XQ1","M13"),("XQ1","M14")]:
+    for ref, micro in [("C23", "M11"), ("XC5", "M12"), ("XQ1", "M13"), ("XQ1", "M14")]:
         buscar(ref)
         assert calc("u.ref") == ref
         clicar(f"#detalhes [data-foto={micro}]")
@@ -135,15 +143,27 @@ def testar(browser, sem_gpu):
                 """()=>{const t=scope.tempo; return t.length>0 && t.every((x,i)=>i===0||x>t[i-1])&&scope.vals.every(a=>a.v.length===t.length&&a.v.every(Number.isFinite))}"""
             )
             total += 1
-    assert total == 12
+    assert total == 24 and calc("Object.keys(D.ensaios).length") == total
+    assert calc("Math.abs(Math.max(...D.ensaios.xq25.detalhe_V)-695.32) < 0.02")
+    assert calc("Math.abs(Math.min(...D.ensaios.carga_TI.detalhe_V)-52.853) < .001")
+    assert calc("Math.abs(Math.max(...D.ensaios.rampa_TI.saida_V)-62.271) < .001")
+    t.select_option("#experiencia", "filtro")
+    t.select_option("#escolha", "filtro50")
+    assert calc("scope.freq && scope.tempo[0]===.01 && scope.tempo.at(-1)===10000")
+    with t.expect_download() as ac:
+        acao("baixar")
+    assert ac.value.suggested_filename == "filtro50-amostras.csv"
+    assert ac.value.path().read_text().splitlines()[0] == "frequencia_Hz;A_dB;B_dB"
+    t.select_option("#experiencia", "tempo")
     with t.expect_download() as d:
         acao("baixar")
     assert d.value.suggested_filename == "pausa-amostras.csv"
     for w, h in [(390, 844), (360, 740), (820, 390), (1024, 648), (1440, 900)]:
         t.set_viewport_size(dict(width=w, height=h))
         acao("ver-curvas")
-        t.select_option("#experiencia", "ponte")
-        recortes()
+        for serie in ["ponte", "filtro", "xq1", "lm", "optica"]:
+            t.select_option("#experiencia", serie)
+            recortes()
         acao("ver-mapa")
         recortes()
         acao("ver-t1")
@@ -151,7 +171,7 @@ def testar(browser, sem_gpu):
         clicar("#inicio")
         recortes()
     assert not paginas and not web, (paginas, web)
-    print("520 malhas · 385.591 triângulos · 3 fios · 13 pendências · 12 séries · 5 tamanhos de tela")
+    print("520 malhas · 387.126 triângulos · 3 fios · 13 pendências · 24 séries · 5 tamanhos de tela")
 
 
 def main():

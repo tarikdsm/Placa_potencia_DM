@@ -4707,7 +4707,7 @@
     "6",
     "M09"
    ],
-   "note": "M09 e foto 5. Trilhas e vias sob o dreno compatíveis com desconexão em série.",
+   "note": "M09 e foto 5. D011 / N10R / 1L01. Compatível com KWD011N10RH8 em DFN 5 × 6 mm. Aba proposta junto ao dreno. Desconexão em série provável.",
    "pads": [
     {
      "num": "1",
@@ -4813,7 +4813,21 @@
      "drill": 0,
      "spot": ""
     }
-   ]
+   ],
+   "aba": {
+    "num": "5",
+    "name": "D",
+    "net": "SHUNT",
+    "grade": "?",
+    "x": 39.72,
+    "y": 14.24,
+    "w": 3.475,
+    "h": 4.01,
+    "rot": 0,
+    "drill": 0,
+    "spot": "",
+    "termica": true
+   }
   },
   "XL2": {
    "ref": "XL2",
@@ -4883,7 +4897,7 @@
     "M07",
     "M08"
    ],
-   "note": "M07 e M08, pino 1 junto à fileira de vias. Candidata a chave inferior.",
+   "note": "M07 e M08. Compatível com MTB030N10RH8 em DFN 5 × 6 mm. Pino 1 junto à fileira de vias. Chave inferior provável. Aba de dreno proposta.",
    "pads": [
     {
      "num": "1",
@@ -4989,7 +5003,21 @@
      "drill": 0,
      "spot": ""
     }
-   ]
+   ],
+   "aba": {
+    "num": "5",
+    "name": "D",
+    "net": "SW",
+    "grade": "?",
+    "x": 63.45,
+    "y": 11.14,
+    "w": 4.01,
+    "h": 3.475,
+    "rot": 0,
+    "drill": 0,
+    "spot": "",
+    "termica": true
+   }
   },
   "PQ16": {
    "ref": "PQ16",
@@ -5009,7 +5037,7 @@
     "6",
     "M08"
    ],
-   "note": "Corpo girado de 90 graus em relação a PQ17. Dreno junto ao positivo de PC64.",
+   "note": "M08. Compatível com MTB030N10RH8 em DFN 5 × 6 mm. Corpo girado em relação a PQ17. Dreno junto ao positivo de PC64. Aba proposta.",
    "pads": [
     {
      "num": "1",
@@ -5115,7 +5143,21 @@
      "drill": 0,
      "spot": ""
     }
-   ]
+   ],
+   "aba": {
+    "num": "5",
+    "name": "D",
+    "net": "P_OUT",
+    "grade": "?",
+    "x": 64.21,
+    "y": 16.91,
+    "w": 3.475,
+    "h": 4.01,
+    "rot": 0,
+    "drill": 0,
+    "spot": "",
+    "termica": true
+   }
   },
   "PU1": {
    "ref": "PU1",

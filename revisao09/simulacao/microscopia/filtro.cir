@@ -1,0 +1,19 @@
+* UDR 09 - modelo diferencial com gerador RS e carga RL. Nao modela modo comum.
+.param LDM=20u CANTES=330n CDEPOIS=100n RS=50 RL=50
+Vteste vin 0 AC 1
+Rgerador vin ent {RS}
+R73 ent meio 1Meg
+R72 meio 0 1Meg
+C23 ent c23e {CANTES}
+Resr1 c23e 0 80m
+Rxl1 ent bobina 240m
+Lxl1 bobina saida {LDM}
+XC5 saida 0 filme params: cap={CDEPOIS}
+.subckt filme p n params: cap=100n
+Cf p e {cap}
+Resr2 e n 80m
+.ends filme
+Rcarga saida 0 {RL}
+.save v(ent) v(saida)
+.ac dec 150 10 10meg
+.end

@@ -49,7 +49,7 @@ def plano_placa(scene):
             py=py if a else -py
             scene.turn([(h/2,-.82),(h/2,.024),(h/2+.026,.058),(d/2,.058),(d/2,.015)],'ilha',px,py,n=12,fill=False)
     for r,d in PECAS.items():
-        for pad in d['pads']:
+        for pad in areas_de_solda(d):
             x,y=pos(pad['x'],pad['y'])
             if pad['drill']:
                 scene.obj('Terminais','solda_'+r)

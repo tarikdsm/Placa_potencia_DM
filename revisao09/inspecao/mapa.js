@@ -18,7 +18,12 @@ class Tracado {
     this.zoom = 1;
     this.carregarImagem(u.tomada);
     this.ilhas = Object.values(pecas).flatMap((v) =>
-      v.pads.map((z) => ({ ...z, ref: v.ref, face: v.face, key: v.ref + '.' + z.num })),
+      (v.aba ? [v.aba, ...v.pads] : v.pads).map((z) => ({
+        ...z,
+        ref: v.ref,
+        face: v.face,
+        key: v.ref + '.' + z.num,
+      })),
     );
     gestos(c, {
       mover: (dx, dy) => {
@@ -285,14 +290,24 @@ class Tracado {
           (p.net && u.rede === p.net) ||
           (u.abertos && p.grade === '-');
       if (u.traco === 'nada' && !sel) continue;
-      if (sel) foco.push(p);
+      if (sel && !p.termica) foco.push(p);
       const col = especial ? '#ffe97d' : p.grade === '-' ? '#ff9270' : sel ? '#59ffe3' : '#dcebe6';
       g.globalAlpha = sel ? 1 : destaque ? 0.32 : comFoto ? 0.66 : 0.89;
       g.save();
       g.translate(X(p.x), Y(p.y));
       g.rotate(((verso ? -1 : 1) * p.rot * Math.PI) / 180);
       g.fillStyle = col;
-      if (p.drill) {
+      if (p.termica) {
+        // Abaixo do DFN há uma superfície comum aos contatos de dreno.
+        g.fillStyle = sel ? '#67efdd66' : '#dcebe639';
+        g.strokeStyle = col;
+        g.lineWidth = 1.5;
+        g.setLineDash([4, 3]);
+        g.beginPath();
+        g.roundRect(-p.w * s * 0.5, -p.h * s * 0.5, p.w * s, p.h * s, 0.12 * Math.min(p.w, p.h) * s);
+        g.fill();
+        g.stroke();
+      } else if (p.drill) {
         if (['S19', 'S28', 'S29'].includes(p.spot))
           g.fillRect(-p.w * s * 0.5, -p.h * s * 0.5, p.w * s, p.h * s);
         else {
@@ -311,7 +326,7 @@ class Tracado {
       }
       g.restore();
       g.globalAlpha = 1;
-      if (sel) {
+      if (sel && !p.termica) {
         const r = Math.max(5, Math.max(p.w, p.h) * s * 0.5 + 3);
         dot(p.x, p.y, r, '#04131e', 4);
         dot(p.x, p.y, r, col, 2);

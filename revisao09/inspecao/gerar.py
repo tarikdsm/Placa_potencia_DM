@@ -66,6 +66,60 @@ def amostras():
         saida[arq] = {
             k: [float(f"{float(d[k]):.10g}") for d in registros] for k in ["tempo_s", *campos.split()]
         }
+    ti = src.parent / "fabricante/resultados"
+    micro = src.parent / "microscopia/resultados"
+
+    def ler_csv(base, nome):
+        return np.genfromtxt(base / (nome + ".csv"), names=True, delimiter=";")
+
+    def incluir(nome, **series):
+        tamanho = len(next(iter(series.values())))
+        if tamanho < 2 or any(len(v) != tamanho or not np.isfinite(v).all() for v in series.values()):
+            raise ValueError(f"Curva incompleta em {nome}")
+        saida[nome] = {k: v.tolist() for k, v in series.items()}
+
+    def comparar(nome, relogio, x, y, t, z):
+        # Eixo comum de todas as amostras de ambos os casos, sem extrapolar
+        # e sem perder os picos estreitos de um dos arquivos adaptativos.
+        lo, hi = max(x[0], t[0]), min(x[-1], t[-1])
+        eixo = np.union1d(x, t)
+        eixo = eixo[(eixo >= lo) & (eixo <= hi)]
+        incluir(nome, **{relogio: eixo}, filme_V=np.interp(eixo, x, y), detalhe_V=np.interp(eixo, t, z))
+
+    for tag, filme, novo in [
+        ("xq127", "nominal", "carga"),
+        ("xq230", "rede230", "alta"),
+        ("xq25", "limite", "dispersao"),
+    ]:
+        a, b = ler_csv(src, "pico_" + filme), ler_csv(micro, "pico_" + novo)
+        comparar(
+            tag, "apos_abertura_us", a["apos_abertura_us"], a["dreno"], b["apos_abertura_us"], b["dreno"]
+        )
+        if max(saida[tag]["filme_V"]) != max(a["dreno"]) or max(saida[tag]["detalhe_V"]) != max(b["dreno"]):
+            raise ValueError(f"Pico omitido em {tag}")
+    ac = ler_csv(micro, "filtro")
+    for tag, primeira, segunda in [
+        ("filtro5e80", "baixo", "alto"),
+        ("filtro50", "medio", "troca"),
+        ("filtro2", "assim", "inverso"),
+    ]:
+        incluir(tag, frequencia_Hz=ac["frequencia_Hz"], A_dB=ac[primeira + "_dB"], B_dB=ac[segunda + "_dB"])
+    p = ler_csv(ti, "ciclos")
+    for sufixo in ("", "b"):
+        incluir(
+            "opto" + sufixo,
+            tempo_s=p["t_centro_s"],
+            antes_V=p["pre" + sufixo + "_V"],
+            depois_V=p["pos" + sufixo + "_V"],
+        )
+    ref = ler_csv(ti, "referencia")
+    incluir("pino_REF", tempo_s=ref["tempo_s"], antes_V=ref["pre_ref7_V"], depois_V=ref["pos_ref7_V"])
+    portas = ler_csv(ti, "portas")
+    incluir("portas_TI", tempo_s=portas["tempo_s"], LO_V=portas["LO_V"], HO_SW_V=portas["HO_menos_SW_V"])
+    rampa = ler_csv(ti, "lm_rampa")
+    incluir("rampa_TI", tempo_s=rampa["tempo_s"], saida_V=rampa["v54_V"], SS_V=rampa["ss_V"])
+    ini, fim = ler_csv(src, "degrau_nominal"), ler_csv(ti, "lm_carga")
+    comparar("carga_TI", "tempo_s", ini["tempo_s"], ini["out54"], fim["tempo_s"], fim["v54_V"])
     return saida
 
 
@@ -128,7 +182,7 @@ def principal():
     fotos, micro = acervo()
     assert len(fotos) == 23 + len(micro) and len(cad["parts"]) == 119
     assert all((set(p["photos"]) <= set(fotos)) for p in cad["parts"].values())
-    assert len(rota["tracks"]) == 584 and len(rota["vias"]) == 54
+    assert len(rota["tracks"]) == 583 and len(rota["vias"]) == 54
     icones = json.loads((LIB / "icons.json").read_text())
     with (DADOS / "terminais.csv").open() as f:
         pontos = list(csv.DictReader(f, delimiter=";"))

@@ -2,7 +2,7 @@
 
 **[Baixar o visualizador offline](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Inspecao_UDR.html)** · [Arquivo no repositório](../3d/Inspecao_UDR.html) · [Filme em português](../filme/README.md)
 
-Salve o HTML e abra-o no Chrome ou em outro navegador moderno. O arquivo contém o [GLB da montagem](../3d/UDR_09.glb), os dados de ligação, as 37 imagens de referência em resolução de consulta, as curvas de 12 ensaios e as bibliotecas de exibição. O uso local dispensa servidor e rede. Os links externos do guia abrem as fontes na internet.
+Salve o HTML e abra-o no Chrome ou em outro navegador moderno. O arquivo contém o [GLB da montagem](../3d/UDR_09.glb), os dados de ligação, as 37 imagens de referência em resolução de consulta, 24 conjuntos de curvas e as bibliotecas de exibição. O uso local dispensa servidor e rede. Os links externos do guia abrem as fontes na internet.
 
 ![Visualizador exibindo a montagem em perspectiva, o índice e os três fios de T1](previa.jpg)
 
@@ -21,6 +21,22 @@ Para abrir as novas micrografias, procure **C23**, **XC5** ou **XQ1** e selecion
 Use **/** para ir à busca. Experimente `U4`, `PU1.3`, `S24`, `T1_BLACK`, `T1_WHITE`, `T1_YELLOW` ou `RET_SW`. O filtro **Em aberto** reúne as posições com ao menos um terminal sem destino. O botão **13 em aberto** mostra as lacunas individualmente. A busca por S34 localiza uma marca óptica de borda fora da contagem de terminais.
 
 O HTML também aceita fragmentos de endereço, por exemplo `Inspecao_UDR.html#T1.C`, `#PU1`, `#RET_SW`, `#camadas`, `#abertos` e `#curvas`. Quando o WebGL 2 estiver indisponível, as imagens pré-renderizadas substituem a rotação livre. A consulta das redes, das fotos e das curvas continua disponível.
+
+## Da fotografia à simulação
+
+![Comparação do pico no dreno entre o filme e a hipótese de XQ1](dreno.jpg)
+
+Os atalhos a seguir funcionam anexando o fragmento ao endereço do HTML aberto. Por exemplo, `Inspecao_UDR.html#curvas/xq25` já posiciona o cursor no máximo do segundo traçado.
+
+| Fragmento | O que comparar |
+|---|---|
+| `#curvas/xq127`, `#curvas/xq230`, `#curvas/xq25` | O pico no dreno do filme e o da chave sugerida por M13 e M14. O tempo zero marca o desligamento anterior ao pico em cada circuito. As janelas originais podem ser de ciclos distintos. |
+| `#curvas/filtro5e80` | Perda de inserção dos dois capacitores X2 de M11 e M12 com dois valores de indutância diferencial de XL1. O eixo logarítmico cobre 10 Hz a 10 MHz. |
+| `#curvas/filtro50`, `#curvas/filtro2` | Efeito de trocar a ordem dos capacitores com impedâncias de teste iguais ou diferentes. |
+| `#curvas/opto`, `#curvas/optob`, `#curvas/pino_REF` | Tensão média por ciclo e ondulação em U7 nas hipóteses de colher a amostra antes ou depois de L7. |
+| `#curvas/carga_TI`, `#curvas/rampa_TI`, `#curvas/portas_TI` | Resposta do LM5121 a uma mudança de carga, carga dos capacitores de saída e tensão entre porta e fonte de cada chave. |
+
+Nas comparações de pico e de carga, a escala vertical é igual para as duas curvas. O visualizador combina os instantes dos dois CSV na região comum, interpola entre amostras vizinhas e conserva os extremos. A opção de salvar em CSV exporta os dados da comparação. Para as séries originais, consulte os [ensaios das micrografias](../simulacao/microscopia/README.md) e os [ensaios dos controladores](../simulacao/fabricante/README.md). O estudo de XQ1 é complementar ao do filme, que preserva a chave simplificada.
 
 ## Interpretação
 

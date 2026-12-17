@@ -2,7 +2,7 @@
 
 **[Baixar o STEP comprimido e este guia](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Placa_UDR_09.step.zip)** · [Arquivo STEP](https://github.com/tarikdsm/Placa_potencia_DM/blob/placa-09/revisao09/3d/Placa_UDR_09.step) · [Inspeção no navegador](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Inspecao_UDR.html)
 
-A montagem AP214 reúne 1.261 sólidos em 110 grupos principais. Ela permite examinar cortes e medir o próprio modelo. As dimensões foram estimadas a partir das fotos e das fichas do transformador, dos capacitores de classe X2 e do candidato para XQ1. Não há levantamento metrológico, tolerâncias de produção ou análise das distâncias de isolamento. A montagem serve para estudo visual. Não a utilize para fabricação, montagem em um gabinete ou energização.
+A montagem AP214 reúne 1.270 sólidos em 110 grupos principais. Ela permite examinar cortes e medir o próprio modelo. As dimensões foram estimadas a partir das fotos e das fichas do transformador, dos capacitores de classe X2 e do candidato para XQ1. Não há levantamento metrológico, tolerâncias de produção ou análise das distâncias de isolamento. A montagem serve para estudo visual. Não a utilize para fabricação, montagem em um gabinete ou energização.
 
 ## Onde procurar no FreeCAD
 
@@ -14,6 +14,7 @@ Extraia `Placa_UDR_09.step` e abra-o mantendo a hierarquia da montagem. O comand
 | `T1` | Núcleo, carretel, pinos, condutores, enrolamentos helicoidais, fita e folha com fenda. A ficha orientou as contagens e a sequência. A forma interna é ilustrativa. |
 | `XQ1` e `XG1` | Corpo TO-262 do provável [HCI70R600](https://www.semihow.com/admin/product2/down.php?prdcode=2401120082&no=1#page=7) e resina em grupos separados. A altura montada e as posições das ilhas ocultas são estimadas. |
 | `C23` e `XC5` | Volumes baseados nas [dimensões MPX2](https://datasheet.datasheetarchive.com/originals/crawler/europtronic.com/9397513deee6a11db9c4964979c6d17c.pdf#page=4) para os dois passos observados. As pernas são aproximações. |
+| `PQ9`, `PQ16` e `PQ17` | Oito contatos com passo de 1,27 mm. A superfície inferior dos [dois candidatos H8](../README.md#quais-são-os-três-mosfets-do-elevador) orientou a extensão do dreno. O cobre sob as peças não foi fotografado. |
 | Demais referências | Uma montagem para cada componente com corpo. Os locais vazios ou de montagem duvidosa têm apenas as ilhas do PCB. |
 | `Soldas` e `Fixacao` | Volumes simplificados dos filetes e pontos de fixação. |
 

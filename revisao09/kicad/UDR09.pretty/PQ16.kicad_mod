@@ -1,5 +1,5 @@
 (footprint "PQ16" (version 20241229) (generator "udr09") (layer "F.Cu")
-(descr "R09 • montado • Corpo girado de 90 graus em relação a PQ17. Dreno junto ao positivo de PC64.")
+(descr "R09 • montado • M08. Compatível com MTB030N10RH8 em DFN 5 × 6 mm. Corpo girado em relação a PQ17. Dreno junto ao positivo de PC64. Aba proposta.")
 (attr smd)
 (property "Reference" "REF**" (at 0 0 0) (layer "F.Fab")   (effects (font (size 1.0909 1.0909) (thickness 0.1647))))
 (property "Value" "B030 N10R" (at 0 0 0) (layer "F.Fab") (hide yes)  (effects (font (size 1.0909 1.0909) (thickness 0.1647))))
@@ -16,5 +16,6 @@
 (pad "6" smd roundrect (at 2.65000 0.63500 0) (size 1.14000 0.67000) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.12)  )
 (pad "7" smd roundrect (at 2.65000 -0.63500 0) (size 1.14000 0.67000) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.12)  )
 (pad "8" smd roundrect (at 2.65000 -1.90500 0) (size 1.14000 0.67000) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.12)  )
+(pad "5" smd roundrect (at 0.76000 0.00000 0) (size 3.47500 4.01000) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.12)  )
 (model "${KIPRJMOD}/volumes/PQ16.wrl" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

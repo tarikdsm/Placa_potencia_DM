@@ -10,7 +10,7 @@ O que faz o terceiro fio do transformador? Em **14min57s**, o filme acompanha o 
 
 ## Revisão 09 · Placa, esquema e simulações
 
-**[Baixar o modelo 3D interativo](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Inspecao_UDR.html)** · [Guia de inspeção](revisao09/inspecao/README.md) · [Revisão atual](revisao09/README.md) · [Esquema em seis páginas](revisao09/kicad/Circuitos.pdf) · [KiCad](revisao09/kicad/UDR_09.kicad_pro) · [Blender](revisao09/3d/UDR_09.blend) · [GLB](revisao09/3d/UDR_09.glb) · [STEP para FreeCAD](revisao09/modelo/MECANICA.md) · [Simulações](revisao09/simulacao/README.md) · [Ensaios com os modelos da TI](revisao09/simulacao/fabricante/README.md)
+**[Baixar o modelo 3D interativo](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Inspecao_UDR.html)** · [Guia de inspeção](revisao09/inspecao/README.md) · [Revisão atual](revisao09/README.md) · [Esquema em seis páginas](revisao09/kicad/Circuitos.pdf) · [KiCad](revisao09/kicad/UDR_09.kicad_pro) · [Blender](revisao09/3d/UDR_09.blend) · [GLB](revisao09/3d/UDR_09.glb) · [STEP para FreeCAD](revisao09/modelo/MECANICA.md) · [Simulações](revisao09/simulacao/README.md) · [Ensaios com os modelos da TI](revisao09/simulacao/fabricante/README.md) · [Filtro e XQ1 em simulação](revisao09/simulacao/microscopia/README.md)
 
 ![Reconstrução da fonte R09, com os chicotes e o transformador ATQ27-455](revisao09/3d/frente.png)
 
@@ -53,7 +53,7 @@ O [esquema parcial](esquema/LEIA-ME.md) usa 53 símbolos, com [17 grupos locais 
 
 Na [galeria Dino-Lite](index.html#microscopia), clique na imagem para ampliar a inscrição ou na referência para localizar a peça. As setas percorrem as fotos. O botão **Foto inteira** desfaz o enquadramento e o realce de contraste. O [registro em CSV](fotos/microscopia.csv) preserva os nomes originais, as leituras e os códigos de verificação SHA-256.
 
-- Compare [M07](index.html#M07), [M08](index.html#M08) e [M09](index.html#M09). PQ17 e PQ16 exibem **B030 / N10R**. PQ9 traz **D011 / N10R**. As duas primeiras linhas distinguem o par da terceira chave. A função individual dos três MOSFETs permanece hipotética.
+- Compare [M07](index.html#M07), [M08](index.html#M08) e [M09](index.html#M09). PQ17 e PQ16 exibem **B030 / N10R**. PQ9 traz **D011 / N10R**. As inscrições, o ponto do pino 1 e o formato são compatíveis com [MTB030N10RH8 no par e KWD011N10RH8 em PQ9](revisao09/README.md#quais-são-os-três-mosfets-do-elevador). A atribuição de fabricante e de função na placa continua inferida.
 - [M06](index.html#M06) mostra **T4A3** em U7 e [M02](index.html#M02) mostra **1008 • X** em U8. A [revisão 07 do esquema](esquema/LEIA-ME.md) explica a provável malha de realimentação e a diferença de pinagem entre TL432 e TL431.
 - [M11](index.html#M11) e [M12](index.html#M12) mostram os dois capacitores de linha. [M13](index.html#M13) e [M14](index.html#M14) mostram a peça colada a T1. Consulte a [comparação entre as inscrições e os encapsulamentos](revisao09/README.md#capacitores-cinza-e-chave-colada-a-t1). A peça de quatro terminais com final **406** continua sem código completo.
 
@@ -119,6 +119,7 @@ Na raiz do projeto, use [`./dm`](dm) para ver os comandos. O script procura os p
 | `./dm modelo`, `./dm simular` | Abre o conjunto no Blender ou o modelo comutado no LTspice. |
 | `./dm conferir`, `./dm cad estudio` | Confere os arquivos da R09 ou regenera o CAD, os modelos 3D e as imagens. |
 | `./dm mecanica`, `./dm step --conferir` | Abre a montagem STEP no FreeCAD ou confere os sólidos e os limites das peças. |
+| `./dm micro` | Executa os 19 ensaios ligados aos capacitores X2 e ao provável MOSFET de M11 a M14. |
 | `./dm fabricante --instalar` | Instala os modelos locais de TL431 e LM5121 e calcula os 15 ensaios complementares do ngspice. |
 | `./dm bancada --lt` | Executa os experimentos da R09 e compara os dois simuladores. |
 | `./dm dados-spice` | Empacota os 12 experimentos, incluindo as curvas brutas, depois da comparação. |

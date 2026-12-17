@@ -26,11 +26,11 @@ A placa traz **11-03259-07** e a etiqueta traz **113-03259-12**. A reconstruçã
 | Registro | Cobertura e interpretação |
 |---|---|
 | [Posições](dados/inventario.csv) | 106 corpos, 5 locais livres, 7 posições com montagem a rever e 1 cobertura de resina. As referências iniciadas por X são locais. |
-| [Terminais](dados/pinos.csv) | 313 ilhas. O prefixo `+` indica cobre aparente no trecho local de 104 terminais. `~` marca 133 inferências e `?` identifica 63 atribuições hipotéticas. Em 13 terminais, `-` preserva uma lacuna. |
+| [Terminais](dados/pinos.csv) | 313 terminais. As três extensões de dreno dos DFN não acrescentam pinos. O prefixo `+` indica cobre aparente no trecho local de 104 terminais. `~` marca 133 inferências e `?` identifica 63 atribuições hipotéticas. Em 13 terminais, `-` preserva uma lacuna. |
 | [Soldas](dados/terminais.csv) | 42 observações numeradas. S34 é uma marca de borda sem atribuição. X1, X2 e X3 marcam as três posições estimadas sob a resina. |
 | [Redes](dados/redes.csv) | 300 terminais associados a 69 redes. Uma mesma rede pode combinar trechos observados e conjecturais. Os retornos HOT e SEC permanecem separados. |
-| [Percursos](dados/trechos.csv) | 584 segmentos. Há 156 guiados pelas fotos, 126 definidos manualmente por inferência e 302 calculados por busca A*. O desenho inclui 54 vias e 26 zonas. |
-| [Montagem](dados/montagem.json) | 26 componentes na frente, 80 no verso. O GLB tem 520 malhas, 110 grupos e 385.591 triângulos. |
+| [Percursos](dados/trechos.csv) | 583 segmentos. Há 156 guiados pelas fotos, 126 definidos manualmente por inferência e 301 calculados por busca A*. O desenho inclui 54 vias e 26 zonas. |
+| [Montagem](dados/montagem.json) | 26 componentes na frente, 80 no verso. O GLB tem 520 malhas, 110 grupos e 387.126 triângulos. |
 
 A presença de um traço não comprova a continuidade entre as suas extremidades. A busca A* recebe pares de terminais definidos pelo modelo e procura um caminho livre na grade. **Ela não descobre o destino de uma trilha escondida.** Os contornos das zonas, as larguras, as vias e os corpos sem cotas são aproximações. Os 13 terminais em aberto recebem o marcador X no esquema para registrar a ausência de atribuição. Esse marcador não comprova que o pino real esteja desconectado.
 
@@ -93,6 +93,8 @@ O [catálogo da SemiHow](https://www.semihow.com/product/product.php?catcode=100
 
 Na ficha, a tensão máxima entre dreno e fonte é de 700 V. A resistência de condução a 10 V na porta e 2,2 A de dreno vale 0,52 Ω típica e 0,60 Ω máxima. A capacitância de saída típica de 18 pF vale **a 400 V e 1 MHz**. A figura 5 mostra que ela varia com a tensão. Os resultados do filme com chave equivalente são um cenário de comparação. Um pico simulado abaixo de 700 V não estabelece margem de operação na unidade real.
 
+Nos [19 ensaios ligados às novas micrografias](simulacao/microscopia/README.md), a capacitância de saída foi integrada em função da tensão e testada no modelo do flyback. A 127 V, a dispersão média de T1 levou o dreno a cerca de 430 V. A dispersão máxima levou a cerca de 695 V. Com C2 de 1 nF, o cálculo saiu da faixa de 700 V da ficha. O comportamento acima desse limite não é modelado. Também foi examinada a troca dos dois capacitores X2. Com impedâncias simétricas de teste, a diferença não chegou a 0,001 dB. O passo dos terminais é uma pista mais útil para a posição.
+
 ### Por que os dois cerâmicos estão no lado do fio branco
 
 Na [foto 07](../fotos/originais/07.jpg), com o texto do verso legível, uma faixa escura vertical separa C25 do cobre que chega à aba de D6 e a T1_BLACK. A ilha à direita de D13 está do lado de T1_WHITE. Uma segunda faixa, horizontal, divide as áreas junto a C33 e C25. As [fotos 08](../fotos/originais/08.jpg) e [22](../fotos/originais/22.jpg) reforçam a leitura. Por isso a folha 2 representa C25 e C33 entre V22_BR e SEC, com grau de inferência nos quatro terminais. A polaridade do componente ausente em D13 continua hipotética.
@@ -100,6 +102,21 @@ Na [foto 07](../fotos/originais/07.jpg), com o texto do verso legível, uma faix
 No [visualizador](inspecao/README.md), use `C25.2` para comparar esses limites. Busque `U9.4` para seguir o trecho até R66.2. Em `R58.2`, compare 08 com 18. A faixa sai da junção dos dois resistores e desaparece sob U4. A ligação com um pino específico ficou em aberto. Em 08 também há duas diagonais curtas na região de U7. O esquema propõe R42 no ramo superior do divisor e R41 junto ao retorno, com a malha de R47 e XSM12 entre a referência e o cátodo.
 
 Os [15 ensaios com os modelos da TI](simulacao/fabricante/README.md) mostram que dois divisores diferentes, um antes e outro depois de L7, permitem obter médias de 21,995 e 22,005 V no conector. As ondulações na referência são muito diferentes. A tensão nominal não resolve o destino de R42. No elevador, a versão com LM5121 atinge 52,853 V no aumento de carga. Ao carregar a saída a partir de zero em outro ensaio, o mesmo controlador chega a 62,27 V. Os valores dos passivos de compensação e as condições iniciais são hipóteses.
+
+### Quais são os três MOSFETs do elevador?
+
+As duas linhas de código, a posição do ponto do pino 1, o formato da cavidade circular e a distância entre os contatos permitem testar uma família de encapsulamentos. As fotos da frente mostram oito contatos curtos, sem as pernas dobradas de um SOP-8. As fichas abaixo são compatibilidades de marcação e dimensões. Mais de um fornecedor pode usar os mesmos códigos.
+
+| Posição e inscrição | Componente compatível | Condição de catálogo |
+|---|---|---|
+| [PQ17 em M07](../index.html#M07) e [PQ16 e PQ17 em M08](../index.html#M08) · B030 / N10R | [CYStek MTB030N10RH8, pp. 1, 3 e 10](https://ftp01.cystekec.com/MTB030N10RH8.pdf#page=10) | Canal N de 100 V. Resistência típica de 26 mΩ a 10 V de porta e 6 A, 34 mΩ a 4,5 V e 5 A. |
+| [PQ9 em M09](../index.html#M09) · D011 / N10R | [Kingwell KWD011N10RH8, pp. 1, 3 e 9](https://www.kingwell-tw.com.tw/fileauth.php?file=upload%2Fcategory%2F174643709952.pdf&filename=KWD011N10RH8_DFN5x6_KW.pdf#page=9) | Canal N de 100 V. Resistência típica de 9,2 mΩ a 10 V de porta e 11,5 A, 12,8 mΩ a 4,5 V e 9,5 A. |
+
+Os desenhos H8 de 5 × 6 mm mostram fontes nos terminais 1 a 3, porta no 4 e dreno nos terminais 5 a 8. Com o texto na posição de leitura, o ponto de identificação fica embaixo à esquerda. O passo de 1,27 mm e essa ordem já eram os adotados. As inscrições do modelo foram giradas de acordo com o ponto. A cavidade maior acima do texto é diferente da marca de orientação. Os códigos de quatro caracteres sob a identificação são compatíveis com dados de lote e não foram usados para selecionar uma referência.
+
+As fichas mostram **uma área metálica na face inferior** que continua até o lado dos drenos. As dimensões centrais de D1 e E1 dão 4,01 × 3,475 mm. Adotamos uma extensão na ilha 5 dos três componentes e recalculamos as rotas que invadiam o novo cobre. Isso preserva as oito funções de terminal por peça e as três redes de cada transistor. A geometria real da ilha e a abertura na máscara ficam escondidas. Na [inspeção](inspecao/README.md), selecione `PQ17.5` e veja a extensão em relação às três ilhas adjacentes.
+
+O par B030 é compatível com as chaves comandadas repetidamente. A peça D011 tem menor resistência típica e o circuito proposto a mantém em série com a alimentação. Isso reforça a interpretação visual de PQ9, mas os valores de catálogo não provam a ligação de DG, LO ou HO. O [ensaio com PU1](simulacao/fabricante/README.md) conserva os transistores aproximados usados para comparar controles.
 
 ### Diagramas para comparação
 

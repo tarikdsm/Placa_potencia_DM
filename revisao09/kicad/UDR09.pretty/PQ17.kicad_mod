@@ -1,5 +1,5 @@
 (footprint "PQ17" (version 20241229) (generator "udr09") (layer "F.Cu")
-(descr "R09 • montado • M07 e M08, pino 1 junto à fileira de vias. Candidata a chave inferior.")
+(descr "R09 • montado • M07 e M08. Compatível com MTB030N10RH8 em DFN 5 × 6 mm. Pino 1 junto à fileira de vias. Chave inferior provável. Aba de dreno proposta.")
 (attr smd)
 (property "Reference" "REF**" (at 0 0 0) (layer "F.Fab")   (effects (font (size 1.0909 1.0909) (thickness 0.1647))))
 (property "Value" "B030 N10R" (at 0 0 0) (layer "F.Fab") (hide yes)  (effects (font (size 1.0909 1.0909) (thickness 0.1647))))
@@ -16,5 +16,6 @@
 (pad "6" smd roundrect (at -0.63500 2.65000 0) (size 0.67000 1.14000) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.12)  )
 (pad "7" smd roundrect (at 0.63500 2.65000 0) (size 0.67000 1.14000) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.12)  )
 (pad "8" smd roundrect (at 1.90500 2.65000 0) (size 0.67000 1.14000) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.12)  )
+(pad "5" smd roundrect (at 0.00000 0.76000 0) (size 4.01000 3.47500) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.12)  )
 (model "${KIPRJMOD}/volumes/PQ17.wrl" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

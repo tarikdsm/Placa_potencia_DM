@@ -83,10 +83,10 @@ PC60;B;4 Elevação;montado;C?;c;40.73;6.04;1.68;3.26;1.3;0;7,9,15,22,23;
 PC61;B;4 Elevação;montado;C?;c;43.39;6.04;1.68;3.26;1.3;0;7,9,15,22,23;
 PR22;B;4 Elevação;montado;60m;r;39.22;12.73;1.65;3.26;0.72;0;7,9,15,22,23;R060 no lado mais próximo de PL2. Cobre comum nas duas pontas com PR78, par de pistas finas para PU1.
 PR78;B;4 Elevação;montado;60m;r;41.98;12.73;1.65;3.26;0.72;0;7,9,15,22,23;R060. Resistência equivalente proposta de 30 mΩ.
-PQ9;F;4 Elevação;montado;D011 N10R;fet;40.48;14.24;6.0;5.0;1.1;0;3,5,6,M09;M09 e foto 5. Trilhas e vias sob o dreno compatíveis com desconexão em série.
+PQ9;F;4 Elevação;montado;D011 N10R;fet;40.48;14.24;6.0;5.0;1.1;0;3,5,6,M09;M09 e foto 5. D011 / N10R / 1L01. Compatível com KWD011N10RH8 em DFN 5 × 6 mm. Aba proposta junto ao dreno. Desconexão em série provável.
 XL2;F;4 Elevação;montado;121;block;52.56;14.39;12.85;12.85;8.2;0;1,3,5,6;120 µH é uma interpretação a testar, não uma medição.
-PQ17;F;4 Elevação;montado;B030 N10R;fet;63.45;10.38;5.0;6.0;1.1;0;5,6,M07,M08;M07 e M08, pino 1 junto à fileira de vias. Candidata a chave inferior.
-PQ16;F;4 Elevação;montado;B030 N10R;fet;63.45;16.91;6.0;5.0;1.1;0;5,6,M08;Corpo girado de 90 graus em relação a PQ17. Dreno junto ao positivo de PC64.
+PQ17;F;4 Elevação;montado;B030 N10R;fet;63.45;10.38;5.0;6.0;1.1;0;5,6,M07,M08;M07 e M08. Compatível com MTB030N10RH8 em DFN 5 × 6 mm. Pino 1 junto à fileira de vias. Chave inferior provável. Aba de dreno proposta.
+PQ16;F;4 Elevação;montado;B030 N10R;fet;63.45;16.91;6.0;5.0;1.1;0;5,6,M08;M08. Compatível com MTB030N10RH8 em DFN 5 × 6 mm. Corpo girado em relação a PQ17. Dreno junto ao positivo de PC64. Aba proposta.
 PU1;B;4 Elevação;montado;LM5121MH;tssop;53.05;7.58;4.4;6.5;1.2;0;7,9,16,23,M05;M05 e foto 16. Nomes dos 20 terminais segundo a TI. O pad térmico EP aparece como 21.
 PD108;B;4 Elevação;montado;F09;d;50.33;13.13;3.1;1.58;1.13;0;7,9,16,23;Foto 16. Hipótese de diodo de circulação indicado na aplicação da TI.
 PC17;B;4 Elevação;montado;C?;c;48.15;9.1;0.57;1.18;0.55;0;7,9,16,23;

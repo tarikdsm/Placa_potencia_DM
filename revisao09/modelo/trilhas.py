@@ -44,6 +44,11 @@ class Model:
                 self.objs.append((2,layer(k),x,y,x,y,math.hypot(p['w'],p['h'])*.5,idx))
             else:
                 self.objs.append((0,layer(k),x-p['w']/2,y-p['h']/2,x+p['w']/2,y+p['h']/2,0,idx))
+        for c in PECAS.values():
+            if 'aba' not in c:continue
+            p=c['aba']
+            x,y,w,h=p['x'],p['y'],p['w']/2,p['h']/2
+            self.objs.append((0,1,x-w,y-h,x+w,y+h,0,NUM[p['net']]))
     def root(self,p):
         while self.groups[p]!=p:p=self.groups[p]
         return p
@@ -235,7 +240,7 @@ def secundario(m):
     m.infer(1.42,'T1.A',(18.25,16.92),(21.26,13.91),(22.46,12.71),'L7.1')
     m.infer(1.29,'XL2.1',(43.65,14.39),'PQ9.2',f='F')
     m.infer(1.54,'XL2.2',(60.4,14.39),'PQ16.1',f='F')
-    m.infer(1.56,'PQ16.1',(61.37,14.41),'PQ17.7',f='F')
+    m.infer(1.56,'PQ16.1',(61.37,13.03),'PQ17.7',f='F')
     for r in ['PQ9','PQ16','PQ17']:
         m.infer(1.07,r+'.1',r+'.2',r+'.3',f='F')
         m.infer(1.5,r+'.5',r+'.6',r+'.7',r+'.8',f='F')

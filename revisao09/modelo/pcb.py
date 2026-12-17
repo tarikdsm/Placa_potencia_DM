@@ -59,7 +59,7 @@ def make(c,lib):
     pts=outline(c)
     for i,((x1,y1),(x2,y2)) in enumerate(zip(pts,pts[1:]+pts[:1])):
         a.append(f'(fp_line (start {coord(x1,y1*flip)}) (end {coord(x2,y2*flip)}) {stroke(.09)} (layer "{f}.Fab") {u("b"+str(i))})')
-    for p in c['pads']:
+    for p in areas_de_solda(c):
         n=p['num']; netdesc='' if lib else net(p['net'] or livre(r,n))
         if p['drill']:
             form='rect' if p['spot'] in ('S19','S29','S28') else 'circle'
@@ -68,7 +68,7 @@ def make(c,lib):
         else:
             shape='smd roundrect'
             more=f'(layers "{f}.Cu" "{f}.Paste" "{f}.Mask") (roundrect_rratio 0.12)'
-        a.append(f'(pad "{n}" {shape} (at {coord(p["x"]-x,(p["y"]-y)*flip)} {-p["rot"]*flip}) (size {coord(p["w"],p["h"])}) {more} {netdesc} {u("pad"+n)})')
+        a.append(f'(pad "{n}" {shape} (at {coord(p["x"]-x,(p["y"]-y)*flip)} {-p["rot"]*flip}) (size {coord(p["w"],p["h"])}) {more} {netdesc} {u("aba" if p.get("termica") else "pad"+n)})')
     if c['status'] in (1,3):
         a.append('(model "$'+'{KIPRJMOD}/volumes/'+r+'.wrl" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))')
     return '\n'.join(a)+'\n)\n'
@@ -139,7 +139,7 @@ def placa(caminhos=None):
                 seg(p1,p2,'Eco2.User',.11,f'pol{i}/{j}')
     a.append(')\n')
     (PCB/(NOME+'.kicad_pcb')).write_text('\n'.join(a))
-    print(len(PECAS),'encapsulamentos.',len(PADS),'ilhas.')
+    print(len(PECAS),'encapsulamentos.',len(PADS),'terminais.',sum('aba' in c for c in PECAS.values()),'extensões de dreno.')
 
 if __name__=='__main__':
     obj=DADOS/'roteamento.json'

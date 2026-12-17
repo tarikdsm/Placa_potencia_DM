@@ -209,15 +209,21 @@ def semicondutor(s,d):
     if t=='fet':
         for i,p in enumerate(d['pads']):
             x,y=local(d,p)
-            s.box(p['w']*.92,p['h']*.88,.5,'estanho',x,y,.12,.04)
-        s.box(w,h,z-.24,'grafite',b=.24,r=.16)
-        rot={'PQ9':180,'PQ16':0,'PQ17':90}[r]
+            a,b=(.4,.69) if r=='PQ17' else (.69,.4)
+            s.box(a,b,.27,'estanho',x,y,.11,.04)
+        aba=d['aba']
+        x,y=local(d,aba)
+        s.box(aba['w'],aba['h'],.25,'estanho',x,y,.11,.045)
+        s.box(w-.12,h-.12,z-.24,'grafite',b=.24,r=.13)
+        # Com a inscrição na posição de leitura, o ponto 1 fica embaixo à esquerda.
+        rot={'PQ9':90,'PQ16':-90,'PQ17':180}[r]
         s.place((0,0,0),(0,0,rot))
+        s.cyl(.41,.018,'preto',0,1.98,z,n=24)
         for i,txt in enumerate([*d['val'].split(),{'PQ9':'1L01','PQ17':'1G01','PQ16':''}[r]]):
-            s.label(txt,0,1.08-1.05*i,z+.013,2.63,.61,'laser',font='Mono-Regular')
+            s.label(txt,0,.76-1.02*i,z+.013,2.63,.63,'laser',font='Mono-Regular')
         s.place((0,0,0))
         x,y=local(d,d['pads'][0])
-        s.cyl(.24,.039,'preto',x*.73,y*.7,z,n=19)
+        s.cyl(.165,.034,'laser',x*.82,y*.86,z,n=19)
         return
     for p in d['pads']:
         x,y=local(d,p)

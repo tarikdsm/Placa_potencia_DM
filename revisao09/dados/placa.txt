@@ -90,10 +90,10 @@ PC60   40.73 6.04 1.68 3.26 1.3 c C? +P_IN +P_RET
 PC61   43.39 6.04 1.68 3.26 1.3 c C? +P_IN +P_RET
 PR22   39.22 12.73 1.65 3.26 .72 r 60m +P_IN +SHUNT | R060 no lado mais próximo de PL2. Cobre comum nas duas pontas com PR78, par de pistas finas para PU1.
 PR78   41.98 12.73 1.65 3.26 .72 r 60m +P_IN +SHUNT | R060. Resistência equivalente proposta de 30 mΩ.
-PQ9    40.48 14.24 6 5 1.1 fet D011_N10R ~L_IN ~DG ~SHUNT | M09 e foto 5. Trilhas e vias sob o dreno compatíveis com desconexão em série.
+PQ9    40.48 14.24 6 5 1.1 fet D011_N10R ~L_IN ~DG ~SHUNT | M09 e foto 5. D011 / N10R / 1L01. Compatível com KWD011N10RH8 em DFN 5 × 6 mm. Aba proposta junto ao dreno. Desconexão em série provável.
 XL2    52.56 14.39 12.85 12.85 8.2 block 121 ~L_IN ~SW | 120 µH é uma interpretação a testar, não uma medição.
-PQ17   63.45 10.38 5 6 1.1 fet B030_N10R ~P_RET ~LO ~SW | M07 e M08, pino 1 junto à fileira de vias. Candidata a chave inferior.
-PQ16   63.45 16.91 6 5 1.1 fet B030_N10R ~SW ~GH ~P_OUT | Corpo girado de 90 graus em relação a PQ17. Dreno junto ao positivo de PC64.
+PQ17   63.45 10.38 5 6 1.1 fet B030_N10R ~P_RET ~LO ~SW | M07 e M08. Compatível com MTB030N10RH8 em DFN 5 × 6 mm. Pino 1 junto à fileira de vias. Chave inferior provável. Aba de dreno proposta.
+PQ16   63.45 16.91 6 5 1.1 fet B030_N10R ~SW ~GH ~P_OUT | M08. Compatível com MTB030N10RH8 em DFN 5 × 6 mm. Corpo girado em relação a PQ17. Dreno junto ao positivo de PC64. Aba proposta.
 PU1    53.05 7.58 4.4 6.5 1.2 tssop LM5121MH ~L_IN ~DG ~CSN ~CSP ~P_IN ?UVLO ~SS ~RT ~P_RET ~FB ~COMP ?SLOPE ?MODE ?RES ~P_RET ~LO ~DRV ~SW ~HO ~BST ~P_RET | M05 e foto 16. Nomes dos 20 terminais segundo a TI. O pad térmico EP aparece como 21.
 PD108  50.33 13.13 3.1 1.58 1.13 d F09 ~P_RET ~L_IN | Foto 16. Hipótese de diodo de circulação indicado na aplicação da TI.
 PC17   48.15 9.1 .57 1.18 .55 c C? ~CSN ~CSP

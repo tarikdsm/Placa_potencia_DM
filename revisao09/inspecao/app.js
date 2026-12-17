@@ -511,6 +511,9 @@ function painelRede() {
   );
   if (p)
     r += `<div class="horizontal">${acao('foco', 'Enquadrar', 'crosshair', 'viva')}${acao('origem', 'Ver ' + p.ref, 'cpu')}</div>`;
+  if (p && pecas[p.ref].aba && p.name === 'D')
+    r +=
+      '<p class="nota">A linha tracejada delimita a área de dreno estimada sob o DFN. No KiCad, essa extensão da ilha 5 fica na mesma rede dos contatos 5 a 8.</p>';
   if (p) r += comparar(p);
   if (fio) r += `<div class="nota">${esc(fio.nota)}</div>`;
   if (!u.rede) {
@@ -563,6 +566,11 @@ function painelTransformador() {
 }
 function painelCurvas() {
   const e = experiencias[u.exp];
+  const eixo = scope.freq
+    ? 'Frequência de 10 Hz a 10 MHz em escala logarítmica.'
+    : scope.arquivo.apos_abertura_us
+      ? 'Tempo relativo à abertura de XQ1.'
+      : 'Tempo a partir do início do recorte em ' + num(scope.arquivo.tempo_s[0] * 1000, 5) + ' ms.';
   let html = titulo('Bancada virtual · ngspice', e.nome, 'Simulação com parâmetros estimados', false);
   html += `<p style="margin-top:14px">${e.texto}</p>`;
   html += secao(
@@ -573,12 +581,12 @@ function painelCurvas() {
  <p class="micro">${nome}</p><p class="obs" style="margin:5px 0 13px">De ${num(min, dec)} a ${num(max, dec)} ${un} nesta janela.</p>`,
       )
       .join('') +
-      `<p class="obs">Mova o cursor sobre o gráfico ou use as setas para percorrer as amostras. A escala de cada curva se adapta ao ensaio.</p>`,
+      `<p class="obs">Mova o cursor sobre o gráfico ou use as setas para percorrer as amostras. ${e.comum ? 'As duas curvas têm a mesma escala vertical.' : 'A escala de cada curva se adapta ao ensaio.'}</p>`,
   );
   html += secao('Componentes relacionados', e.refs.map((k) => posicao(k)).join(''));
   html += secao(
     'Condições',
-    `<p>${e.nota}</p><p class="obs">${u.exp === 'dreno' ? 'Tempo relativo à abertura de XQ1.' : 'Tempo contado a partir do início do recorte.'} A janela começa em ${num(scope.arquivo.tempo_s[0] * 1000, 5)} ms.</p>` +
+    `<p>${e.nota}</p><p class="obs">${eixo}</p>` +
       acao('baixar', 'Salvar amostras em CSV', 'download', 'inteira'),
   );
   return html;
@@ -660,8 +668,8 @@ function barras() {
       cima += divisor + select('escolha', 'Condições do ensaio', e.arquivos, u.ensaio);
     baixo =
       bot('prev', 'Amostra anterior', 'arrow-left') +
-      `<label class="controle">${barra('amostra', 'Instante de leitura', scope.cursor, 0, scope.tempo.length - 1)}
-   <output id="tempo" style="min-width:80px" aria-label="Tempo"></output></label>` +
+      `<label class="controle">${barra('amostra', scope.freq ? 'Frequência de leitura' : 'Instante de leitura', scope.cursor, 0, scope.tempo.length - 1)}
+   <output id="tempo" style="min-width:80px" aria-label="${scope.freq ? 'Frequência' : 'Tempo'}"></output></label>` +
       bot('next', 'Amostra seguinte', 'arrow-right');
     canto = 'Simulação';
   }
@@ -929,10 +937,10 @@ function mostrarFoto(id) {
  ${acao('proxima-foto', '<span>Próxima</span>', 'arrow-right')}${acao('acervo', '<span>Acervo</span>', 'images')}</div>`,
   );
   const obj = $('foto-unica');
-  const valor = {M02:1.45, M03:1.9, M05:1.65, M06:3, M13:1.9, M14:1.7}[id];
+  const valor = { M02: 1.45, M03: 1.9, M05: 1.65, M06: 3, M13: 1.9, M14: 1.7 }[id];
   if (valor) {
     const barra = $('conteudo').querySelector('.navfoto');
-    barra.insertAdjacentHTML('beforeend', acao('luz-foto','<span>Realce</span>','eye'));
+    barra.insertAdjacentHTML('beforeend', acao('luz-foto', '<span>Realce</span>', 'eye'));
     const btn = barra.querySelector('[data-acao="luz-foto"]');
     btn.title = 'Alternar realce de luminosidade';
     btn.setAttribute('aria-label', btn.title);
@@ -997,7 +1005,7 @@ function ajuda() {
  <p><b>Trilhas.</b> O verso gira em torno do eixo horizontal. O seletor de fotos permite comparar 13 vistas alinhadas com o desenho. A linha pontilhada delimita o enquadramento disponível. Mova a barra para ajustar a transparência. Use F ou “Só a foto” para esconder as marcações. Ao escolher uma ilha, o painel oferece as tomadas que contêm sua posição. Selecione um pino ou um trecho para seguir uma rede. O seletor de percursos filtra os segmentos. O ícone de camadas mostra os contornos propostos das zonas antes do preenchimento pelo KiCad.</p>
  <p><b>Busca.</b> Use uma referência como U4, um pino como PU1.3, uma solda como S24 ou uma rede como RET_SW. O prefixo X indica uma referência local. A tecla / abre a busca. Esc fecha a galeria ou o índice.</p>
  <p><b>T1.</b> As quatro seções da bobina e a folha de cobre podem ser afastadas para leitura. A ordem de separação vertical é ilustrativa. Os botões de cor levam aos três fios confirmados pelo proprietário.</p>
- <p><b>Simulação.</b> Os gráficos apresentam amostras dos CSV exportados do ngspice. A seta esquerda e a direita movem o cursor entre amostras. Os comandos são normalizados. Consulte os controles substitutos e os valores adotados antes de interpretar as tensões.</p>
+ <p><b>Simulação.</b> Os gráficos apresentam amostras dos CSV exportados do ngspice. A seta esquerda e a direita movem o cursor entre amostras. Os comandos do modelo inicial são normalizados. Na seção PU1 há tensões de porta calculadas em volts. A comparação de picos usa interpolação entre as amostras dos dois circuitos.</p>
  <h2>Evidência local e roteiro proposto</h2>${legenda()}
  <p style="margin-top:12px">${porGrau('+')} terminais com cobre local aparente, ${porGrau('~')} inferências, ${porGrau('?')} hipóteses e ${semRede} em aberto. Uma classificação local não comprova toda a rede. As 119 posições incluem 106 componentes, cinco locais livres, sete a rever e a área de resina. Os ${D.rota.tracks.length} segmentos, ${D.rota.vias.length} vias e ${D.rota.planes.length} zonas descrevem uma alternativa de roteamento em duas faces.</p>
  <h2>Referências e arquivos</h2>
@@ -1009,7 +1017,7 @@ function ajuda() {
 function baixar() {
   const v = scope.arquivo,
     cols = Object.keys(v);
-  const linhas = [cols.join(';'), ...v.tempo_s.map((_, idx) => cols.map((k) => v[k][idx]).join(';'))];
+  const linhas = [cols.join(';'), ...v[cols[0]].map((_, idx) => cols.map((k) => v[k][idx]).join(';'))];
   const url = URL.createObjectURL(new Blob([linhas.join('\n') + '\n'], { type: 'text/csv;charset=utf-8' }));
   const a = document.createElement('a');
   a.href = url;
@@ -1294,6 +1302,17 @@ function iniciar() {
   else if (redes[alvo]) selecionarRede(alvo);
   else if (alvo === 'ABERTOS') abrirAbertos();
   else if (alvo === 'CAMADAS') abrirModo('t1');
-  else if (alvo === 'CURVAS') abrirModo('curvas');
+  else if (alvo === 'CURVAS' || alvo.startsWith('CURVAS/')) {
+    const nome = alvo.slice(7);
+    for (const [tipo, e] of Object.entries(experiencias)) {
+      const caso = Object.keys(e.arquivos).find((k) => k.toUpperCase() === nome);
+      if (caso) {
+        u.exp = tipo;
+        u.ensaio = caso;
+        break;
+      }
+    }
+    abrirModo('curvas');
+  }
 }
 iniciar();

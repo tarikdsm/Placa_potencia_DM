@@ -183,7 +183,7 @@ def secundario():
     note(175,129,'U9_L é uma ligação local proposta. A função do circuito opcional permanece desconhecida.',1.42,MUT)
 
 def potencia():
-    area(5,'Elevador síncrono e filtro de saída','A disposição de PQ9 e do par PQ17 / PQ16 acompanha a aplicação do LM5121. Vias e comandos no lado oposto exigem confirmação.')
+    area(5,'Elevador síncrono e filtro de saída','Candidatos em DFN 5 × 6 mm • PQ9 KWD011N10RH8 e PQ17 / PQ16 MTB030N10RH8. A ligação ao LM5121 permanece inferida.')
     for ref,x in [('PC59',21),('PC60',40),('PC61',59)]:vert(ref,x,57,43,75,'CV')
     wire((9,43),(21,43),(40,43),(59,43),(76,43));label('P_IN',9,43);dot((21,43),(40,43),(59,43))
     component('PR22',89,37,dy=-6)

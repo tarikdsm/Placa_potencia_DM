@@ -39,6 +39,8 @@ No cenário de 127 V, a mediana temporal do fio preto é +42,80 V em relação a
 
 ### Sensibilidade da chave e do grampo
 
+A tabela abaixo conserva a chave equivalente usada no primeiro ensaio. As micrografias M11 a M14 deram origem a [19 testes do filtro de entrada e da curva de saída do provável HCI70R600](microscopia/README.md). Com a segunda chave, os picos simulados a 127 V foram de 430 V e 695 V para as mesmas duas dispersões de T1. Valores diferentes de C2 chegaram a ultrapassar a faixa do modelo. Consulte o estudo complementar para interpretar esse limite.
+
 A simulação comutada começa no pico da rede, com os capacitores pré-carregados. A janela é de 8 ms, com estatísticas de 6 a 8 ms. Todos os cenários desta tabela usam 60 Hz, inclusive o de 230 V. O cálculo do pico de dreno é relativo a HOT. A potência do grampo considera a soma das perdas em R37 e R38, ambos de 261 kΩ.
 
 | Entrada | Dispersão de T1 | V22 média | V54 média | Pico no dreno | R37 e R38 |
