@@ -83,7 +83,22 @@ No [mapa](index.html#videos), os botões de tempo pausam as prévias em sete pon
 
 Há [instruções e resultados dos quatro circuitos](simulacoes/LEIA-ME.md). As simulações não reproduzem partida, proteção, saturação, temperatura, isolamento ou a malha real do LM5121. A análise não estabelece falha ou segurança de reutilização de nenhuma peça.
 
-## Arquivos e ferramentas locais
+## Atalhos no Linux
+
+Na raiz do projeto, use [`./dm`](dm) para ver os comandos. O script procura os programas primeiro em `.local/bin` e `.venv/bin` e depois no PATH. Os aplicativos e as bibliotecas instalados localmente ficam fora do Git.
+
+| Comando | Ação |
+| --- | --- |
+| `./dm mapa`, `./dm 3d`, `./dm laboratorio` | Abre o mapa fotográfico, o visualizador ou o laboratório no navegador padrão. |
+| `./dm esquema`, `./dm placa` | Abre o esquema ou a placa no KiCad. Use **Alt + 3** no editor da placa para ver os volumes. |
+| `./dm simular` | Abre o modelo integrado no LTspice. |
+| `./dm ensaios`, `./dm variacoes` | Executa os quatro ensaios e atualiza as curvas. O segundo comando também recalcula os 13 cenários do laboratório. |
+| `./dm gerar` | Regenera os arquivos KiCad, o inventário, os mapas e o PDF. Salve à parte as edições manuais nesses arquivos antes de executá-lo. |
+| `./dm video` | Renderiza o vídeo em `.local/video/Fonte_UDR.mp4` com as oito falas WAV existentes e atualiza a legenda e a faixa de áudio combinada. |
+
+A configuração testada no Ubuntu 24.04 usa KiCad 10.0.9, LTspice 26.2.1.3 via Wine 11, FFmpeg e Python 3.11 com as [dependências Python](requirements.txt). A instalação do Manim exige Cairo, Pango e pkg-config. Para os ensaios, o comando `ltspice` deve aceitar arquivos locais e o modo `-b`. O executor vem dos módulos `kicad` e `spice` do [kicad-happy](https://github.com/aklofas/kicad-happy/tree/6b9767e19979cdef91631573753b1547efdbeab9/skills), instalados em `plugins/kicad-happy/skills/`. A voz original Microsoft Maria requer Windows para gravar novas falas.
+
+## Arquivos e ferramentas no Windows
 
 - KiCad 10.0.9 em `.local/KiCad` e LTspice 26.2.1.3 na pasta de programas do usuário. O [kicad-happy](https://github.com/aklofas/kicad-happy/tree/6b9767e19979cdef91631573753b1547efdbeab9) 3.0.2 tem módulos locais de KiCad, simulação, componentes, fichas técnicas e compatibilidade eletromagnética. O executor SPICE foi usado nos ensaios.
 - O ambiente Python 3.11 em `.venv` contém spicelib 1.6.4 e NumPy 2.4.6. Para repetir os ensaios, use `.\simulacoes\executar.ps1 -Variacoes` na pasta do projeto. O [vídeo](video/Fonte_UDR.mp4) usa os dados de A e C. [O script de renderização](video/renderizar.ps1) usa Manim CE 0.18.1, FFmpeg e a voz sintética Microsoft Maria em português. A [legenda](video/Fonte_UDR.srt) está também no MP4.

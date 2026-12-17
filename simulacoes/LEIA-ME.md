@@ -63,7 +63,9 @@ O modelo inicia a rede de 110 V eficazes no pico da senoide. Os capacitores de 6
 
 ## Repetir os ensaios
 
-Na raiz do projeto, execute no PowerShell um dos comandos abaixo com o LTspice instalado. O primeiro roda os quatro modelos básicos. O segundo inclui a atualização dos 13 cenários do laboratório.
+No Linux com as [ferramentas locais](../README.md#atalhos-no-linux), execute `./dm ensaios` na raiz para rodar os quatro modelos. Use `./dm variacoes` para incluir os 13 cenários. Para abrir apenas o modelo integrado no LTspice, use `./dm simular`.
+
+No Windows, na raiz do projeto, execute no PowerShell um dos comandos abaixo com o LTspice instalado. O primeiro roda os quatro modelos básicos. O segundo inclui a atualização dos 13 cenários do laboratório.
 
 ```powershell
 .\simulacoes\executar.ps1

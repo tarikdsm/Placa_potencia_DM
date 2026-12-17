@@ -1,0 +1,5 @@
+# Ambiente usado nos ensaios e no vídeo (Python 3.11)
+numpy==2.4.6
+spicelib==1.6.4
+manim==0.18.1
+Pillow==11.2.1
