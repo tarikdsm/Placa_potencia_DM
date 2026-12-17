@@ -5,10 +5,8 @@ import hashlib
 import json
 import re
 import subprocess
-import tempfile
-import zipfile
+import sys
 from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
 
 import numpy as np
 from chave import (
@@ -16,7 +14,6 @@ from chave import (
     CASOS,
     PASTA,
     PF,
-    RAIZ,
     RESULTADOS,
     TRABALHO,
     VOLTS,
@@ -242,36 +239,36 @@ def resumo(d):
 
 
 def pacote(nomes):
-    saida = RAIZ / "resultados"
-    saida.mkdir(exist_ok=True)
-    dest = saida / "Microscopia_UDR.zip"
-    base = "Microscopia_UDR/"
-    arqs = {"README.md": PASTA / "README.md"}
-    for n in nomes:
-        for ext in [".cir", ".raw", ".log"]:
-            arqs["ensaios/" + n + ext] = TRABALHO / (n + ext)
-    for p in sorted(RESULTADOS.iterdir()):
-        if p.suffix in {".csv", ".png", ".json"}:
-            arqs["resultados/" + p.name] = p
+    sys.path.append(str(BASE))
+    from arquivos_spice import compactar
 
-    def sha(p):
-        with p.open("rb") as f:
-            return hashlib.file_digest(f, "sha256").hexdigest()
-
-    hashes = {s: sha(p) for s, p in arqs.items()}
-    with tempfile.TemporaryDirectory(dir=saida) as pasta:
-        out = Path(pasta) / dest.name
-        with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=5) as z:
-            for s, p in arqs.items():
-                z.write(p, base + s)
-            z.writestr(base + "SHA256SUMS.txt", "".join(f"{h}  {s}\n" for s, h in hashes.items()))
-        with zipfile.ZipFile(out) as z:
-            for s, h in hashes.items():
-                with z.open(base + s) as f:
-                    if hashlib.file_digest(f, "sha256").hexdigest() != h:
-                        raise ValueError(f"Resultado divergente em {s}")
-        out.replace(dest)
-    print(f"{dest} · {len(arqs)} arquivos validados")
+    selecionados = [
+        "capacitancia.csv",
+        "chave.png",
+        "entrada.png",
+        "filtro.csv",
+        "pico_alta.csv",
+        "pico_c2_alta.csv",
+        "pico_c2_baixa.csv",
+        "pico_carga.csv",
+        "pico_dispersao.csv",
+        "pico_dispersao_fino.csv",
+        "pico_dispersao_precisao.csv",
+        "pico_extremos.csv",
+        "pico_fino.csv",
+        "pico_linear.csv",
+        "pico_precisao.csv",
+        "pico_resistencia.csv",
+        "resumo.json",
+    ]
+    compactar(
+        "Microscopia_UDR",
+        PASTA,
+        TRABALHO,
+        nomes,
+        selecionados,
+        subcircuitos=(".subckt filme p n params: cap=100n",),
+    )
 
 
 def main():

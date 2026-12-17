@@ -1,0 +1,75 @@
+* UDR 09 - LM5121. Teste com barramento de 22 V, hipotese DFN H8 na variacao de carga.
+.include LM5121.lib
+.param TEND=4.5m
+Vin pin 0 DC 22
+Rpr22 pin sh 60m
+Rpr78 pin sh 60m
+R5 pin csp 10
+R6 sh csn 10
+C17 csn csp 220p
+Ruv pin uv 150k
+Rlo uv 0 15k
+Css ss 0 22n
+Rrt rt 0 36k
+Rsl sl 0 75k
+Rmd mode 0 10k
+Cres res 0 100n
+C18 vcc 0 2.2u IC=7.6
+C98 bst sw 100n IC=7.6
+D16 vcc bst schottky
+.model schottky D(Is=3u N=1.2 RS=.08 Cjo=110p)
+* Atribuicao por nome do sinal e nao pela ordem do encapsulamento
+XPU1 0 bst comp csn csp dg lin fb ho lo mode 0 res sl ss sw rt uv vcc pin 0 LM5121_TRANS params: FAST=1
+* Rearranjo dos pinos de PU1 de acordo com o cabecalho do fabricante
+Rtop1 pout div 220k
+Rtop2 div fb 220k
+R27 fb 0 10k
+Rcom comp cpc 25k
+C37 cpc fb 10n IC=.395
+Cch comp fb 120p IC=.395
+C38 pout fb 6.8p IC=52.8
+* Sensibilidade aos candidatos H8. Constantes de pequeno sinal, sem extrair um modelo de potencia.
+* PQ9 KWD011N10RH8. Ciss/Coss/Crss a 25 V. Rs, Rd e Kp ajustados a dois valores de R ligado.
+C9 dg lin 2808p IC=10
+M9 sh dg lin lin Mdis
+.model Mdis NMOS(level=1 Vto=2 Kp=76.39 rd=.00378 rs=.00378 lambda=0)
+Cgd9 dg sh 33p IC=10
+Cds9 sh lin 280p
+Rgs9 dg lin 20meg
+D108 0 lin schottky
+Rl lin a .08
+L2 a sw 120u IC=.65
+Rg lo gl 3.3
+* PQ16 e PQ17 MTB030N10RH8. Ciss/Coss/Crss a 50 V. Ron intermediaria a 7.6 V.
+Cgl gl 0 1075p
+Cgdl gl sw 25p
+Cdsl sw 0 85p
+R32 ho gh 3.3
+D15 gh ho schottky
+Cgh gh sw 1075p
+Cgdh gh pout 25p
+Cdsh pout sw 85p
+B17 sw 0 I=v(sw)*(.5+.5*tanh(3.5*(v(gl)-2.2)))/.030
+B16 sw pout I=v(sw,pout)*(.5+.5*tanh(3.5*(v(gh,sw)-2.2)))/.030
+D17 0 sw body
+Dq sw pout body
+.model body D(Is=15n N=1.46 Rs=.033)
+Csw sw 0 120p
+Rpc64 pout cc64 .060
+Cpc64 cc64 0 18u IC=54
+Cpc89 pout 0 .20u IC=54
+Lpl10 pout pl10 1u IC=.30
+Rpl10 pl10 v54 .053
+Rpc5 v54 cc5 .060
+Cpc5 cc5 0 18u IC=54
+Cpc67 v54 0 .20u IC=54
+Rpoe v54 0 180
+Bmais v54 0 I=v(pul)*v(v54)/270
+Vpul pul 0 PULSE(0 1 1.5m 5u 5u 20m 40m)
+Bgs1 gsu 0 V=v(gh,sw)
+Bgs9 gsd 0 V=v(dg,lin)
+Bmed med 0 V=v(pin,sh)
+.save v(pout) v(v54) v(sw) v(gl) v(gsu) v(gsd) v(lin) v(med) v(comp) v(ss) v(fb) v(vcc) i(L2) i(Vin)
+.options reltol=.0012 gmin=1e-10 abstol=5n vntol=6u itl4=240 chgtol=2e-13 method=gear maxord=2
+.tran 30n {TEND} 0 30n uic
+.end

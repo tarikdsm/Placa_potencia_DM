@@ -120,7 +120,7 @@ Na raiz do projeto, use [`./dm`](dm) para ver os comandos. O script procura os p
 | `./dm conferir`, `./dm cad estudio` | Confere os arquivos da R09 ou regenera o CAD, os modelos 3D e as imagens. |
 | `./dm mecanica`, `./dm step --conferir` | Abre a montagem STEP no FreeCAD ou confere os sólidos e os limites das peças. |
 | `./dm micro` | Executa os 19 ensaios ligados aos capacitores X2 e ao provável MOSFET de M11 a M14. |
-| `./dm fabricante --instalar` | Instala os modelos locais de TL431 e LM5121 e calcula os 15 ensaios complementares do ngspice. |
+| `./dm fabricante --instalar` | Instala os modelos locais de TL431 e LM5121 e calcula os 16 ensaios complementares do ngspice. |
 | `./dm bancada --lt` | Executa os experimentos da R09 e compara os dois simuladores. |
 | `./dm dados-spice` | Empacota os 12 experimentos, incluindo as curvas brutas, depois da comparação. |
 | `./dm ensaios`, `./dm variacoes` | Executa os quatro ensaios e atualiza as curvas. O segundo comando também recalcula os 13 cenários do laboratório. |

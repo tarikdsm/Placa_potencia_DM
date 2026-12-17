@@ -18,7 +18,7 @@ CC = {
     for ib in [0, 2, 4]
 }
 MALHA = {"pre": ("branco", 10700), "pos": ("v22", 10700), "preb": ("branco", 11060), "posb": ("v22", 11060)}
-PU1 = {"lm_carga": 4.5e-3, "lm_rampa": 6.5e-3}
+PU1 = {"lm_carga": 4.5e-3, "lm_rampa": 6.5e-3, "lm_h8": 4.5e-3}
 
 
 def circuito(nome):
@@ -244,7 +244,7 @@ def elevador(nome, a):
     }
     final["pin_W"] = -22 * final["vin"]["media"]
     t, v = janela(a, "v54", ini, fim)
-    final["pcarga_W"] = media(t, v**2) / (108 if nome == "lm_carga" else 180)
+    final["pcarga_W"] = media(t, v**2) / (108 if nome != "lm_rampa" else 180)
     d = {
         "intervalo_final_s": [ini, fim],
         "final": final,
@@ -253,7 +253,7 @@ def elevador(nome, a):
         "corrente_A": medidas(a, "l2", float(a["time"][0]), fim),
         "shunt_V": medidas(a, "med", float(a["time"][0]), fim),
     }
-    if nome == "lm_carga":
+    if nome != "lm_rampa":
         d["antes_V"] = medidas(a, "v54", 1e-3, 1.49e-3)
         d["degrau_V"] = medidas(a, "v54", 1.5e-3, fim)
     else:
@@ -269,10 +269,50 @@ def serie(nome, t, colunas):
     )
 
 
+def comparar_chaves(dados, saidas):
+    """Mesmas janelas para os dois degraus. Alinhar as portas pela borda de LO."""
+    bordas = np.linspace(0.5e-3, 4.5e-3, 401)
+    dt = np.linspace(-50, 220, 1351)
+    saida = [(bordas[1:] + bordas[:-1]) * 0.5]
+    chaves = [dt]
+    rotulos = ["tempo_relativo_ns"]
+    for nome, tag in (("lm_carga", "base"), ("lm_h8", "h8")):
+        a = dados[nome]
+        t = a["time"]
+        v = a["v54"]
+        # Integração exata da interpolação linear até cada borda interna.
+        s = np.r_[0.0, np.cumsum(np.diff(t) * (v[1:] + v[:-1]) * 0.5)]
+        ix = np.minimum(t.searchsorted(bordas), len(t) - 1)
+        area = s[ix] - (t[ix] - bordas) * (v[ix] + np.interp(bordas, t, v)) * 0.5
+        saida.append(np.diff(area) / np.diff(bordas))
+        if abs(saidas[nome]["final"]["v54"]["media"] - np.mean(saida[-1][-40:])) > 1e-7:
+            raise ValueError("Média final divergente em " + nome)
+        ts = cruzamentos(t, a["gl"], 2.2, subir=False)
+        ref = ts[ts <= t[-1] - dt[-1] * 1e-9][-1]
+        saidas[nome]["portas"]["referencia_s"] = float(ref)
+        for coluna in ["gl", "gsu", "sw"]:
+            chaves.append(np.interp(ref + dt * 1e-9, t, a[coluna]))
+            rotulos.append(tag + "_" + coluna + "_V")
+    saida.append((saida[2] - saida[1]) * 1e3)
+    for nome, colunas, header in [
+        ("comparar_h8", saida, "t_centro_s;base_V;h8_V;diferenca_mV"),
+        ("portas_h8", chaves, ";".join(rotulos)),
+    ]:
+        np.savetxt(
+            RESULTADOS / (nome + ".csv"),
+            np.column_stack(colunas),
+            header=header,
+            delimiter=";",
+            comments="",
+            fmt="%.10g",
+        )
+
+
 def resumir(dados):
     dc = [cc(n, dados[n]) for n in CC]
     pares = [optica(n, dados[n]) for n in MALHA]
     saidas = {n: elevador(n, dados[n]) for n in PU1}
+    comparar_chaves(dados, saidas)
     salvar("divisores.csv", dc)
     salvar("comparacao.csv", pares)
     # Para os gráficos de tendências, calcular a média de cada período do flyback

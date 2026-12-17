@@ -8,7 +8,7 @@ A hipótese de um flyback com 31, 4 e 3 espiras, retificador no retorno e um ele
 
 ### Ensaios complementares com modelos de componentes
 
-Nos [15 ensaios com os modelos da TI](fabricante/README.md), uma amostra antes de L7 e outra depois produziram a mesma tensão nominal com divisores diferentes. O LM5121 alimentado por 22 V fixos reproduziu o mínimo do degrau em 54 V com diferença menor que 3 mV. A resposta após o mínimo e uma rampa com a saída descarregada evidenciam os limites dessa comparação. Os dados a seguir preservam o cenário de controle matemático usado como referência no filme.
+Nos [16 ensaios com os modelos da TI](fabricante/README.md), uma amostra antes de L7 e outra depois produziram a mesma tensão nominal com divisores diferentes. O LM5121 alimentado por 22 V fixos reproduziu o mínimo do degrau em 54 V com diferença menor que 3 mV. A resposta após o mínimo e uma rampa com a saída descarregada evidenciam os limites dessa comparação. Os dados a seguir preservam o cenário de controle matemático usado como referência no filme.
 
 ## 1 · O que mudaria se os dois eletrolíticos estivessem em paralelo
 

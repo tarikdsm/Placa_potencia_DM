@@ -115,6 +115,40 @@ def gerar():
     legenda(d, "upper right", 2)
     exportar(fig, "lm5121")
 
+    fig, (a, b, c, d) = plano(
+        "O que muda ao aproximar as chaves H8?",
+        "LM5121 da TI   •   Mesma carga, de 0,30 para 0,50 A   •   Abaixo, portas alinhadas pela descida de PQ17 em 2,2 V",
+    )
+    r = abrir("comparar_h8")
+    portas = abrir("portas_h8")
+    cab(a, "Saída média em janelas de 10 µs (V)")
+    cab(b, "Diferença entre as médias, H8 menos base (mV)")
+    for ax in (a, b):
+        ax.set_xlim(0.5, 4.5)
+        ax.axvline(1.5, ls="--", lw=1, color=GRIS)
+    b.axhline(0, lw=0.8, color=GRIS)
+    b.plot(r["t_centro_s"] * 1000, r["diferenca_mV"], color=UVA, lw=1.5)
+    for ax, titulo in [
+        (c, "PQ17   /   tensão entre porta e fonte (V)"),
+        (d, "PQ16   /   tensão entre porta e fonte (V)"),
+    ]:
+        cab(ax, titulo, "Tempo relativo ao desligamento de PQ17 (ns)")
+        ax.set_xlim(-50, 220)
+        ax.axhline(2.2, lw=0.8, color=GRIS, ls=":")
+        ax.axvline(0, lw=0.8, color=GRIS, ls="--")
+    for tag, nome, cor, estilo, esp in [
+        ("base", "Base", AZUL, "-", 2.6),
+        ("h8", "Candidatos H8", COBRE, "--", 2),
+    ]:
+        props = {"label": nome, "color": cor, "ls": estilo, "lw": esp}
+        a.plot(r["t_centro_s"] * 1000, r[tag + "_V"], **props)
+        for ax, col in [(c, "gl"), (d, "gsu")]:
+            ax.plot(portas["tempo_relativo_ns"], portas[tag + "_" + col + "_V"], **props)
+    legenda(a, "lower right", 2)
+    legenda(c, "upper right", 2)
+    legenda(d, "lower right", 2)
+    exportar(fig, "h8")
+
 
 if __name__ == "__main__":
     gerar()

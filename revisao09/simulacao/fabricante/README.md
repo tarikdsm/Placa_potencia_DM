@@ -1,6 +1,6 @@
 # O que muda ao usar os modelos de U7 e PU1
 
-[Dados brutos e circuitos dos 15 ensaios](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Ensaios_TI_UDR.zip) · [Resumo com extremos, tempos e identificadores](resultados/resumo.json) · [Estudo completo](https://github.com/tarikdsm/Placa_potencia_DM/tree/placa-09/revisao09/simulacao) · [Inspeção da placa](https://github.com/tarikdsm/Placa_potencia_DM/tree/placa-09/revisao09/inspecao)
+[Dados brutos e circuitos dos 16 ensaios](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Ensaios_TI_UDR.zip) · [Resumo com extremos, tempos e identificadores](resultados/resumo.json) · [Estudo completo](https://github.com/tarikdsm/Placa_potencia_DM/tree/placa-09/revisao09/simulacao) · [Inspeção da placa](https://github.com/tarikdsm/Placa_potencia_DM/tree/placa-09/revisao09/inspecao)
 
 **Dois circuitos diferentes reproduziram 22 V.** A média no conector foi 21,995 V com a amostragem antes de L7 e 22,005 V com a amostragem depois. Para isso, o resistor superior do divisor mudou de 11,06 para 10,70 kΩ. Uma leitura isolada de 22 V não determina onde o projetista captou a amostra. A ilha de R42 continua marcada como hipótese no CAD.
 
@@ -64,11 +64,38 @@ O circuito matemático integrado do filme chegou a **52,850 V** no mesmo degrau.
 
 Com carga aumentada, nos últimos 400 µs foram contados 98 ciclos completos de LO a 246,97 kHz. Nos cruzamentos de 2,2 V, o menor intervalo entre desligar uma chave e acionar a outra foi de 73,3 ns na ida e 76,2 ns na volta. A [janela de 12 µs](resultados/portas.csv) mostra as duas tensões porta–fonte e a corrente inferida do shunt. Esse critério numérico não mede condução simultânea na placa física.
 
-As duas simulações partem com VCC e o capacitor de bootstrap carregados. É um teste parcial do elevador, sem partida do primário. As descontinuidades iniciais com `uic` podem produzir picos de corrente numéricos. Não use o primeiro ponto para estimar corrente de partida, dissipação ou dimensionamento.
+Os ensaios do elevador partem com VCC e o capacitor de bootstrap carregados. É um teste parcial do elevador, sem partida do primário. As descontinuidades iniciais com `uic` podem produzir picos de corrente numéricos. Não use o primeiro ponto para estimar corrente de partida, dissipação ou dimensionamento.
+
+## 4 · Troca dos transistores do elevador
+
+![Médias de 10 µs, diferença em milivolts e comandos dos dois MOSFETs](resultados/h8.png)
+
+O [ensaio lm_h8](resultados/lm_h8.csv) repete o aumento de carga e conserva a rede de controle do LM5121. Só mudam os modelos das três chaves. A menor tensão passa de 52,8525 para **52,8511 V**. A diferença entre os mínimos é de 1,46 mV. As [médias de 10 µs](resultados/comparar_h8.csv) afastam-se em até 1,69 mV. Diferenças dessa ordem dependem inclusive das tolerâncias numéricas e da fase de comutação.
+
+| Grandeza simulada | Base | Hipótese H8 |
+|---|---:|---:|
+| Instante do mínimo após a mudança de carga, contado desde o início | 1,922 ms | 1,926 ms |
+| Tensão média nos últimos 400 µs | 53,9278 V | 53,9277 V |
+| Frequência nos 98 períodos finais completos | 246,973 kHz | 246,965 kHz |
+| Menor pausa de LO para HO a 2,2 V | 73,30 ns | 72,74 ns |
+| Menor pausa de HO para LO a 2,2 V | 76,23 ns | 78,63 ns |
+
+Nas [curvas das portas](resultados/portas_h8.csv), cada caso usa como origem a última descida de LO por 2,2 V que ainda permite observar os 220 ns seguintes. A queda de LO fica mais lenta e a porta de PQ16 apresenta um pequeno pulso negativo. O alinhamento relativo permite comparar as bordas mesmo com pequenas diferenças de frequência. Os tempos absolutos constam em `referencia_s` no resumo.
+
+### Como foram aproximadas as três peças
+
+As inscrições e as abas de dreno foram comparadas nas [fotos M07 a M09](https://github.com/tarikdsm/Placa_potencia_DM/tree/placa-09/revisao09#quais-são-os-três-mosfets-do-elevador). Para testar um ponto de operação, decompusemos os valores de pequeno sinal a 1 MHz. Usamos `Cgs = Ciss − Crss`, `Cgd = Crss` e `Cds = Coss − Crss`. O capacitor de junção que já existia no diodo de corpo de PQ16 e PQ17 foi retirado para evitar contagem dupla.
+
+| Referência de comparação | Ciss / Coss / Crss | Cgs / Cgd / Cds no circuito |
+|---|---|---|
+| PQ9 · [Kingwell KWD011N10RH8, p. 3](https://www.kingwell-tw.com.tw/fileauth.php?file=upload%2Fcategory%2F174643709952.pdf&filename=KWD011N10RH8_DFN5x6_KW.pdf#page=3) | 2.841 / 313 / 33 pF a 25 V | 2.808 / 33 / 280 pF |
+| PQ16 e PQ17 · [CYStek MTB030N10RH8, p. 3](https://ftp01.cystekec.com/MTB030N10RH8.pdf#page=3) | 1.100 / 110 / 25 pF a 50 V | 1.075 / 25 / 85 pF por peça |
+
+Para PQ9 usamos um canal de nível 1 com limiar de 2 V, `Kp = 76,39 A/V²` e 3,78 mΩ em cada terminal de potência. A aproximação `Rs + Rd + 1 / [Kp × (Vgs − Vto)]` dá 9,20 e 12,80 mΩ a 10 e 4,5 V de porta. Para as chaves síncronas adotamos 30 mΩ entre os valores típicos de 26 e 34 mΩ, mantendo a transição suave do ensaio base. A capacitância real depende da tensão. O ensaio investiga sensibilidade do controle, sem determinar perdas, aquecimento ou a identificação dos fabricantes.
 
 ## Como conferir os resultados
 
-O ZIP inclui as 15 entradas `.cir`, as saídas binárias `.raw` do ngspice, os registros `.log`, os resumos, os gráficos e um manifesto SHA-256. Para ler dados prontos bastam os CSV ou um leitor de RAW do ngspice. Os CSV de exibição têm menos amostras que os dados originais. O [resumo](resultados/resumo.json) usa as **7.410.188 amostras originais** e interpolação nas fronteiras das janelas. A verificação rejeita registros interrompidos, colunas e tamanhos inconsistentes, tempos não crescentes, amostras não finitas e intervalos incompletos.
+O ZIP inclui as 16 entradas `.cir`, as saídas binárias `.raw` do ngspice, os registros `.log`, os resumos, os gráficos e um manifesto SHA-256. Para ler dados prontos bastam os CSV ou um leitor de RAW do ngspice. Os CSV de exibição têm menos amostras que os dados originais. O [resumo](resultados/resumo.json) usa as **9.248.282 amostras originais** e interpolação nas fronteiras das janelas. A verificação rejeita registros interrompidos, colunas e tamanhos inconsistentes, tempos não crescentes, amostras não finitas e intervalos incompletos.
 
 Para recalcular na raiz do repositório, use Linux com Python 3.11, NumPy 2, Matplotlib, curl e ngspice 42. Os modelos da TI ficam apenas na instalação local. O comando de instalação obtém [SLVM071](https://www.ti.com/lit/zip/SLVM071) e [SNVM962](https://www.ti.com/lit/zip/SNVM962), verifica os hashes dos pacotes e das bibliotecas e executa as séries que faltam.
 

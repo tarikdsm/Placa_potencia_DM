@@ -101,7 +101,7 @@ Na [foto 07](../fotos/originais/07.jpg), com o texto do verso legível, uma faix
 
 No [visualizador](inspecao/README.md), use `C25.2` para comparar esses limites. Busque `U9.4` para seguir o trecho até R66.2. Em `R58.2`, compare 08 com 18. A faixa sai da junção dos dois resistores e desaparece sob U4. A ligação com um pino específico ficou em aberto. Em 08 também há duas diagonais curtas na região de U7. O esquema propõe R42 no ramo superior do divisor e R41 junto ao retorno, com a malha de R47 e XSM12 entre a referência e o cátodo.
 
-Os [15 ensaios com os modelos da TI](simulacao/fabricante/README.md) mostram que dois divisores diferentes, um antes e outro depois de L7, permitem obter médias de 21,995 e 22,005 V no conector. As ondulações na referência são muito diferentes. A tensão nominal não resolve o destino de R42. No elevador, a versão com LM5121 atinge 52,853 V no aumento de carga. Ao carregar a saída a partir de zero em outro ensaio, o mesmo controlador chega a 62,27 V. Os valores dos passivos de compensação e as condições iniciais são hipóteses.
+Os [16 ensaios com os modelos da TI](simulacao/fabricante/README.md) mostram que dois divisores diferentes, um antes e outro depois de L7, permitem obter médias de 21,995 e 22,005 V no conector. As ondulações na referência são muito diferentes. A tensão nominal não resolve o destino de R42. No elevador, a versão com LM5121 atinge 52,853 V no aumento de carga. Ao carregar a saída a partir de zero em outro ensaio, o mesmo controlador chega a 62,27 V. Os valores dos passivos de compensação e as condições iniciais são hipóteses.
 
 ### Quais são os três MOSFETs do elevador?
 
@@ -116,7 +116,7 @@ Os desenhos H8 de 5 × 6 mm mostram fontes nos terminais 1 a 3, porta no 4 e dre
 
 As fichas mostram **uma área metálica na face inferior** que continua até o lado dos drenos. As dimensões centrais de D1 e E1 dão 4,01 × 3,475 mm. Adotamos uma extensão na ilha 5 dos três componentes e recalculamos as rotas que invadiam o novo cobre. Isso preserva as oito funções de terminal por peça e as três redes de cada transistor. A geometria real da ilha e a abertura na máscara ficam escondidas. Na [inspeção](inspecao/README.md), selecione `PQ17.5` e veja a extensão em relação às três ilhas adjacentes.
 
-O par B030 é compatível com as chaves comandadas repetidamente. A peça D011 tem menor resistência típica e o circuito proposto a mantém em série com a alimentação. Isso reforça a interpretação visual de PQ9, mas os valores de catálogo não provam a ligação de DG, LO ou HO. O [ensaio com PU1](simulacao/fabricante/README.md) conserva os transistores aproximados usados para comparar controles.
+O par B030 é compatível com as chaves comandadas repetidamente. A peça D011 tem menor resistência típica e o circuito proposto a mantém em série com a alimentação. Isso reforça a interpretação visual de PQ9, mas os valores de catálogo não provam a ligação de DG, LO ou HO. No [ensaio com PU1](simulacao/fabricante/README.md#4--troca-dos-transistores-do-elevador), ao aproximar os três transistores pelas fichas, o mínimo no degrau de carga mudou apenas 1,46 mV. As formas de onda de porta ajudam a distinguir as duas simulações.
 
 ### Diagramas para comparação
 
