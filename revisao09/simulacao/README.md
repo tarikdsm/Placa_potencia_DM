@@ -43,13 +43,15 @@ A simulação comutada começa no pico da rede, com os capacitores pré-carregad
 | [230 V](resultados/fly_rede230.csv) | 3,34 µH | 21,955 V | 53,969 V | 580,1 V | 0,50 W |
 | [127 V](resultados/fly_limite.csv) | 25 µH | 21,961 V | 53,968 V | 656,0 V | 1,72 W |
 
+Cada curva de pico preserva os passos adaptativos de tempo no entorno do maior valor encontrado entre 6 e 8 ms. Os arquivos de [127 V](resultados/pico_nominal.csv), [230 V](resultados/pico_rede230.csv) e [dispersão máxima](resultados/pico_limite.csv) usam como instante zero o cruzamento descendente de 50% do comando da chave. Os máximos podem ocorrer em ciclos diferentes. A janela de três ciclos em `fly_*.csv` permite observar a forma da onda e não necessariamente contém o pico do ensaio inteiro.
+
 O último caso substitui apenas a dispersão pelo limite da ficha, mantendo a indutância total. Aumentam as perdas previstas e o esforço na chave mesmo com as saídas reguladas. O valor de C2, a capacitância da chave, o diodo, a dispersão real e o leiaute influem nesse resultado. A frequência de 65 kHz é um cenário escolhido. Os 100 kHz da Semitel referem-se ao ensaio de indutância.
 
 ## 3 · Como o elevador responde a um aumento de carga
 
 No [degrau de carga](resultados/degrau_nominal.csv), o ramo de 22 V alimenta 44 Ω. Aos 1,5 ms, somam-se 270 Ω em paralelo com os 180 Ω da saída elevada. A carga efetiva passa a 108 Ω. A 54 V isso corresponde a 0,30 → 0,50 A. O mínimo da saída elevada é 52,85 V perto de 1,95 ms. Nos últimos 2 ms o modelo fornece médias de 10,96 W e 26,97 W nas duas cargas. Esses valores são estímulos de estudo.
 
-O [elevador](resultados/elevador.csv) usa 250 kHz e XL2 de 120 µH. O caso ideal em condução contínua prevê D = 1 − 22/54 ≈ 59,26% e ΔI = 22 × D / (120 µH × 250 kHz) ≈ 0,435 A. O ngspice encontrou 59,69% e 0,443 A pico a pico na janela final. A corrente de pico de 1,467 A produz cerca de 44 mV em 30 mΩ. O [LM5121, p. 7](https://www.ti.com/lit/ds/symlink/lm5121.pdf#page=7) tem limiar típico de 75 mV. O limite por ciclo e as proteções reais não são reproduzidos. O comando usa tempo morto de aproximadamente 40 ns. A verificação contou 1.000 bordas em cada saída, em 500 períodos, sem sobreposição dos comandos.
+O [elevador](resultados/elevador.csv) usa 250 kHz e XL2 de 120 µH. O caso ideal em condução contínua prevê D = 1 − 22/54 ≈ 59,26% e ΔI = 22 × D / (120 µH × 250 kHz) ≈ 0,435 A. O ngspice encontrou 59,69% e 0,443 A pico a pico na janela final. A corrente de pico de 1,467 A produz cerca de 44 mV em 30 mΩ. O [LM5121, p. 7](https://www.ti.com/lit/ds/symlink/lm5121.pdf#page=7) tem limiar típico de 75 mV. O limite por ciclo e as proteções reais não são reproduzidos. O comando usa [tempo morto de aproximadamente 40 ns](resultados/pausa.csv). A janela ao redor da comutação contém um ponto a cada nanossegundo. A verificação contou 1.000 bordas em cada saída, em 500 períodos, sem sobreposição dos comandos.
 
 ![Comandos, corrente em XL2 e tensão de saída durante o degrau](resultados/elevador.png)
 

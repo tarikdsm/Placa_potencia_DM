@@ -137,8 +137,22 @@ def circuito(name,bat):
     assert 19<u['out22']['media']<25 and 50<u['out54']['media']<58
     uniformizar(bat,0,.008,2001,'bus out22 out54 vcc pul','degrau_'+name)
     uniformizar(bat,.0076,.0076+3/65000,3073,'bus gate dreno fonte gram lmag ldisp vsec vaux bruto ret-sw out22','fly_'+name)
+    # Conservar as amostras adaptativas do maior pico. A janela uniforme acima
+    # serve para observar ciclos completos e pode deixar de fora um extremo estreito.
+    tmax=a['time'][np.argmax(a['dreno'])]
+    queda=np.flatnonzero(np.diff(a['gate']>.5))+1
+    desc=queda[(a['gate'][queda]<.5)&(a['time'][queda]<tmax)]
+    i=desc[-1]
+    origem=np.interp(.5,a['gate'][i-1:i+1][::-1],a['time'][i-1:i+1][::-1])
+    interval=(a['time']>=origem-.60e-6)&(a['time']<=origem+2.30e-6)
+    arr=np.column_stack((a['time'][interval],(a['time'][interval]-origem)*1e6,
+                         a['gate'][interval],a['dreno'][interval],a['gram'][interval]))
+    assert np.max(arr[:,3])==u['dreno']['max']
+    np.savetxt(BASE/('pico_'+name+'.csv'),arr,fmt='%.12g',delimiter=';',
+               header='tempo_s;apos_abertura_us;gate;dreno;gram',comments='')
     if name=='nominal':
         uniformizar(bat,.0076,.0076+4/250000,2561,'bruto lo hi lxl2 med no-sw out54','elevador')
+        uniformizar(bat,.00760227,.00760263,361,'glo ghi lo hi no-sw','pausa')
     return u
 def lt(nominal):
     montar()
