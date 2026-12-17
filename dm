@@ -4,7 +4,10 @@ set -euo pipefail
 cd "$(dirname "$(realpath "$0")")"
 export PATH="$PWD/.local/bin:$PWD/.venv/bin:$PATH"
 
+# Git não transporta pastas vazias. Recrie a caixa também em clones novos.
+mkdir -p -- _InBOX
 case ${1:-ajuda} in
+  inbox) shift; exec python3 fotos/entrada.py "$@" ;;
   mapa) exec xdg-open "$PWD/index.html" ;;
   3d) exec xdg-open "$PWD/revisao09/3d/Inspecao_UDR.html" ;;
   3d07) exec xdg-open "$PWD/Fonte-UDR-3D.html" ;;
@@ -71,6 +74,7 @@ case ${1:-ajuda} in
     cat <<'HELP'
 Use ./dm seguido do comando desejado.
 
+  inbox         Processar _InBOX e listar materiais por analisar (--listar só consulta)
   mapa          Abrir o mapa fotográfico
   3d            Abrir a montagem, as trilhas e as curvas da R09 no navegador
   3d07          Abrir o visualizador portátil anterior e seu caderno

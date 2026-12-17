@@ -18,6 +18,10 @@ A reconstrução liga 119 posições no esquema e na placa, com 106 corpos de co
 
 Com o arquivo **Inspecao_UDR.html** salvo no computador, abra-o no Chrome. Busque `T1_YELLOW` para destacar S24 no verso. Em **Trilhas**, selecione uma ilha para comparar as fotos alinhadas. A tecla `F` esconde o desenho. Experimente `C25.2` nas fotos 07, 08 e 22. Em **T1**, afaste as camadas do transformador. Em **Simulação**, compare os cenários e leia as amostras com o cursor. O arquivo funciona offline.
 
+## Novos materiais
+
+Coloque os arquivos em **`_InBOX/`** na raiz. A [triagem](acervo/README.md) guarda os originais no acervo local e deixa a pasta livre para o próximo lote. `./dm inbox --listar` mostra o que chegou e o que ainda exige análise.
+
 ## Arquivo fotográfico e visualizador anterior
 
 **[Baixar o visualizador 3D](https://github.com/tarikdsm/Placa_potencia_DM/raw/refs/heads/main/Fonte-UDR-3D.html)** · [Projeto completo em ZIP](https://github.com/tarikdsm/Placa_potencia_DM/archive/refs/heads/main.zip) · [Vídeo narrado de 2min27s](video/Fonte_UDR.mp4) · [Esquema em PDF](esquema/Fonte_DM.pdf)

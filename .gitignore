@@ -37,3 +37,7 @@ fp-info-cache
 *.net.tmp
 /simulacoes/exemplo/*.net
 /fotos/*.html
+
+# A caixa de entrada fica vazia após a triagem. Originais e fichas são locais.
+/_InBOX/
+/acervo/recebidos/
