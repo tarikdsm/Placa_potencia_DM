@@ -6,7 +6,9 @@ export PATH="$PWD/.local/bin:$PWD/.venv/bin:$PATH"
 
 case ${1:-ajuda} in
   mapa) exec xdg-open "$PWD/index.html" ;;
-  3d) exec xdg-open "$PWD/Fonte-UDR-3D.html" ;;
+  3d) exec xdg-open "$PWD/revisao09/3d/Inspecao_UDR.html" ;;
+  3d07) exec xdg-open "$PWD/Fonte-UDR-3D.html" ;;
+  inspecao) exec python3 revisao09/inspecao/gerar.py ;;
   laboratorio) exec xdg-open "$PWD/simulacoes/laboratorio.html" ;;
   esquema) exec eeschema "$PWD/revisao09/kicad/UDR_09.kicad_sch" ;;
   placa) exec pcbnew "$PWD/revisao09/kicad/UDR_09.kicad_pcb" ;;
@@ -67,7 +69,9 @@ case ${1:-ajuda} in
 Use ./dm seguido do comando desejado.
 
   mapa          Abrir o mapa fotográfico
-  3d            Abrir o visualizador portátil
+  3d            Abrir a montagem, as trilhas e as curvas da R09 no navegador
+  3d07          Abrir o visualizador portátil anterior e seu caderno
+  inspecao      Gerar o HTML de inspeção da revisão 09
   laboratorio   Abrir o laboratório no navegador
   esquema       Editar o esquema no KiCad
   placa         Editar a placa no KiCad (Alt + 3 para a vista 3D)

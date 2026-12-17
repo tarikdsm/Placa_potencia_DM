@@ -10,11 +10,13 @@ O que faz o terceiro fio do transformador? Em **14min41s**, o filme acompanha o 
 
 ## Revisão 09 · Placa, esquema e simulações
 
-**[Abrir a revisão atual](revisao09/README.md)** · [Esquema em seis páginas](revisao09/kicad/Circuitos.pdf) · [KiCad](revisao09/kicad/UDR_09.kicad_pro) · [Blender](revisao09/3d/UDR_09.blend) · [GLB](revisao09/3d/UDR_09.glb) · [Simulações](revisao09/simulacao/README.md)
+**[Baixar o modelo 3D interativo](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Inspecao_UDR.html)** · [Guia de inspeção](revisao09/inspecao/README.md) · [Revisão atual](revisao09/README.md) · [Esquema em seis páginas](revisao09/kicad/Circuitos.pdf) · [KiCad](revisao09/kicad/UDR_09.kicad_pro) · [Blender](revisao09/3d/UDR_09.blend) · [GLB](revisao09/3d/UDR_09.glb) · [Simulações](revisao09/simulacao/README.md)
 
 ![Reconstrução da fonte R09, com os chicotes e o transformador ATQ27-455](revisao09/3d/frente.png)
 
 A reconstrução liga 119 posições no esquema e na placa, com 106 corpos de componentes e 60 redes propostas. **34 terminais ficaram sem atribuição, 12 deles em peças montadas.** O modelo combina fotografias, dados do fabricante e hipóteses de engenharia. A documentação indica a procedência de cada ligação. É um estudo sem validação física. Não fabricar ou energizar.
+
+Com o arquivo **Inspecao_UDR.html** salvo no computador, abra-o no Chrome. Busque `T1_YELLOW` para destacar S24 no verso. Em **Trilhas**, ajuste a transparência da foto. Em **T1**, afaste as camadas do transformador. Em **Simulação**, compare os cenários e leia as amostras com o cursor. O arquivo funciona offline.
 
 ## Arquivo fotográfico e visualizador anterior
 
@@ -26,7 +28,7 @@ O proprietário identificou o equipamento como **Dream Router com PoE**. A placa
 
 **Segurança.** Mantenha a placa fora da tomada. Evite tocar em soldas e terminais ou remover a gota azul. [Capacitores podem manter energia perigosa com a alimentação desligada](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333). A réplica é documental. Não há ensaio de isolamento, pinagem verificada, projeto para fabricação ou autorização de uso elétrico.
 
-## Por onde começar
+## Como consultar o acervo anterior
 
 No Linux ou Windows, baixe [Fonte-UDR-3D.html](https://github.com/tarikdsm/Placa_potencia_DM/raw/refs/heads/main/Fonte-UDR-3D.html) e abra o arquivo no Chrome com **Ctrl + O**. A placa, as 33 fotos de consulta e o PDF funcionam offline. A aba **Pendências** situa 17 áreas de investigação na placa. Clique na peça para ver o que falta, consultar imagens e seguir as ligações. Use o **Caderno** para exportar notas e progresso em JSON. O [guia do visualizador](visualizador/LEIA-ME.md) inclui os atalhos, uma [vista explodida](visualizador/previas/explodida.png) e instruções para gerar o HTML.
 
@@ -107,7 +109,8 @@ Na raiz do projeto, use [`./dm`](dm) para ver os comandos. O script procura os p
 
 | Comando | Ação |
 | --- | --- |
-| `./dm mapa`, `./dm 3d`, `./dm laboratorio` | Abre o mapa fotográfico, o visualizador ou o laboratório no navegador padrão. |
+| `./dm mapa`, `./dm 3d`, `./dm laboratorio` | Abre o mapa fotográfico, o visualizador R09 ou o laboratório no navegador padrão. |
+| `./dm inspecao`, `./dm 3d07` | Regenera o HTML da R09 ou abre o caderno do visualizador anterior. |
 | `./dm esquema`, `./dm placa` | Abre o esquema ou a placa no KiCad. Use **Alt + 3** no editor da placa para ver os volumes. |
 | `./dm modelo`, `./dm simular` | Abre o conjunto no Blender ou o modelo comutado no LTspice. |
 | `./dm conferir`, `./dm cad estudio` | Confere os arquivos da R09 ou regenera o CAD, os modelos 3D e as imagens. |

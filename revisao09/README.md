@@ -1,6 +1,6 @@
 # Fonte do UniFi Dream Router · revisão 09
 
-**[Filme narrado de 14min41s, legendas e capítulos](filme/README.md)** · [Downloads da revisão](https://github.com/tarikdsm/Placa_potencia_DM/releases/tag/placa-09)
+**[Inspeção 3D offline](inspecao/README.md)** · **[Filme narrado de 14min41s, legendas e capítulos](filme/README.md)** · [Downloads da revisão](https://github.com/tarikdsm/Placa_potencia_DM/releases/tag/placa-09)
 
 [Esquema em seis páginas](kicad/Circuitos.pdf) · [Prancha A1](kicad/UDR_09.pdf) · [Projeto KiCad](kicad/UDR_09.kicad_pro) · [Modelo GLB](3d/UDR_09.glb) · [Cena Blender](3d/UDR_09.blend) · [Simulações](simulacao/README.md) · [Inventário](dados/inventario.csv) · [Redes](dados/redes.csv)
 
@@ -12,6 +12,7 @@ A placa traz **11-03259-07** e a etiqueta traz **113-03259-12**. A reconstruçã
 
 ## Como explorar
 
+- No navegador, baixe o [arquivo de inspeção](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Inspecao_UDR.html). Consulte a montagem, a sobreposição das trilhas à foto 07, o corte do transformador e as curvas simuladas. O [guia](inspecao/README.md) descreve a busca por pino, foto e sinal de evidência.
 - No KiCad 10, abra [UDR_09.kicad_pro](kicad/UDR_09.kicad_pro) mantendo as pastas irmãs. Use o [editor de esquemas](kicad/UDR_09.kicad_sch) e o [editor da placa](kicad/UDR_09.kicad_pcb) para selecionar uma referência e localizar o componente correspondente. A folha A1 divide a fonte em seis blocos. Cada símbolo tem campos de evidência, fotografias e atribuições por terminal. A tecla **Alt + 3** abre a montagem. Os 107 modelos VRML estão em [volumes](kicad/volumes).
 - Nas propriedades da placa, as camadas de usuário separam os eixos observados nas fotos, as soldas S1 a S42, os contornos aproximados do cobre e as anotações. F.Cu e B.Cu representam uma solução de interligação com duas faces. A quantidade de camadas do original permanece indeterminada.
 - No [Blender](3d/UDR_09.blend), o quadro 1 mostra o conjunto montado. O 125 separa os componentes e as camadas de T1. A animação de inspeção dura 10 s. Há seis câmeras e coleções por circuito. Cada referência contém os campos do inventário. O [GLB](3d/UDR_09.glb) está em metros e inclui os fios encurtados, cola, soldas e os quatro enrolamentos. No KiCad os chicotes longos, a cola e o interior de T1 são omitidos para facilitar a inspeção.
