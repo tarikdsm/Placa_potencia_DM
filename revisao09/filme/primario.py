@@ -23,6 +23,7 @@ from grafia import (
     lev,
     lista,
     medidor,
+    microscopio,
     rear,
     resistor,
     sob,
@@ -33,7 +34,8 @@ from motor import AQUA, BLUE, GOLD, ORANGE, PINK, RED, T1, clamp, mix, smooth, x
 def mag(f):
     # Tensão positiva do barramento no pino 5. O pino 3 e A são as pontas pontuadas.
     p = f.empty("DIAGRAMA FUNCIONAL   /   FLYBACK")
-    n = f.num
+    # Os cinco quadros da explicação vão da cena "fly" ao fim de "off".
+    n = f.num - 1
     a = f.a
     t = f.t
     clic = n == 6
@@ -205,6 +207,11 @@ def cap5(f):
             p.line(106, 742, 680, 742, SOFT, 1.6, a * 0.58)
             p.line(106, 634, 680, 634, ORANGE, 4, a, ease(f.u * 1.74))
             p.txt("Tensão constante", 105, 702, 27, GRAY, a, 600)
+    elif k == "marca":
+        microscopio(f, "XQ1   /   Duas vistas da mesma face", [
+            ("M14", 0.716, 0.373, 1.42, -39, "…CI70R600", "Prefixo parcialmente encoberto"),
+            ("M13", 0.698, 0.363, 1.43, -62, "…0R600", "Final da inscrição e marca circular"),
+        ], ORANGE)
     elif k == "chave":
         if n == 3:
             f.cam((-30, -19.02, 12.1), 48, 18, 39, 0.61, 0.467, turn=-34, tilt=18, focus=0.21)
@@ -217,15 +224,17 @@ def cap5(f):
             g.cam(xyz("XQ1", 9.8), 49 - 1.1 * q, -15 + 62 * q, 18 - 6 * q, 0.679, 0.435, 4, 66, 0.09)
             p = f.paint("MODELO 3D   /   IDENTIFICAÇÃO PROPOSTA")
             f.txt(
-                "Sem marca legível",
-                "Transistor\nde potência?",
-                "XQ1   /   Três terminais",
+                "XQ1   /   Candidato da SemiHow",
+                "HCI70R600",
+                "MOSFET de canal N    /    700 V",
                 sz=75,
                 y=256,
                 w=694,
                 shade=False,
             )
-            p.txt("Tipo e pinagem em aberto", 101, 651, 30, ORANGE, f.e, 700)
+            p.txt("TO-262   /   Face marcada", 101, 561, 30, ORANGE, f.e, 700)
+            p.txt("Porta     •     Dreno     •     Fonte", 101, 627, 35, WHITE, f.e, 700)
+            p.txt("Ordem da ficha técnica", 101, 681, 28, GRAY, f.e, 600)
     elif k == "gota":
         g.cam((-29.99, -19, -2.3), 60 - 22 * q, 9 - 16 * q, -29 - 48 * ease(q), 0.644, 0.475, 0, 69, 0.21)
         g.move("XG1", (0.0, 0.0, -17.2 * (1.0 - smooth(f.u / 0.58))))
@@ -249,11 +258,11 @@ def cap5(f):
             shade=False,
         )
         p.txt(
-            "Frequência real\nnão determinada" if n == 12 else "65 mil ciclos\npor segundo",
+            "Frequência real\nnão determinada" if n == 13 else "65 mil ciclos\npor segundo",
             104,
             626,
             42,
-            GRAY if n == 12 else ORANGE,
+            GRAY if n == 13 else ORANGE,
             a,
             700,
         )
@@ -929,7 +938,7 @@ def cap8(f):
         f.txt(
             "127 V   /   Dois cenários",
             "Efeito na chave",
-            "Médias das saídas e pico de dreno",
+            "Picos com dois modelos da chave",
             RED,
             76,
             201,
@@ -940,17 +949,18 @@ def cap8(f):
                 ("Dispersão", "3,34 µH", "25 µH"),
                 ("Saída 1", "21,960 V", "21,961 V"),
                 ("Saída 2", "53,968 V", "53,968 V"),
-                ("Dreno", "436 V", "656 V"),
+                ("Coss fixa", "436 V", "656 V"),
+                ("Coss variável", "430 V", "695 V"),
             ]
         ):
-            y = 520 + 86 * j
+            y = 492 + 76 * j
             k1 = sob(f, 0.18 + j * 0.32)
             for xx, txt, c in [
                 (104, u, GRAY),
                 (399, v, GOLD if j == 0 else WHITE),
-                (694, w, RED if j in (0, 3) else WHITE),
+                (694, w, RED if j in (0, 3, 4) else WHITE),
             ]:
-                p.txt(txt, xx, y, 33, c, k1, 800 if j in (0, 3) else 600)
+                p.txt(txt, xx, y, 33, c, k1, 800 if j in (0, 3, 4) else 600)
             p.line(103, y + 22, 860, y + 22, GRAY, 1, 0.33 * k1)
     else:
         raise KeyError(f.ref)

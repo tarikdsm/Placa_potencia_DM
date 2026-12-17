@@ -2,7 +2,7 @@
 intro,.36 Já reparou nesses dois fios, lá em cima? | Um é branco. O outro é preto.
 ouro,.51 Agora olha aqui embaixo. | Quase escondido na cola, sai um terceiro fio, dourado.
 pergunta,.66 Se o branco e o preto já formam um par, | pra que serve o amarelo?
-voo,.41 A resposta está numa tira de cobre | de apenas seis milímetros de largura.
+voo,.41 A pista mais forte é uma tira de cobre | de apenas seis milímetros de largura.
 foto,.27 Esta é a fonte do [UniFi Dream Router~iúni fái drim ráuter]. | De um lado, entram dois fios da tomada.
 saidas,.43 Do outro, aparecem dois chicotes, | marcados com [22 V~vinte e dois vólts] e [54 V~cinquenta e quatro vólts].
 promessa,.27 Vamos seguir a energia pela placa, | abrir o transformador por camadas.
@@ -33,7 +33,8 @@ xl,.37 Logo depois, repare nestas duas bobinas. | Cada fio passa por uma delas.
 modo,.38 Com a corrente normal de ida e volta, | os campos tendem a se cancelar no núcleo.
 modo,.42 Agora imagine um ruído que aparece | no mesmo sentido nos dois fios.
 modo,.35 Os campos se somam. | O filtro oferece mais oposição a esse ruído.
-cinza,.34 Os blocos cinza provavelmente ajudam na filtragem. | Os valores deles ficaram escondidos.
+cinza,.34 Os dois blocos cinza são capacitores de classe [X2~xis dois]. | Eles filtram o ruído entre os dois fios.
+rotulos,.38 O maior tem [330 nF~trezentos e trinta nanofarádes]. | Do outro lado das bobinas, o menor tem [100~cem].
 linha,.65 Até aqui, a tensão ainda é alternada. | A próxima peça muda o caminho da corrente.
 
 # Quatro diodos, uma polaridade
@@ -57,7 +58,8 @@ bus,.37 Agora temos uma tensão contínua alta | e precisamos de uma saída de a
 bus,.32 Ligar essa tensão contínua direto num enrolamento | não daria uma transferência contínua de energia.
 chave,.35 A pista está nesta peça encostada no transformador, | com uma aba metálica no alto.
 gota,.38 Virando a placa, os três terminais | ficam justamente debaixo da gota azul.
-chave,.28 O código está escondido. Pela posição, | a hipótese é um transistor de potência.
+marca,.28 Duas fotos ao microscópio revelam | o final do código dessa peça.
+chave,.32 A inscrição e o formato da aba | apontam para um [MOSFET~mós féti] de [700 V~setecentos vólts].
 fly,.42 Ele funciona como uma chave eletrônica. | Esse arranjo é conhecido como [flyback~flái béqui].
 on,.33 Quando a chave fecha, a corrente no primário | começa a subir, formando uma rampa.
 on,.28 O campo magnético ganha energia. | Do outro lado, o diodo está bloqueado.
@@ -163,6 +165,7 @@ medias,.42 Nos dois últimos milissegundos, | a primeira saída fica em [21,96 V
 medias,.35 A outra chega a [53,97 V~cinquenta e três vírgula noventa e sete vólts]. | Repetimos a experiência em dois simuladores.
 comparacao,.45 Os dois chegaram a resultados muito próximos. | Isso ajuda a conferir as contas.
 comparacao,.41 Mas os dois também usam as mesmas hipóteses | sobre o transformador e os controles.
+fabricante,.35 Com o modelo do fabricante, o mínimo quase coincide. | A recuperação já é diferente.
 conclusao,.67 Pra saber como a placa real responde a essa mudança, | ainda faltam medições.
 
 # O que ficou em aberto
@@ -172,7 +175,7 @@ resumo,.33 O transformador transfere energia por pulsos. | A luz leva de volta a
 resumo,.40 E o elevador cria o segundo nível de tensão | para a alimentação pela rede.
 pendencias,.35 O desenho reúne [119~cento e dezenove] posições. | Em [13~treze] terminais, a ligação ficou em aberto.
 pendencias,.34 Oito deles estão em peças montadas. | Uma das dúvidas é a pinagem deste controlador.
-pendencias,.38 Outra é a identidade da chave | sob a qual ficam as três soldas cobertas pela resina.
+pendencias,.38 Na chave, temos uma pista sobre a ordem dos pinos. | Mas a resina ainda esconde as ligações.
 final,.39 Já o terceiro fio, lá do começo, ganhou uma explicação. | Ele provavelmente liga a folha de cobre ao primário.
 final,.51 Os outros dois formam o par que entrega energia. | E o preto, como vimos, muda de tensão a cada ciclo.
 creditos,1.95 Na descrição, você encontra o modelo em três dimensões, | o esquema e as curvas pra explorar cada etapa.

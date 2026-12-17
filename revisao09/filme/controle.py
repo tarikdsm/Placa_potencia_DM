@@ -548,7 +548,7 @@ def cap10(f):
                 virar=True,
             )
             f.label("PQ9", "PQ9", 1750, 721, AQUA, "Desconexão provável")
-            f.chip("Aplicação do LM5121", 117, 804, AQUA)
+            f.chip("Candidato  •  KWD011N10RH8", 117, 804, AQUA)
         else:
             f.cam((9.21, 23.5, 2.9), 43, -23, 65, 0.645, 0.49, turn=29, tilt=9, focus=0.32, alone=True)
             f.shine("PQ17", AQUA, 0.74, 0.38)
@@ -558,7 +558,7 @@ def cap10(f):
             f.screen("M08", 87, 185, 539, 451, (0.5, 0.5, 1.03), "M08   /   B030   N10R")
             f.label("PQ17", "PQ17", 1780, 294, AQUA, "Comando baixo")
             f.label("PQ16", "PQ16", 1779, 671, BLUE, "Comando alto")
-            f.chip("Funções propostas", 95, 734)
+            f.chip("Candidato  •  MTB030N10RH8", 95, 734)
     elif k in ("boost1", "boost2"):
         boost(f)
     elif k == "morto":
@@ -931,6 +931,33 @@ def compara(f):
         p.txt("Os dois ensaios usam as mesmas hipóteses de controle e de T1.", 188, 827, 32, GOLD, a, 700)
 
 
+def resposta_ti(f):
+    p = f.empty("SIMULAÇÃO   /   NGSPICE")
+    a = f.a
+    p.cap("DEGRAU DE CARGA   /   180 Ω PARA 108 Ω", 96, 166, 1200, GOLD, a)
+    p.txt("Dois modelos para o elevador", 92, 254, 66, WHITE, a, 800)
+    tempo = 1.35 + 3.06 * ease(f.u * 1.34)
+    for i, (nome, explicacao, dados, chave, cor) in enumerate([
+        ("Controle simplificado","Dois estágios simulados",ler("degrau_nominal"),"out54",BLUE),
+        ("LM5121 da TI","Entrada ideal de 22 V",ler("lm_carga",True),"v54_V",AQUA),
+    ]):
+        x = 102 + 890 * i
+        t, v = dados["tempo_s"] * 1e3, dados[chave]
+        p.txt(nome, x, 345, 41, cor, a, 800)
+        p.txt(explicacao, x, 395, 28, GRAY, a, 600)
+        minimo = np.min(v) if i else RESULT["chaveamento"]["nominal"]["out54"]["min_degrau"]
+        p.txt(formatar(minimo, 3) + " V", x + 792, 365, 42, WHITE, sob(f, 1), "mono", "r")
+        b = Grafico(p, x+87, 484, 704, 229, (1.35, 4.41), (52.69, 54.34))
+        b.eixo("tempo (ms)","saída (V)",[1.5, 2.5, 3.5, 4.4],[52.8, 53.4, 54.0],a,23,1,1)
+        b.marca(1.50,GOLD,a)
+        b.plot(t, v, cor, .28*a, w=3.4)
+        b.plot(t, v, cor, a, tempo, w=4.4)
+        b.dot(tempo, np.interp(tempo, t, v), cor, a)
+        tm = np.argmin(v)
+        b.dot(t[tm], v[tm], GOLD, sob(f, 1.0), r=6.5)
+    p.txt("Mínimos destacados em amarelo    /    Saídas pré-carregadas", 960, 850, 28, GRAY, a, 600, "c")
+
+
 def cap12(f):
     n = f.num
     g = f.g
@@ -953,6 +980,8 @@ def cap12(f):
         queda(f)
     elif k == "comparacao":
         compara(f)
+    elif k == "fabricante":
+        resposta_ti(f)
     elif k == "conclusao":
         f.photo(("56", 6.6 + f.dt * 0.86), (0.5, 0.5), 1.06, 0.06, (0.02, 0.04), "r", dim=0.17)
         f.txt(
@@ -1110,7 +1139,7 @@ def cap13(f):
             f.shine("XG1", BLUE, 0.62, 0.31)
             f.shine("XQ1", GOLD, 0.46, None)
             p = f.paint()
-            f.txt("XQ1   /   Primário", "Código\nencoberto", "Três soldas sob a resina", GOLD, 79, 226, 511)
+            f.txt("XQ1   /   Primário", "Ligações\nocultas", "Três soldas sob a resina", GOLD, 79, 226, 511)
             f.chip("Pinagem proposta", 105, 662, BLUE)
     elif k == "final":
         if n == 8:

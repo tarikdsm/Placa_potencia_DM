@@ -1,13 +1,13 @@
 00:00  O terceiro fio
 00:55  As pistas nas duas faces
 01:50  Antes da ponte
-02:53  Quatro diodos, uma polaridade
-04:14  A chave e o campo
-05:19  O que há dentro do ATQ27
-06:35  Por que há três fios
-07:47  A energia que escapa
-08:49  Como a fonte se corrige
-09:56  De 22 para 54 volts
-11:16  O que os números revelam
-12:25  Um teste com a carga
-13:38  O que ficou em aberto
+03:00  Quatro diodos, uma polaridade
+04:21  A chave e o campo
+05:29  O que há dentro do ATQ27
+06:46  Por que há três fios
+07:58  A energia que escapa
+09:00  Como a fonte se corrige
+10:07  De 22 para 54 volts
+11:27  O que os números revelam
+12:36  Um teste com a carga
+13:54  O que ficou em aberto

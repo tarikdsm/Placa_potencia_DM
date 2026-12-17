@@ -8,7 +8,7 @@ Agora olha aqui embaixo. Quase escondido na cola, sai um terceiro fio, dourado.
 
 Se o branco e o preto já formam um par, pra que serve o amarelo?
 
-A resposta está numa tira de cobre de apenas seis milímetros de largura.
+A pista mais forte é uma tira de cobre de apenas seis milímetros de largura.
 
 Esta é a fonte do UniFi Dream Router. De um lado, entram dois fios da tomada.
 
@@ -66,11 +66,13 @@ Agora imagine um ruído que aparece no mesmo sentido nos dois fios.
 
 Os campos se somam. O filtro oferece mais oposição a esse ruído.
 
-Os blocos cinza provavelmente ajudam na filtragem. Os valores deles ficaram escondidos.
+Os dois blocos cinza são capacitores de classe X2. Eles filtram o ruído entre os dois fios.
+
+O maior tem 330 nF. Do outro lado das bobinas, o menor tem 100.
 
 Até aqui, a tensão ainda é alternada. A próxima peça muda o caminho da corrente.
 
-## 02:53 · Quatro diodos, uma polaridade
+## 03:00 · Quatro diodos, uma polaridade
 
 Espremida entre a bobina e os capacitores, tem uma peça preta com quatro terminais.
 
@@ -100,7 +102,7 @@ Na simulação com 30 W, isso reduz a oscilação de 18 V para pouco mais de 12.
 
 E é por isso que tirar o plugue não faz a tensão desaparecer imediatamente.
 
-## 04:14 · A chave e o campo
+## 04:21 · A chave e o campo
 
 Agora temos uma tensão contínua alta e precisamos de uma saída de apenas 22 V.
 
@@ -110,7 +112,9 @@ A pista está nesta peça encostada no transformador, com uma aba metálica no a
 
 Virando a placa, os três terminais ficam justamente debaixo da gota azul.
 
-O código está escondido. Pela posição, a hipótese é um transistor de potência.
+Duas fotos ao microscópio revelam o final do código dessa peça.
+
+A inscrição e o formato da aba apontam para um MOSFET de 700 V.
 
 Ele funciona como uma chave eletrônica. Esse arranjo é conhecido como flyback.
 
@@ -126,7 +130,7 @@ No modelo, repetimos esse ciclo 65 mil vezes por segundo.
 
 É uma frequência escolhida para o ensaio. A frequência da placa real ainda é desconhecida.
 
-## 05:19 · O que há dentro do ATQ27
+## 05:29 · O que há dentro do ATQ27
 
 A fita amarela guarda uma pista importante. Repare nas duas primeiras linhas.
 
@@ -156,7 +160,7 @@ Já a tensão média na saída também depende dos pulsos, da carga e do control
 
 Falta uma camada. Ela é fina, tem uma abertura e só um fio sai dela.
 
-## 06:35 · Por que há três fios
+## 06:46 · Por que há três fios
 
 Essa faixa é uma folha de cobre. Na ficha, ela tem seis milímetros de largura.
 
@@ -182,7 +186,7 @@ Na transferência, ele desce um pouco abaixo de zero. É quando o diodo conduz.
 
 A cor preta pode sugerir um retorno fixo. Olhando a curva, dá pra ver por que isso seria um engano.
 
-## 07:47 · A energia que escapa
+## 07:58 · A energia que escapa
 
 Há um detalhe que o transformador ideal deixa de fora dessa história.
 
@@ -206,7 +210,7 @@ O pico calculado no dreno salta de 436 para 656 V.
 
 As saídas continuam quase iguais. Quem sente a diferença é a chave.
 
-## 08:49 · Como a fonte se corrige
+## 09:00 · Como a fonte se corrige
 
 E aquelas três espiras auxiliares? Elas ajudam a manter o controle funcionando.
 
@@ -232,7 +236,7 @@ Se a carga aumenta e a tensão cai, o controle faz o movimento contrário.
 
 Essa é a ideia da realimentação. Os ganhos usados aqui são uma aproximação.
 
-## 09:56 · De 22 para 54 volts
+## 10:07 · De 22 para 54 volts
 
 A saída se divide em dois caminhos na reconstrução. Um passa pelo filtro e vai para o conector inclinado.
 
@@ -262,7 +266,7 @@ A contribuição do indutor se soma à da entrada. Assim, a saída pode passar d
 
 Entre os dois comandos há uma pausa curta. Ela evita que as duas chaves conduzam juntas.
 
-## 11:16 · O que os números revelam
+## 11:27 · O que os números revelam
 
 Dá pra prever o tempo de cada intervalo antes mesmo de abrir o simulador.
 
@@ -286,7 +290,7 @@ O limiar típico da ficha é de 75 mV. Dividindo pela resistência, chegamos a 2
 
 Esse é um limite estimado de pico no indutor. A corrente disponível no conector é outra grandeza.
 
-## 12:25 · Um teste com a carga
+## 12:36 · Um teste com a carga
 
 Vamos ver os dois estágios trabalhando juntos. Começamos com os capacitores já carregados.
 
@@ -308,9 +312,11 @@ Os dois chegaram a resultados muito próximos. Isso ajuda a conferir as contas.
 
 Mas os dois também usam as mesmas hipóteses sobre o transformador e os controles.
 
+Com o modelo do fabricante, o mínimo quase coincide. A recuperação já é diferente.
+
 Pra saber como a placa real responde a essa mudança, ainda faltam medições.
 
-## 13:38 · O que ficou em aberto
+## 13:54 · O que ficou em aberto
 
 Vamos juntar tudo de novo. Agora dá pra reconhecer o caminho inteiro da energia.
 
@@ -324,7 +330,7 @@ O desenho reúne 119 posições. Em 13 terminais, a ligação ficou em aberto.
 
 Oito deles estão em peças montadas. Uma das dúvidas é a pinagem deste controlador.
 
-Outra é a identidade da chave sob a qual ficam as três soldas cobertas pela resina.
+Na chave, temos uma pista sobre a ordem dos pinos. Mas a resina ainda esconde as ligações.
 
 Já o terceiro fio, lá do começo, ganhou uma explicação. Ele provavelmente liga a folha de cobre ao primário.
 

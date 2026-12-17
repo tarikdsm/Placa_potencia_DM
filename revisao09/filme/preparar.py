@@ -75,8 +75,11 @@ def videos():
 def fotos():
     dest = WORK / "fotos"
     dest.mkdir(exist_ok=True)
-    for i, f in enumerate(sorted(FILES.glob("*.jpg")) + sorted((FILES / "Dino-lite").glob("*.png"))):
-        nome = f"{i + 1:02d}" if i < 23 else f"M{i - 22:02d}"
+    fontes = {f"{i:02d}": FILES / f"{i:02d}.jpg" for i in range(1, 24)}
+    with (FILES.parent / "microscopia.csv").open(encoding="utf-8-sig") as f:
+        for registro in csv.DictReader(f, delimiter=";"):
+            fontes[registro["id"]] = FILES / "Dino-lite" / registro["arquivo"]
+    for nome, f in fontes.items():
         im = ImageOps.exif_transpose(Image.open(f)).convert("RGB")
         im.thumbnail((3500, 3500), Image.Resampling.LANCZOS)
         im.save(dest / (nome + ".jpg"), quality=96, subsampling=0)

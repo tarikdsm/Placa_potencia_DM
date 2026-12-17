@@ -23,6 +23,7 @@ from grafia import (
     lev,
     lista,
     medidor,
+    microscopio,
     pulso,
     real,
     rear,
@@ -458,9 +459,14 @@ def cap3(f):
         f.cam((24, -16.5, 9.9), 90, -9, 57, 0.57, 0.46, turn=30, zoom=0.85, tilt=24, focus=0.13)
         f.shine("C23 XC5", AQUA, 0.38, 0.36)
         p = f.paint()
-        f.label("C23", "C23", 1753, 329, AQUA, "Capacitância desconhecida")
-        f.label("XC5", "XC5", 128, 410, AQUA, "Identificação provável")
-        f.chip("FILTRO DE ENTRADA", 109, 797, AQUA)
+        f.label("C23", "330 nF", 1753, 329, AQUA, "C23   /   Antes das bobinas")
+        f.label("XC5", "100 nF", 128, 410, AQUA, "XC5   /   Depois das bobinas")
+        f.chip("CLASSE X2   /   ENTRE LINHAS", 109, 797, AQUA)
+    elif k == "rotulos":
+        microscopio(f, "Os dois lados do filtro", [
+            ("M11", 0.545, 0.405, 1.12, 0, "0,33 µF   =   330 nF", "MPX2    /    Bloco maior    /    Passo de 15 mm"),
+            ("M12", 0.415, 0.624, 1.25, 10, "0,1 µF   =   100 nF", "X2    /    Bloco menor    /    Passo de 10 mm"),
+        ], AQUA)
     elif k == "linha":
         f.cam((8, -22, 13), 56, -29, 47, 0.657, 0.47, turn=41, zoom=0.89, tilt=24, focus=0.14)
         f.shine("XL1", ORANGE, 0.14, 0.44)

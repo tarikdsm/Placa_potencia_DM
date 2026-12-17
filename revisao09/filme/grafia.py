@@ -115,6 +115,39 @@ def girada(p, nome, x, y, w, h, u, v, zoom, ang, k=1, r=0):
     p.c.restore()
 
 
+def microscopio(f, titulo, vistas, cor):
+    """Compara dois campos originais. O desenho gira em torno do trecho da inscrição."""
+    from arte import RECT, sk
+
+    p = f.empty("MICROGRAFIAS   /   DINO-LITE")
+    p.cap(titulo.upper(), 96, 173, 1610, cor, f.a, 31)
+    for i, (nome, u, v, zoom, angulo, leitura, detalhe) in enumerate(vistas):
+        t = sob(f, 0.23 * i, 0.42)
+        x, y, w, h = 96 + 889 * i, 228 + 34 * (1 - t), 839, 407
+        tamanho = w * zoom * (1 + 0.066 * f.i)
+        p.c.save()
+        p.c.clipRRect(sk.RRect.MakeRectXY(RECT(x, y, w, h), 18, 18), doAntiAlias=True)
+        p.c.translate(x + w / 2, y + h / 2)
+        p.c.rotate(angulo)
+        # Compensação de exposição dos recortes escuros de XQ1. A fonte permanece intacta.
+        if nome in ("M13", "M14"):
+            correcao = sk.ColorFilters.Matrix([
+                1.68,0,0,0,-0.025, 0,1.68,0,0,-0.025, 0,0,1.68,0,-0.025, 0,0,0,1,0,
+            ])
+            p.c.saveLayer(None, sk.Paint(ColorFilter=correcao))
+        p.photo(nome, -tamanho * u, -0.75 * tamanho * v, tamanho, tamanho * 0.75, a=t)
+        if nome in ("M13", "M14"):
+            p.c.restore()
+        p.c.restore()
+        p.ret(x, y, w, h, WHITE, 0.32 * t, 18, 1.3)
+        p.ret(x + 18, y + 18, 105, 51, NAVY, 0.89 * t, 10)
+        p.txt(nome, x + 70, y + 54, 29, WHITE, t, "mono", "c")
+        b = sob(f, 0.30 + i * 0.6, 0.43)
+        p.line(x, 669, x + w, 669, cor, 3.2, b, smooth(b))
+        p.txt(leitura, x, 744, 56, WHITE, b, 800, maxw=w)
+        p.txt(detalhe, x, 805, 32, GRAY, b, 600, maxw=w)
+
+
 def fio(f, r, c, pct=1, a=None, reverse=False):
     v = coordenadas("T1", "T1_" + r)
     idx = f.g.ids["T1/T1_" + r][0]

@@ -11,18 +11,18 @@ Capítulos
 00:00  O terceiro fio
 00:55  As pistas nas duas faces
 01:50  Antes da ponte
-02:53  Quatro diodos, uma polaridade
-04:14  A chave e o campo
-05:19  O que há dentro do ATQ27
-06:35  Por que há três fios
-07:47  A energia que escapa
-08:49  Como a fonte se corrige
-09:56  De 22 para 54 volts
-11:16  O que os números revelam
-12:25  Um teste com a carga
-13:38  O que ficou em aberto
+03:00  Quatro diodos, uma polaridade
+04:21  A chave e o campo
+05:29  O que há dentro do ATQ27
+06:46  Por que há três fios
+07:58  A energia que escapa
+09:00  Como a fonte se corrige
+10:07  De 22 para 54 volts
+11:27  O que os números revelam
+12:36  Um teste com a carga
+13:54  O que ficou em aberto
 
-Este é um estudo independente de engenharia reversa. As imagens identificadas como modelo ou simulação mostram uma reconstrução possível. A pinagem completa, algumas peças e o circuito sob a resina permanecem em investigação. As tensões calculadas não são medições da unidade fotografada.
+Este é um estudo independente de engenharia reversa. As imagens identificadas como modelo ou simulação mostram uma reconstrução possível. A pinagem completa, algumas peças e o circuito sob a resina permanecem em investigação. As tensões calculadas não são medições da unidade fotografada. No capítulo 8, a segunda linha de picos usa a curva de capacitância de saída do provável HCI70R600 e a resistência típica de condução.
 
 A fonte é ligada à rede. Os capacitores podem reter carga perigosa. Não reproduza os ensaios na placa física. O desenho é destinado a estudo e simulação.
 
@@ -30,6 +30,18 @@ Fontes e diagramas de referência
 
 Semitel • ATQ27-455, versão I, páginas 3, 4 e 7
 https://www.semitelint.com/download_detail_74e1jUltPYLMrhzK6ECpi3re4poKWQueoWqFWS6Z4BA
+
+SemiHow • HCI70R600, candidato para XQ1, páginas 1, 2, 3 e 7
+https://www.semihow.com/admin/product2/down.php?prdcode=2401120082&no=1
+
+Europtronic • Capacitores MPX2, classe X2
+https://datasheet.datasheetarchive.com/originals/crawler/europtronic.com/9397513deee6a11db9c4964979c6d17c.pdf#page=4
+
+CYStek • MTB030N10RH8, compatível com PQ16 e PQ17
+https://ftp01.cystekec.com/MTB030N10RH8.pdf#page=10
+
+Kingwell • KWD011N10RH8, compatível com PQ9
+https://www.kingwell-tw.com.tw/fileauth.php?file=upload%2Fcategory%2F174643709952.pdf&filename=KWD011N10RH8_DFN5x6_KW.pdf#page=9
 
 Texas Instruments • LM5121 e aplicação PMP11422
 https://www.ti.com/lit/ds/symlink/lm5121.pdf

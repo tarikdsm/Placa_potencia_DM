@@ -110,8 +110,11 @@ def caminho(nome):
 
 
 @lru_cache(20)
-def ler(nome):
-    f = BASE.parent / "simulacao/resultados" / (nome + ".csv")
+def ler(nome, fabricante=False):
+    raiz = BASE.parent / "simulacao"
+    if fabricante:
+        raiz = raiz / "fabricante"
+    f = raiz / "resultados" / (nome + ".csv")
     with f.open() as h:
         fields = h.readline().strip().split(";")
         d = np.loadtxt(h, delimiter=";")
