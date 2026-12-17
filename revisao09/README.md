@@ -80,6 +80,8 @@ O primário tem 16 + 15 = 31 espiras. A razão primário/secundário é 7,75. A 
 
 O [estudo do fio preto e dos diodos](simulacao/retorno/README.md) compara três aproximações para D6, dois extremos de um possível supressor em D11 e o efeito de carregar a porta de XQ1. É possível obter os mesmos 22 V na saída com pulsos muito diferentes em D6. O pico de um dos cenários sobe de 89,85 para 114,43 V ao refinar o cálculo. Os 100 V de comparação vêm de uma hipótese de leitura da inscrição e não estabelecem um limite para o componente da placa.
 
+A [comparação dos encapsulamentos em seis fotografias](analise/DIODOS.md) encontrou 1,86 a 1,90 mm entre as duas soldas pequenas de D6. O formato favorece a família TO-277 em D6 e SMB em D11. O código `10T100` também aparece em uma peça TO-252 de dimensões incompatíveis. A identidade de ambos continua em aberto.
+
 ### Capacitores cinza e chave colada a T1
 
 O segundo lote de micrografias resolve duas inscrições de capacitância e restringe a identidade da chave. As quatro imagens originais têm 2592 × 1944 pixels. Seus códigos SHA-256 constam do [registro do microscópio](../fotos/microscopia.csv). A posição das peças foi inferida com a [foto geral](../fotos/originais/01.jpg), as distâncias entre soldas e as cotas publicadas.
