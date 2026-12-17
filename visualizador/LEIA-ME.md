@@ -8,6 +8,8 @@ A cena usa WebGL quando disponível. Em uma sessão remota sem aceleração, o v
 
 ## Investigar a placa
 
+[Exemplo de seleção do LM5121](previas/pu1.png) · [Vista explodida com as ligações propostas](previas/explodida.png)
+
 1. Em **Pendências**, filtre por **Críticas**. O número no marcador corresponde à linha do painel. A área reúne peças que podem estar em faces opostas. Escolha uma referência para ir até ela.
 2. Clique em uma peça ou pesquise pela referência ou marcação. Consulte **O que falta**, as fotos e os terminais disponíveis. O botão que mostra as contagens de redes e hipóteses leva à lista de vínculos. **Face oposta** projeta o centro da peça sobre o outro lado. O símbolo ↕ marca uma projeção.
 3. Em **Ligações**, consulte as 17 redes locais inferidas nas fotos, as 45 hipóteses funcionais, os 31 trajetos observados e as 42 soldas. Clique em uma linha ou em uma referência. Nos espaços livres, o clique registra a posição e sugere peças e pendências próximas.
@@ -22,7 +24,7 @@ A distribuição e as dimensões de aproximadamente 100 × 75 mm vêm do mapa fo
 
 ## Gerar novamente
 
-Na raiz, execute `python3 visualizador/gerar.py` com Python 3.10 ou superior e FFmpeg disponível no PATH. No Windows com o ambiente local, use `& .\.venv\Scripts\python.exe -X utf8 visualizador/gerar.py`. A saída fica em `Fonte-UDR-3D.html`. As cópias de consulta das imagens ficam em `.local/mini`. O arquivo portátil e as fotos privadas não são versionados.
+Na raiz, execute `python3 visualizador/gerar.py` com Python 3.10 ou superior e FFmpeg disponível no PATH. No Windows com o ambiente local, use `& .\.venv\Scripts\python.exe -X utf8 visualizador/gerar.py`. A saída fica em [Fonte-UDR-3D.html](../Fonte-UDR-3D.html). As cópias de consulta das imagens ficam em `.local/mini`. O repositório inclui o HTML portátil e as 33 imagens de origem.
 
 O gerador usa as 23 fotos JPG e os dez PNGs originais indicados no [registro da microscopia](../fotos/microscopia.csv), a geometria de [gerar_mapa.py](../kicad/gerar_mapa.py), as [redes locais](../esquema/redes_locais.csv), o [PDF](../esquema/Fonte_DM.pdf) e as [lacunas](lacunas.json). Ele valida os hashes das micrografias, as referências, as fotos e a cobertura das posições.
 

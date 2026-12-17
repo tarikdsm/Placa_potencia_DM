@@ -1,6 +1,8 @@
 # A fonte do UniFi Dream Router
 
-**[Explorar a placa em 3D](Fonte-UDR-3D.html)** · [Mapa fotográfico](index.html) · [Vídeo narrado de 2min27s](video/Fonte_UDR.mp4) · [Esquema em PDF](esquema/Fonte_DM.pdf) · [Laboratório virtual](simulacoes/laboratorio.html)
+**[Baixar o visualizador 3D](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-07/Fonte-UDR-3D.html)** · [Projeto completo em ZIP](https://github.com/tarikdsm/Placa_potencia_DM/archive/refs/heads/main.zip) · [Vídeo narrado de 2min27s](video/Fonte_UDR.mp4) · [Esquema em PDF](esquema/Fonte_DM.pdf)
+
+![Visualizador 3D com os componentes da fonte e o painel de pendências](visualizador/previas/placa.png)
 
 O proprietário identificou o equipamento como **Dream Router com PoE**. A placa traz **11-03259-07** e a etiqueta da montagem traz **113-03259-12**. O problema relatado foi uma falha de leitura da memória do roteador. As imagens não demonstram que a fonte tenha causado a falha, nem que esteja em boas condições elétricas.
 
@@ -8,7 +10,9 @@ O proprietário identificou o equipamento como **Dream Router com PoE**. A placa
 
 ## Por onde começar
 
-No Linux ou Windows, abra **Fonte-UDR-3D.html** no Chrome. O arquivo funciona localmente. A aba **Pendências** situa 17 áreas de investigação na placa. Clique na peça para ver o que falta, consultar imagens e seguir as ligações. Use o **Caderno** para exportar suas notas e o progresso em JSON. O HTML incorpora fotos particulares e fica fora do Git. Consulte o [guia do visualizador](visualizador/LEIA-ME.md) para gerar uma nova cópia.
+No Linux ou Windows, baixe [Fonte-UDR-3D.html](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-07/Fonte-UDR-3D.html) e abra o arquivo no Chrome com **Ctrl + O**. A placa, as 33 fotos de consulta e o PDF funcionam offline. A aba **Pendências** situa 17 áreas de investigação na placa. Clique na peça para ver o que falta, consultar imagens e seguir as ligações. Use o **Caderno** para exportar notas e progresso em JSON. O [guia do visualizador](visualizador/LEIA-ME.md) inclui os atalhos, uma [vista explodida](visualizador/previas/explodida.png) e instruções para gerar o HTML.
+
+Para consultar os vídeos, o [mapa fotográfico](index.html) e o [laboratório virtual](simulacoes/laboratorio.html), extraia o ZIP do projeto e abra `index.html`. Alternativamente, use `git clone https://github.com/tarikdsm/Placa_potencia_DM.git`.
 
 | Atalho no Windows | O que abre |
 | --- | --- |
@@ -53,15 +57,15 @@ As [fotos 21](fotos/originais/21.jpg), [22](fotos/originais/22.jpg) e [23](fotos
 
 ### O que conferir nas filmagens
 
-No [mapa](index.html#videos), os botões de tempo pausam as prévias em sete pontos. Os links abaixo abrem os originais com áudio.
+No [mapa](index.html#videos), os botões de tempo pausam as prévias em sete pontos. As quatro filmagens completas incluem áudio. Os três arquivos MOV preservam os fluxos de imagem e som da câmera, sem os metadados de localização e do aparelho.
 
 | Filmagem | Instante | O que se vê |
 | --- | --- | --- |
-| [IMG_9554](fotos/originais/IMG_9554.mov) | 10,8 s | [XQ1](index.html#XQ1) tem uma aba prateada junto à fita amarela de T1. A peça fina [XBR1](index.html#XBR1) fica do outro lado de XC2, junto à bobina do filtro. A face com o código completo não fica legível. |
+| [IMG_9554](fotos/filmagens/IMG_9554.mov) | 10,8 s | [XQ1](index.html#XQ1) tem uma aba prateada junto à fita amarela de T1. A peça fina [XBR1](index.html#XBR1) fica do outro lado de XC2, junto à bobina do filtro. A face com o código completo não fica legível. |
 | [WhatsApp](fotos/originais/WhatsApp_170105.mp4) | 12,7 a 23,6 s | A câmera passa da cobertura azul, R20 e U4 para U8, D6 e a região de PU1. A cobertura impede ver as três soldas de XQ1. |
 | [WhatsApp](fotos/originais/WhatsApp_170105.mp4) | 30,6 s | As duas trilhas largas do filtro chegam às soldas centrais da fileira de quatro atribuída a XBR1. Também aparecem R72 e R73 com a marca 105, correspondente a 1 MΩ em cada peça. |
-| [IMG_9553](fotos/originais/IMG_9553.mov) | 6,2 s | Os conectores de saída ficam junto ao bloco 121. A marca de 22 V é visível no conector oblíquo. |
-| [IMG_9556](fotos/originais/IMG_9556.mov) | 10,8 s | A vista superior mostra o número 33 na borda de XC2 e ajuda a localizar a fileira de quatro terminais em relação ao filtro. |
+| [IMG_9553](fotos/filmagens/IMG_9553.mov) | 6,2 s | Os conectores de saída ficam junto ao bloco 121. A marca de 22 V é visível no conector oblíquo. |
+| [IMG_9556](fotos/filmagens/IMG_9556.mov) | 10,8 s | A vista superior mostra o número 33 na borda de XC2 e ajuda a localizar a fileira de quatro terminais em relação ao filtro. |
 
 ## Três experiências virtuais
 
@@ -75,4 +79,5 @@ Há [instruções e resultados dos quatro circuitos](simulacoes/LEIA-ME.md). As 
 
 - KiCad 10.0.9 em `.local/KiCad` e LTspice 26.2.1.3 na pasta de programas do usuário. O [kicad-happy](https://github.com/aklofas/kicad-happy/tree/6b9767e19979cdef91631573753b1547efdbeab9) 3.0.2 tem módulos locais de KiCad, simulação, componentes, fichas técnicas e compatibilidade eletromagnética. O executor SPICE foi usado nos ensaios.
 - O ambiente Python 3.11 em `.venv` contém spicelib 1.6.4 e NumPy 2.4.6. Para repetir os ensaios, use `.\simulacoes\executar.ps1 -Variacoes` na pasta do projeto. O [vídeo](video/Fonte_UDR.mp4) usa os dados de A e C. [O script de renderização](video/renderizar.ps1) usa Manim CE 0.18.1, FFmpeg e a voz sintética Microsoft Maria em português. A [legenda](video/Fonte_UDR.srt) está também no MP4.
-- As 23 fotos, as dez micrografias, as quatro filmagens, as prévias silenciosas, os executáveis, o ambiente virtual, os módulos instalados, os arquivos de simulação brutos e a animação renderizada ficam locais, fora do Git. O repositório guarda os desenhos, fontes dos programas, inventário, curvas, tabelas e instruções. Os links às fotos e aos vídeos requerem esses arquivos locais.
+- O repositório inclui as 23 fotos, dez micrografias, quatro filmagens, quatro prévias silenciosas, vídeo narrado, legendas, locução em WAV e arquivos de renderização. Instaladores, ambientes locais e caches das ferramentas ficam fora do projeto publicado.
+- Os [resultados do LTspice em ZIP](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-07/Resultados-LTspice.zip) incluem as formas de onda, os bancos de medidas, os registros e as entradas dos ensaios. Os caminhos de trabalho foram removidos dos títulos e das referências locais. Extraia o ZIP em uma pasta separada para preservar suas simulações.

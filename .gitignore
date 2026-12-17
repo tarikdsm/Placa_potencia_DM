@@ -2,14 +2,15 @@
 /.local/
 /plugins/kicad-happy/skills/
 /resultados/
-/video/media/
+/video/media/**/partial_movie_file_list.txt
 __pycache__/
 *.py[cod]
 .venv/
 Thumbs.db
 Desktop.ini
 
-# Originais e materiais de terceiros ficam locais
+# Novos originais ficam locais até a revisão dos metadados.
+# Os MOV brutos contêm GPS. As cópias públicas ficam em fotos/filmagens.
 /fotos/originais/*
 !/fotos/originais/.gitkeep
 /referencias/*
@@ -35,8 +36,4 @@ fp-info-cache
 *.asc.net
 *.net.tmp
 /simulacoes/exemplo/*.net
-/video/temporarios/
-/video/*.mp4
 /fotos/*.html
-# O arquivo portátil incorpora cópias das fotos da placa.
-/Fonte-UDR-3D.html
