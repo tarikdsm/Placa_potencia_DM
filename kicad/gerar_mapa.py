@@ -38,6 +38,8 @@ holes = [(4.6,15.2,3.25),(85.6,20.8,2.55),(4.6,63.1,2.45),(85.3,63.1,3.48)]
 if p.furos:
     holes = [(x,y,d/S) for (x,y,_),d in zip(holes,p.furos)]
 
+with (HERE.parent/'fotos/microscopia.csv').open(encoding='utf-8-sig') as arq:
+    micros = [(r['id'], r['referencias'].split(',')) for r in csv.DictReader(arq, delimiter=';')]
 parts = []
 def add(face, ref, x,y,w,h, desc='?', kind='body', phot='', text='', angle=0):
     if ref in 'U4 XG1 D1 D2 D9 D10 R4 R1 R20 R21 R37 R38 C2 C35 C36 C31 C38 C21 R22 R23 R58 R59 R34'.split():
@@ -48,6 +50,9 @@ def add(face, ref, x,y,w,h, desc='?', kind='body', phot='', text='', angle=0):
         phot+=',22'
     if ref in 'XBR1 PU1 R4 R20 R21 C2 R37 R38 D1 D2 D6 D11 C25 C31 C33 C35 C36 R61 PL2 PC57 PR22 PR78 PR5 PR6 PC17 PD108 PD16 PC98 PC59 PC60 PC61 PR82 PR27 PC37 PC38 PC18 PD14 PR31 PC97 PR30 PL10 PC7 PC8 PC9 PR32 PD15'.split():
         phot+=',23'
+    for codigo, referencias in micros:
+        if ref in referencias:
+            phot += ',' + codigo
     fn = frente if face == 'F' else verso
     x, y = fn(x,y)
     if face == 'F':
@@ -61,7 +66,7 @@ def b(*args,**kwargs): add('B',*args,**kwargs)
 
 # X indica uma referência fotográfica local, nunca uma designação lida.
 f('J1',909,588,188,125,'Entrada CA, dois contatos','conn','1,5,10,12','Entrada CA')
-f('XF1',768,485,93,43,'T2A 250V, 392','body','5,6,11','T2A 250V')
+f('XF1',768,485,93,43,'392 / T 2A 250V, fusível temporizado','body','5,6,11','T2A 250V')
 f('MOV1',888,482,129,44,'TVR 10511*','disc','5,11','TVR 10511')
 f('C23',920,772,102,201,'Bloco cinza, referência C23 ou CX3 a rever','body','1,5,12')
 f('XC5',680,596,57,131,'Bloco cinza, classe e valor a confirmar','body','1,5,11')
@@ -78,9 +83,9 @@ f('XC4',325,311,104,104,'CapXon 330 µF 35 V','can','1,3,12','330 / 35 V')
 f('PC56',429,262,22,81,'Ilha aparentemente livre','empty','3,6')
 f('PC58',486,262,65,65,'CapXon 47 µF 35 V','can','3,5,6','47 / 35 V')
 f('PC23',572,247,39,20,'Cerâmico sem marcação','body','3,5,6')
-f('PQ9',489,340,57,46,'Semicondutor de potência','chip','3,5,6')
+f('PQ9',489,340,57,46,'D011 / N10R / 1L01, candidatos MTD011N10RH8 e KWD011N10RH8','chip','3,5,6')
 f('XL2',597,336,124,126,'Marcação 121, indutância a confirmar','body','1,3,5,6','121')
-f('PQ17',692,304,51,48,'Semicondutor de potência','chip','5,6')
+f('PQ17',692,304,51,48,'B030 / N10R / 1G01, candidato CYStek MTB030N10RH8','chip','5,6')
 f('PQ16',692,358,51,48,'B030 / N10R, candidato CYStek MTB030N10RH8','chip','5,6')
 f('PC64',765,290,64,64,'CapXon 18 µF 63 V','can','5,6','18 / 63 V')
 f('PC5',870,358,64,64,'CapXon 18 µF 63 V','can','5,6','18 / 63 V')
@@ -88,14 +93,14 @@ f('J3',817,257,78,38,'22 V na serigrafia, quatro fios','conn','5,6,12','22 V',34
 f('XJ2',880,307,76,36,'54 V na serigrafia, quatro fios','conn','5,6,12','54 V')
 
 # Verso. As regiões de baixo contraste não permitem deduzir o valor.
-b('PU1',1219,1305,110,158,'LM5121 / MH, 20 terminais','chip','7,9,16','LM5121')
-b('U4',2351,2593,130,110,'uP9307PSAA / … / 2210, 10 terminais','chip','7,8,18','uP9307PSAA')
-b('U8',2344,2051,99,183,'Marcação 1008, optoacoplador LTV-1008 provável','chip','7,8,18,19','1008')
-b('U7',2291,1796,72,38,'Componente de 3 terminais','chip','7,8,17,18')
+b('PU1',1219,1305,110,158,'LM5121 / MH, Texas Instruments, HTSSOP de 20 terminais','chip','7,9,16','LM5121')
+b('U4',2351,2593,130,110,'uP9307PSAA / DFCG000.01 / 2210, 10 terminais','chip','7,8,18','uP9307PSAA')
+b('U8',2344,2051,99,183,'M19 / 1008 • X, provável optoacoplador Lite-On LTV-1008','chip','7,8,18,19','1008')
+b('U7',2291,1796,72,38,'T4A3, provável referência TL432AI, SOT-23 de 3 terminais','chip','7,8,17,18')
 b('U9',2102,1851,78,120,'Posição livre','empty','7,8,17,18')
 b('D13',2104,1736,83,40,'Posição livre','empty','7,8,17,18')
-b('D11',1733,1791,88,172,'Diodo, marca parcial DX. Modelo desconhecido','body','7,8,17,19')
-b('D6',1855,1795,93,173,'Marcação 10T100','body','7,8,17,19','10T100')
+b('D11',1733,1791,88,172,'DX, diodo de dois terminais com o mesmo emblema de D6. Modelo desconhecido','body','7,8,17,19')
+b('D6',1855,1795,93,173,'10T100, provável retificador do secundário','body','7,8,17,19','10T100')
 b('D9',2252,2260,91,48,'Marcação A7. Modelo desconhecido','body','7,8,18,19')
 b('D10',2039,2247,55,90,'Diodo, inscrição parcial','body','7,8,18,19')
 b('D1',1750,2775,99,55,'A7','body','7,8,19')

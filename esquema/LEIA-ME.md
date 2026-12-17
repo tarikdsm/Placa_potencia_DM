@@ -11,6 +11,37 @@ Abra `Fonte_DM.kicad_pro` no KiCad 10 e, em seguida, `Fonte_DM.kicad_sch`. Para 
 
 O arquivo `redes_locais.csv` reúne as 17 redes com pelo menos dois terminais exportadas do esquema. Por exemplo, `R37.1` designa o terminal 1 do símbolo R37. Os grupos podem se juntar a outras redes por trajetos ocultos.
 
+## Revisão 07 · Microscopia
+
+As [dez micrografias do mapa](../index.html#microscopia) esclarecem as inscrições nos componentes. Os links M01 a M10 abaixo abrem os originais na ordem de captura. A revisão mantém os 53 símbolos e as 17 redes locais da revisão 06. As funções desenhadas em laranja ainda dependem da identificação das trilhas.
+
+| Imagem | Posição | Leitura | Interpretação |
+| --- | --- | --- | --- |
+| [M01](../fotos/originais/Dino-lite/Placa_2026-12-17_12-16-28_175404.png) | U4 | `uP9307PSAA / DFCG000.01 / 2210` | CI de dez terminais no primário. A pinagem continua em aberto. |
+| [M02](../fotos/originais/Dino-lite/Placa_2026-12-17_12-17-00_369806.png) | U8 | `M19 / 1008 • X` | A marcação e a posição na barreira de isolamento favorecem o optoacoplador [Lite-On LTV-1008, p. 3](https://uploadcdn.oneyac.com/attachments/files/brand_pdf/lite-on/6E/1F/LTV-10XX-G_series__Rev.K.pdf#page=3). A variante exata continua em aberto. |
+| [M03](../fotos/originais/Dino-lite/Placa_2026-12-17_12-17-19_354181.png) | D6 | `10T100` | A [foto 22](../fotos/originais/22.jpg) situa a peça junto de T1_BLACK e D11. O bloco de retificação é uma hipótese. |
+| [M04](../fotos/originais/Dino-lite/Placa_2026-12-17_12-17-30_346833.png) | D11 | `DX` | O emblema coincide com o de D6. O fabricante e os modelos dos dois diodos continuam em aberto. D11 consta na anotação do bloco 03. |
+| [M05](../fotos/originais/Dino-lite/Placa_2026-12-17_12-17-46_410970.png) | PU1 | `LM5121 / MH` | Confirma a leitura da foto 16 e a identificação do [controlador elevador síncrono da TI](https://www.ti.com/lit/ds/symlink/lm5121.pdf#page=3). |
+| [M06](../fotos/originais/Dino-lite/Placa_2026-12-17_12-18-24_223600.png) | U7 | `T4A3` | Forte correspondência com TL432AI. Tanto a [TI, p. 44](https://www.ti.com/lit/ds/symlink/tl431.pdf#page=44) como a [HGSEMI, p. 3](https://uploadcdn.oneyac.com/attachments/files/brand_pdf/hgsemi/3F/68/TL431ACZ.pdf#page=3) usam essa marca em SOT-23 de três terminais. |
+| [M07](../fotos/originais/Dino-lite/Placa_2026-12-17_12-18-40_964205.png) | PQ17 | `B030 / N10R / 1G01` | A mesma peça aparece à esquerda em M08. |
+| [M08](../fotos/originais/Dino-lite/Placa_2026-12-17_12-18-46_072064.png) | PQ17 e PQ16 | `B030 / N10R` | PQ17 à esquerda e PQ16 à direita, por comparação com a [foto 5](../fotos/originais/05.jpg) girada 90° no sentido anti-horário. A última linha de PQ16 está parcialmente encoberta. |
+| [M09](../fotos/originais/Dino-lite/Placa_2026-12-17_12-18-57_543064.png) | PQ9 | `D011 / N10R / 1L01` | A própria referência PQ9 aparece ao lado do encapsulamento. O código difere do par PQ16 e PQ17. |
+| [M10](../fotos/originais/Dino-lite/Placa_2026-12-17_12-19-16_773186.png) | XF1 | `392 / T2A 250V` | Fusível de ação retardada de 2 A, 250 V, na entrada da fonte. |
+
+### Como U7 e U8 podem regular a saída
+
+Na hipótese desenhada, U7 compara uma fração da tensão de saída com a referência interna e varia a corrente no LED de U8. O fototransistor de U8 transmitiria o erro ao primário. A imagem M06 mostra também passivos próximos a U7. Não é possível deduzir os valores do divisor ou a tensão regulada pela cor dos componentes.
+
+Na [tabela 5-1 da TI](https://www.ti.com/lit/ds/symlink/tl431.pdf#page=4), o TL432 em DBZ usa 1 para referência, 2 para cátodo e 3 para ânodo. No TL431 em DBZ os pinos 1 e 2 trocam de função. Essa diferença impede presumir a troca direta entre os modelos. O esquema conserva os blocos sem atribuir conexões físicas.
+
+### O que as marcações dos MOSFETs permitem concluir
+
+PQ16 e PQ17 são compatíveis com o [CYStek MTB030N10RH8, p. 10](https://ftp01.cystekec.com/MTB030N10RH8.pdf#page=10). Para PQ9, a mesma gravação aparece nas fichas do [CYStek MTD011N10RH8, p. 10](https://www.alldatasheet.net/html-pdf/818703/CYSTEKEC/MTD011N10RH8/3944/10/MTD011N10RH8.html) e do [Kingwell KWD011N10RH8, p. 9](https://www.kingwell-tw.com.tw/fileauth.php?file=upload%2Fcategory%2F174643709952.pdf&filename=KWD011N10RH8_DFN5x6_KW.pdf#page=9). A foto não distingue os fabricantes.
+
+Os candidatos são MOSFETs de canal N em DFN de 5 × 6 mm. Os 100 V indicam o limite entre dreno e fonte do componente. A 25 °C e com 10 V entre porta e fonte, a resistência máxima em condução é de [34 mΩ a 6 A para o B030](https://ftp01.cystekec.com/MTB030N10RH8.pdf#page=3) e [12 mΩ a 11,5 A para o D011](https://www.alldatasheet.net/html-pdf/818703/CYSTEKEC/MTD011N10RH8/1179/3/MTD011N10RH8.html). A semelhança física não estabelece equivalência elétrica.
+
+As fichas indicam fonte nos terminais 1 a 3, porta no 4 e dreno nos terminais 5 a 8. As fotos não permitem seguir os comandos DG, HO e LO de PU1 até as portas. Os três MOSFETs permanecem como blocos funcionais sem pinos conectados.
+
 ## Revisão 06
 
 O detalhe 06 acompanha as [fotos 21](../fotos/originais/21.jpg), [22](../fotos/originais/22.jpg) e [23](../fotos/originais/23.jpg) na orientação original. Os círculos representam soldas observadas. Os índices são nomes locais, sem correspondência estabelecida com a pinagem de catálogo. Os blocos D representam diodos de polaridade ainda indeterminada.
@@ -53,7 +84,7 @@ Na [foto 16](../fotos/originais/16.jpg) aparecem as inscrições **LM5121** e **
 | 18 SW e 19 HO | Nó chaveado e comando da chave superior | XL2 e PQ16 na hipótese desenhada |
 | 20 BST | Alimentação do comando superior | PC98 e PD16 |
 
-A inscrição de PQ16 na [foto 5](../fotos/originais/05.jpg) parece B030 / N10R. Ela é compatível com o desenho de marcação do [CYStek MTB030N10RH8, página 10](https://ftp01.cystekec.com/MTB030N10RH8.pdf#page=10). Faltam dados para confirmar o fabricante, a ordem de PQ16 e PQ17 e a derivação dos 54 V a partir de 22 V.
+A leitura inicial de PQ16 na [foto 5](../fotos/originais/05.jpg) foi B030 / N10R. As micrografias M07 e M08 da revisão 07 mostram esse código nas duas peças. A atribuição dos comandos de PU1 e a derivação dos 54 V a partir de 22 V permanecem hipóteses.
 
 Na [foto 17](../fotos/originais/17.jpg), D6 exibe **10T100**. Na [foto 18](../fotos/originais/18.jpg), U4 exibe **uP9307PSAA** e **2210**. A pinagem de U4 permanece em aberto. A [foto 19](../fotos/originais/19.jpg) permite reler 2613 em R37 e R38 e R470 em R20.
 

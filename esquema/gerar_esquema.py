@@ -10,6 +10,7 @@ import json
 
 BASE = Path(__file__).resolve().parent
 NAME = "Fonte_DM"
+REV = "07"
 navy, ink, teal, amber, rule, muted = ("15324B", "223E52", "007A73", "AD540B", "B9CAD1", "50677A")
 def mm(n):
     return f"{n*1.27:.4f}".rstrip("0").rstrip(".")
@@ -119,7 +120,7 @@ new("Saida",box(3,5)+''.join(shape((-1,i),(1,i),w=.58) for i in [-3,-1,1,3]))
 
 # Cabeçalho
 tag(11,9,"UBIQUITI DREAM ROUTER (UDR)     /     FONTE INTERNA     /     LEVANTAMENTO FOTOGRÁFICO")
-note(320,9,"REV. 06     /     PLACA 11-03259-07     /     ETIQUETA 113-03259-12",1.68,muted,"right")
+note(320,9,f"REV. {REV}     /     PLACA 11-03259-07     /     ETIQUETA 113-03259-12",1.68,muted,"right")
 note(11,18,"UDR    /    Da entrada de rede às saídas de 22 V e 54 V",4.4,navy,bold=True)
 note(320,18,"ESQUEMA PARCIAL",2.2,amber,"right",True)
 line((11,26),(23,26),c=teal,w=.45)
@@ -133,7 +134,7 @@ bar(11,33,123,"01    Proteção e filtro de entrada")
 bar(139,33,93,"02    Retificação e chaveamento")
 bar(237,33,83,"03    Isolação e saída principal")
 component("Entrada","J1","2 vias",16,66,0,-21,ev="Fotos 1, 5, 7, 10")
-component("Fusivel","XF1","T2A 250V",36,54,ev="Fotos 5, 6 e 11. Série 392.")
+component("Fusivel","XF1","392   T2A 250V",36,54,ev="M10 e fotos 5, 6 e 11. Fusível de ação retardada, 2 A, 250 V. Marcação 392.")
 component("Varistor","MOV1","TVR 10511",50,66,3,-1.5,"left","Foto 11")
 component("C","C23","Filme ?",68,66,3,-1.5,"left","Fotos 5 e 12. Referência a confirmar.")
 component("R","R73","1 MΩ",87,60,3,-1.5,"left","Fotos 7, 9. Código 105.")
@@ -159,7 +160,7 @@ for x in (166,188):
     guess((x,54),(x,61));guess((x,71),(x,78))
 guess((241,66),(233,66),(233,56.5),(212,56.5),(212,58))
 component("Trafo","T1","ATQ27",249,60,0,-15,ev="Fotos 3, 4, 7 e 12. 455 e 2223 M. Enrolamentos não reconstruídos.")
-component("Retificador","D6","10T100",272,54,ev="Fotos 8, 17, 19 e 22. Marcação 10T100. Confirmar fabricante e papel de D11, marcado DX.")
+component("Retificador","D6","10T100",272,54,ev="M03 e fotos 8, 17, 19 e 22. D6 traz 10T100. D11 traz DX e o mesmo emblema em M04. Modelos e fabricante em aberto.")
 component("C","XC3","330 µF / 35 V",284,66,3,-1.5,"left","Fotos 1, 3 e 12")
 component("C","XC4","330 µF / 35 V",304,66,3,-1.5,"left","Fotos 1, 3 e 12")
 guess((257,54),(266,54));guess((278,54),(318,54));arrow(318,54)
@@ -175,22 +176,26 @@ info(139,86,"O proprietário confirma que a gota azul XG1 (foto 20) cobre os",
     "três terminais de XQ1, peça preta colada a T1. Pinagem incerta.",
     "XQ1 como chave e R20 como sensor de corrente são hipóteses.",
     "O paralelo de XC2 (CapXon, segundo o proprietário) com XC1 é incerto.")
-info(237,87,"Flyback é a hipótese de trabalho. Não se conhecem",
-    "os enrolamentos, a fase de T1 nem o papel de D11",
-    "(DX) ao lado de D6. Retificação indicada por bloco.")
+info(237,87,"Flyback é a hipótese de trabalho. Fase de T1 incerta.",
+    "D6 (M03) e D11 (DX, M04) têm o mesmo emblema.",
+    "Modelos e função de D11 ainda em aberto.")
 
 # Malha isolada e conversor secundário
 bar(11,104,123,"04    Retorno do sinal de regulação")
 bar(139,104,181,"05    Hipótese de elevação em corrente contínua")
-for x,kind,ref,val,ev in [(28,"Controle","U4","uP9307PSAA","Fotos 8 e 18. Dez terminais. Marcação uP9307PSAA e 2210. Pinagem em aberto."),(72,"Optico","U8","LTV-1008 ?","Fotos 7, 8 e 18"),(116,"Feedback","U7","3 terminais","Fotos 8, 17 e 18")]:
+for x,kind,ref,val,ev in [
+    (28,"Controle","U4","uP9307PSAA","M01 e fotos 8 e 18. Dez terminais. uP9307PSAA / DFCG000.01 / 2210. Pinagem em aberto."),
+    (72,"Optico","U8","LTV-1008 ?","M02 e fotos 7, 8 e 18. M19 / 1008 • X. Provável optoacoplador Lite-On LTV-1008. Variante em aberto."),
+    (116,"Feedback","U7","T4A3","M06 e fotos 8, 17 e 18. T4A3, três terminais. Provável TL432AI em SOT-23. TI e HGSEMI usam esta marca. A pinagem do TL431 da TI difere em DBZ.")
+]:
     component(kind,ref,val,x,133,0,-13,ev=ev)
 guess((107,133),(83,133));arrow(83,133,-1)
 guess((61,133),(37,133));arrow(37,133,-1)
 note(28,144,"PRIMÁRIO",1.78,amber,"",True)
 note(72,144,"BARREIRA",1.78,muted,"",True)
 note(116,144,"SECUNDÁRIO",1.78,teal,"",True)
-info(11,153,"U8 atravessa a separação das áreas de cobre. A luz pode transmitir o erro de",
-    "tensão de U7 para U4. Falta identificar a referência e o divisor de realimentação.",
+info(11,153,"U7 (T4A3, M06) sugere TL432AI. U8 (1008 • X, M02) sugere LTV-1008.",
+    "U8 pode levar o sinal de erro de U7 a U4 (M01). O divisor segue em aberto.",
     "A classe de segurança de C17 é desconhecida. R1 perto de U8 exibe R30 (0,30 Ω).")
 note(140,118,"22 V ?",1.93,amber,"left",True)
 note(319,118,"54 V ?",1.93,amber,"right",True)
@@ -198,9 +203,9 @@ component("C","PC58","47 µF / 35 V",146,139,3,-1.5,"left","Fotos 5 e 6")
 component("RH","PR22","60 mΩ",170,122,ev="Foto 9. Código R060.")
 component("RH","PR78","60 mΩ",170,132,0,5,ev="Foto 9. Código R060.")
 component("Indutor","XL2","121",212,127,ev="Fotos 5 e 6. Confirmar indutância.")
-component("Potencia","PQ9","Corte ?",191,127,0,-10,ev="Fotos 5 e 6. Função individual a confirmar.")
-component("Potencia","PQ16","B030 / N10R ?",247,127,0,-10,ev="Foto 5. Possível CYStek MTB030N10RH8. Posição de PQ16 e PQ17 permutável no modelo.")
-component("Potencia","PQ17","Chave ?",230,139,8,-1.5,"left","Fotos 5 e 6. Posição de PQ16 e PQ17 permutável no modelo.")
+component("Potencia","PQ9","D011 / N10R",191,127,0,-10,ev="M09 e fotos 5 e 6. D011 / N10R / 1L01. Compatível com CYStek MTD011N10RH8 e Kingwell KWD011N10RH8. Função de desconexão a confirmar.")
+component("Potencia","PQ16","B030 / N10R",247,127,0,-10,ev="M08 à direita e foto 5. B030 / N10R. Compatível com CYStek MTB030N10RH8. Comando por HO a confirmar.")
+component("Potencia","PQ17","B030 / N10R",230,139,8,-1.5,"left","M07, M08 à esquerda e foto 5. B030 / N10R / 1G01. Compatível com CYStek MTB030N10RH8. Comando por LO a confirmar.")
 component("C","PC64","18 µF / 63 V",264,139,3,-1.5,"left","Fotos 5 e 6")
 component("Indutor","PL10","1R0",287,127,ev="Foto 9. Pareamento com a saída de 54 V a verificar.")
 component("C","PC5","18 µF / 63 V",300,139,3,-1.5,"left","Fotos 5 e 6")
@@ -209,7 +214,7 @@ for x1,x2 in [(159,164),(181,176)]:
     wire((x2,122),(x1,122),(x1,127),(x1,132),(x2,132))
 guess((181,127),(186,127));guess((196,127),(206,127))
 guess((218,127),(242,127));guess((230,127),(230,136));guess((230,142),(230,151))
-component("Controle","PU1","LM5121",201,141,-12,-1.5,"right",ev="Foto 16. Marcação LM5121 e MH, 20 terminais. Ficha TI SNVS963C, pp. 1 e 3.")
+component("Controle","PU1","LM5121 MH",201,141,-12,-1.5,"right",ev="M05 e foto 16. Marcação LM5121 e MH, 20 terminais. Ficha TI SNVS963C, pp. 1 e 3.")
 guess((194,136),(194,130))
 def up(x,y):
     line((x-1,y+2),(x,y),(x+1,y+2),c=amber,w=.42)
@@ -224,9 +229,9 @@ note(217,143.5,"16 LO",1.5,amber,"")
 guess((252,127),(281,127));guess((293,127),(318,127));arrow(318,127)
 for x in [264,300]:
     guess((x,127),(x,134));guess((x,144),(x,151))
-info(139,156,"Foto 16 confirma LM5121 e MH. Os nomes dos pinos seguem a TI (SNVS963C, p. 3). Atribuição de PQ16 e PQ17 a conferir.",
-    "As fotos 9 e 16 sugerem que 1 (DS) segue para a região de PD15 e PR32, 20 (BST) para PC98 e 3 e 4 para PR6 e PR5.",
-    "PR22 e PR78 em paralelo dariam 30 mΩ. A marcação de PQ16 sugere o CYStek MTB030N10RH8, ainda sem confirmação.")
+info(139,156,"PU1 (M05) é o LM5121. A TI define os pinos DG, HO e LO. As trilhas até as três portas ainda estão por confirmar.",
+    "M07 e M08 mostram B030 em PQ17 e PQ16. PQ9 (M09) traz D011. A função de cada MOSFET é hipotética.",
+    "PR22 e PR78 em paralelo dariam 30 mΩ. M01 a M10 identificam as micrografias no mapa fotográfico.")
 
 # Faixa inferior de evidências
 bar(11,174,176,"06    Trilhas do primário  /  fotos 21 a 23")
@@ -273,7 +278,7 @@ note(320,224,"Os grupos de cobre são locais. Sem continuidade verificada.     �
 libtext="\n".join(data[0] for data in library.values())
 source=f'''(kicad_sch (version 20250114) (generator "levantamento") (uuid {uuid("root")})
   (paper "A3")
-  (title_block (title "Dream Router UDR | Fonte interna | levantamento parcial") (rev "06"))
+  (title_block (title "Dream Router UDR | Fonte interna | levantamento parcial") (rev "{REV}"))
   (lib_symbols {libtext})
   {chr(10).join(items)}
   (sheet_instances (path "/" (page "1"))) (embedded_fonts no))

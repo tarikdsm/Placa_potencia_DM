@@ -28,6 +28,12 @@ O prefixo **X** identifica nomes locais. XG1 localiza uma área coberta por resi
 
 O mapa é documental e não serve para fabricação. Os segmentos mostram percursos parciais vistos na foto 7. Não há pinagem, ilhas elétricas, redes ou planos de cobre. A validação do arquivo no KiCad verifica a geometria representada e não atesta continuidade, isolamento ou funcionamento.
 
+## Fotografias e micrografias
+
+Os números de 1 a 23 em `posicoes.csv` remetem às fotos gerais. M01 a M10 identificam as [micrografias Dino-Lite](../index.html#microscopia). O [registro de microscopia](../fotos/microscopia.csv) associa as referências aos arquivos e guarda a leitura, a interpretação, o enquadramento da prévia e o SHA-256 do PNG original. O mapa usa o mesmo registro para anotar as referências no KiCad e nas vistas SVG.
+
+Mantenha os PNGs com os nomes de captura em `fotos/originais/Dino-lite`. Após atualizar o inventário com o gerador, execute `python -X utf8 ../fotos/sincronizar.py` a partir de `kicad` para atualizar a página. O sincronizador verifica os arquivos locais presentes e a correspondência entre as duas tabelas.
+
 ## Ajuste das dimensões
 
 O [gerador](gerar_mapa.py) usa apenas a biblioteca padrão do Python 3. Guarde uma cópia das edições manuais antes de executá-lo. Ele regrava a placa, o CSV e as duas vistas na própria pasta. Para reproduzir a escala inicial, execute na pasta `kicad` o comando abaixo.

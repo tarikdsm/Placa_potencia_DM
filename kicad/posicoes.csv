@@ -1,6 +1,6 @@
 ﻿face;referencia;x_aprox_mm;y_aprox_mm;largura_local_mm;altura_local_mm;angulo_na_foto_graus;descricao;fotos;tipo
 F;J1;86,10;42,99;20,38;13,75;0;Entrada CA, dois contatos;1,5,10,12;conn
-F;XF1;71,11;31,26;10,08;4,73;0;T2A 250V, 392;5,6,11;body
+F;XF1;71,11;31,26;10,08;4,73;0;392 / T 2A 250V, fusível temporizado;5,6,11,M10;body
 F;MOV1;84,27;31,22;13,98;4,84;0;TVR 10511*;5,11;disc
 F;C23;86,47;63,06;11,06;22,11;0;Bloco cinza, referência C23 ou CX3 a rever;1,5,12;body
 F;XC5;61,14;43,32;6,18;14,41;0;Bloco cinza, classe e valor a confirmar;1,5,11;body
@@ -17,22 +17,22 @@ F;XC4;22,68;10,64;11,27;11,44;0;CapXon 330 µF 35 V;1,3,12;can
 F;PC56;34,27;5,34;2,38;8,91;0;Ilha aparentemente livre;3,6;empty
 F;PC58;40,60;5,48;7,05;7,15;0;CapXon 47 µF 35 V;3,5,6;can
 F;PC23;50,20;3,99;4,23;2,20;0;Cerâmico sem marcação;3,5,6;body
-F;PQ9;40,80;14,33;6,18;5,06;0;Semicondutor de potência;3,5,6;chip
+F;PQ9;40,80;14,33;6,18;5,06;0;D011 / N10R / 1L01, candidatos MTD011N10RH8 e KWD011N10RH8;3,5,6,M09;chip
 F;XL2;52,75;14,14;13,44;13,86;0;Marcação 121, indutância a confirmar;1,3,5,6;body
-F;PQ17;63,35;10,76;5,53;5,28;0;Semicondutor de potência;5,6;chip
-F;PQ16;63,18;16,86;5,53;5,28;0;B030 / N10R, candidato CYStek MTB030N10RH8;5,6;chip
+F;PQ17;63,35;10,76;5,53;5,28;0;B030 / N10R / 1G01, candidato CYStek MTB030N10RH8;5,6,M07,M08;chip
+F;PQ16;63,18;16,86;5,53;5,28;0;B030 / N10R, candidato CYStek MTB030N10RH8;5,6,M08;chip
 F;PC64;71,49;9,36;6,94;7,04;0;CapXon 18 µF 63 V;5,6;can
 F;PC5;82,83;17,30;6,94;7,04;0;CapXon 18 µF 63 V;5,6;can
 F;J3;77,39;5,74;8,46;4,18;34;22 V na serigrafia, quatro fios;5,6,12;conn
 F;XJ2;84,16;11,57;8,24;3,96;0;54 V na serigrafia, quatro fios;5,6,12;conn
-B;PU1;52,95;7,44;4,37;6,27;0;LM5121 / MH, 20 terminais;7,9,16,23;chip
-B;U4;8,13;59,18;5,16;4,37;0;uP9307PSAA / … / 2210, 10 terminais;7,8,18,20,21;chip
-B;U8;7,94;37,79;3,93;7,26;0;Marcação 1008, optoacoplador LTV-1008 provável;7,8,18,19,21,22;chip
-B;U7;9,85;27,53;2,86;1,51;0;Componente de 3 terminais;7,8,17,18,22;chip
+B;PU1;52,95;7,44;4,37;6,27;0;LM5121 / MH, Texas Instruments, HTSSOP de 20 terminais;7,9,16,23,M05;chip
+B;U4;8,13;59,18;5,16;4,37;0;uP9307PSAA / DFCG000.01 / 2210, 10 terminais;7,8,18,20,21,M01;chip
+B;U8;7,94;37,79;3,93;7,26;0;M19 / 1008 • X, provável optoacoplador Lite-On LTV-1008;7,8,18,19,21,22,M02;chip
+B;U7;9,85;27,53;2,86;1,51;0;T4A3, provável referência TL432AI, SOT-23 de 3 terminais;7,8,17,18,22,M06;chip
 B;U9;17,47;29,75;3,10;4,76;0;Posição livre;7,8,17,18,21,22;empty
 B;D13;17,31;25,10;3,29;1,59;0;Posição livre;7,8,17,18,22;empty
-B;D11;32,24;27,33;3,49;6,83;0;Diodo, marca parcial DX. Modelo desconhecido;7,8,17,19,22,23;body
-B;D6;27,34;27,49;3,69;6,87;0;Marcação 10T100;7,8,17,19,22,23;body
+B;D11;32,24;27,33;3,49;6,83;0;DX, diodo de dois terminais com o mesmo emblema de D6. Modelo desconhecido;7,8,17,19,22,23,M04;body
+B;D6;27,34;27,49;3,69;6,87;0;10T100, provável retificador do secundário;7,8,17,19,22,23,M03;body
 B;D9;11,78;46,10;3,61;1,90;0;Marcação A7. Modelo desconhecido;7,8,18,19,20,21,22;body
 B;D10;20,23;45,59;2,18;3,57;0;Diodo, inscrição parcial;7,8,18,19,20,21,22;body
 B;D1;31,87;66,24;3,93;2,18;0;A7;7,8,19,20,23;body
