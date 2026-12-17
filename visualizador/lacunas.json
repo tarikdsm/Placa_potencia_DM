@@ -1,0 +1,968 @@
+{
+  "areas": [
+    {
+      "id": "CH",
+      "title": "Chave do primário",
+      "priority": 1,
+      "refs": [
+        "XQ1",
+        "XG1",
+        "R20",
+        "R21"
+      ],
+      "focus": "XQ1",
+      "need": "As três soldas sob XG1 impedem identificar o comando de XQ1 e seu caminho até T1 e R20.",
+      "how": "Código da peça com aba, desenho de terminais e registro do cobre oculto na região da foto 20."
+    },
+    {
+      "id": "PWM",
+      "title": "Controle do primário",
+      "priority": 1,
+      "refs": [
+        "U4",
+        "XC6",
+        "C38",
+        "C21",
+        "R22",
+        "R23",
+        "R34",
+        "R58",
+        "R59",
+        "R1"
+      ],
+      "focus": "U4",
+      "need": "A inscrição de U4 está legível, mas faltam as funções dos dez pinos e os trajetos de alimentação, comando e retorno.",
+      "how": "Ficha de pinagem do uP9307PSAA, valores dos passivos e desenho das trilhas entre U4, U8 e a área azul."
+    },
+    {
+      "id": "TR",
+      "title": "Transformador e isolação",
+      "priority": 1,
+      "refs": [
+        "T1",
+        "C17"
+      ],
+      "focus": "T1",
+      "need": "Não há correspondência entre os terminais de T1 e os enrolamentos, nem identificação completa do disco azul.",
+      "how": "Desenho do ATQ27 desta revisão, com fases e relação de espiras, e inscrição completa de C17."
+    },
+    {
+      "id": "BR",
+      "title": "Ponte e barramento",
+      "priority": 1,
+      "refs": [
+        "XBR1",
+        "XC1",
+        "XC2",
+        "D1",
+        "D2",
+        "R4"
+      ],
+      "focus": "XBR1",
+      "need": "O par central sugere entradas CA. As polaridades dos extremos e a associação de XC1 e XC2 permanecem abertas.",
+      "how": "Código completo terminado em 406 e registro das quatro soldas da foto 23 até o barramento e os capacitores."
+    },
+    {
+      "id": "RET",
+      "title": "Retificação do secundário",
+      "priority": 1,
+      "refs": [
+        "D6",
+        "D11",
+        "XC3",
+        "XC4",
+        "C25",
+        "C33"
+      ],
+      "focus": "D6",
+      "need": "Falta distinguir o caminho de retificação do de proteção e identificar os nós que chegam aos dois eletrolíticos.",
+      "how": "Ficha dos diodos com o emblema de M03 e M04 e desenho do cobre entre T1_BLACK, T1_WHITE e os filtros."
+    },
+    {
+      "id": "FB",
+      "title": "Realimentação isolada",
+      "priority": 1,
+      "refs": [
+        "U7",
+        "U8",
+        "R39",
+        "R41",
+        "R42",
+        "R46",
+        "R47"
+      ],
+      "focus": "U7",
+      "need": "Faltam o divisor de tensão, os terminais do LED de U8 e a ligação do fototransistor a U4.",
+      "how": "Valores dos resistores em torno de U7 e registro separado do cobre de cada lado de U8, nas fotos 18 e 22."
+    },
+    {
+      "id": "BST",
+      "title": "Chaves do elevador",
+      "priority": 1,
+      "refs": [
+        "PQ9",
+        "XL2",
+        "PQ16",
+        "PQ17"
+      ],
+      "focus": "PQ9",
+      "need": "Falta distinguir as chaves superior e inferior, localizar o nó comutado e confirmar a desconexão de entrada.",
+      "how": "Trajetos de DG, HO, LO e SW até os MOSFETs da frente, além da especificação do indutor 121."
+    },
+    {
+      "id": "IO",
+      "title": "Chicotes de saída",
+      "priority": 1,
+      "refs": [
+        "J3",
+        "XJ2"
+      ],
+      "focus": "J3",
+      "need": "Há oito contatos e dois rótulos de tensão. A ordem física, a polaridade e eventuais sinais extras seguem em aberto.",
+      "how": "Pinagem dos dois chicotes nesta revisão e correspondência com os conectores da placa principal, orientados pela trava."
+    },
+    {
+      "id": "CTL",
+      "title": "Controlador LM5121",
+      "priority": 1,
+      "refs": [
+        "PU1",
+        "PD15",
+        "PR32",
+        "PD16",
+        "PC98",
+        "PC18",
+        "PD108",
+        "PC17"
+      ],
+      "focus": "PU1",
+      "need": "A pinagem do CI é conhecida. As vias escondem o percurso de alimentação, referências e comandos entre faces.",
+      "how": "Correspondência entre cada um dos 20 pinos, os componentes próximos e as vias das fotos 9, 16 e 23."
+    },
+    {
+      "id": "CA",
+      "title": "Proteção e filtro de entrada",
+      "priority": 2,
+      "refs": [
+        "XL1",
+        "J1",
+        "XF1",
+        "MOV1",
+        "C23",
+        "XC5",
+        "R72",
+        "R73"
+      ],
+      "focus": "XL1",
+      "need": "As duas entradas do filtro têm trechos visíveis. Faltam o pareamento das bobinas e a posição de XC5.",
+      "how": "Inscrições dos blocos cinza, dados das bobinas e traçado completo do lado do filtro voltado para a ponte."
+    },
+    {
+      "id": "RC",
+      "title": "Diodos e capacitores do primário",
+      "priority": 2,
+      "refs": [
+        "D10",
+        "D9",
+        "R37",
+        "R38",
+        "C2",
+        "C31",
+        "C35",
+        "C36"
+      ],
+      "focus": "D10",
+      "need": "O grupo de C2 e o de C31 estão desenhados separadamente. A função da fileira de soldas junto a T1 ainda é incerta.",
+      "how": "Valores dos quatro capacitores, polaridade dos diodos e identificação das soldas XS2 a XS4 das fotos 21 e 22."
+    },
+    {
+      "id": "F22",
+      "title": "Filtragem junto a T1",
+      "priority": 2,
+      "refs": [
+        "L7",
+        "L9",
+        "L6",
+        "C34",
+        "C39",
+        "C40",
+        "C41",
+        "C42"
+      ],
+      "focus": "L7",
+      "need": "Os componentes magnéticos junto da borda podem pertencer a ramos distintos do secundário.",
+      "how": "Rede de cada lado de L7, L9 e L6 até os conectores e dados dos capacitores na foto 8."
+    },
+    {
+      "id": "SEN",
+      "title": "Entrada e medição de corrente",
+      "priority": 2,
+      "refs": [
+        "PR22",
+        "PR78",
+        "PL2",
+        "PC57",
+        "PC58",
+        "PC59",
+        "PC60",
+        "PC61",
+        "PC23",
+        "PC56",
+        "PR5",
+        "PR6"
+      ],
+      "focus": "PR22",
+      "need": "Os shunts parecem em paralelo. Falta esclarecer de onde vem a alimentação do elevador e a ordem dos elementos do filtro.",
+      "how": "Mapa das ilhas de PL2 e PQ9 e dos dois trajetos de corrente até os pinos 3 e 4 de PU1."
+    },
+    {
+      "id": "AJ",
+      "title": "Ajustes do LM5121",
+      "priority": 2,
+      "refs": [
+        "PR27",
+        "PR30",
+        "PR31",
+        "PR82",
+        "PD14",
+        "PC37",
+        "PC38",
+        "PC97"
+      ],
+      "focus": "PR27",
+      "need": "Os valores e o caminho da realimentação do elevador não aparecem completos nas fotos.",
+      "how": "Relação dos pinos FB, COMP, SS e SYNCIN/RT com os passivos da borda, incluindo seus valores."
+    },
+    {
+      "id": "F54",
+      "title": "Filtro próximo aos chicotes",
+      "priority": 2,
+      "refs": [
+        "PL10",
+        "PL1",
+        "PC5",
+        "PC64",
+        "PC6",
+        "PC7",
+        "PC8",
+        "PC9"
+      ],
+      "focus": "PL10",
+      "need": "A distribuição dos componentes entre a saída do elevador e os conectores ainda é incerta.",
+      "how": "Traçado dos dois lados de PL10 e PL1 e identificação dos barramentos de PC5 e PC64 nas duas faces."
+    },
+    {
+      "id": "SM",
+      "title": "Passivos junto a U4",
+      "priority": 3,
+      "refs": [
+        "XSM1",
+        "XSM2",
+        "XSM3"
+      ],
+      "focus": "XSM1",
+      "need": "Três peças entre C38 e a gota azul têm designadores encobertos. O modelo usa referências locais.",
+      "how": "Lista de materiais ou desenho de montagem que identifique os três locais da foto 21, com valores e pinos de destino."
+    },
+    {
+      "id": "OP",
+      "title": "Opções de montagem em U9",
+      "priority": 3,
+      "refs": [
+        "U9",
+        "D13",
+        "R61",
+        "R63",
+        "R66",
+        "XSM4",
+        "XSM5",
+        "XSM6",
+        "XSM7"
+      ],
+      "focus": "U9",
+      "need": "U9 e D13 parecem livres. Ainda é preciso distinguir os passivos instalados das opções de outra revisão.",
+      "how": "Lista de montagem da placa 11-03259-07 e identificação das ilhas ao redor de U9 nas fotos 17 e 22."
+    }
+  ],
+  "links": [
+    {
+      "a": "XL1",
+      "b": "XBR1",
+      "label": "Duas saídas do filtro até o par central da ponte"
+    },
+    {
+      "a": "XL1",
+      "b": "XC5",
+      "label": "Possível capacitor entre os dois ramos após o choque"
+    },
+    {
+      "a": "XC5",
+      "b": "XBR1",
+      "label": "Possível derivação entre as entradas CA da ponte"
+    },
+    {
+      "a": "XBR1",
+      "b": "XC1",
+      "label": "Barramento retificado e retorno do primário"
+    },
+    {
+      "a": "XBR1",
+      "b": "XC2",
+      "label": "Segundo capacitor no barramento do primário"
+    },
+    {
+      "a": "XC1",
+      "b": "XC2",
+      "label": "Possível paralelo dos dois eletrolíticos de 400 V"
+    },
+    {
+      "a": "XBR1",
+      "b": "T1",
+      "label": "Alimentação do enrolamento primário pelo barramento"
+    },
+    {
+      "a": "XBR1",
+      "b": "R20",
+      "label": "Retorno de corrente do primário para a ponte"
+    },
+    {
+      "a": "U4",
+      "b": "XQ1",
+      "label": "Possível comando da chave pelo controlador PWM"
+    },
+    {
+      "a": "T1",
+      "b": "XQ1",
+      "label": "Chaveamento do enrolamento primário"
+    },
+    {
+      "a": "XQ1",
+      "b": "R20",
+      "label": "Possível sensor em série com a chave"
+    },
+    {
+      "a": "T1",
+      "b": "D6",
+      "label": "Transferência magnética em T1 e retificação no secundário"
+    },
+    {
+      "a": "D6",
+      "b": "XC3",
+      "label": "Filtragem após o retificador"
+    },
+    {
+      "a": "D6",
+      "b": "XC4",
+      "label": "Filtragem da mesma saída por um segundo capacitor"
+    },
+    {
+      "a": "T1",
+      "b": "XC3",
+      "label": "Retorno do secundário de T1 até o filtro"
+    },
+    {
+      "a": "XC3",
+      "b": "XC4",
+      "label": "Possível paralelo dos capacitores de 330 µF"
+    },
+    {
+      "a": "XC4",
+      "b": "J3",
+      "label": "Possível alimentação do chicote de 22 V pelo filtro"
+    },
+    {
+      "a": "U7",
+      "b": "U8",
+      "label": "Controle da corrente do LED no lado secundário"
+    },
+    {
+      "a": "U8",
+      "b": "U4",
+      "label": "Retorno óptico em U8 e sinal do fototransistor para U4"
+    },
+    {
+      "a": "XC4",
+      "b": "PC58",
+      "label": "Possível derivação dos 22 V para o elevador"
+    },
+    {
+      "a": "PC58",
+      "b": "PR22",
+      "label": "Entrada do elevador antes da medição de corrente"
+    },
+    {
+      "a": "PC58",
+      "b": "PR78",
+      "label": "Segundo ramo de medição na entrada"
+    },
+    {
+      "a": "PR22",
+      "b": "PQ9",
+      "label": "Primeiro shunt antes da chave de desconexão"
+    },
+    {
+      "a": "PR78",
+      "b": "PQ9",
+      "label": "Segundo shunt antes da chave de desconexão"
+    },
+    {
+      "a": "PU1",
+      "b": "PR6",
+      "label": "Pino 3 · CSN, entrada de medição negativa"
+    },
+    {
+      "a": "PU1",
+      "b": "PR5",
+      "label": "Pino 4 · CSP, entrada de medição positiva"
+    },
+    {
+      "a": "PU1",
+      "b": "PD15",
+      "label": "Pino 1 · DS, pista em direção a PD15"
+    },
+    {
+      "a": "PU1",
+      "b": "PR32",
+      "label": "Pino 1 · DS, pista na região de PR32"
+    },
+    {
+      "a": "PU1",
+      "b": "PC98",
+      "label": "Pino 20 · BST, possível alimentação da chave superior"
+    },
+    {
+      "a": "PU1",
+      "b": "PD16",
+      "label": "Pino 20 · BST, possível diodo de carga"
+    },
+    {
+      "a": "PU1",
+      "b": "PQ9",
+      "label": "Pino 2 · DG, possível chave de desconexão"
+    },
+    {
+      "a": "PQ9",
+      "b": "XL2",
+      "label": "Alimentação do indutor após a chave de entrada"
+    },
+    {
+      "a": "XL2",
+      "b": "PQ16",
+      "label": "Nó comutado até a chave superior proposta"
+    },
+    {
+      "a": "XL2",
+      "b": "PQ17",
+      "label": "Nó comutado até a chave inferior proposta"
+    },
+    {
+      "a": "PU1",
+      "b": "XL2",
+      "label": "Pino 18 · SW, lado comutado do indutor"
+    },
+    {
+      "a": "PU1",
+      "b": "PQ16",
+      "label": "Pino 19 · HO, possível comando da chave superior"
+    },
+    {
+      "a": "PU1",
+      "b": "PQ17",
+      "label": "Pino 16 · LO, possível comando da chave inferior"
+    },
+    {
+      "a": "PQ17",
+      "b": "PC58",
+      "label": "Possível retorno comum do elevador"
+    },
+    {
+      "a": "PQ16",
+      "b": "PC64",
+      "label": "Saída elevada antes da filtragem"
+    },
+    {
+      "a": "PQ16",
+      "b": "PL10",
+      "label": "Caminho de potência após a chave superior"
+    },
+    {
+      "a": "PC64",
+      "b": "PL10",
+      "label": "Filtro antes do indutor marcado 1R0"
+    },
+    {
+      "a": "PL10",
+      "b": "PC5",
+      "label": "Filtragem após o indutor"
+    },
+    {
+      "a": "PC5",
+      "b": "XJ2",
+      "label": "Possível saída filtrada para o chicote de 54 V"
+    },
+    {
+      "a": "PC58",
+      "b": "PC64",
+      "label": "Retorno comum entre entrada e saída do elevador"
+    },
+    {
+      "a": "PC64",
+      "b": "PC5",
+      "label": "Possível retorno comum dos dois filtros"
+    }
+  ],
+  "individual": {
+    "J1": {
+      "role": "Entrada de rede com dois contatos. A e B são nomes locais do esquema.",
+      "need": "Associar as duas soldas ao chicote e ao ramo protegido por XF1."
+    },
+    "XF1": {
+      "role": "Fusível temporizado da entrada. A marca 392 e o valor de 2 A aparecem em M10.",
+      "need": "Confirmar qual terminal de J1 alimenta o fusível e a referência exata da peça."
+    },
+    "MOV1": {
+      "role": "O disco amarelo TVR 10511 sugere proteção contra surtos entre os ramos da rede.",
+      "need": "Identificar o sufixo da inscrição e os nós de cada terminal."
+    },
+    "C23": {
+      "role": "Bloco cinza junto ao filtro de entrada. Pode ser um capacitor entre as linhas de rede.",
+      "need": "Distinguir C23 de CX3 e registrar capacitância, tensão e classe de segurança."
+    },
+    "XC5": {
+      "role": "Bloco cinza mais estreito entre o filtro e o eletrolítico maior.",
+      "need": "Conhecer a inscrição lateral, a classe e o lado de XL1 em que entram seus terminais."
+    },
+    "XL1": {
+      "role": "Duas bobinas visíveis sugerem um choque de modo comum para filtrar interferência.",
+      "need": "Identificar os pares de terminais de cada enrolamento e os destinos na ponte."
+    },
+    "XBR1": {
+      "role": "Peça fina de quatro terminais. As trilhas da foto 15 favorecem uma ponte retificadora.",
+      "need": "Ler o prefixo de 406, confirmar o par CA e distinguir positivo e negativo nos extremos."
+    },
+    "XC1": {
+      "role": "O maior eletrolítico preto provavelmente armazena energia após a retificação.",
+      "need": "Localizar cada polo no barramento e determinar se compartilha os dois nós de XC2."
+    },
+    "XC2": {
+      "role": "CapXon menor de 33 µF e 400 V, conforme leitura do proprietário.",
+      "need": "Estabelecer a polaridade na placa e se há algum elemento entre XC2 e XC1."
+    },
+    "XC6": {
+      "role": "Pequeno eletrolítico junto a T1 e à região de controle. Pode filtrar uma alimentação auxiliar.",
+      "need": "Identificar capacitância, tensão e ligação a eventual enrolamento auxiliar ou a U4."
+    },
+    "XQ1": {
+      "role": "Peça com aba junto à fita de T1. A posição favorece a hipótese de chave do primário.",
+      "need": "Código do semicondutor e função de cada um dos três terminais encobertos por XG1."
+    },
+    "XG1": {
+      "role": "Cobertura azul sobre as soldas de XQ1, segundo o proprietário. A fileira XS2 a XS4 fica fora dela.",
+      "need": "Faltam os contornos das três ilhas e os destinos sob a cobertura. XG1 não é um terminal elétrico."
+    },
+    "T1": {
+      "role": "Transformador principal. A hipótese flyback prevê transferência magnética entre os enrolamentos.",
+      "need": "Relacionar as soldas aos enrolamentos, com início, fim, fase, relação de espiras e eventual auxiliar."
+    },
+    "C17": {
+      "role": "Disco azul inclinado junto a T1 na frente. A composição e a classe de isolação estão em aberto.",
+      "need": "Inscrição completa, certificação, valor e identificação dos dois nós elétricos."
+    },
+    "XC3": {
+      "role": "Primeiro dos dois eletrolíticos de 330 µF junto a T1. Pode filtrar a linha de 22 V.",
+      "need": "Confirmar a relação do positivo com D6 e identificar o retorno do secundário."
+    },
+    "XC4": {
+      "role": "Segundo eletrolítico de 330 µF, próximo de PC56. Pode compartilhar a filtragem com XC3.",
+      "need": "Determinar se ambos os polos são comuns a XC3 e de onde sai o ramo para J3."
+    },
+    "PC56": {
+      "role": "Posição aparentemente sem peça entre XC4 e PC58. Uma variante de montagem é possível.",
+      "need": "Confirmar a opção na lista de materiais e identificar os nós das ilhas, sem presumir ligação entre elas."
+    },
+    "PC58": {
+      "role": "Eletrolítico de 47 µF perto de PQ9. É candidato a filtro na entrada do elevador.",
+      "need": "Definir a derivação de alimentação, o retorno e a posição em relação a PR22 e PR78."
+    },
+    "PC23": {
+      "role": "Cerâmico na borda da placa, próximo de PC58 e do indutor 121.",
+      "need": "Identificar a capacitância e se compartilha alguma ilha de alimentação com PC58."
+    },
+    "PQ9": {
+      "role": "A marca D011 distingue este MOSFET dos dois B030. É candidato à desconexão do elevador.",
+      "need": "Identificar o fabricante e o percurso de DS e DG de PU1 até a fonte e a porta."
+    },
+    "XL2": {
+      "role": "Indutor do provável elevador. A marca 121 é compatível com 120 µH.",
+      "need": "Confirmar o valor, a corrente de saturação e qual extremidade chega ao nó SW."
+    },
+    "PQ17": {
+      "role": "MOSFET B030 à esquerda em M08. O esquema propõe a posição inferior do conversor síncrono.",
+      "need": "Confirmar se a porta recebe LO, pino 16 de PU1, e se a fonte chega ao retorno de potência."
+    },
+    "PQ16": {
+      "role": "MOSFET B030 à direita em M08. O esquema propõe a posição superior do conversor síncrono.",
+      "need": "Confirmar se a porta recebe HO, pino 19 de PU1, e se a fonte chega ao nó SW."
+    },
+    "PC64": {
+      "role": "Eletrolítico de 18 µF e 63 V mais próximo do par B030. Pode filtrar a saída elevada.",
+      "need": "Localizar seu positivo em relação a PQ16 e PL10 e identificar o retorno."
+    },
+    "PC5": {
+      "role": "Eletrolítico de 18 µF e 63 V perto do chicote reto. Pode filtrar a saída após PL10.",
+      "need": "Confirmar o polo ligado ao filtro e o trajeto até XJ2, inclusive o retorno."
+    },
+    "J3": {
+      "role": "Conector oblíquo de quatro fios identificado pela inscrição 22 V na foto 12.",
+      "need": "Ordem das quatro vias pela trava, alimentação, retorno e eventual sinal auxiliar."
+    },
+    "XJ2": {
+      "role": "Conector reto de quatro fios com inscrição 54 V, provável alimentação do PoE.",
+      "need": "Pinagem pela trava, retornos, eventuais vias de sinal e caminho desde o filtro."
+    },
+    "PU1": {
+      "role": "O LM5121 controla um elevador síncrono e pode comandar uma chave de desconexão. M05 confirma LM5121 MH.",
+      "need": "Identificar as redes dos 20 pinos, em especial DG 2, LO 16, SW 18 e HO 19, além do divisor de FB 10."
+    },
+    "U4": {
+      "role": "A inscrição uP9307PSAA e a posição junto ao primário indicam provável controle PWM.",
+      "need": "Pinagem de fábrica e destinos de alimentação, comando de XQ1, leitura de corrente e sinal de U8."
+    },
+    "U8": {
+      "role": "Provável optoacoplador LTV-1008. O sinal pode atravessar a barreira por luz, sem união elétrica dos lados.",
+      "need": "Identificar as duas ilhas do LED no secundário e as duas do fototransistor no primário."
+    },
+    "U7": {
+      "role": "T4A3 é compatível com a referência ajustável TL432AI. Pode regular a corrente no LED de U8.",
+      "need": "Confirmar a orientação de REF, cátodo e ânodo e os valores do divisor de amostragem."
+    },
+    "U9": {
+      "role": "Oito ilhas sem CI visível na região de D6 e U7. O esquema não inclui um dispositivo ativo aqui.",
+      "need": "Identificar a variante de montagem e a função de cada ilha restante."
+    },
+    "D13": {
+      "role": "Par de ilhas vazias entre U9 e a região T1_WHITE.",
+      "need": "Confirmar se a posição é opcional e identificar cada lado sem unir as ilhas."
+    },
+    "D11": {
+      "role": "Diodo DX com o mesmo emblema de D6. Um supressor bidirecional é uma possibilidade.",
+      "need": "Estabelecer fabricante, modelo, tipo de proteção e nós das duas terminações."
+    },
+    "D6": {
+      "role": "A gravação 10T100 e o formato sugerem retificador de potência no secundário de T1.",
+      "need": "Identificar as duas abas estreitas e a larga, a polaridade e o caminho até XC3 e XC4."
+    },
+    "D9": {
+      "role": "Marca A7. A ilha direita na foto 22 parece chegar a XS2 por uma trilha oblíqua.",
+      "need": "Definir o modelo, a polaridade, o destino da outra ilha e a origem de XS2."
+    },
+    "D10": {
+      "role": "Diodo entre a solda XS3 e a rede de R37, R38 e C2, conforme o cobre aparente.",
+      "need": "Código completo, sentido de condução e relação de XS3 com os enrolamentos de T1."
+    },
+    "D1": {
+      "role": "Diodo A7 na região da ponte. Uma trilha fina parece alcançar a solda central XBA2.",
+      "need": "Determinar polaridade e função do ramo que segue por R4."
+    },
+    "D2": {
+      "role": "Ilhas sem diodo. Uma segue para XBA1 e a outra parece compartilhar cobre com D1 e R4.",
+      "need": "Documentar a opção de montagem sem criar condução através desta posição livre."
+    },
+    "R4": {
+      "role": "A gravação 2002 indica 20 kΩ. Um lado parece comum às ilhas de D1 e D2.",
+      "need": "Identificar o destino da outra extremidade e a função do ramo."
+    },
+    "R20": {
+      "role": "Resistor de 0,47 Ω junto à gota azul. Pode representar a corrente da chave do primário.",
+      "need": "Determinar a ligação a XQ1, o retorno e o possível caminho de leitura até U4."
+    },
+    "R21": {
+      "role": "Duas ilhas livres ao lado de R20. Não há resistor visível para incluir no cálculo.",
+      "need": "Confirmar a variante e se as duas ilhas correspondem às extremidades de R20."
+    },
+    "R72": {
+      "role": "Resistor de 1 MΩ no ramo B da entrada. Em série com R73, formaria 2 MΩ.",
+      "need": "Confirmar o nó intermediário e o contato do outro extremo com a linha B."
+    },
+    "R73": {
+      "role": "Resistor inclinado de 1 MΩ no ramo após o fusível. Pode completar uma cadeia com R72.",
+      "need": "Confirmar o lado ligado ao ramo protegido e a junção com R72."
+    },
+    "R1": {
+      "role": "A marca R30 indica 0,30 Ω. A peça fica junto do lado primário de U8.",
+      "need": "Definir os dois destinos da trilha e a função elétrica desse valor baixo."
+    },
+    "R37": {
+      "role": "Primeiro resistor de 261 kΩ ao lado de C2. Pode integrar uma rede de limitação de transientes.",
+      "need": "Confirmar o paralelo com R38 e C2 e a ligação do grupo a XS4."
+    },
+    "R38": {
+      "role": "Segundo resistor de 261 kΩ. As duas ilhas parecem comuns às de R37.",
+      "need": "Localizar o ramo além de D10 e a relação com o grupo de C31."
+    },
+    "PR22": {
+      "role": "Resistor R060 de 60 mΩ na provável medição de corrente do elevador.",
+      "need": "Identificar qual lado segue para a alimentação e qual chega ao ramo de PQ9."
+    },
+    "PR78": {
+      "role": "Segundo R060 de 60 mΩ. O paralelo com PR22 daria 30 mΩ.",
+      "need": "Confirmar os dois nós compartilhados e os trajetos de amostragem para PR5 e PR6."
+    },
+    "L7": {
+      "role": "Indutor marcado 1R0 entre T1_WHITE e L9 no verso. Pode integrar a filtragem do secundário.",
+      "need": "Confirmar a indutância e se o caminho de potência passa de L7 para L9."
+    },
+    "L9": {
+      "role": "Componente magnético maior da borda junto a L7 e C39.",
+      "need": "Identificar o tipo, o valor e as ilhas que alimentam este ramo."
+    },
+    "L6": {
+      "role": "Pequena peça escura entre L9 e o par C41 e C42, junto à borda.",
+      "need": "Confirmar o designador na foto 8, a natureza da peça e a rede de cada terminal."
+    },
+    "PL2": {
+      "role": "Peça magnética entre PC57 e a fileira de PC59 a PC61.",
+      "need": "Definir em qual linha atua e quais capacitores estão de cada lado do filtro."
+    },
+    "PL10": {
+      "role": "A marca 1R0 aparece na foto 23. O esquema propõe filtragem após o elevador.",
+      "need": "Confirmar a indutância, o ramo atendido e a posição em relação a PC64 e PC5."
+    },
+    "PL1": {
+      "role": "Peça magnética entre PC6 e PC7 perto das quatro soldas do chicote reto.",
+      "need": "Definir a impedância, a ordem do filtro e os contatos que pertencem a esse ramo."
+    },
+    "PD108": {
+      "role": "Diodo próximo à extremidade de PU1 e a PC17. A inscrição parece F09.",
+      "need": "Código completo, polaridade da faixa e destino das ilhas junto ao controlador."
+    },
+    "PD16": {
+      "role": "Diodo com marca aparente CA próximo de PC98. Pode participar da carga da alimentação de HO.",
+      "need": "Identificar o componente e o percurso até BST, pino 20 de PU1."
+    },
+    "C35": {
+      "role": "Cerâmico na extremidade do trio mais afastada de C2. Parece compartilhar duas faixas de cobre.",
+      "need": "Capacitância, tensão nominal e identificação dos dois planos junto ao barramento."
+    },
+    "C36": {
+      "role": "Cerâmico central entre C35 e C31. Os três parecem em paralelo na foto 22.",
+      "need": "Valor individual e confirmação de que as duas ilhas são comuns a C35 e C31."
+    },
+    "C31": {
+      "role": "Cerâmico do trio mais próximo de R38. A separação do grupo de C2 ainda é incerta.",
+      "need": "Capacitância e eventual ligação dos dois nós às soldas próximas de T1."
+    },
+    "C2": {
+      "role": "Cerâmico entre R37 e D10. Pode integrar uma rede de limitação de transientes.",
+      "need": "Valor, tensão e confirmação das ilhas comuns a XS4 e D10."
+    },
+    "PC57": {
+      "role": "Cerâmico do lado de PL2 oposto ao trio PC59 a PC61.",
+      "need": "Valor e posição elétrica em relação a PL2 e ao retorno do secundário."
+    },
+    "PC59": {
+      "role": "Cerâmico do trio mais próximo de PL2. A foto 9 sugere duas ilhas comuns ao banco.",
+      "need": "Capacitância e ligação do banco ao lado adjacente de PL2."
+    },
+    "PC60": {
+      "role": "Cerâmico central do banco ao lado de PR22 e PR78.",
+      "need": "Valor individual e confirmação dos planos comuns a PC59 e PC61."
+    },
+    "PC61": {
+      "role": "Cerâmico do banco mais próximo de PU1, junto ao grupo de PR82.",
+      "need": "Capacitância e relação entre os nós do banco e a alimentação de PU1."
+    },
+    "PC6": {
+      "role": "Cerâmico ao lado das quatro soldas do conector reto, na borda do verso.",
+      "need": "Valor, retorno e contato de saída que compartilha o cobre próximo a PL1."
+    },
+    "PC7": {
+      "role": "Cerâmico entre PL1 e PL10 na foto 9.",
+      "need": "Capacitância e identificação do ramo intermediário entre as duas peças magnéticas."
+    },
+    "PC8": {
+      "role": "Cerâmico do par junto a PC9, mais próximo dos conectores.",
+      "need": "Valor e ligação aos planos próximos de PC64 na frente."
+    },
+    "PC9": {
+      "role": "Cerâmico do par mais próximo de PD16 e das chaves do elevador.",
+      "need": "Valor e eventual associação em paralelo com PC8."
+    },
+    "C25": {
+      "role": "Cerâmico maior ao lado de C33 e do retificador D6.",
+      "need": "Capacitância, tensão nominal e ligação a D6 ou ao ramo perto de U9."
+    },
+    "C38": {
+      "role": "Cerâmico junto a U4 e R34 na foto 21. Pode filtrar uma alimentação local.",
+      "need": "Valor e identificação do pino de U4 e do retorno correspondentes."
+    },
+    "PC18": {
+      "role": "Cerâmico entre PD16 e PD14 próximo à fileira de terminais de PU1.",
+      "need": "Valor e identificação das ilhas em relação ao diodo PD16 e à alimentação do comando."
+    },
+    "C34": {
+      "role": "Pequena peça junto a L7 no lado de T1_WHITE.",
+      "need": "Confirmar o designador, a capacitância e o lado de L7 ao qual corresponde."
+    },
+    "C33": {
+      "role": "Pequena peça entre C25 e as ilhas de U9 na foto 22.",
+      "need": "Confirmar a marca de posição, o valor e a relação com C25."
+    },
+    "R41": {
+      "role": "Resistor junto à borda no conjunto de U7. Pode integrar o divisor da referência.",
+      "need": "Valor e percurso entre o plano de saída e a região de R42."
+    },
+    "R42": {
+      "role": "Resistor próximo a R41 e R47 junto à referência provável.",
+      "need": "Valor e possível nó de amostragem comum com R47."
+    },
+    "R47": {
+      "role": "Resistor ao lado da marca T4A3 no detalhe M06. Pode participar do ajuste da saída.",
+      "need": "Valor e identificação do terminal de U7 associado a este ramo."
+    },
+    "C21": {
+      "role": "Pequeno componente no trio de U4 mais próximo de R1, junto de R22 e R23.",
+      "need": "Capacitância e identificação da trilha que segue pela lateral de D9."
+    },
+    "R22": {
+      "role": "Peça central do trio junto a C21 e R23 na borda de U4.",
+      "need": "Resistência e pino de U4 ligado à ilha voltada ao controlador."
+    },
+    "R23": {
+      "role": "Peça do trio de U4 mais próxima da borda da placa.",
+      "need": "Resistência e relação do caminho da borda com U8 e o controle primário."
+    },
+    "R58": {
+      "role": "Um dos dois locais estreitos entre U4 e a borda do circuito.",
+      "need": "Confirmar valor, orientação do par R58 e R59 e ligação ao CI."
+    },
+    "R59": {
+      "role": "Segundo local estreito na lateral externa de U4, perto do canto da placa.",
+      "need": "Valor e função da trilha que segue pelo lado do controlador."
+    },
+    "C39": {
+      "role": "Pequeno passivo ao lado de C40, entre L9 e PL2.",
+      "need": "Confirmar a referência, o valor e qual linha chega ao par."
+    },
+    "C40": {
+      "role": "Passivo do par C39 e C40 mais próximo de L9 no mapa.",
+      "need": "Valor e possível retorno compartilhado com C39."
+    },
+    "C41": {
+      "role": "Passivo próximo a L6 na extremidade da placa, ao lado de C42.",
+      "need": "Capacitância e relação com o ramo de L6."
+    },
+    "C42": {
+      "role": "Segundo passivo do par junto a L6, mais afastado de L9.",
+      "need": "Valor e identificação das ilhas comuns a C41 e ao plano da borda."
+    },
+    "R34": {
+      "role": "Resistor na extremidade de C38, junto à trilha que segue para uma solda do primário.",
+      "need": "Valor e destino do ramo entre U4 e a solda próxima."
+    },
+    "R39": {
+      "role": "Passivo entre as ilhas do lado secundário de U8 e a região de U7.",
+      "need": "Resistência e ligação ao ramo que alimenta o LED do optoacoplador."
+    },
+    "R46": {
+      "role": "Resistor próximo ao par de terminais de U8 no secundário.",
+      "need": "Valor e eventual associação com R39 no ramo óptico."
+    },
+    "R61": {
+      "role": "Pequeno passivo junto à fileira de ilhas de U9 voltada para D6.",
+      "need": "Identificar o valor e a ilha de U9 que participa do ramo, se houver."
+    },
+    "R63": {
+      "role": "Pequeno passivo ao lado de U9 na extremidade próxima de U8.",
+      "need": "Valor e associação com as ilhas da posição opcional U9."
+    },
+    "R66": {
+      "role": "Passivo na lateral de U9 voltada para U7, perto das ilhas livres de D13.",
+      "need": "Valor e identificação das vias que seguem para a região da referência."
+    },
+    "PC98": {
+      "role": "Pequeno cerâmico entre PU1 e PD16. O traço na foto 16 sugere proximidade com BST.",
+      "need": "Valor e ligação de cada lado a BST 20 e ao nó comutado SW 18."
+    },
+    "PC17": {
+      "role": "Pequeno cerâmico junto a PD108 em uma das extremidades de PU1.",
+      "need": "Capacitância e identificação do pino de PU1 ou via associado à peça."
+    },
+    "PR32": {
+      "role": "Resistor junto ao diodo PD15. Uma pista da região de DS parece seguir até este par.",
+      "need": "Resistência e destino do ramo perto de DS, pino 1 de PU1."
+    },
+    "PD15": {
+      "role": "Diodo pequeno junto a PR32 no plano próximo da entrada do elevador.",
+      "need": "Modelo, polaridade e eventual relação com a fonte de PQ9 e o pino DS."
+    },
+    "PC37": {
+      "role": "Pequeno cerâmico no par de PC37 e PC38, do lado de PU1.",
+      "need": "Valor e pino do controlador que compartilha cobre com esta ilha."
+    },
+    "PC38": {
+      "role": "Cerâmico da borda junto a PC37 e à trilha que contorna o controlador.",
+      "need": "Valor e relação das extremidades com o caminho na borda de PU1."
+    },
+    "PR27": {
+      "role": "Resistor na extremidade de PU1 próxima à borda, ao lado de PC37.",
+      "need": "Resistência e identificação do nó do controlador nesta extremidade."
+    },
+    "PR30": {
+      "role": "Passivo na extremidade da fileira que inclui PC97, PR31 e PD14.",
+      "need": "Valor e função da trilha que contorna a ponta do LM5121."
+    },
+    "PC97": {
+      "role": "Cerâmico estreito entre PR30 e PR31 nesta fileira do controlador.",
+      "need": "Capacitância e associação com os vizinhos na rede de controle."
+    },
+    "PR31": {
+      "role": "Resistor entre PC97 e PD14, na lateral de PU1.",
+      "need": "Valor e caminho entre a fileira de passivos e os terminais do LM5121."
+    },
+    "PD14": {
+      "role": "Pequeno diodo junto de PR31 e PC18, no verso do conversor.",
+      "need": "Código, polaridade e identificação do pino de PU1 ligado ao ramo."
+    },
+    "PR82": {
+      "role": "Passivo da fileira próxima a PC61, ao lado de PR5 e PR6.",
+      "need": "Valor e distinção entre o ramo de ajuste e os sinais de corrente próximos."
+    },
+    "PR5": {
+      "role": "Uma das duas pistas finas perto dos shunts parece alcançar a região de CSP, pino 4.",
+      "need": "Valor e percurso da tomada de corrente até a extremidade correta do par R060."
+    },
+    "PR6": {
+      "role": "A outra pista fina parece alcançar a região de CSN, pino 3 de PU1.",
+      "need": "Valor e identificação do lado dos shunts correspondente ao sinal negativo."
+    },
+    "XSM1": {
+      "role": "Passivo do trio entre U4 e a gota azul mais próximo de C38 na foto 21.",
+      "need": "Referência original, valor e ilha do controlador atendida por este ramo."
+    },
+    "XSM2": {
+      "role": "Peça central no trio junto à gota azul, entre XSM1 e XSM3.",
+      "need": "Código da posição, tipo de componente, valor e destino das duas ilhas."
+    },
+    "XSM3": {
+      "role": "Peça do trio junto à gota azul mais próxima da fileira de soldas de T1.",
+      "need": "Referência original, valor e associação às trilhas que saem de U4."
+    },
+    "XSM4": {
+      "role": "Passivo da lateral de U9 voltada para U7, entre R63 e XSM5.",
+      "need": "Designador, valor e posição em relação à fileira de ilhas de U9."
+    },
+    "XSM5": {
+      "role": "Segundo passivo da mesma lateral de U9, entre XSM4 e R66.",
+      "need": "Identificação original e eventual ligação com o ramo de R66."
+    },
+    "XSM6": {
+      "role": "Passivo da lateral de U9 voltada para D6, entre R61 e XSM7.",
+      "need": "Designador, tipo, valor e ilha correspondente no lado do retificador."
+    },
+    "XSM7": {
+      "role": "Passivo próximo a C25 e XSM6, do lado de U9 voltado para D6.",
+      "need": "Referência original, valor e eventual associação com C25 ou C33."
+    }
+  }
+}

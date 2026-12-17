@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Fonte 3D · UniFi Dream Router</title>
+<style>/*STYLE*/</style></head>
+<body>
+<div id="layout">
+<header>
+<div class="brand"><span data-i="circuit-board"></span><div><h1>Dream Router</h1><small>FONTE &nbsp;/&nbsp; 11-03259-07</small></div></div>
+<div id="searchbox"><span data-i="search"></span><input id="search" type="search" autocomplete="off" placeholder="Buscar peça, marcação ou rede" aria-label="Buscar peça, marcação ou rede"><kbd>/</kbd><div id="matches" hidden></div></div>
+<nav>
+<button data-action="pdf" title="Abrir esquema parcial em PDF"><i data-i="file-text"></i><span>Esquema</span></button>
+<button data-action="notes" title="Caderno de investigação"><i data-i="notebook-pen"></i><span>Caderno</span><b id="dots"></b></button>
+<button class="icon" data-action="help" title="Ajuda, fontes e limites"><i data-i="circle-help"></i></button>
+</nav>
+</header>
+<main id="map">
+<canvas id="web" aria-label="Placa em três dimensões" tabindex="0"></canvas>
+<svg id="overlay" aria-hidden="true"></svg>
+<div id="tags"></div><div id="tip" hidden></div>
+<div id="views" class="floating">
+<button data-view="3D"><i data-i="box"></i>3D</button><button data-view="F">Frente</button><button data-view="B">Verso</button><button data-view="E" title="Separar ambas as faces da placa"><i data-i="layers-2"></i>Explodida</button>
+</div>
+<div class="floating" id="tools">
+<button class="icon" data-action="zoomIn" title="Aproximar (+)"><i data-i="plus"></i></button>
+<button class="icon" data-action="zoomOut" title="Afastar (-)"><i data-i="minus"></i></button>
+<button class="icon" data-action="fit" title="Enquadrar a placa (F)"><i data-i="scan"></i></button>
+<hr>
+<button class="icon" id="toggleRefs" data-action="labels" title="Mostrar referências (R)"><i data-i="tags"></i></button>
+<button class="icon" id="expand" data-action="wide" title="Alternar painel lateral"><i data-i="maximize"></i></button>
+</div>
+<div id="navball"><svg width="62" height="62" id="axes"></svg></div>
+<div id="legend" class="floating">
+<button data-layer="gaps" title="Locais com dados pendentes"><em></em>Pendências</button>
+<button data-layer="nets" title="17 grupos inferidos pelas fotos"><em></em>Redes locais</button>
+<button data-layer="links" title="Ligações funcionais hipotéticas"><em></em>Hipóteses</button>
+</div>
+<div id="status"><span id="statusLeft"></span><span id="statusRight"></span></div>
+<div id="starter"><i data-i="box"></i>Montando as duas faces da placa…</div>
+</main>
+<aside>
+<div id="tabs"><button data-tab="gaps">Pendências <b id="nGaps"></b></button><button data-tab="parts">Peças <b>113</b></button><button data-tab="nets">Ligações</button></div>
+<div id="panel"></div>
+</aside>
+<footer><div><i data-i="shield-alert"></i>Levantamento visual · Sem continuidade verificada · Não energizar</div><button data-action="help" title="Instruções e fontes"><i data-i="mouse"></i>Arraste para girar <span>·</span> Role para ampliar <span>·</span> Shift + arraste para mover</button></footer>
+</div>
+<dialog id="modal"><div id="modalHead"><h2 id="modalTitle"></h2><button data-action="close" title="Fechar" class="icon"><i data-i="x"></i></button></div><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<input id="import" type="file" accept=".json,application/json" hidden>
+<template id="credits"><pre>@@creditos@@</pre></template>
+<script>@@dados@@</script>
+@@codigo@@
+</body>
+</html>

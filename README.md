@@ -1,12 +1,14 @@
 # A fonte do UniFi Dream Router
 
-**[Abrir o mapa fotográfico](index.html)** · [Vídeo narrado de 2min27s](video/Fonte_UDR.mp4) · [Esquema em PDF](esquema/Fonte_DM.pdf) · [Laboratório virtual](simulacoes/laboratorio.html)
+**[Explorar a placa em 3D](Fonte-UDR-3D.html)** · [Mapa fotográfico](index.html) · [Vídeo narrado de 2min27s](video/Fonte_UDR.mp4) · [Esquema em PDF](esquema/Fonte_DM.pdf) · [Laboratório virtual](simulacoes/laboratorio.html)
 
 O proprietário identificou o equipamento como **Dream Router com PoE**. A placa traz **11-03259-07** e a etiqueta da montagem traz **113-03259-12**. O problema relatado foi uma falha de leitura da memória do roteador. As imagens não demonstram que a fonte tenha causado a falha, nem que esteja em boas condições elétricas.
 
 **Segurança.** Mantenha a placa fora da tomada. Evite tocar em soldas e terminais ou remover a gota azul. [Capacitores podem manter energia perigosa com a alimentação desligada](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333). A réplica é documental. Não há ensaio de isolamento, pinagem verificada, projeto para fabricação ou autorização de uso elétrico.
 
 ## Por onde começar
+
+No Linux ou Windows, abra **Fonte-UDR-3D.html** no Chrome. O arquivo funciona localmente. A aba **Pendências** situa 17 áreas de investigação na placa. Clique na peça para ver o que falta, consultar imagens e seguir as ligações. Use o **Caderno** para exportar suas notas e o progresso em JSON. O HTML incorpora fotos particulares e fica fora do Git. Consulte o [guia do visualizador](visualizador/LEIA-ME.md) para gerar uma nova cópia.
 
 | Atalho no Windows | O que abre |
 | --- | --- |

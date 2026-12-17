@@ -38,3 +38,5 @@ fp-info-cache
 /video/temporarios/
 /video/*.mp4
 /fotos/*.html
+# O arquivo portátil incorpora cópias das fotos da placa.
+/Fonte-UDR-3D.html
