@@ -320,9 +320,9 @@ O transformador transfere energia por pulsos. A luz leva de volta a informação
 
 E o elevador cria o segundo nível de tensão para a alimentação pela rede.
 
-O desenho reúne 119 posições. Em 34 terminais, a ligação ficou em aberto.
+O desenho reúne 119 posições. Em 13 terminais, a ligação ficou em aberto.
 
-Doze deles estão em peças montadas. Uma das dúvidas é a pinagem deste controlador.
+Oito deles estão em peças montadas. Uma das dúvidas é a pinagem deste controlador.
 
 Outra é a identidade da chave sob a qual ficam as três soldas cobertas pela resina.
 

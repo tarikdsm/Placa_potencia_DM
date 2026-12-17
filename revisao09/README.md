@@ -1,8 +1,8 @@
 # Fonte do UniFi Dream Router · revisão 09
 
-**[Inspeção 3D offline](inspecao/README.md)** · **[Filme narrado de 14min41s, legendas e capítulos](filme/README.md)** · [Downloads da revisão](https://github.com/tarikdsm/Placa_potencia_DM/releases/tag/placa-09)
+**[Inspeção 3D offline](inspecao/README.md)** · **[Filme narrado de 14min40s, legendas e capítulos](filme/README.md)** · [Downloads da revisão](https://github.com/tarikdsm/Placa_potencia_DM/releases/tag/placa-09)
 
-[Esquema em seis páginas](kicad/Circuitos.pdf) · [Prancha A1](kicad/UDR_09.pdf) · [Projeto KiCad](kicad/UDR_09.kicad_pro) · [Modelo GLB](3d/UDR_09.glb) · [Cena Blender](3d/UDR_09.blend) · [Simulações](simulacao/README.md) · [Inventário](dados/inventario.csv) · [Redes](dados/redes.csv)
+[Esquema em seis páginas](kicad/Circuitos.pdf) · [Prancha A1](kicad/UDR_09.pdf) · [Projeto KiCad](kicad/UDR_09.kicad_pro) · [Modelo GLB](3d/UDR_09.glb) · [Montagem STEP](modelo/MECANICA.md) · [Cena Blender](3d/UDR_09.blend) · [Simulações](simulacao/README.md) · [Inventário](dados/inventario.csv) · [Redes](dados/redes.csv)
 
 ![Montagem em perspectiva com a entrada à direita e T1 à esquerda](3d/frente.png)
 
@@ -12,9 +12,10 @@ A placa traz **11-03259-07** e a etiqueta traz **113-03259-12**. A reconstruçã
 
 ## Como explorar
 
-- No navegador, baixe o [arquivo de inspeção](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Inspecao_UDR.html). Consulte a montagem, a sobreposição das trilhas à foto 07, o corte do transformador e as curvas simuladas. O [guia](inspecao/README.md) descreve a busca por pino, foto e sinal de evidência.
+- No navegador, baixe o [arquivo de inspeção](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Inspecao_UDR.html). Consulte a montagem, a sobreposição das trilhas a 13 fotos alinhadas, o corte do transformador e as curvas simuladas. O [guia](inspecao/README.md) descreve a busca por pino, foto e sinal de evidência.
 - No KiCad 10, abra [UDR_09.kicad_pro](kicad/UDR_09.kicad_pro) mantendo as pastas irmãs. Use o [editor de esquemas](kicad/UDR_09.kicad_sch) e o [editor da placa](kicad/UDR_09.kicad_pcb) para selecionar uma referência e localizar o componente correspondente. A folha A1 divide a fonte em seis blocos. Cada símbolo tem campos de evidência, fotografias e atribuições por terminal. A tecla **Alt + 3** abre a montagem. Os 107 modelos VRML estão em [volumes](kicad/volumes).
 - Nas propriedades da placa, as camadas de usuário separam os eixos observados nas fotos, as soldas S1 a S42, os contornos aproximados do cobre e as anotações. F.Cu e B.Cu representam uma solução de interligação com duas faces. A quantidade de camadas do original permanece indeterminada.
+- No FreeCAD, abra o [STEP](3d/Placa_UDR_09.step) com `./dm mecanica`. Os 110 grupos incluem o cobre exportado pelo KiCad e os componentes como sólidos. O [guia de mecânica](modelo/MECANICA.md) indica as convenções de medida e as simplificações.
 - No [Blender](3d/UDR_09.blend), o quadro 1 mostra o conjunto montado. O 125 separa os componentes e as camadas de T1. A animação de inspeção dura 10 s. Há seis câmeras e coleções por circuito. Cada referência contém os campos do inventário. O [GLB](3d/UDR_09.glb) está em metros e inclui os fios encurtados, cola, soldas e os quatro enrolamentos. No KiCad os chicotes longos, a cola e o interior de T1 são omitidos para facilitar a inspeção.
 - A [foto 01](../fotos/originais/01.jpg) define a orientação da frente. As coordenadas usam milímetros e crescem para a direita e para baixo. O canto superior esquerdo é a origem. O verso já foi convertido para esse referencial. A [foto 14](../fotos/originais/14.jpg) sustenta a escala aproximada de 100 × 75 mm. A espessura de 1,6 mm é uma convenção do modelo.
 
@@ -25,17 +26,17 @@ A placa traz **11-03259-07** e a etiqueta traz **113-03259-12**. A reconstruçã
 | Registro | Cobertura e interpretação |
 |---|---|
 | [Posições](dados/inventario.csv) | 106 corpos, 5 locais livres, 7 posições com montagem a rever e 1 cobertura de resina. As referências iniciadas por X são locais. |
-| [Terminais](dados/pinos.csv) | 313 ilhas. O prefixo `+` indica cobre aparente no trecho local de 86 terminais. `~` marca 120 inferências e `?` identifica 73 atribuições hipotéticas. Em 34 terminais, `-` preserva uma lacuna. |
+| [Terminais](dados/pinos.csv) | 313 ilhas. O prefixo `+` indica cobre aparente no trecho local de 104 terminais. `~` marca 133 inferências e `?` identifica 63 atribuições hipotéticas. Em 13 terminais, `-` preserva uma lacuna. |
 | [Soldas](dados/terminais.csv) | 42 observações numeradas. S34 é uma marca de borda sem atribuição. X1, X2 e X3 marcam as três posições estimadas sob a resina. |
-| [Redes](dados/redes.csv) | 279 terminais associados a 60 redes. Uma mesma rede pode combinar trechos observados e conjecturais. Os retornos HOT e SEC permanecem separados. |
-| [Percursos](dados/trechos.csv) | 572 segmentos. Há 138 guiados pelas fotos, 90 definidos manualmente por inferência e 344 calculados por busca A*. O desenho inclui 58 vias e 26 zonas. |
-| [Montagem](dados/montagem.json) | 26 componentes na frente, 80 no verso. O GLB tem 517 malhas, 110 grupos e 383.466 triângulos. |
+| [Redes](dados/redes.csv) | 300 terminais associados a 69 redes. Uma mesma rede pode combinar trechos observados e conjecturais. Os retornos HOT e SEC permanecem separados. |
+| [Percursos](dados/trechos.csv) | 584 segmentos. Há 156 guiados pelas fotos, 126 definidos manualmente por inferência e 302 calculados por busca A*. O desenho inclui 54 vias e 26 zonas. |
+| [Montagem](dados/montagem.json) | 26 componentes na frente, 80 no verso. O GLB tem 517 malhas, 110 grupos e 381.644 triângulos. |
 
-A presença de um traço não comprova a continuidade entre as suas extremidades. A busca A* recebe pares de terminais definidos pelo modelo e procura um caminho livre na grade. **Ela não descobre o destino de uma trilha escondida.** Os contornos das zonas, as larguras, as vias e os corpos sem cotas são aproximações. Os 34 terminais em aberto recebem o marcador X no esquema para registrar a ausência de atribuição. Esse marcador não comprova que o pino real esteja desconectado.
+A presença de um traço não comprova a continuidade entre as suas extremidades. A busca A* recebe pares de terminais definidos pelo modelo e procura um caminho livre na grade. **Ela não descobre o destino de uma trilha escondida.** Os contornos das zonas, as larguras, as vias e os corpos sem cotas são aproximações. Os 13 terminais em aberto recebem o marcador X no esquema para registrar a ausência de atribuição. Esse marcador não comprova que o pino real esteja desconectado.
 
 ### Limites que mudam a interpretação
 
-Dos 34 terminais abertos, **12 são de posições com corpo visível**. São U4.4, U4.9, U4.10, R58.1/2, R59.1/2, R34.2, C33.1/2 e PR11.1/2. Os demais 22 pertencem a U9 e aos sete locais vizinhos. D2, R21, D13 e PC56 têm ilhas propostas no circuito mesmo estando vazios. A hipótese é de montagem sem esses componentes.
+Dos 13 terminais em aberto, **oito estão em posições com corpo visível**. São U4.4, U4.9, U4.10, R58.1, R59.2, R34.2 e as duas pontas de PR11. Os demais são XSM5.1, R66.1, R61.2, XSM6.2 e XSM7.2, ao lado de U9. As nove redes `U9_1` a `U9_4`, `U9_6` a `U9_8`, `U9_L` e `R58_59` abrangem apenas pares de ilhas. Elas não revelam o destino além do trecho identificado. U9, D2, R21, D13 e PC56 têm ilhas propostas no circuito mesmo estando vazios. A hipótese é de montagem sem esses componentes.
 
 Os valores marcados com interrogação abrangem leituras parciais, capacitores sem código e resistências pequenas. A entrada em [placa.txt](dados/placa.txt) conserva cada dúvida. As prioridades para uma futura revisão são a pinagem de U4, o código e a orientação de XQ1, a ligação de R34, a identidade de D6 e D11, a classe de C17, os valores das redes de controle, a ordem dos filtros e os quatro condutores de cada saída. Dados úteis incluem esquema de fábrica, fotos da placa nua, cotas do fabricante e um relatório de continuidade de laboratório qualificado. O diagnóstico de falha de memória do roteador continua fora do alcance destas imagens.
 
@@ -55,7 +56,7 @@ A revisão usou as 23 fotos, as [dez micrografias](../fotos/microscopia.csv) e a
 
 ## O que a documentação externa acrescenta
 
-Não foi localizado um esquema de fábrica para os dois identificadores da placa. As [especificações do UDR](https://techspecs.ui.com/unifi/cloud-gateways/udr) descrevem o aparelho e a [desmontagem independente](https://elmoret.substack.com/p/ubiquiti-ultimate-dream-router-teardown) ajuda a interpretar as saídas. A serigrafia local indica **22 V em J3** e **54 V em XJ2**. A ordem elétrica atribuída aos fios ainda é uma hipótese.
+Não foi localizado um esquema de fábrica para os dois identificadores da placa. No [índice público do processo SWX-UDR](https://fccid.io/SWX-UDR), os dois documentos de esquema aparecem apenas como metadados. As [especificações do UDR](https://techspecs.ui.com/unifi/cloud-gateways/udr) descrevem o aparelho e a [desmontagem independente](https://elmoret.substack.com/p/ubiquiti-ultimate-dream-router-teardown) ajuda a interpretar as saídas. A serigrafia local indica **22 V em J3** e **54 V em XJ2**. A ordem elétrica atribuída aos fios ainda é uma hipótese.
 
 ### T1 e a retificação no retorno
 
@@ -74,6 +75,12 @@ A [especificação ATQ27-455 da Semitel, versão I, pp. 3, 4 e 7](https://www.se
 O proprietário confirmou **branco em T1_WHITE, S33**, **preto em T1_BLACK, S32**, e **amarelo em T1_YELLOW, S24**. Pela fase da ficha, com XQ1 conduzindo, a tensão de A em relação a B fica negativa. Se A estiver no positivo de 22 V, B sobe e D6 bloqueia. Quando XQ1 abre, B se aproxima de uma queda de diodo abaixo do retorno secundário, e a corrente passa de SEC por D6, pelo enrolamento e pela saída. As tensões são relativas a cada lado da barreira. O amarelo ligado à folha explica a terceira saída sem exigir uma tomada central.
 
 O primário tem 16 + 15 = 31 espiras. A razão primário/secundário é 7,75. A razão entre auxiliar e secundário é 0,75. A ficha informa 700 µH ±10% entre 3 e 5 com 1 V eficaz a 100 kHz. Essa frequência é a condição de medição. A média das cinco amostras é 706,40 µH. A dispersão média é 3,34 µH e o limite é 25 µH. As médias de resistência são 120,18 mΩ em 3–5, 8,31 mΩ em A–B e 53,76 mΩ em 2–1. As dimensões médias de 27,37 × 27,10 × 16,51 mm orientam o invólucro. O caminho das espiras e as cores internas no corte são ilustrativos.
+
+### Por que os dois cerâmicos estão no lado do fio branco
+
+Na [foto 07](../fotos/originais/07.jpg), com o texto do verso legível, uma faixa escura vertical separa C25 do cobre que chega à aba de D6 e a T1_BLACK. A ilha à direita de D13 está do lado de T1_WHITE. Uma segunda faixa, horizontal, divide as áreas junto a C33 e C25. As [fotos 08](../fotos/originais/08.jpg) e [22](../fotos/originais/22.jpg) reforçam a leitura. Por isso a folha 2 representa C25 e C33 entre V22_BR e SEC, com grau de inferência nos quatro terminais. A polaridade do componente ausente em D13 continua hipotética.
+
+No [visualizador](inspecao/README.md), use `C25.2` para comparar esses limites. Busque `U9.4` para seguir o trecho até R66.2. Em `R58.2`, compare 08 com 18. A faixa sai da junção dos dois resistores e desaparece sob U4. A ligação com um pino específico ficou em aberto. Em 08 também há duas diagonais curtas na região de U7. O esquema propõe R42 no ramo superior do divisor e R41 junto ao retorno, com a malha de R47 e XSM12 entre a referência e o cátodo.
 
 ### Diagramas para comparação
 
@@ -104,4 +111,4 @@ A segunda linha recria o esquema, o PCB, a biblioteca de símbolos e de encapsul
 
 Ambiente de referência Linux com Python 3.11, [dependências do projeto](../requirements.txt), [dependências desta revisão](requirements.txt), fontes Liberation Sans e Mono, compilador C++17, KiCad CLI 10.0.9 e Blender 5.3.1. A cena tem materiais, luzes, câmeras e animação gravados no próprio arquivo.
 
-O validador compara a netlist XML com o inventário das 119 referências e as 60 redes. O DRC confere a paridade após preencher as zonas. O ERC usa terminais passivos e marcação explícita das lacunas. Os testes conferem a consistência entre os arquivos e as regras geométricas do projeto. Eles não verificam se as atribuições de pinos estão certas. O teste do GLB lê os vértices, verifica os destinos dos três fios e compara as projeções convexas dos corpos a mais de 0,32 mm da superfície de cada face, excluídos os fios externos, a resina e a cola. Ele não testa tolerâncias de montagem.
+O validador compara a netlist XML com o inventário das 119 referências e as 69 redes. O DRC confere a paridade após preencher as zonas. O ERC usa terminais passivos e marcação explícita das lacunas. Os testes conferem a consistência entre os arquivos e as regras geométricas do projeto. Eles não verificam se as atribuições de pinos estão certas. O teste do GLB lê os vértices, verifica os destinos dos três fios e compara as projeções convexas dos corpos a mais de 0,32 mm da superfície de cada face, excluídos os fios externos, a resina e a cola. Ele não testa tolerâncias de montagem.

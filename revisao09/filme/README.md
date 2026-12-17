@@ -2,7 +2,7 @@
 
 [![Capa do filme sobre a fonte do UDR](capa.jpg)](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Por_dentro_da_fonte_legendado.mp4)
 
-**14min41s · 13 capítulos · narração e legendas em português brasileiro**
+**14min40s · 13 capítulos · narração e legendas em português brasileiro**
 
 Dois fios saem por cima de T1. Um terceiro aparece debaixo da cola. O filme segue a energia da tomada aos conectores, abre o transformador em 3D e compara a hipótese de funcionamento com as fotografias e as curvas calculadas por dois simuladores.
 
@@ -18,7 +18,7 @@ Dois fios saem por cima de T1. Um terceiro aparece debaixo da cola. O filme segu
 | [Narração](narracao.flac) · [Música](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/musica.flac) · [Efeitos](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/efeitos.flac) · [Mixagem](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/mixagem.flac) | Faixas sem perdas, alinhadas no início. A mixagem aplica processamento de voz, redução da música durante as falas e controle de nível. |
 | [Pacote da revisão 09](https://github.com/tarikdsm/Placa_potencia_DM/releases/tag/placa-09) | Downloads grandes, documentos, modelos editáveis e somas SHA-256. |
 
-Os MP4 têm **21.136 quadros**, 1920 × 1080, 24 quadros/s, H.264 High, BT.709 e áudio AAC estéreo a 48 kHz. A medição do AAC da edição publicada resultou em **−16,2 LUFS integrados e −2,0 dBTP**. O tempo total exato é 880⅔ s.
+Os MP4 têm **21.124 quadros**, 1920 × 1080, 24 quadros/s, H.264 High, BT.709 e áudio AAC estéreo a 48 kHz. A medição do AAC da edição publicada resultou em **−16,2 LUFS integrados e −2,0 dBTP**. O tempo total exato é 880⅙ s.
 
 ## O que aparece na tela
 

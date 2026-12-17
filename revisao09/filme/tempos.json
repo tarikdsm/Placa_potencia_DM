@@ -1,6 +1,6 @@
 {
  "fps": 24,
- "total": 21136,
+ "total": 21124,
  "planos": [
   {
    "id": "01-01",
@@ -2803,15 +2803,15 @@
    "titulo": "O que ficou em aberto",
    "frases": [
     "O desenho reúne 119 posições.",
-    "Em 34 terminais, a ligação ficou em aberto."
+    "Em 13 terminais, a ligação ficou em aberto."
    ],
    "inicio": 20181,
-   "fim": 20339,
+   "fim": 20328,
    "voz_inicio": 20181.0,
-   "voz_fim": 20330.584,
+   "voz_fim": 20319.427,
    "marcas": [
     20181.0,
-    20254.129
+    20254.731
    ]
   },
   {
@@ -2821,16 +2821,16 @@
    "cena": "pendencias",
    "titulo": "O que ficou em aberto",
    "frases": [
-    "Doze deles estão em peças montadas.",
+    "Oito deles estão em peças montadas.",
     "Uma das dúvidas é a pinagem deste controlador."
    ],
-   "inicio": 20339,
-   "fim": 20477,
-   "voz_inicio": 20339.0,
-   "voz_fim": 20468.765,
+   "inicio": 20328,
+   "fim": 20465,
+   "voz_inicio": 20328.0,
+   "voz_fim": 20456.576,
    "marcas": [
-    20339.0,
-    20402.52
+    20328.0,
+    20390.331
    ]
   },
   {
@@ -2843,13 +2843,13 @@
     "Outra é a identidade da chave",
     "sob a qual ficam as três soldas cobertas pela resina."
    ],
-   "inicio": 20477,
-   "fim": 20612,
-   "voz_inicio": 20477.0,
-   "voz_fim": 20602.249,
+   "inicio": 20465,
+   "fim": 20600,
+   "voz_inicio": 20465.0,
+   "voz_fim": 20590.249,
    "marcas": [
-    20477.0,
-    20524.931
+    20465.0,
+    20512.931
    ]
   },
   {
@@ -2862,13 +2862,13 @@
     "Já o terceiro fio, lá do começo, ganhou uma explicação.",
     "Ele provavelmente liga a folha de cobre ao primário."
    ],
-   "inicio": 20612,
-   "fim": 20774,
-   "voz_inicio": 20612.0,
-   "voz_fim": 20764.606,
+   "inicio": 20600,
+   "fim": 20762,
+   "voz_inicio": 20600.0,
+   "voz_fim": 20752.606,
    "marcas": [
-    20612.0,
-    20699.644
+    20600.0,
+    20687.644
    ]
   },
   {
@@ -2881,13 +2881,13 @@
     "Os outros dois formam o par que entrega energia.",
     "E o preto, como vimos, muda de tensão a cada ciclo."
    ],
-   "inicio": 20774,
-   "fim": 20937,
-   "voz_inicio": 20774.0,
-   "voz_fim": 20924.226,
+   "inicio": 20762,
+   "fim": 20925,
+   "voz_inicio": 20762.0,
+   "voz_fim": 20912.226,
    "marcas": [
-    20774.0,
-    20848.929
+    20762.0,
+    20836.929
    ]
   },
   {
@@ -2900,13 +2900,13 @@
     "Na descrição, você encontra o modelo em três dimensões,",
     "o esquema e as curvas pra explorar cada etapa."
    ],
-   "inicio": 20937,
-   "fim": 21136,
-   "voz_inicio": 20937.0,
-   "voz_fim": 21084.301,
+   "inicio": 20925,
+   "fim": 21124,
+   "voz_inicio": 20925.0,
+   "voz_fim": 21072.301,
    "marcas": [
-    20937.0,
-    21022.129
+    20925.0,
+    21010.129
    ]
   }
  ]

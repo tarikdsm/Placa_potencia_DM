@@ -6,17 +6,17 @@
 
 **[Assistir com legendas fixas](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Por_dentro_da_fonte_legendado.mp4)** · [MP4 com legenda selecionável](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Por_dentro_da_fonte.mp4) · [Transcrição](revisao09/filme/transcricao.md) · [Material de publicação](revisao09/filme/README.md)
 
-O que faz o terceiro fio do transformador? Em **14min41s**, o filme acompanha o caminho da energia, abre o ATQ27-455 em camadas e testa a resposta da fonte a uma mudança de carga. São 13 capítulos em Full HD com narração sintética e legendas em português do Brasil.
+O que faz o terceiro fio do transformador? Em **14min40s**, o filme acompanha o caminho da energia, abre o ATQ27-455 em camadas e testa a resposta da fonte a uma mudança de carga. São 13 capítulos em Full HD com narração sintética e legendas em português do Brasil.
 
 ## Revisão 09 · Placa, esquema e simulações
 
-**[Baixar o modelo 3D interativo](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Inspecao_UDR.html)** · [Guia de inspeção](revisao09/inspecao/README.md) · [Revisão atual](revisao09/README.md) · [Esquema em seis páginas](revisao09/kicad/Circuitos.pdf) · [KiCad](revisao09/kicad/UDR_09.kicad_pro) · [Blender](revisao09/3d/UDR_09.blend) · [GLB](revisao09/3d/UDR_09.glb) · [Simulações](revisao09/simulacao/README.md)
+**[Baixar o modelo 3D interativo](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Inspecao_UDR.html)** · [Guia de inspeção](revisao09/inspecao/README.md) · [Revisão atual](revisao09/README.md) · [Esquema em seis páginas](revisao09/kicad/Circuitos.pdf) · [KiCad](revisao09/kicad/UDR_09.kicad_pro) · [Blender](revisao09/3d/UDR_09.blend) · [GLB](revisao09/3d/UDR_09.glb) · [STEP para FreeCAD](revisao09/modelo/MECANICA.md) · [Simulações](revisao09/simulacao/README.md)
 
 ![Reconstrução da fonte R09, com os chicotes e o transformador ATQ27-455](revisao09/3d/frente.png)
 
-A reconstrução liga 119 posições no esquema e na placa, com 106 corpos de componentes e 60 redes propostas. **34 terminais ficaram sem atribuição, 12 deles em peças montadas.** O modelo combina fotografias, dados do fabricante e hipóteses de engenharia. A documentação indica a procedência de cada ligação. É um estudo sem validação física. Não fabricar ou energizar.
+A reconstrução liga 119 posições no esquema e na placa, com 106 corpos de componentes e 69 redes propostas. Dos 313 terminais, 300 têm alguma atribuição, inclusive em trechos locais e hipotéticos. **13 terminais ficaram sem atribuição, oito deles em peças montadas.** O modelo combina fotografias, dados do fabricante e hipóteses de engenharia. A documentação indica a procedência de cada ligação. É um estudo sem validação física. Não fabricar ou energizar.
 
-Com o arquivo **Inspecao_UDR.html** salvo no computador, abra-o no Chrome. Busque `T1_YELLOW` para destacar S24 no verso. Em **Trilhas**, ajuste a transparência da foto. Em **T1**, afaste as camadas do transformador. Em **Simulação**, compare os cenários e leia as amostras com o cursor. O arquivo funciona offline.
+Com o arquivo **Inspecao_UDR.html** salvo no computador, abra-o no Chrome. Busque `T1_YELLOW` para destacar S24 no verso. Em **Trilhas**, selecione uma ilha para comparar as fotos alinhadas. A tecla `F` esconde o desenho. Experimente `C25.2` nas fotos 07, 08 e 22. Em **T1**, afaste as camadas do transformador. Em **Simulação**, compare os cenários e leia as amostras com o cursor. O arquivo funciona offline.
 
 ## Arquivo fotográfico e visualizador anterior
 
@@ -114,14 +114,16 @@ Na raiz do projeto, use [`./dm`](dm) para ver os comandos. O script procura os p
 | `./dm esquema`, `./dm placa` | Abre o esquema ou a placa no KiCad. Use **Alt + 3** no editor da placa para ver os volumes. |
 | `./dm modelo`, `./dm simular` | Abre o conjunto no Blender ou o modelo comutado no LTspice. |
 | `./dm conferir`, `./dm cad estudio` | Confere os arquivos da R09 ou regenera o CAD, os modelos 3D e as imagens. |
+| `./dm mecanica`, `./dm step --conferir` | Abre a montagem STEP no FreeCAD ou confere os sólidos e os limites das peças. |
 | `./dm bancada --lt` | Executa os experimentos da R09 e compara os dois simuladores. |
+| `./dm dados-spice` | Empacota os 12 experimentos, incluindo as curvas brutas, depois da comparação. |
 | `./dm ensaios`, `./dm variacoes` | Executa os quatro ensaios e atualiza as curvas. O segundo comando também recalcula os 13 cenários do laboratório. |
 | `./dm gerar` | Regenera os arquivos KiCad, o inventário, os mapas e o PDF. Salve à parte as edições manuais nesses arquivos antes de executá-lo. |
 | `./dm assistir` | Abre o novo filme ou a página de download da revisão 09. |
 | `./dm filme`, `./dm filme --verificar` | [Monta o filme da R09](revisao09/filme/README.md) ou confere os dois MP4 em `resultados/`. |
 | `./dm video` | Renderiza o vídeo anterior em `.local/video/Fonte_UDR.mp4` com as oito falas WAV existentes e atualiza a legenda e a faixa de áudio combinada. |
 
-A configuração testada no Ubuntu 24.04 usa KiCad 10.0.9, LTspice 26.2.1.3 via Wine 11, FFmpeg e Python 3.11 com as [dependências Python](requirements.txt). A instalação do Manim exige Cairo, Pango e pkg-config. Para os ensaios, o comando `ltspice` deve aceitar arquivos locais e o modo `-b`. O executor vem dos módulos `kicad` e `spice` do [kicad-happy](https://github.com/aklofas/kicad-happy/tree/6b9767e19979cdef91631573753b1547efdbeab9/skills), instalados em `plugins/kicad-happy/skills/`. Na versão anterior, a voz Microsoft Maria requer Windows para gravar novas falas. O filme da R09 usa uma locução própria gerada localmente com Kokoro e gravada em [FLAC](revisao09/filme/narracao.flac).
+A configuração testada no Ubuntu 24.04 usa KiCad 10.0.9, Blender 5.3.1, FreeCAD 26.3.0, LTspice 26.2.1.3 via Wine 11, ngspice 42, FFmpeg e Python 3.11 com as [dependências do projeto](requirements.txt) e [da revisão 09](revisao09/requirements.txt). A instalação do Manim exige Cairo, Pango e pkg-config. Para os ensaios, o comando `ltspice` deve aceitar arquivos locais e o modo `-b`. O executor vem dos módulos `kicad` e `spice` do [kicad-happy](https://github.com/aklofas/kicad-happy/tree/6b9767e19979cdef91631573753b1547efdbeab9/skills), instalados em `plugins/kicad-happy/skills/`. Na versão anterior, a voz Microsoft Maria requer Windows para gravar novas falas. O filme da R09 usa uma locução própria gerada localmente com Kokoro e gravada em [FLAC](revisao09/filme/narracao.flac).
 
 ## Arquivos e ferramentas no Windows
 

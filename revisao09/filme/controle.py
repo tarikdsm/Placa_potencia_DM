@@ -254,8 +254,8 @@ def cap9(f):
             p.arrow(509, 672, 0, AQUA, f.e, 12)
             p.dot(270, 672, 8, WHITE, a)
             p.txt("22 V", 146, 519, 28, WHITE, a, 700)
-            p.txt("R41", 147, 612, 28, GRAY, a, "mono")
-            p.txt("R42", 147, 758, 28, GRAY, a, "mono")
+            p.txt("R42", 147, 612, 28, GRAY, a, "mono")
+            p.txt("R41", 147, 758, 28, GRAY, a, "mono")
             p.txt("U7", 539, 683, 34, AQUA, f.e, 700)
             p.txt("SEC", 147, 837, 25, GRAY, a, "mono")
             f.label("U7", "U7", 1766, 638, AQUA, a=f.e)
@@ -1052,6 +1052,8 @@ def cap13(f):
     elif k == "resumo":
         trajeto(f)
     elif k == "pendencias":
+        abertos = [p for p, dado in PADS.items() if dado["grade"] == "-"]
+        corpos = sum(PECAS[p.split(".")[0]]["status"] == 1 for p in abertos)
         if n == 5:
             g.cam(
                 (-4.0, -1.0, -1.87), 183 - 25 * f.i, -15 + 22 * f.i, -59 - 11 * f.i, 0.679, 0.462, 0, 75, 0.06
@@ -1059,26 +1061,37 @@ def cap13(f):
             g.hide("/chicote")
             g.params[:, 4, 1] = 0.64
             p = f.paint("MODELO 3D   /   LACUNAS")
-            f.txt("Inventário", "119 posições", "313 terminais no desenho", GOLD, 74, 226, 571)
+            f.txt(
+                "Inventário",
+                f"{len(PECAS)} posições",
+                f"{len(PADS)} terminais no desenho",
+                GOLD,
+                74,
+                226,
+                571,
+            )
             lista(
                 f,
-                [("Com rede atribuída", "279", AQUA), ("Em aberto", "34", GOLD)],
+                [
+                    ("Com rede atribuída", str(len(PADS) - len(abertos)), AQUA),
+                    ("Em aberto", str(len(abertos)), GOLD),
+                ],
                 x=104,
                 y=579,
                 dy=74,
                 w=527,
             )
-            for ref, d in PADS.items():
-                if d["grade"] == "-":
-                    x, y = g.point(ref)
-                    circle(p, x, y, 5.43, t * 0.57, GOLD, f.e, 2.27)
+            p.txt("Inclui trechos locais e hipóteses", 104, 771, 28, GRAY, a, 600)
+            for ref in abertos:
+                x, y = g.point(ref)
+                circle(p, x, y, 5.43, t * 0.57, GOLD, f.e, 2.27)
         elif n == 6:
             f.cam("U4", 23, -29, -61, 0.654, 0.457, turn=39, zoom=0.79, tilt=-15, focus=0.32, alone=True)
             f.shine("U4", GOLD, 0.23, 0.47)
             p = f.paint("MODELO 3D   +   MICROGRAFIA M01")
             f.screen("M01", 90, 156, 576, 486, (0.52, 0.5, 1.05 + 0.08 * f.i), "M01   /   uP9307PSAA")
             f.label("U4", "U4", 1759, 739, GOLD, "Pinos 4, 9 e 10 em aberto")
-            f.chip("12 terminais em peças montadas", 99, 747, GOLD)
+            f.chip(f"{corpos} terminais em peças montadas", 99, 747, GOLD)
             for j in ["4", "9", "10"]:
                 x, y = g.point("U4." + j, -2.16)
                 circle(p, x, y, 22, t * 0.58, GOLD, f.e, 3.1)

@@ -1313,58 +1313,58 @@ o segundo nível de tensão
 para a alimentação pela rede.
 
 295
-00:14:00,820 --> 00:14:03,827
+00:14:00,820 --> 00:14:03,852
 O desenho reúne 119 posições.
 
 296
-00:14:03,867 --> 00:14:07,318
-Em 34 terminais,
+00:14:03,892 --> 00:14:06,853
+Em 13 terminais,
 a ligação ficou em aberto.
 
 297
-00:14:07,403 --> 00:14:10,010
-Doze deles estão em peças montadas.
+00:14:06,945 --> 00:14:09,502
+Oito deles estão em peças montadas.
 
 298
-00:14:10,050 --> 00:14:13,075
+00:14:09,542 --> 00:14:12,567
 Uma das dúvidas é a pinagem
 deste controlador.
 
 299
-00:14:13,153 --> 00:14:15,110
+00:14:12,653 --> 00:14:14,610
 Outra é a identidade da chave
 
 300
-00:14:15,150 --> 00:14:18,637
+00:14:14,650 --> 00:14:18,137
 sob a qual ficam as três
 soldas cobertas pela resina.
 
 301
-00:14:18,778 --> 00:14:22,390
+00:14:18,278 --> 00:14:21,890
 Já o terceiro fio, lá do começo,
 ganhou uma explicação.
 
 302
-00:14:22,430 --> 00:14:25,402
+00:14:21,930 --> 00:14:24,902
 Ele provavelmente liga
 a folha de cobre ao primário.
 
 303
-00:14:25,528 --> 00:14:28,610
+00:14:25,028 --> 00:14:28,110
 Os outros dois formam o par
 que entrega energia.
 
 304
-00:14:28,650 --> 00:14:32,053
+00:14:28,150 --> 00:14:31,553
 E o preto, como vimos,
 muda de tensão a cada ciclo.
 
 305
-00:14:32,320 --> 00:14:35,827
+00:14:31,820 --> 00:14:35,327
 Na descrição, você encontra
 o modelo em três dimensões,
 
 306
-00:14:35,867 --> 00:14:38,723
+00:14:35,367 --> 00:14:38,223
 o esquema e as curvas
 pra explorar cada etapa.
