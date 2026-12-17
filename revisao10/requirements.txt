@@ -1,0 +1,3 @@
+-r ../revisao09/requirements.txt
+# Opcional para resolver as câmeras novamente com ./dm fotogrametria --calibrar.
+pycolmap==4.2.1

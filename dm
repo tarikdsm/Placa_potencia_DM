@@ -12,6 +12,22 @@ case ${1:-ajuda} in
   caixa) exec xdg-open "$PWD/_InBOX" ;;
   resultados) mkdir -p resultados; exec xdg-open "$PWD/resultados" ;;
   mapa) exec xdg-open "$PWD/index.html" ;;
+  fotogrametria)
+    export OPENBLAS_NUM_THREADS=1
+    pasta=revisao10/fotogrametria
+    shift
+    case ${1:-} in
+      --calibrar) shift; exec python3 "$pasta/calibrar.py" "$@" ;;
+      --conferir)
+        python3 "$pasta/medir.py" --conferir
+        exec python3 "$pasta/nuvem.py" --conferir
+        ;;
+      --medir) shift; exec python3 "$pasta/medir.py" "$@" ;;
+      --nuvem) shift; exec python3 "$pasta/nuvem.py" "$@" ;;
+      "") exec xdg-open "$PWD/revisao10/fotogrametria/medidas.csv" ;;
+      *) echo "Use ./dm fotogrametria [--calibrar|--medir|--nuvem|--conferir]" >&2; exit 2 ;;
+    esac
+    ;;
   faces)
     pasta=revisao09/analise/faces
     case ${2:-} in
@@ -115,6 +131,7 @@ Use ./dm seguido do comando desejado.
   downloads     Conferir os arquivos da publicação por SHA-256 (--todos exige o lote completo)
   resultados    Abrir os vídeos e os pacotes disponíveis localmente
   mapa          Abrir o mapa fotográfico
+  fotogrametria Abrir a tabela de medidas (--conferir, --calibrar, --medir ou --nuvem)
   faces         Comparar fotos alinhadas das duas faces (--gerar ou --conferir)
   3d            Abrir a montagem, as trilhas e as curvas da R09 no navegador
   3d07          Abrir o visualizador portátil anterior e seu caderno
