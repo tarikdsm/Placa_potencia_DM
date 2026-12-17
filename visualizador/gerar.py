@@ -44,7 +44,7 @@ for face,ref,x,y,w,h,desc,kind,pics,caption,angle in k.parts:
                       desc=desc,kind=kind,pics=pics.split(','),caption=caption,angle=angle))
 nets=[row['Terminais locais'].split(', ') for row in rows('esquema/redes_locais.csv')]
 assert all(s in photo for p in parts for s in p['pics'])
-assert len(parts)==113 and len(nets)==17 and len(photo)==33
+assert len(parts)==113 and len(nets)==17 and len(photo)==23+len(micros)
 special={16:'XBA1',15:'XBA2',25:'XS4',26:'XS3',27:'XS2'}
 pins=[dict(id=special.get(i,f'S{i:02}'),pos=at(*xy),bridge=xy in k.bridge_points) for i,xy in enumerate(k.pins,1)]
 for fio in k.fios:

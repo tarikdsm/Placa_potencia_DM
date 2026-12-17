@@ -46,12 +46,13 @@ def testar(browser, sem_gpu):
         assert t.is_visible("#curva")
         assert not paginas and not web, (paginas, web)
         return
-    t.wait_for_function("montagem.r.info.render.triangles===381644")
-    assert calc("montagem.obj.length") == 517
+    t.wait_for_function("montagem.r.info.render.triangles===385591")
+    assert calc("montagem.obj.length") == 520
     assert calc("nomes.length===119 && Object.keys(pinos).length===313 && Object.keys(redes).length===69")
     assert calc("Object.values(pinos).filter(p=>p.grade==='-').length===13")
     assert calc("Object.values(pinos).filter(p=>p.grade==='-'&&pecas[p.ref].status===1).length===8")
-    assert calc("Object.keys(D.fotos).length===33 && D.rota.tracks.length===584")
+    assert calc("Object.keys(D.fotos).length===23+Object.keys(D.micro).length && D.rota.tracks.length===584")
+    assert calc("['M11','M12','M13','M14'].every(id=>D.fotos[id] && D.micro[id])")
     assert calc("Object.values(pinos).filter(p=>p.net).every(p=>redes[p.net].some(z=>z.key===p.key))")
     glb = t.evaluate("""async()=>{const x=Uint8Array.from(atob(GLB),a=>a.charCodeAt(0));
       const sha=await crypto.subtle.digest('SHA-256',x);
@@ -105,6 +106,17 @@ def testar(browser, sem_gpu):
     clicar("#detalhes [data-foto=M01]")
     assert t.is_visible("#modal img")
     t.keyboard.press("Escape")
+    for ref, micro in [("C23","M11"),("XC5","M12"),("XQ1","M13"),("XQ1","M14")]:
+        buscar(ref)
+        assert calc("u.ref") == ref
+        clicar(f"#detalhes [data-foto={micro}]")
+        t.wait_for_function("document.querySelector('#foto-unica')?.naturalWidth>500")
+        assert micro in t.inner_text("#mtitulo")
+        if ref == "XQ1":
+            assert calc("document.querySelector('#foto-unica').style.filter.includes('brightness')")
+            acao("luz-foto")
+            assert calc("document.querySelector('#foto-unica').style.filter==='none'")
+        t.keyboard.press("Escape")
     acao("ver-t1")
     for k in ["N1", "N2", "N3", "N4", "folha", "faixa"]:
         clicar('#detalhes [data-camada="' + k + '"]')
@@ -139,7 +151,7 @@ def testar(browser, sem_gpu):
         clicar("#inicio")
         recortes()
     assert not paginas and not web, (paginas, web)
-    print("517 malhas · 381.644 triângulos · 3 fios · 13 pendências · 12 séries · 5 tamanhos de tela")
+    print("520 malhas · 385.591 triângulos · 3 fios · 13 pendências · 12 séries · 5 tamanhos de tela")
 
 
 def main():

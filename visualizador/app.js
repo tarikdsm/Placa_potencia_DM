@@ -399,7 +399,7 @@ function showPic(k){
  let style='';
  if(align){
    const [a,x,y,s]=m.view;
-   style=`transform:rotate(${a}deg) scale(${s}) translate(-${x}%,-${y}%);filter:brightness(${({M02:1.5,M03:1.85,M05:1.6,M06:3.3})[k]||1})`
+   style=`transform:rotate(${a}deg) scale(${s}) translate(-${x}%,-${y}%);filter:brightness(${({M02:1.5,M03:1.85,M05:1.6,M06:3.3,M13:1.9,M14:1.7})[k]||1})`
  }
  modal(m?k+' · '+m.text:'Foto '+pad(k)+' · '+(ui.sel||'Placa'),
  `<div class="photo ${align?'aligned':mode==='full'?'full':''}"><img alt="Imagem ${k}" src="${fotos[k]}" style="${style}"></div>
@@ -455,8 +455,8 @@ function help(){
  <h3>Controles</h3><p>Arraste para girar. Use a roda do mouse ou dois dedos para aproximar. Arraste com Shift, botão direito ou dois dedos para mover. Dê dois cliques para aproximar uma peça. Atalhos disponíveis com o teclado fora de campos de texto.</p>
  <p class="mono">1 · 3D &nbsp; 2 · frente &nbsp; 3 · verso &nbsp; 4 · explodida<br>F · enquadrar &nbsp; R · rótulos &nbsp; / · buscar &nbsp; Esc · voltar</p>
  ${box('Risco elétrico','Mantenha a placa desconectada e evite tocar nos terminais ou remover a cobertura. Os capacitores podem reter carga. Este levantamento não serve para energização, fabricação nem diagnóstico definitivo.','shield-alert')}
- <h3>Fontes e funcionamento local</h3><p>23 fotos gerais, dez micrografias Dino-Lite e esquema KiCad parcial da revisão 07. As fotos foram compactadas para consulta. Os links de fichas técnicas requerem internet. Nenhum dado é enviado automaticamente.</p>
- <div class="row">${action('album','images','33 fotos')}${action('pdf','file-text','Esquema PDF')}</div>
+ <h3>Fontes e funcionamento local</h3><p>23 fotos gerais, 14 micrografias Dino-Lite e esquema KiCad parcial da revisão 07. As fotos foram compactadas para consulta. Os links de fichas técnicas requerem internet. Nenhum dado é enviado automaticamente.</p>
+ <div class="row">${action('album','images','37 fotos')}${action('pdf','file-text','Esquema PDF')}</div>
  <details><summary>Bibliotecas, fontes e licenças</summary>${$('credits').innerHTML}</details></div>`)
 }
 const actions={

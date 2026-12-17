@@ -8,9 +8,9 @@ XF1    70.7 32.95 9.5 4.4 8 fuse T2A_250V +AC_A +AC_F | Série 392, M10. Preto n
 MOV1   82.3 33.1 13.0 4.4 13 disc TVR10511… +AC_F +AC_B | Leitura parcial na foto 11. Disco amarelo entre as duas linhas.
 R73    86.1 62.8 3.4 1.65 .65 r45 1M +AC_F +DESC | 105. As duas resistências fazem uma única cadeia.
 R72    82 59.25 1.65 3.4 .65 r 1M +DESC +AC_B | 105. Função provável de descarga do capacitor de linha.
-C23    83.55 60.25 10.1 19.2 17 film C23/CX3? +AC_F +AC_B | Bloco longo do lado de J1. Classe e capacitância não determinadas.
+C23    83.55 60.25 10 18 16.75 film 330n_X2 +AC_F +AC_B | M11. Europtronic MPX2, 0,33 µF. Corpo de 18 × 16 × 10 mm e passo nominal de 15 mm compatíveis com S7–S9. A serigrafia pode ser CX3.
 XL1    68.6 60.6 18.4 20.6 20 choke L? +AC_F +AC_B +AC_X +AC_Y | Duas bobinas visíveis. Pareamento longitudinal de S10 com S17 e S8 com S12 proposto.
-XC5    60.35 42.9 5.7 13.3 12 film C? ~AC_X +AC_Y | Bloco menor ao lado de XC1. Confirmar o lado S13 sob o corpo.
+XC5    60.35 42.9 6 13 12.75 film 100n_X2 ~AC_X +AC_Y | M12. 0,1 µF K, X2, 275 e 305 V~. O corpo proposto de 13 × 12 × 6 mm e passo de 10 mm combina com S11–S13. A ligação em S13 é inferida.
 XBR1   54.55 61.15 3.7 19.8 15 bridge …406 +BUS +AC_Y +AC_X ~HOT | S14 a S18, descontada S17. GBL406 ou GBU406 são candidatos. Extremidades atribuídas pela continuidade aparente até os eletrolíticos.
 XC1    45.9 42.65 17.9 17.9 25 el 68u_400V +BUS +HOT | Foto 13. O terminal S20 chega à área larga de S14. S22 segue para S21.
 XC2    44.6 61.45 13.1 13.1 20 el 33u_400V +BUS +HOT | Valor informado pelo proprietário. S19 compartilha cobre com S20 e S23 segue para o amarelo.
@@ -22,7 +22,7 @@ D2     31.88 69.9 3.1 1.65 0 d - +AC_X +PART | Ilhas vazias para um segundo cami
 R4     25.94 68.85 3.25 1.62 .65 r 20k +PART ~HV_START | 2002. A extremidade junto à borda entra em uma via.
 [2 Primário]
 T1    20.15 38.25 27.37 27.10 16.51 atq ATQ27-455 ~HOT +AUX +DRENO +BUS ~V22_BR +RET_SW +HOT | Ordem 1, 2, 3, 5, A, B, C. Pino 4 reduzido, interno. Relação, fase e dimensões médias de cinco amostras da Semitel, identificação na amostra por compatibilidade física.
-XQ1   19.9 56.5 10.4 4.65 19 to220 Chave? ?G_PRI ~DRENO ~CS_PRI | Três pernas sob a resina segundo o proprietário. A ordem G/D/S corresponde à hipótese de encapsulamento, sem código legível.
+XQ1   19.9 56.5 10.2 4.7 19 to262 HCI70R600? ?G_PRI ~DRENO ~CS_PRI | M13 e M14. Provável MOSFET N de 700 V SemiHow. O final 70R600, a aba curta e a marca circular favorecem o TO-262. G/D/S na ficha, olhando a face marcada. As ligações sob XG1 ainda são propostas.
 XG1   19.9 56.6 11.7 6.8 3.4 resin Resina | Cobertura azul sem ligação elétrica própria.
 R20   28.45 56.3 3.25 1.64 .7 r 470m ~CS_PRI +HOT | R470. Shunt de fonte plausível. Não há confirmação da escala interna do controlador.
 R21   28.45 58.92 3.25 1.64 0 r - +CS_PRI +HOT

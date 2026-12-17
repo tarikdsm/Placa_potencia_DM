@@ -171,7 +171,7 @@ def xl1(s,d):
 
 def semicondutor(s,d):
     t=d['pkg'];r=d['ref'];w,h,z=d['w'],d['h'],d['z']
-    if t in ('bridge','to220','fuse'):
+    if t in ('bridge','to262','fuse'):
         if t=='bridge':
             for p in d['pads']:
                 x,y=local(d,p)
@@ -179,13 +179,19 @@ def semicondutor(s,d):
             s.box(w,h,z-3.,'grafite',b=3,r=.49,bevel=.32)
             s.label('+    ~     ~    –',-w/2-.025,0,5.15,h*.87,.83,'laser',[90,0,-90])
             s.label('…406',-w/2-.03,.12,10.25,5.45,.97,'laser',[90,0,-90])
-        elif t=='to220':
-            for x in [-2.54,0,2.54]:
-                s.box(.77,.46,5.42,'estanho',x,0,-.53,.038)
-                s.box(1.19,.46,2.1,'estanho',x,0,3.16,.06)
-            s.box(10.21,1.19,14.42,'aluminio',0,1.52,4.57,.21)
-            s.box(10.36,3.84,13.3,'grafite',0,-.31,4.37,.31,bevel=.31)
-            s.cyl(.62,.057,'preto',-3.32,-2.21,6.53,[90,0,0],n=15)
+        elif t=='to262':
+            # HCI70R600, SemiHow p. 7. Face da marcação voltada a XC6 em M13 e M14.
+            # Altura soldada estimada, com as pernas encurtadas. Sem furo na aba.
+            base=z-8.65-1.26
+            for p in d['pads']:
+                x,y=local(d,p)
+                s.box(.813,.42,base-3.78+.59,'estanho',x,y,-.53,.038)
+                s.box(1.27,.42,3.92,'estanho',x,y,base-3.78,.06)
+            s.box(w,1.27,9.77,'aluminio',0,2.69-1.27/2,base+.14,.14)
+            s.box(w,3.59,8.65,'grafite',0,-.215,base,.26,bevel=.28)
+            s.cyl(.72,.045,'preto',2.49,-2.002,base+2.14,[90,0,0],n=28)
+            s.label('…24Wg',-.67,-2.038,base+5.85,4,.81,'laser',[90,0,0],font='Mono-Regular')
+            s.label('…CI70R600',0,-2.038,base+4.48,7.79,1.06,'laser',[90,0,0],font='Mono-Regular')
         else:
             pernas(s,d,1.3)
             s.box(w,h,z-.85,'grafite',b=.88,r=1.05,bevel=.47)
@@ -258,6 +264,13 @@ def discreto(s,d):
         pernas(s,d,1.3)
         s.box(w,h,z-.75,'cinza',b=.74,r=.57,bevel=.36)
         s.box(w*.87,h*.946,.18,'plastico',b=.73,r=.25)
+        # Lados de inscrição propostos. As fotos mostram apenas recortes da impressão.
+        lado=1 if r=='C23' else -1
+        textos=('0.33 µF','MPX2    40/110/56','250V~   275V~','P7') if r=='C23' else (
+            '0.1 µF    K','40/110/56B  X2','275V~   305V~')
+        for j,txt in enumerate(textos):
+            s.label(txt,lado*(w/2+.02),0,z*(.76-.14*j),h*.78,z*.082,'tinta',
+                    [90,0,lado*90],font='Sans-Regular')
         return
     if t in ('l','cm','block'):
         for p in d['pads']:
@@ -386,7 +399,7 @@ def montar_corpos(s):
         if t=='atq':atq(s,d)
         elif t in ('alu','el'):eletrolitico(s,d)
         elif t in ('ac','plug','oblique'):conectores(s,d)
-        elif t in ('bridge','to220','fuse','fet','so10','opto','dual','sot23','tssop'):semicondutor(s,d)
+        elif t in ('bridge','to262','fuse','fet','so10','opto','dual','sot23','tssop'):semicondutor(s,d)
         elif t=='choke':xl1(s,d)
         elif t=='resin':
             s.tube([(-5,0,.09),(-4.52,.23,.11),(-3.31,.57,.35),(-1.42,-.21,.67),(0,-.4,.56),(2.32,.12,.41),(3.51,.54,.25),(4.92,.3,.065),(5.46,.11,.02)],[.6,1.83,2.34,2.65,2.68,2.93,2.43,1.28,.57],'resina',sides=23)

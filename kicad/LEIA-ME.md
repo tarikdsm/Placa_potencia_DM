@@ -32,7 +32,7 @@ O mapa é documental e não serve para fabricação. Os segmentos mostram percur
 
 ## Fotografias e micrografias
 
-Os números de 1 a 23 em `posicoes.csv` remetem às fotos gerais. M01 a M10 identificam as [micrografias Dino-Lite](../index.html#microscopia). O [registro de microscopia](../fotos/microscopia.csv) associa as referências aos arquivos e guarda a leitura, a interpretação, o enquadramento da prévia e o SHA-256 do PNG original. O mapa usa o mesmo registro para anotar as referências no KiCad e nas vistas SVG.
+Os números de 1 a 23 em `posicoes.csv` remetem às fotos gerais. M01 a M14 identificam as [micrografias Dino-Lite](../index.html#microscopia). O [registro de microscopia](../fotos/microscopia.csv) associa as referências aos arquivos e guarda a leitura, a interpretação, o enquadramento da prévia e o SHA-256 do PNG original. O mapa usa o mesmo registro para anotar as referências no KiCad e nas vistas SVG.
 
 Mantenha os PNGs com os nomes de captura em `fotos/originais/Dino-lite`. Após atualizar o inventário com o gerador, execute `python -X utf8 ../fotos/sincronizar.py` a partir de `kicad` para atualizar a página. O sincronizador verifica os arquivos locais presentes e a correspondência entre as duas tabelas.
 

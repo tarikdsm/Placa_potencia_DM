@@ -12,7 +12,7 @@
       ],
       "focus": "XQ1",
       "need": "As três soldas sob XG1 impedem identificar o comando de XQ1 e seu caminho até T1 e R20.",
-      "how": "Código da peça com aba, desenho de terminais e registro do cobre oculto na região da foto 20."
+      "how": "M13 e M14 indicam HCI70R600. Falta confirmar o prefixo e o cobre oculto na foto 20."
     },
     {
       "id": "PWM",
@@ -155,7 +155,7 @@
       ],
       "focus": "XL1",
       "need": "As duas entradas do filtro têm trechos visíveis. Faltam o pareamento das bobinas e a posição de XC5.",
-      "how": "Inscrições dos blocos cinza, dados das bobinas e traçado completo do lado do filtro voltado para a ponte."
+      "how": "Dados das bobinas e traçado completo até a ponte. M11 e M12 já mostram os valores dos blocos cinza."
     },
     {
       "id": "RC",
@@ -525,12 +525,12 @@
       "need": "Identificar o sufixo da inscrição e os nós de cada terminal."
     },
     "C23": {
-      "role": "Bloco cinza junto ao filtro de entrada. Pode ser um capacitor entre as linhas de rede.",
-      "need": "Distinguir C23 de CX3 e registrar capacitância, tensão e classe de segurança."
+      "role": "Capacitor de 330 nF, série MPX2. Atribuição ao bloco maior pelo passo de 15 mm e pela micrografia M11.",
+      "need": "Distinguir C23 de CX3 e confirmar o código comercial completo."
     },
     "XC5": {
-      "role": "Bloco cinza mais estreito entre o filtro e o eletrolítico maior.",
-      "need": "Conhecer a inscrição lateral, a classe e o lado de XL1 em que entram seus terminais."
+      "role": "Capacitor X2 de 100 nF, letra K, compatível com o bloco menor de passo 10 mm. Veja M12.",
+      "need": "Confirmar o trajeto que chega à solda S13 pelo outro lado da placa."
     },
     "XL1": {
       "role": "Duas bobinas visíveis sugerem um choque de modo comum para filtrar interferência.",
@@ -553,8 +553,8 @@
       "need": "Identificar capacitância, tensão e ligação a eventual enrolamento auxiliar ou a U4."
     },
     "XQ1": {
-      "role": "Peça com aba junto à fita de T1. A posição favorece a hipótese de chave do primário.",
-      "need": "Código do semicondutor e função de cada um dos três terminais encobertos por XG1."
+      "role": "Provável HCI70R600 em TO-262. As fotos M13 e M14 mostram o fim do código e o círculo na face.",
+      "need": "Confirmar o início da marcação e o destino das ilhas encobertas por XG1. Na ficha do candidato a ordem é G, D e S."
     },
     "XG1": {
       "role": "Cobertura azul sobre as soldas de XQ1, segundo o proprietário. A fileira XS2 a XS4 fica fora dela.",

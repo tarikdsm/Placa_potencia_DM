@@ -77,7 +77,9 @@ def acervo():
         for i in range(1, 24)
     }
     for m in micros:
-        fotos[m["id"]] = miniatura(FOTOS / "Dino-lite" / m["arquivo"], 1850, 88, int(m["giro_graus"]))
+        arquivo = FOTOS / "Dino-lite" / m["arquivo"]
+        assert hashlib.sha256(arquivo.read_bytes()).hexdigest().upper() == m["sha256"], m["id"]
+        fotos[m["id"]] = miniatura(arquivo, 1850, 88, int(m["giro_graus"]))
     return fotos, {m["id"]: m["referencias"] + " · " + m["marcacao"] for m in micros}
 
 
@@ -124,7 +126,7 @@ def principal():
     cad = json.loads((DADOS / "montagem.json").read_text())
     rota = json.loads((DADOS / "roteamento.json").read_text())
     fotos, micro = acervo()
-    assert len(fotos) == 33 and len(cad["parts"]) == 119
+    assert len(fotos) == 23 + len(micro) and len(cad["parts"]) == 119
     assert all((set(p["photos"]) <= set(fotos)) for p in cad["parts"].values())
     assert len(rota["tracks"]) == 584 and len(rota["vias"]) == 54
     icones = json.loads((LIB / "icons.json").read_text())

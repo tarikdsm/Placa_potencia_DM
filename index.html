@@ -98,7 +98,7 @@ dialog::backdrop{background:#000b}dialog img{width:100%;height:68dvh;object-fit:
 </style>
 <header>
 <div><div class="tag">Placa 11-03259-07 &nbsp; / &nbsp; Mapa fotográfico</div><h1>Fonte do Dream Router</h1></div>
-<nav><a href="esquema/Fonte_DM.pdf">Esquema em PDF</a><a href="simulacoes/laboratorio.html">Laboratório virtual</a><a href="video/Fonte_UDR.mp4">Animação narrada</a><a href="#fotos">23 fotos</a><a href="#microscopia">10 micrografias</a><a href="#videos">4 filmagens</a></nav>
+<nav><a href="revisao09/3d/Inspecao_UDR.html">Inspeção 3D</a><a href="revisao09/kicad/Circuitos.pdf">Esquema em PDF</a><a href="simulacoes/laboratorio.html">Laboratório virtual</a><a href="https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Por_dentro_da_fonte_legendado.mp4">Filme narrado</a><a href="#fotos">23 fotos</a><a href="#microscopia">14 micrografias</a><a href="#videos">4 filmagens</a></nav>
 </header>
 <main>
 <div class="flag"><svg width="24" height="25" viewBox="0 0 24 24" fill="#ffcf58" style="flex:none" aria-hidden="true"><path d="M14 1 3 14h8l-1 9 11-14h-8z"/></svg><p><b>Risco de choque elétrico.</b> Mantenha a fonte fora da tomada. Os capacitores podem reter carga perigosa. Este levantamento visual não valida ligações, isolamento nem funcionamento.</p></div>
@@ -200,14 +200,14 @@ const data = [
 ["F","J1",909,588,"Entrada CA, dois contatos",[1,5,10,12],"conn"],
 ["F","XF1",768,485,"392 / T 2A 250V, fusível temporizado",[5,6,11,"M10"],"body"],
 ["F","MOV1",888,482,"TVR 10511*",[5,11],"disc"],
-["F","C23",920,772,"Bloco cinza, referência C23 ou CX3 a rever",[1,5,12],"body"],
-["F","XC5",680,596,"Bloco cinza, classe e valor a confirmar",[1,5,11],"body"],
+["F","C23",920,772,"330 nF, MPX2. Atribuição pelo passo de 15 mm. C23 ou CX3 a rever",[1,5,12,"M11"],"body"],
+["F","XC5",680,596,"100 nF K, X2. Atribuição pelo passo de 10 mm",[1,5,11,"M12"],"body"],
 ["F","XL1",751,779,"Choque de entrada provável",[1,5,12],"coil"],
 ["F","XBR1",623,760,"Provável ponte retificadora, preta e fina. Quatro terminais e final 406 informados pelo proprietário. GBL406 ou GBU406 a confirmar",[1,7,12,15,23],"body"],
 ["F","XC1",528,605,"CapXon 68 µF 400 V",[1,11,13],"can"],
 ["F","XC2",520,805,"CapXon 33 µF 400 V, informado pelo proprietário",[1,3,13],"can"],
 ["F","XC6",272,826,"Eletrolítico auxiliar provável",[1,4,12,13],"can"],
-["F","XQ1",271,737,"Componente com aba junto a T1. Três terminais sob XG1 segundo o proprietário",[1,4,12,20,21,22],"body"],
+["F","XQ1",271,737,"Provável HCI70R600, TO-262. Três terminais sob XG1 segundo o proprietário",[1,4,12,20,21,22,"M13","M14"],"body"],
 ["F","T1",274,567,"ATQ27 / 455 / 2223 M",[1,2,3,4,7,12,20,22],"trafo"],
 ["F","C17",497,427,"Disco azul, classe a confirmar",[1,5,6],"disc"],
 ["F","XC3",213,311,"CapXon 330 µF 35 V",[1,3,12],"can"],
@@ -321,7 +321,11 @@ const micro = {
 "M07":{"file":"Placa_2026-12-17_12-18-40_964205.png","refs":["PQ17"],"mark":"B030 / N10R / 1G01","note":"A marca e o contorno da cola permitem localizar PQ17 à esquerda em M08.","view":[-96.0,46.0,55.0,1.65]},
 "M08":{"file":"Placa_2026-12-17_12-18-46_072064.png","refs":["PQ17","PQ16"],"mark":"B030 / N10R","note":"PQ17 à esquerda e PQ16 à direita. Mesmas duas primeiras linhas, com as peças giradas 90° entre si.","view":[0.0,50.0,57.0,0.98]},
 "M09":{"file":"Placa_2026-12-17_12-18-57_543064.png","refs":["PQ9"],"mark":"D011 / N10R / 1L01","note":"MOSFET diferente do par de M08. A função de desconexão é provável.","view":[174.0,61.0,35.0,1.6]},
-"M10":{"file":"Placa_2026-12-17_12-19-16_773186.png","refs":["XF1"],"mark":"392 / T 2A 250V","note":"Fusível temporizado da entrada de rede, 2 A e 250 V.","view":[127.0,53.0,49.0,1.17]}
+"M10":{"file":"Placa_2026-12-17_12-19-16_773186.png","refs":["XF1"],"mark":"392 / T 2A 250V","note":"Fusível temporizado da entrada de rede, 2 A e 250 V.","view":[127.0,53.0,49.0,1.17]},
+"M11":{"file":"Placa_2026-12-17_20-16-24_883102.png","refs":["C23"],"mark":"0.33 µF / MPX2 / 40/110/56… / P7","note":"Logotipo da Europtronic. O corpo maior e o passo aproximado de 15 mm correspondem à variante de 330 nF do catálogo.","view":[0.0,52.0,43.0,1.04]},
+"M12":{"file":"Placa_2026-12-17_20-16-39_415251.png","refs":["XC5"],"mark":"0.1 µF K / X2 / 275 V~ / 305 V~","note":"100 nF, tolerância K, classe X2. O passo de cerca de 10 mm corresponde ao bloco menor, entre XC1 e J1.","view":[10.0,44.0,62.0,1.16]},
+"M13":{"file":"Placa_2026-12-17_20-17-09_766137.png","refs":["XQ1"],"mark":"…0R600","note":"Fim da marcação e círculo na face da peça junto a T1. Combine com M14 para ler a identificação provável.","view":[-62.0,74.0,33.0,1.5]},
+"M14":{"file":"Placa_2026-12-17_20-17-52_293086.png","refs":["XQ1"],"mark":"…CI70R600 / …24Wg","note":"Forte correspondência com o MOSFET SemiHow HCI70R600 em TO-262. Prefixo parcialmente encoberto. Os destinos das três pernas sob XG1 são inferidos.","view":[-39.0,72.0,37.0,1.37]}
 };
 const $=id=>document.getElementById(id);
 const parts=data.map(([face,id,x,y,desc,pics,kind])=>({face,id,x,y,desc,pics,kind}));
@@ -359,7 +363,7 @@ D11:['Diodo junto de T1_BLACK','M04 confirma DX. Esse código aparece em mais de
 PQ16:['MOSFET do conversor','À direita em M08, exibe as mesmas duas linhas de PQ17. A inscrição corresponde à de um MOSFET de canal N de 100 V da CYStek. A atribuição a uma das duas saídas de comando de PU1 ainda é uma hipótese.','https://ftp01.cystekec.com/MTB030N10RH8.pdf#page=10','Marcação da CYStek'],
 PQ17:['MOSFET do conversor','M07 mostra as três linhas de PQ17. Em M08 ele aparece à esquerda, girado 90° em relação a PQ16. Os dois são compatíveis com o MTB030N10RH8. Falta rastrear os comandos HO e LO até as portas.','https://ftp01.cystekec.com/MTB030N10RH8.pdf#page=10','Marcação da CYStek'],
 PQ9:['Possível chave de desconexão','A serigrafia PQ9 aparece em M09. D011 distingue esta peça do par B030. O código corresponde a MOSFETs de canal N de 100 V da CYStek e da Kingwell. A ligação à saída DG do LM5121 permanece hipotética.','https://www.kingwell-tw.com.tw/fileauth.php?file=upload%2Fcategory%2F174643709952.pdf&filename=KWD011N10RH8_DFN5x6_KW.pdf#page=9','Marcação da Kingwell'],
-T1:['Transformador principal','Na frente, o fio dourado (amarelo) sai por baixo do ATQ27. O branco e o preto saem por cima. Selecione um fio para localizar sua solda no verso. A função de cada enrolamento ainda é desconhecida.'],
+T1:['Transformador principal','Na frente, o fio dourado (amarelo) sai por baixo do ATQ27. O branco e o preto saem por cima. Selecione um fio para localizar sua solda no verso. A ficha do ATQ27-455 indica 31 espiras no primário, quatro no secundário, três no auxiliar e uma folha de cobre, possível origem do amarelo.','https://www.semitelint.com/download_detail_74e1jUltPYLMrhzK6ECpi3re4poKWQueoWqFWS6Z4BA#page=3','Ficha do ATQ27-455'],
 XL2:['Indutor de potência','Armazena energia durante a comutação do conversor. O código 121 sugere 120 µH, sem confirmação da série, corrente de saturação ou tolerância.'],
 J1:['Entrada da rede','O chicote de dois contatos chega à região do fusível, do varistor e do filtro de entrada. A foto 10 mostra a tomada do gabinete.'],
 XF1:['Fusível de entrada','M10 confirma a inscrição 392 e o tipo T, de ação retardada. Os 2 A são a corrente nominal do fusível de entrada. A corrente disponível nas saídas continua em aberto.','https://www.littelfuse.com/products/fuses-overcurrent-protection/fuses/axial-radial-thru-hole-fuses/te5-fuses/392','Série 392 da Littelfuse'],
@@ -368,7 +372,9 @@ XL1:['Filtro de interferência','As duas bobinas sobre um núcleo comum sugerem 
 XBR1:['Ponte retificadora provável','A peça fica junto ao capacitor de 33 µF e provavelmente retifica a tensão da rede. Na foto 15, as quatro soldas parecem alinhadas e separadas por cerca de 5 mm. A ficha da GBL406 indica um passo de 4,83 a 5,33 mm. Esse dado e a leitura parcial …406 ainda admitem outros modelos.','https://www.diodes.com/datasheet/download/GBL406-GBL408.pdf#page=4','Dimensões da GBL406'],
 XC1:['Capacitor do barramento','Armazena energia após a retificação. A inscrição de 400 V é a tensão nominal do capacitor. Pode reter carga após a desconexão da rede.'],
 XC2:['Segundo eletrolítico preto','É o menor dos dois capacitores pretos de 400 V. A ligação entre ele e XC1 ainda precisa de confirmação. Pode reter carga após a desconexão da rede.'],
-XQ1:['Possível chave do primário','A peça está colada ao transformador T1. A proximidade de U4 e R20 sugere uma chave de potência, possivelmente um MOSFET. O código e a função de cada terminal são desconhecidos.'],
+XQ1:['Provável MOSFET do primário','As micrografias M13 e M14 se complementam. O final 70R600, a aba curta e a marca circular combinam com o SemiHow HCI70R600 em TO-262. A ficha indica porta, dreno e fonte nessa ordem, vistos de frente. As ligações da placa estão sob a resina.','https://www.semihow.com/admin/product2/down.php?prdcode=2401120082&no=1','Ficha técnica do candidato'],
+C23:['Capacitor de 330 nF','A inscrição MPX2 e o símbolo da Europtronic aparecem em M11. O passo estimado de 15,24 mm combina com o corpo maior, perto de J1, antes das bobinas do filtro.','https://datasheet.datasheetarchive.com/originals/crawler/europtronic.com/9397513deee6a11db9c4964979c6d17c.pdf#page=4','Catálogo MPX2'],
+XC5:['Capacitor de 100 nF','M12 mostra a letra K e a classe X2. A variante de 13 × 12 × 6 mm tem passo de 10 mm e explica o corpo menor no outro lado das bobinas.','https://datasheet.datasheetarchive.com/originals/crawler/europtronic.com/9397513deee6a11db9c4964979c6d17c.pdf#page=4','Catálogo MPX2'],
 C17:['Disco azul','Fica entre o transformador e o setor de saída. A cor por si só não estabelece o tipo de componente ou a sua classe de segurança.'],
 XG1:['Os três terminais de XQ1','A gota azul recobre as soldas da peça colada ao transformador. R20 e o controlador U4 ficam próximos. A ligação sob a gota permanece desconhecida. XBR1 é a outra peça preta, com quatro terminais.']
 };
@@ -395,7 +401,7 @@ $('album').innerHTML=labels.map((_,i)=>photoLink(i+1,true)).join('');
 function alignPhoto(el,key){
  const [angle,x,y,scale]=micro[key].view;
  el.style.setProperty('--pose','rotate('+angle+'deg) scale('+scale+') translate(-'+x+'%,-'+y+'%)');
- el.style.setProperty('--contrast',({M02:'brightness(1.45)',M03:'brightness(1.9)',M05:'brightness(1.65) contrast(1.35)',M06:'brightness(3) contrast(1.25)'})[key]||'none');
+ el.style.setProperty('--contrast',({M02:'brightness(1.45)',M03:'brightness(1.9)',M05:'brightness(1.65) contrast(1.35)',M06:'brightness(3) contrast(1.25)',M13:'brightness(1.9) contrast(1.08)',M14:'brightness(1.7) contrast(1.09)'})[key]||'none');
 }
 for(const [key,m] of Object.entries(micro)){
  const card=document.createElement('figure');

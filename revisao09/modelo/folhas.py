@@ -40,7 +40,7 @@ def entrada():
         dot((145,y),(170,y))
         label(n,182,y)
     sec(201,82,109,'O QUE AS IMAGENS PERMITEM CONCLUIR')
-    for i,t in enumerate(['Os dois centrais de XBR1 recebem AC_X e AC_Y.','As ilhas externas sugerem BUS e HOT.','Se paralelos, 68 µF + 33 µF = 101 µF.','R72 e R73 somam 2 MΩ entre as linhas.','D2 está sem corpo. O destino de R4 passa por via.']):
+    for i,t in enumerate(['Os dois centrais de XBR1 recebem AC_X e AC_Y.','As ilhas externas sugerem BUS e HOT.','M11 e M12 · MPX2 de 330 nF e X2 de 100 nF.','R72 + R73 = 2 MΩ. XC1 + XC2 em paralelo = 101 µF.','D2 está sem corpo. O destino de R4 passa por via.']):
         note(202,94+i*7,t,1.68,INK if i!=2 else SEA,bold=i==2)
     note(7,129,'Rede potencialmente letal. Os capacitores podem reter carga. Estudo exclusivamente documental e de simulação.',1.59,OCH,bold=True)
 
@@ -66,6 +66,8 @@ def flyback():
     component('XG1',27,68)
     note(9,78,'Resina sobre as soldas',1.36,MUT)
     note(9,82,'de XQ1. Ordem proposta.',1.36,MUT)
+    note(9,89,'M13 e M14 · TO-262 provável.',1.43,SEA,bold=True)
+    note(9,93,'G, D, S pela face marcada.',1.36,MUT)
     for p in ('1','2','C'):tag('T1.'+p,dist=3)
     rail('T1.A',(293,36),36,249,273);label('V22_BR',293,36)
     wire('T1.B',(190,56),(216,56),(228,56))

@@ -925,6 +925,7 @@ dialog::backdrop {
   pointer-events: none;
 }
 .navfoto {
+  flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
   padding: 11px;

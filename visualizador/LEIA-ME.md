@@ -2,7 +2,7 @@
 
 ## Abrir no Linux ou Windows
 
-Copie **Fonte-UDR-3D.html** para uma pasta local. Abra o Chrome, pressione **Ctrl + O** e selecione o arquivo. A placa, as 33 imagens de consulta, as fontes e o PDF estão incorporados. Só os links para fichas técnicas usam a internet. O arquivo funciona sem servidor e sem KiCad.
+Copie **Fonte-UDR-3D.html** para uma pasta local. Abra o Chrome, pressione **Ctrl + O** e selecione o arquivo. A placa, as 37 imagens de consulta, as fontes e o PDF estão incorporados. Só os links para fichas técnicas usam a internet. O arquivo funciona sem servidor e sem KiCad.
 
 A cena usa WebGL quando disponível. Em uma sessão remota sem aceleração, o visualizador pode desenhar em 3D pela CPU. Para forçar esse modo, acrescente `#cpu` ao endereço do arquivo aberto e recarregue a página.
 
@@ -26,7 +26,7 @@ A distribuição e as dimensões de aproximadamente 100 × 75 mm vêm do mapa fo
 
 ## Gerar novamente
 
-Na raiz, execute `python3 visualizador/gerar.py` com Python 3.10 ou superior e FFmpeg disponível no PATH. No Windows com o ambiente local, use `& .\.venv\Scripts\python.exe -X utf8 visualizador/gerar.py`. A saída fica em [Fonte-UDR-3D.html](../Fonte-UDR-3D.html). As cópias de consulta das imagens ficam em `.local/mini`. O repositório inclui o HTML portátil e as 33 imagens de origem.
+Na raiz, execute `python3 visualizador/gerar.py` com Python 3.10 ou superior e FFmpeg disponível no PATH. No Windows com o ambiente local, use `& .\.venv\Scripts\python.exe -X utf8 visualizador/gerar.py`. A saída fica em [Fonte-UDR-3D.html](../Fonte-UDR-3D.html). As cópias de consulta das imagens ficam em `.local/mini`. O repositório inclui o HTML portátil e as 37 imagens de origem.
 
 O gerador usa as 23 fotos JPG e os dez PNGs originais indicados no [registro da microscopia](../fotos/microscopia.csv), a geometria de [gerar_mapa.py](../kicad/gerar_mapa.py), as [redes locais](../esquema/redes_locais.csv), o [PDF](../esquema/Fonte_DM.pdf) e as [lacunas](lacunas.json). Ele valida os hashes das micrografias, as referências, as fotos e a cobertura das posições.
 

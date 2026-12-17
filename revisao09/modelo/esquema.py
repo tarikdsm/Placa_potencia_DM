@@ -130,7 +130,7 @@ def symbols(kind,pp):
 
 def standard(d):
     return dict(r='R',r45='R',c='C',d='D',l='L',cm='LCM',resin='RS',alu='CO',el='CO',
-                block='L',film='CV',unk='NC',spare='CO',dual='D6',to220='Q',opto='OP',
+                block='L',film='CV',unk='NC',spare='CO',dual='D6',to262='Q',opto='OP',
                 sot23='REF',so10='U4',so8='U9',tssop='PU1',ac='J',atq='T',fuse='F',disc='MOV',
                 bridge='BR',choke='XL',plug='J54',oblique='J22',ycap='C')[d['pkg']]
 

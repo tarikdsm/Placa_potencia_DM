@@ -19,7 +19,7 @@ O bloco 03 registra as correspondências físicas. Continuam em aberto os pares 
 
 ## Revisão 07 · Microscopia
 
-As [dez micrografias do mapa](../index.html#microscopia) esclarecem as inscrições nos componentes. Os links M01 a M10 abaixo abrem os originais na ordem de captura. A revisão mantém os 53 símbolos e as 17 redes locais da revisão 06. As funções desenhadas em laranja ainda dependem da identificação das trilhas.
+As [14 micrografias do mapa](../index.html#microscopia) esclarecem as inscrições nos componentes. A [revisão 09](../revisao09/README.md#capacitores-cinza-e-chave-colada-a-t1) incorpora M11 a M14 nos dois primeiros circuitos. Os links M01 a M10 abaixo abrem os originais na ordem de captura. A revisão mantém os 53 símbolos e as 17 redes locais da revisão 06. As funções desenhadas em laranja ainda dependem da identificação das trilhas.
 
 | Imagem | Posição | Leitura | Interpretação |
 | --- | --- | --- | --- |
@@ -66,7 +66,7 @@ As soldas XS2 a XS4 ficam **fora** da gota azul. A foto não revela a pinagem de
 
 A [foto 20](../fotos/originais/20.jpg) mostra a gota azul XG1 no verso, entre a região de U4 e a de R20. O proprietário confirmou que a gota cobre os **três terminais da peça preta colada ao transformador T1**, identificada provisoriamente como XQ1. O revestimento impede ver as soldas e seguir as trilhas sob a gota. O disco azul C17, visível na [foto 5](../fotos/originais/05.jpg), é outro elemento.
 
-O bloco **CH ?** representa a hipótese de que XQ1 atue como chave do primário. O modelo, o tipo de semicondutor e a função de cada terminal permanecem desconhecidos. A posição de R20 e sua marcação R470 (0,47 Ω) sugerem a possibilidade de sensoriamento de corrente. A ligação tracejada entre XQ1 e R20 requer confirmação. XBR1, a provável ponte com quatro terminais, fica junto ao filtro de entrada.
+O bloco **CH ?** representa a hipótese de que XQ1 atue como chave do primário. Posteriormente, as micrografias M13 e M14 indicaram o [MOSFET SemiHow HCI70R600](https://www.semihow.com/admin/product2/down.php?prdcode=2401120082&no=1). O circuito da revisão 09 incorpora a pinagem do candidato e preserva a dúvida sobre o cobre encoberto. A posição de R20 e sua marcação R470 (0,47 Ω) sugerem a possibilidade de sensoriamento de corrente. A ligação tracejada entre XQ1 e R20 requer confirmação. XBR1, a provável ponte com quatro terminais, fica junto ao filtro de entrada.
 
 ## Revisão 04
 

@@ -42,7 +42,7 @@ const apodos = {
   XC2: 'Reserva',
   J3: 'Saída de 22 V',
   XJ2: 'Saída de 54 V',
-  XQ1: 'Chave provável',
+  XQ1: 'MOSFET provável',
   XBR1: 'Ponte provável',
   XF1: 'Fusível',
   C17: 'Disco azul',
@@ -912,7 +912,7 @@ function modal(nome, conteudo) {
 function galeria() {
   acervoAtivo = Object.keys(D.fotos);
   modal(
-    'Acervo · 23 fotos e 10 micrografias',
+    `Acervo · 23 fotos e ${Object.keys(D.micro).length} micrografias`,
     '<div class="galeria">' + acervoAtivo.map((id) => imagem(id, true)).join('') + '</div>',
   );
 }
@@ -929,6 +929,21 @@ function mostrarFoto(id) {
  ${acao('proxima-foto', '<span>Próxima</span>', 'arrow-right')}${acao('acervo', '<span>Acervo</span>', 'images')}</div>`,
   );
   const obj = $('foto-unica');
+  const valor = {M02:1.45, M03:1.9, M05:1.65, M06:3, M13:1.9, M14:1.7}[id];
+  if (valor) {
+    const barra = $('conteudo').querySelector('.navfoto');
+    barra.insertAdjacentHTML('beforeend', acao('luz-foto','<span>Realce</span>','eye'));
+    const btn = barra.querySelector('[data-acao="luz-foto"]');
+    btn.title = 'Alternar realce de luminosidade';
+    btn.setAttribute('aria-label', btn.title);
+    const iluminar = (ligado) => {
+      btn.setAttribute('aria-pressed', ligado);
+      obj.style.filter = ligado ? `brightness(${valor}) contrast(1.08)` : 'none';
+      btn.style.color = ligado ? '#5aefdb' : '';
+    };
+    btn.onclick = () => iluminar(btn.getAttribute('aria-pressed') !== 'true');
+    iluminar(true);
+  }
   let z = 1,
     x = 0,
     y = 0;

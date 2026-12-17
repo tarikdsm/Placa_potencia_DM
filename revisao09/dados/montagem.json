@@ -313,19 +313,20 @@
    "face": "F",
    "x": 83.55,
    "y": 60.25,
-   "w": 10.1,
-   "h": 19.2,
-   "z": 17.0,
+   "w": 10.0,
+   "h": 18.0,
+   "z": 16.75,
    "rot": 0,
    "pkg": "film",
-   "val": "C23/CX3?",
+   "val": "330n X2",
    "status": 1,
    "photos": [
     "1",
     "5",
-    "12"
+    "12",
+    "M11"
    ],
-   "note": "Bloco longo do lado de J1. Classe e capacitância não determinadas.",
+   "note": "M11. Europtronic MPX2, 0,33 µF. Corpo de 18 × 16 × 10 mm e passo nominal de 15 mm compatíveis com S7–S9. A serigrafia pode ser CX3.",
    "pads": [
     {
      "num": "1",
@@ -435,19 +436,20 @@
    "face": "F",
    "x": 60.35,
    "y": 42.9,
-   "w": 5.7,
-   "h": 13.3,
-   "z": 12.0,
+   "w": 6.0,
+   "h": 13.0,
+   "z": 12.75,
    "rot": 0,
    "pkg": "film",
-   "val": "C?",
+   "val": "100n X2",
    "status": 1,
    "photos": [
     "1",
     "5",
-    "11"
+    "11",
+    "M12"
    ],
-   "note": "Bloco menor ao lado de XC1. Confirmar o lado S13 sob o corpo.",
+   "note": "M12. 0,1 µF K, X2, 275 e 305 V~. O corpo proposto de 13 × 12 × 6 mm e passo de 10 mm combina com S11–S13. A ligação em S13 é inferida.",
    "pads": [
     {
      "num": "1",
@@ -1077,12 +1079,12 @@
    "face": "F",
    "x": 19.9,
    "y": 56.5,
-   "w": 10.4,
-   "h": 4.65,
+   "w": 10.2,
+   "h": 4.7,
    "z": 19.0,
    "rot": 0,
-   "pkg": "to220",
-   "val": "Chave?",
+   "pkg": "to262",
+   "val": "HCI70R600?",
    "status": 1,
    "photos": [
     "1",
@@ -1090,9 +1092,11 @@
     "12",
     "20",
     "21",
-    "22"
+    "22",
+    "M13",
+    "M14"
    ],
-   "note": "Três pernas sob a resina segundo o proprietário. A ordem G/D/S corresponde à hipótese de encapsulamento, sem código legível.",
+   "note": "M13 e M14. Provável MOSFET N de 700 V SemiHow. O final 70R600, a aba curta e a marca circular favorecem o TO-262. G/D/S na ficha, olhando a face marcada. As ligações sob XG1 ainda são propostas.",
    "pads": [
     {
      "num": "1",

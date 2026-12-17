@@ -26,7 +26,7 @@ PINOS = {
     'fet':'1:S 2:S 3:S 4:G 5:D 6:D 7:D 8:D',
     'tssop':'DS DG CSN CSP VIN UVLO SS RT AGND FB COMP SLOPE MODE RES PGND LO VCC SW HO BST EP',
     'so10':'P1 P2 P3 P4 P5 P6 P7 P8 P9 P10', 'so8':'P1 P2 P3 P4 P5 P6 P7 P8',
-    'sot23':'REF K A', 'dual':'A1 A2 K', 'opto':'A K E C', 'to220':'G D S',
+    'sot23':'REF K A', 'dual':'A1 A2 K', 'opto':'A K E C', 'to262':'G D S',
     'bridge':'+ AC1 AC2 -', 'ac':'A B', 'choke':'a b c d', 'cm':'a b c d',
     'plug':'1 2 3 4', 'oblique':'1 2 3 4', 'd':'A K', 'el':'+ -', 'alu':'+ -',
     'spare':'+ -', 'resin':'',

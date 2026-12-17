@@ -2,9 +2,11 @@
 
 **[Baixar o visualizador offline](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Inspecao_UDR.html)** · [Arquivo no repositório](../3d/Inspecao_UDR.html) · [Filme em português](../filme/README.md)
 
-Salve o HTML e abra-o no Chrome ou em outro navegador moderno. O arquivo contém o [GLB da montagem](../3d/UDR_09.glb), os dados de ligação, as 33 imagens de referência em resolução de consulta, as curvas de 12 ensaios e as bibliotecas de exibição. O uso local dispensa servidor e rede. Os links externos do guia abrem as fontes na internet.
+Salve o HTML e abra-o no Chrome ou em outro navegador moderno. O arquivo contém o [GLB da montagem](../3d/UDR_09.glb), os dados de ligação, as 37 imagens de referência em resolução de consulta, as curvas de 12 ensaios e as bibliotecas de exibição. O uso local dispensa servidor e rede. Os links externos do guia abrem as fontes na internet.
 
 ![Visualizador exibindo a montagem em perspectiva, o índice e os três fios de T1](previa.jpg)
+
+Para abrir as novas micrografias, procure **C23**, **XC5** ou **XQ1** e selecione a imagem no painel da peça. Em M13 e M14, use **Realce** para alternar a luminosidade e conferir a marcação com e sem o ajuste.
 
 ## O que explorar
 
