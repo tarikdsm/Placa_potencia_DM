@@ -1,0 +1,151 @@
+* UDR 09 | Modelo comutado de estudo. ngspice 42. Nao fabricar.
+* Controladores comportamentais e condicoes iniciais quentes. Sem partida ou protecoes.
+.param VAC=127 FC=60 FF=65k FBST=250k LP=706.4u LK=3.34u
+.param R22=44 R54=180 RSTEP=270 TSTEP=1.5m
+.param CSW=60p CCL=2.2n LB=120u RSH=60m TEND=8m
+.param VINI={VAC*sqrt(2)-3.4}
+.param IINI={54*54/(R54*22)}
+* Alimentacao no pico e impedancia equivalente da rede e filtro de entrada
+VREDE line neutral SIN(0 {sqrt(2)*VAC} {FC} 0 0 90)
+Rlinha line ac 2
+R72 ac mid 1Meg
+R73 mid neutral 1Meg
+Dba ac bus_p Db
+Dbb neutral bus_p Db
+Dbc 0 ac Db
+Dbd 0 neutral Db
+Vponte bus_p bus 0
+.model Db D(Is=2n N=1.48 Rs=.075 Cjo=9p Bv=700)
+Rneutro neutral 0 1G
+Rx1 bus ec1 380m
+Cxc1 ec1 0 68u IC={VINI}
+Rx2 bus ec2 690m
+Cxc2 ec2 0 33u IC={VINI}
+Ccer bus 0 4.7n IC={VINI}
+* T1. Corrente magnetizante positiva de 5 para 3. O ponto fica no terminal 3.
+* Equivalente ideal de tres enrolamentos. Dispersao referida ao primario.
+Lmag bus mag {LP-LK} IC=0
+Ldisp mag d3 {LK} IC=0
+Rp d3 dreno 120.18m
+Esec si preto mag bus {4/31}
+Vsec si swht 0
+Rs swht branco 8.31m
+Fsec mag bus Vsec {4/31}
+Eaux ai 0 mag bus {3/31}
+Vaux ai a2 0
+Ra a2 aux 53.76m
+Faux mag bus Vaux {3/31}
+* Sondeamento ideal do ponto 4 (interno, sem ilha).
+Ep4 t4 bus mag bus {15/31}
+* Porta e shunt de XQ1. Coss efetiva hipotetica.
+Sxq dreno fonte gate 0 MF
+.model MF SW(Ron=.32 Roff=500Meg Vt=0.5 Vh=.04)
+Coss dreno fonte {CSW} IC={VINI}
+Dxq fonte dreno Dbody
+R20 fonte 0 .47
+* Grampo proposto. A capacitancia de C2 nao e conhecida.
+D10 dreno snub Dfast
+R37 snub bus 261k
+R38 snub bus 261k
+C2 snub bus {CCL} IC=210
+.model Dfast D(Is=1n N=1.55 Rs=.11 Cjo=4p)
+* Auxiliar 2-1, carga equivalente de controle
+D9 aux ax Dfast
+R1 ax vcc .30
+Cxc6 vcc 0 22u IC=16
+Rctl vcc 0 2k
+* Secundario. 1 Gohm fixa so a referencia numerica.
+Rnumeric sec 0 1G
+* C17 de acoplamento. Valor ilustrativo, classe desconhecida.
+C17 sec 0 470p
+D6 sec preto Dret
+.model Dret D(Is=1u N=1.18 Rs=.021 Cjo=95p Vj=.48 M=.38)
+C25 preto sec 150p IC=22
+Rxc4 branco f4 .045
+Cxc4 f4 sec 330u IC=22
+C34 branco sec .10u IC=22
+L7 branco lc7 1u IC={22/R22}
+Rl7 lc7 v22 .035
+Rxc3 v22 f3 .045
+Cxc3 f3 sec 330u IC=22
+Rlogica v22 sec {R22}
+* A malha optica utiliza um sensor ideal com atraso RC e PI. Ganhos arbitrarios.
+* Nao implementa a pinagem do controlador uP9307. A frequencia FF e um cenario.
+Berr err 0 V=22-v(branco,sec)
+Ropt err filtro 3.3k
+Copt filtro 0 22n IC=0
+Ginteg 0 integral filtro 0 .00032
+Cinteg integral 0 1u IC=0
+Rbleed integral 0 100k
+Bipk ipk 0 V=min(1.78,max(.24,1.14+.56*v(filtro)+v(integral)))
+Bdf df 0 V=min(.54,max(.025,v(ipk)*LP*FF/max(v(bus),90)))
+Vramp rf 0 PULSE(0 1 0 {1/FF-3n} 2n 1n {1/FF})
+Bgcmd gc 0 V=(v(rf)<v(df)) ? 1 : 0
+Rg gc gate 30
+Cg gate 0 180p IC=0
+* Elevador. PL2 e PL1 representados por seus equivalentes diferenciais.
+Lpl2 branco pl2 .24u IC={IINI}
+Rpl2 pl2 pin .038
+Rpc58 pin p58 .065
+Cpc58 p58 sec 47u IC=22
+Cpf pin sec .3u IC=22
+Rpr22 pin shunt {RSH}
+Rpr78 pin shunt {RSH}
+Vdg dg 0 1
+Spq9 shunt lin dg 0 M9
+Dp9 lin shunt Dbody
+.model M9 SW(Ron=.018 Roff=200Meg Vt=.5 Vh=.03)
+D108 sec lin Dret
+Rxl lin aa .080
+Lxl2 aa sw {LB} IC={IINI-22*(1-22/54)/(2*LB*FBST)}
+* Chaves suaves. Comando de porta tem RC de 6 ns e a condutancia varia
+* de modo continuo. Evita comutacoes instantaneas e melhora convergencia.
+Rglo lo glo 60
+Cglo glo 0 100p IC=0
+Rghi hi ghi 60
+Cghi ghi 0 100p IC=0
+Bpq17 sw sec I=v(sw,sec)*(.5+.5*tanh(24*(v(glo)-.5)))/.032
+Bpq16 sw pout I=v(sw,pout)*(.5+.5*tanh(24*(v(ghi)-.5)))/.032
+Dp17 sec sw Dbody
+Dp16 sw pout Dbody
+.model Dbody D(Is=15n N=1.46 Rs=.033 Cjo=85p)
+Cswb sw sec 110p IC=0
+Rpc64 pout cc64 .060
+Cpc64 cc64 sec 18u IC=54
+Cpc89 pout sec .20u IC=54
+Lpl10 pout pl10 1u IC={54/R54}
+Rpl10 pl10 v54 .053
+Rpc5 v54 cc5 .060
+Cpc5 cc5 sec 18u IC=54
+Cpc67 v54 sec .20u IC=54
+Rpoe v54 sec {R54}
+* Acrescenta uma carga (0.20 A a 54 V), rampa de 5 us
+Vstep pul 0 PULSE(0 1 {TSTEP} 5u 5u 20m 40m)
+Bmais v54 sec I=v(pul)*v(v54,sec)/RSTEP
+* Realimentacao substituta de PU1. Controle idealizado sem limitador de corrente.
+* Divisor 44:1 em torno de 1.2 V. Tempo morto proposto, sem medir o real.
+Rtop pout fb 440k
+Rbot fb sec 10k
+Berrb errb 0 V=45*(1.2-v(fb,sec))
+Gib 0 ib errb 0 29u
+Cib ib 0 1u IC=0
+Rib ib 0 200k
+Bdb db 0 V=min(.83,max(.14,1-v(pin,sec)/54+.012*v(errb)+v(ib)-.063*(v(pin,shunt)/(RSH/2)-IINI-.217)))
+Vrb rb 0 PULSE(0 1 0 {1/FBST-3n} 2n 1n {1/FBST})
+* Bloqueia o flanco descendente da rampa. Sem a janela ocorreriam pulsos de 1 ns.
+Vblank blank 0 PULSE(0 1 8n 2n 2n {1/FBST-22n} {1/FBST})
+Blo lo 0 V=((v(blank)>.5)&&(v(rb)>.005)&&(v(rb)<(v(db)-.005))) ? 1 : 0
+Bhi hi 0 V=((v(blank)>.5)&&(v(rb)<.995)&&(v(rb)>(v(db)+.005))) ? 1 : 0
+* Leituras das tensoes diferenciais sem unir os dois retornos
+Bout22 out22 0 V=v(v22,sec)
+Bout54 out54 0 V=v(v54,sec)
+Bpreto ret-sw 0 V=v(preto,sec)
+Bbranco bruto 0 V=v(branco,sec)
+Bshunt med 0 V=v(pin,shunt)
+Bmid no-sw 0 V=v(sw,sec)
+Bclamp gram 0 V=v(snub,bus)
+.options method=gear maxord=2 reltol=.0004 abstol=1n vntol=2u itl4=100 gmin=1e-11
+.save v(bus) v(dreno) v(gate) v(fonte) v(vcc) v(gram) v(bruto) v(ret-sw) v(out22) v(out54)
++ v(med) v(no-sw) v(lo) v(hi) v(glo) v(ghi) v(df) v(db) i(Lmag) i(Ldisp) i(Lxl2) i(Vsec) i(Vaux) i(Vponte) v(pul)
+.tran 40n {TEND} 0 40n uic
+.end

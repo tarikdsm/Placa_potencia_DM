@@ -1,0 +1,1 @@
+(fp_lib_table (version 7) (lib (name "UDR09") (type "KiCad") (uri "${KIPRJMOD}/UDR09.pretty") (options "") (descr "Geometria fotografada e estimada da fonte")))

@@ -1,0 +1,128 @@
+# UDR • revisão 09 • entradas do modelo, em milímetros, vistas da frente
+# ref   x     y     w    h    z   invólucro    leitura        redes, em ordem de terminal
+# Prefixo + ilhas/trilha aparente, ~ inferência, ? proposta, - sem atribuição.
+# A barra vertical separa uma nota de evidência. Os + NÃO atestam toda a rede.
+[1 Entrada]
+J1     79.9 42.75 21 12.3 11 ac CA +AC_A +AC_B | S4 e S6 são as duas soldas de maior diâmetro. Letras locais, sem identificar fase.
+XF1    70.7 32.95 9.5 4.4 8 fuse T2A_250V +AC_A +AC_F | Série 392, M10. Preto no topo, dois terminais separados por cerca de 5 mm.
+MOV1   82.3 33.1 13.0 4.4 13 disc TVR10511… +AC_F +AC_B | Leitura parcial na foto 11. Disco amarelo entre as duas linhas.
+R73    86.1 62.8 3.4 1.65 .65 r45 1M +AC_F +DESC | 105. As duas resistências fazem uma única cadeia.
+R72    82 59.25 1.65 3.4 .65 r 1M +DESC +AC_B | 105. Função provável de descarga do capacitor de linha.
+C23    83.55 60.25 10.1 19.2 17 film C23/CX3? +AC_F +AC_B | Bloco longo do lado de J1. Classe e capacitância não determinadas.
+XL1    68.6 60.6 18.4 20.6 20 choke L? +AC_F +AC_B +AC_X +AC_Y | Duas bobinas visíveis. Pareamento longitudinal de S10 com S17 e S8 com S12 proposto.
+XC5    60.35 42.9 5.7 13.3 12 film C? ~AC_X +AC_Y | Bloco menor ao lado de XC1. Confirmar o lado S13 sob o corpo.
+XBR1   54.55 61.15 3.7 19.8 15 bridge …406 +BUS +AC_Y +AC_X ~HOT | S14 a S18, descontada S17. GBL406 ou GBU406 são candidatos. Extremidades atribuídas pela continuidade aparente até os eletrolíticos.
+XC1    45.9 42.65 17.9 17.9 25 el 68u_400V +BUS +HOT | Foto 13. O terminal S20 chega à área larga de S14. S22 segue para S21.
+XC2    44.6 61.45 13.1 13.1 20 el 33u_400V +BUS +HOT | Valor informado pelo proprietário. S19 compartilha cobre com S20 e S23 segue para o amarelo.
+C31    33.15 50.15 1.65 3.2 .95 c C? +BUS +HOT
+C36    35.85 50.15 1.65 3.2 .95 c C? +BUS +HOT
+C35    38.45 50.15 1.65 3.2 .95 c C? +BUS +HOT | Foto 22. O trio compartilha ilhas entre o cobre largo de S25/S20 e a área de S24.
+D1     31.88 66.55 3.1 1.65 1.18 d A7 +AC_Y +PART | Leitura A7 sem identificação unívoca. Pista fina do terminal S15 à direita do diodo na foto 23.
+D2     31.88 69.9 3.1 1.65 0 d - +AC_X +PART | Ilhas vazias para um segundo caminho de partida ou detecção.
+R4     25.94 68.85 3.25 1.62 .65 r 20k +PART ~HV_START | 2002. A extremidade junto à borda entra em uma via.
+[2 Primário]
+T1    20.15 38.25 27.37 27.10 16.51 atq ATQ27-455 ~HOT +AUX +DRENO +BUS ~V22_BR +RET_SW +HOT | Ordem 1, 2, 3, 5, A, B, C. Pino 4 reduzido, interno. Relação, fase e dimensões médias de cinco amostras da Semitel, identificação na amostra por compatibilidade física.
+XQ1   19.9 56.5 10.4 4.65 19 to220 Chave? ?G_PRI ~DRENO ~CS_PRI | Três pernas sob a resina segundo o proprietário. A ordem G/D/S corresponde à hipótese de encapsulamento, sem código legível.
+XG1   19.9 56.6 11.7 6.8 3.4 resin Resina | Cobertura azul sem ligação elétrica própria.
+R20   28.45 56.3 3.25 1.64 .7 r 470m ~CS_PRI +HOT | R470. Shunt de fonte plausível. Não há confirmação da escala interna do controlador.
+R21   28.45 58.92 3.25 1.64 0 r - +CS_PRI +HOT
+D10   20.18 45.35 1.65 3.05 1.15 d G15M? +DRENO +CLAMP | Fotos 8, 18, 19. A inscrição também admite G1SM. G15M é a marca de uma família da Yangjie. Faixa no lado de C2.
+R37   27.98 44.8 1.65 3.25 .7 r 261k +BUS +CLAMP
+R38   30.65 44.8 1.65 3.25 .7 r 261k +BUS +CLAMP
+C2    25.34 44.8 1.65 3.25 1.15 c C? +BUS +CLAMP | Os dois 2613 e C2 compartilham as duas extremidades. Possível grampo RCD.
+D9    11.84 45.95 3.05 1.57 1.1 d A7 +AUX ~AUX_R | S27 segue até a face de D9 oposta à marca.
+R1    7.95 46.91 1.24 2.55 .59 r 300m ~AUX_R ?VCC_PRI | R30. Pista na direção de XC6, parcialmente coberta. A posição ao lado de D9 sugere limitação da corrente de recarga do auxiliar.
+XC6   18.48 65.83 6.4 6.4 12 el C? ~VCC_PRI ~HOT | Eletrolítico pequeno. A ilha quadrada S29 e a faixa junto à S30 orientaram a polaridade proposta.
+U4    8.17 59.08 5.0 4.0 1.75 so10 uP9307PSAA ~OPTO_FB ?SNS ?SNS_F - ?HOT ?HV_START ?VCC_PRI ?G_CTRL - - | M01. Numeração pelo ponto. As linhas curtas até R23, R22, C21 e R34 aparecem na foto 8. Funções dos pinos experimentais, inclusive o comando por P8. P4, P9 e P10 permanecem em aberto. Nenhuma pinagem de fabricante encontrada.
+R23   5.84 53.75 .56 1.12 .48 r R? +OPTO_E ~OPTO_FB
+R22   6.91 53.75 .56 1.12 .48 r R? ?SNS ?SNS_F
+C21   7.94 53.75 .56 1.12 .48 c C? ?HOT ?SNS_F | Foto 8. A pista diagonal parte da região do pino 5 até o lado de C21 voltado para R1.
+R58   4.53 57.96 .56 1.1 .48 r R? - -
+R59   4.53 60.08 .56 1.1 .48 r R? - -
+C38   12.34 61.25 1.2 2.17 1 c C? +VCC_PRI +HOT
+R34   12.33 63.93 1.52 .79 .55 r R? ?HV_START - | O traço que contorna R34 e chega ao eletrolítico não prova uma conexão ao resistor.
+XSM1  12.34 59.14 1.2 .57 .47 r R7…? ?G_CTRL ?G_PRI | Peça escura. A serigrafia parcialmente encoberta parece começar com R7.
+XSM2  12.34 58.02 1.2 .57 .47 r R? ?CS_PRI ?SNS
+XSM3  12.34 56.91 1.2 .57 .47 c C? ?SNS ?HOT
+[3 Isolamento e secundário]
+C17   42.1 26.8 11.4 4 11 ycap Classe? +HOT +SEC | Disco azul. S21 e S31 ficam nos extremos de uma faixa livre. Conexão entre domínios provável, sem identificação da classe de segurança.
+U8    7.75 38.2 4.25 7.1 2.5 opto LTV-1008? ~LED_A ~LED_K ~OPTO_E ?VCC_PRI | M02, ponto no lado do LED. A atribuição do par no primário requer confirmação. A alimentação do coletor é uma hipótese.
+U7    9.78 27.6 2.88 1.46 1.1 sot23 T4A3 ~REF22 ~LED_K ~SEC | Hipótese TL432AI em DBZ, com 1 REF, 2 K, 3 A. TL431 em DBZ troca 1 e 2.
+R41   6.19 26.35 .57 1.12 .46 r R? ?V22_BR ?REF22
+R42   6.19 28.52 .57 1.12 .46 r R? ?REF22 ?SEC
+R47   7.26 28.52 .57 1.12 .46 r R? ?REF22 ?COMP22
+R39   9.44 31.94 1.48 .73 .52 r R? ?LED_A ?LED_K
+R46   6.81 31.94 1.48 .73 .52 r R? ?V22_BR ?LED_A
+D6    27.25 27.34 3.9 5.1 1.3 dual 10T100 +SEC +SEC +RET_SW | Dois terminais no lado das vias. A aba no lado de T1_BLACK é o cátodo proposto. Tipo de junção incerto.
+D11   32.32 27.28 3.65 5.05 2.25 d DX +SEC +RET_SW | Dois terminais junto aos de D6. A hipótese de supressor bidirecional não fixa o componente nem sua tensão.
+C25   22.94 26.44 1.19 2.22 .81 c C? ?RET_SW ?SEC
+C33   21.46 26.42 .56 1.12 .48 c C? - -
+U9    17.52 29.98 3.55 4.9 0 so8 - - - - - - - - - | Local livre de oito terminais junto a D6. Uma opção de retificação síncrona é apenas uma possibilidade.
+D13   17.1 25.14 3.1 1.55 0 d - ~SEC ~V22_BR
+R63   12.99 31.95 1.36 .67 0 r - - -
+XSM4  12.99 30.68 1.36 .67 0 unk - - -
+XSM5  12.99 29.41 1.36 .67 0 unk - - -
+R66   12.99 28.14 1.36 .67 0 r - - -
+R61   22.72 31.95 1.36 .67 0 r - - -
+XSM6  22.72 30.68 1.36 .67 0 unk - - -
+XSM7  22.72 29.41 1.36 .67 0 unk - - -
+XC3   12.6 10.15 10.2 10.2 12.5 alu 330u_35V ~V22_F ~SEC | Eletrolítico SMD de topo prateado. Atribuição antes/depois de L7 sujeita a confirmação.
+XC4   24.0 10.15 10.2 10.2 12.5 alu 330u_35V ~V22_BR ~SEC | A foto 6 permite ler C20 parcialmente na área de cola. Mantido o identificador local.
+C34   19.43 14 .6 1.18 .48 c C? ~V22_BR ~SEC
+L7    20.49 10.42 4.55 4.2 3.8 l 1R0 ~V22_BR ~V22_F | Corpo quadrado, terminais laterais. 1 µH é uma hipótese de simulação.
+L9    20.39 3.76 4.65 4.73 4.3 cm L? ~V22_F ~SEC ?V22_JF ?RET_JF | Quatro cantos metálicos. Representação como filtro de modo comum.
+L6    13.93 3.13 3.29 3.2 2.6 cm L? ?V22_JF ?RET_JF ?V22 ?G22
+C39   25.48 3.94 .56 1.12 .5 c C? ?V22_F ?SEC
+C40   24.37 3.94 .56 1.12 .5 c C? ?V22_F ?SEC
+C41   11.55 3.18 .56 1.12 .5 c C? ?V22 ?G22
+C42   10.45 3.18 .56 1.12 .5 c C? ?V22 ?G22
+J3    78.02 5.89 6.85 4.25 6.7 oblique 22V +V22 +V22 +G22 +G22 | Observam-se duas duplas de ilhas. A ordem local acompanha o eixo da foto de frente. Tensões e cores não constituem pinagem verificada.
+XSM12  9.44 30.74 1.48 .73 .55 c C? ?COMP22 ~LED_K | Cerâmico sem designador legível entre R39 e U7 na foto 8. Compensação RC provável.
+[4 Elevação]
+PC56   34.1 5.5 2.42 8.05 0 spare - ~V22_BR ~SEC | Ilhas grandes sem corpo visível junto de PC58.
+PC58   40.3 5.56 6.6 6.6 8 alu 47u_35V ~P_IN ~P_RET | Positivo indicado por um sinal + junto à ilha inferior da foto 5.
+PR11   44.64 4.98 1.45 .71 .45 r R? - - | Referência legível entre PC58 e PC23 nas fotos 5 e 6. A cola cobre o trajeto.
+PC23   49.22 4.08 3.25 1.65 1.2 c C? ~P_IN ~P_RET
+PC57   29.24 6.54 1.65 3.24 1.15 c C? ~V22_BR ~SEC
+PL2    33.86 6.32 4.7 4.9 4.15 cm L? ~V22_BR ~SEC ~P_IN ~P_RET | Possível filtro a quatro terminais no ramo que alimenta o elevador.
+PC59   38.05 6.04 1.68 3.26 1.3 c C? +P_IN +P_RET
+PC60   40.73 6.04 1.68 3.26 1.3 c C? +P_IN +P_RET
+PC61   43.39 6.04 1.68 3.26 1.3 c C? +P_IN +P_RET
+PR22   39.22 12.73 1.65 3.26 .72 r 60m +P_IN +SHUNT | R060 no lado mais próximo de PL2. Cobre comum nas duas pontas com PR78, par de pistas finas para PU1.
+PR78   41.98 12.73 1.65 3.26 .72 r 60m +P_IN +SHUNT | R060. Resistência equivalente proposta de 30 mΩ.
+PQ9    40.48 14.24 6 5 1.1 fet D011_N10R ~L_IN ~DG ~SHUNT | M09 e foto 5. Trilhas e vias sob o dreno compatíveis com desconexão em série.
+XL2    52.56 14.39 12.85 12.85 8.2 block 121 ~L_IN ~SW | 120 µH é uma interpretação a testar, não uma medição.
+PQ17   63.45 10.38 5 6 1.1 fet B030_N10R ~P_RET ~LO ~SW | M07 e M08, pino 1 junto à fileira de vias. Candidata a chave inferior.
+PQ16   63.45 16.91 6 5 1.1 fet B030_N10R ~SW ~GH ~P_OUT | Corpo girado de 90 graus em relação a PQ17. Dreno junto ao positivo de PC64.
+PU1    53.05 7.58 4.4 6.5 1.2 tssop LM5121MH ~L_IN ~DG ~CSN ~CSP ~P_IN ?UVLO ~SS ~RT ~P_RET ~FB ~COMP ?SLOPE ?MODE ?RES ~P_RET ~LO ~DRV ~SW ~HO ~BST ~P_RET | M05 e foto 16. Nomes dos 20 terminais segundo a TI. O pad térmico EP aparece como 21.
+PD108  50.33 13.13 3.1 1.58 1.13 d F09 ~P_RET ~L_IN | Foto 16. Hipótese de diodo de circulação indicado na aplicação da TI.
+PC17   48.15 9.1 .57 1.18 .55 c C? ~CSN ~CSP
+PR6    46.58 9.78 1.41 .69 .47 r R? ~SHUNT ~CSN
+PR5    46.58 8.66 1.41 .69 .47 r R? ~P_IN ~CSP
+XSM8   46.58 7.54 1.41 .69 .47 r R? ?P_IN ?UVLO | Peça escura entre PR5 e XSM9 na foto 16. Valor e designador ilegíveis.
+XSM9   46.58 6.42 1.41 .69 .51 c C? ?P_RET ~SS | Cerâmico claro ao lado da trilha que parte do pino 7, foto 16.
+PR82   46.58 5.3 1.41 .69 .47 r R? ~P_RET ~RT
+PR27   50.39 3.51 1.36 .68 .47 r R? ?P_RET ?FB
+XSM10  51.99 2.99 .59 1.2 .46 r R? ?P_OUT ?FB_H | Resistor aparente na dupla entre PR27 e PC37. Uma trilha contorna o CI até a saída.
+XSM11  53.04 2.99 .59 1.2 .46 r R? ?FB_H ?FB | Segundo corpo da dupla visível nas fotos 9 e 16.
+PC37   54.63 3.57 1.36 .67 .57 c C? ?FB ?COMP
+PC38   54.63 2.49 1.36 .67 .57 c C? ?FB ?P_OUT
+PR30   58.99 3.24 1.39 .68 .47 r R? ?P_RET ?SLOPE
+PC97   58.99 4.32 1.39 .68 .55 c C? ?P_RET ?RES
+PR31   58.99 5.41 1.39 .68 .47 r R? ?P_RET ?MODE
+PD14   58.99 6.91 1.41 .77 .65 d D? ?P_RET ~LO | Possível diodo de limitação no comando LO. Conferir via oculta e polaridade.
+PC18   60.11 9.15 2.52 1.29 .98 c C? ~DRV ~P_RET
+PC98   57.87 11.04 .6 1.16 .52 c C? ~BST ~SW
+PD16   60.89 11.56 3.1 1.58 1.1 d CA ~DRV ~BST
+PD15   59.65 18.84 .67 1.42 .65 d D? ?GH ~HO
+PR32   61.14 18.84 .67 1.42 .49 r R? ~HO ?GH
+[5 Saída de 54 V]
+PC64   71.42 9.45 6.6 6.6 8 alu 18u_63V ~P_OUT ~P_RET
+PC8    68.32 10.64 1.66 3.26 1.2 c C? +P_OUT +P_RET | Foto 16. PC8 fica mais distante de PU1 que PC9.
+PC9    65.51 10.64 1.66 3.26 1.2 c C? +P_OUT +P_RET
+PL10   69.55 17.24 4.66 4.35 3.75 l 1R0 ~P_OUT ~P_LC | Código compatível com 1 µH. As duas ilhas ficam no eixo vertical da foto 9.
+PC7    74.19 16.13 1.67 3.27 1.2 c C? ~P_LC ~P_RET
+PL1    78.04 16.51 3.73 3.5 2.85 cm L? ~P_LC ~P_RET ~V54 ~G54 | Corpo magnético menor no caminho entre PC7 e PC6. Estimativa de quatro terminais.
+PC5    82.36 17.65 6.6 6.6 8 alu 18u_63V ~P_LC ~P_RET | Posição relativa aos indutores deduzida pelo cobre e vias. Pode pertencer a outro trecho do filtro.
+PC6    82.15 17.47 1.66 3.26 1.23 c C? +V54 +G54
+XJ2    84.04 11.55 6.8 4.3 6.7 plug 54V +G54 +G54 +V54 +V54 | Quatro furos em linha, dois pares de ilhas separados pela máscara. A ordem de cores aparece invertida em relação a J3.

@@ -1,0 +1,25 @@
+* UDR 09 | Janela longa da rede e do reservatorio. ngspice 42.
+* Filtro de entrada reduzido a impedancia serie. Consumo CC constante.
+.param VAC=127 FC=60 POT=30 CA=68u CB=33u RLINHA=2
+Vrede line n SIN(0 {VAC*sqrt(2)} {FC} 0 0 90)
+Rserie line ac {RLINHA}
+R72 ac mid 1Meg
+R73 mid n 1Meg
+Dba ac p Db
+Dbb n p Db
+Dbc 0 ac Db
+Dbd 0 n Db
+Vponte p bus 0
+.model Db D(Is=2n N=1.48 Rs=.075 Cjo=9p Bv=700)
+Rref n 0 1G
+Rxa bus a .38
+Rxb bus b .69
+Cxc1 a 0 {CA} IC={VAC*sqrt(2)-3}
+Cxc2 b 0 {CB} IC={VAC*sqrt(2)-3}
+Bload bus 0 I=POT/max(v(bus),60)
+Bfonte rede 0 V=v(line,n)
+Bent pin 0 V=-v(line,n)*i(Vrede)
+.options method=gear reltol=.0001
+.save v(rede) v(bus) v(pin) i(Vponte) i(Vrede) v(a) v(b)
+.tran 5u 120m 0 5u uic
+.end

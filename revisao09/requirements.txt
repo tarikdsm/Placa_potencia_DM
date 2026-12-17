@@ -1,0 +1,12 @@
+# CAD, análise óptica e filme. Python 3.11. Instalar junto com ../requirements.txt.
+trimesh==5.2.5
+shapely==2.2.0
+scipy==1.17.1
+fontTools==4.69.1
+mapbox-earcut==2.1.0
+PyMuPDF==2.2
+opencv-python-headless==5.1.0.95
+moderngl==5.13.0
+glcontext==3.2.0
+skia-python==144.1
+matplotlib==3.11.2

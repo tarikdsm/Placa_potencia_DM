@@ -1,0 +1,314 @@
+﻿ref.pino;nome;solda;x_mm;y_mm;furo_mm;rede_do_modelo;vinculo_local
+J1.1;A;S4;72.9;38.95;1.7;AC_A;cobre aparente
+J1.2;B;S6;72.9;46.85;1.7;AC_B;cobre aparente
+XF1.1;1;S3;68.25;32.95;0.9;AC_A;cobre aparente
+XF1.2;2;S2;73.35;32.95;0.9;AC_F;cobre aparente
+MOV1.1;1;S1;78.6;31.55;0.9;AC_F;cobre aparente
+MOV1.2;2;S5;86.25;34.35;0.9;AC_B;cobre aparente
+R73.1;1;;87.1;63.8;;AC_F;cobre aparente
+R73.2;2;;85.1;61.8;;DESC;cobre aparente
+R72.1;1;;82.0;60.6848;;DESC;cobre aparente
+R72.2;2;;82.0;57.8152;;AC_B;cobre aparente
+C23.1;1;S9;82.0;67.89;0.95;AC_F;cobre aparente
+C23.2;2;S7;82.0;52.65;0.95;AC_B;cobre aparente
+XL1.1;a;S10;73.7;67.55;0.95;AC_F;cobre aparente
+XL1.2;b;S8;73.7;54.48;0.95;AC_B;cobre aparente
+XL1.3;c;S17;63.51;67.55;0.95;AC_X;cobre aparente
+XL1.4;d;S12;63.51;54.48;0.95;AC_Y;cobre aparente
+XC5.1;1;S13;60.35;48.02;0.9;AC_X;inferência
+XC5.2;2;S11;60.35;37.86;0.9;AC_Y;cobre aparente
+XBR1.1;+;S14;54.55;53.53;1.3;BUS;cobre aparente
+XBR1.2;AC1;S15;54.55;58.61;1.3;AC_Y;cobre aparente
+XBR1.3;AC2;S16;54.55;63.69;1.3;AC_X;cobre aparente
+XBR1.4;-;S18;54.55;68.77;1.3;HOT;inferência
+XC1.1;+;S20;46.1;46.54;1.05;BUS;cobre aparente
+XC1.2;-;S22;46.1;38.92;1.05;HOT;cobre aparente
+XC2.1;+;S19;46.37;59.52;1.05;BUS;cobre aparente
+XC2.2;-;S23;42.8;63.12;1.05;HOT;cobre aparente
+C31.1;1;;33.15;48.7996;;BUS;cobre aparente
+C31.2;2;;33.15;51.5004;;HOT;cobre aparente
+C36.1;1;;35.85;48.7996;;BUS;cobre aparente
+C36.2;2;;35.85;51.5004;;HOT;cobre aparente
+C35.1;1;;38.45;48.7996;;BUS;cobre aparente
+C35.2;2;;38.45;51.5004;;HOT;cobre aparente
+D1.1;A;;33.1975;66.55;;AC_Y;cobre aparente
+D1.2;K;;30.5625;66.55;;PART;cobre aparente
+D2.1;A;;33.1975;69.9;;AC_X;cobre aparente
+D2.2;K;;30.5625;69.9;;PART;cobre aparente
+R4.1;1;;27.3115;68.85;;PART;cobre aparente
+R4.2;2;;24.5685;68.85;;HV_START;inferência
+T1.1;1;S28;13.24;51.52;1.2;HOT;inferência
+T1.2;2*;S27;16.74;51.52;1.2;AUX;cobre aparente
+T1.3;3*;S26;20.24;51.52;1.2;DRENO;cobre aparente
+T1.5;5;S25;27.24;51.52;1.2;BUS;cobre aparente
+T1.A;A*;S33;18.25;19.99;1.8;V22_BR;inferência
+T1.B;B;S32;29.85;19.99;1.8;RET_SW;cobre aparente
+T1.C;Foil;S24;35.57;57.36;1.4;HOT;cobre aparente
+XQ1.1;G;X1;17.36;56.5;1.0;G_PRI;hipótese
+XQ1.2;D;X2;19.9;56.5;1.0;DRENO;inferência
+XQ1.3;S;X3;22.44;56.5;1.0;CS_PRI;inferência
+R20.1;1;;27.0785;56.3;;CS_PRI;inferência
+R20.2;2;;29.8215;56.3;;HOT;cobre aparente
+R21.1;1;;27.0785;58.92;;CS_PRI;cobre aparente
+R21.2;2;;29.8215;58.92;;HOT;cobre aparente
+D10.1;A;;20.18;46.6463;;DRENO;cobre aparente
+D10.2;K;;20.18;44.0538;;CLAMP;cobre aparente
+R37.1;1;;27.98;46.1715;;BUS;cobre aparente
+R37.2;2;;27.98;43.4285;;CLAMP;cobre aparente
+R38.1;1;;30.65;46.1715;;BUS;cobre aparente
+R38.2;2;;30.65;43.4285;;CLAMP;cobre aparente
+C2.1;1;;25.34;46.1715;;BUS;cobre aparente
+C2.2;2;;25.34;43.4285;;CLAMP;cobre aparente
+D9.1;A;;13.1363;45.95;;AUX;cobre aparente
+D9.2;K;;10.5437;45.95;;AUX_R;inferência
+R1.1;1;;7.95;45.9155;;AUX_R;inferência
+R1.2;2;;7.95;47.9045;;VCC_PRI;hipótese
+XC6.1;+;S29;18.48;64.55;0.8;VCC_PRI;inferência
+XC6.2;-;S30;18.48;67.09;0.8;HOT;inferência
+U4.1;P1;;6.17;56.24;;OPTO_FB;inferência
+U4.2;P2;;7.17;56.24;;SNS;hipótese
+U4.3;P3;;8.17;56.24;;SNS_F;hipótese
+U4.4;P4;;9.17;56.24;;;em aberto
+U4.5;P5;;10.17;56.24;;HOT;hipótese
+U4.6;P6;;10.17;61.92;;HV_START;hipótese
+U4.7;P7;;9.17;61.92;;VCC_PRI;hipótese
+U4.8;P8;;8.17;61.92;;G_CTRL;hipótese
+U4.9;P9;;7.17;61.92;;;em aberto
+U4.10;P10;;6.17;61.92;;;em aberto
+R23.1;1;;5.84;53.3468;;OPTO_E;cobre aparente
+R23.2;2;;5.84;54.1532;;OPTO_FB;inferência
+R22.1;1;;6.91;54.1532;;SNS;hipótese
+R22.2;2;;6.91;53.3468;;SNS_F;hipótese
+C21.1;1;;7.94;53.3468;;HOT;hipótese
+C21.2;2;;7.94;54.1532;;SNS_F;hipótese
+R58.1;1;;4.53;57.564;;;em aberto
+R58.2;2;;4.53;58.356;;;em aberto
+R59.1;1;;4.53;59.684;;;em aberto
+R59.2;2;;4.53;60.476;;;em aberto
+C38.1;1;;12.34;60.4037;;VCC_PRI;cobre aparente
+C38.2;2;;12.34;62.0963;;HOT;cobre aparente
+R34.1;1;;11.7372;63.93;;HV_START;hipótese
+R34.2;2;;12.9228;63.93;;;em aberto
+XSM1.1;1;;11.908;59.14;;G_CTRL;hipótese
+XSM1.2;2;;12.772;59.14;;G_PRI;hipótese
+XSM2.1;1;;12.772;58.02;;CS_PRI;hipótese
+XSM2.2;2;;11.908;58.02;;SNS;hipótese
+XSM3.1;1;;11.908;56.91;;SNS;hipótese
+XSM3.2;2;;12.772;56.91;;HOT;hipótese
+C17.1;1;S21;44.7;31.53;0.95;HOT;cobre aparente
+C17.2;2;S31;39.36;22.24;0.95;SEC;cobre aparente
+U8.1;A;;6.48;33.56;;LED_A;inferência
+U8.2;K;;9.02;33.56;;LED_K;inferência
+U8.3;E;;9.02;42.84;;OPTO_E;inferência
+U8.4;C;;6.48;42.84;;VCC_PRI;hipótese
+U7.1;REF;;10.73;28.6;;REF22;inferência
+U7.2;K;;8.83;28.6;;LED_K;inferência
+U7.3;A;;9.78;26.6;;SEC;inferência
+R41.1;1;;6.19;25.9468;;V22_BR;hipótese
+R41.2;2;;6.19;26.7532;;REF22;hipótese
+R42.1;1;;6.19;28.1168;;REF22;hipótese
+R42.2;2;;6.19;28.9232;;SEC;hipótese
+R47.1;1;;7.26;28.1168;;REF22;hipótese
+R47.2;2;;7.26;28.9232;;COMP22;hipótese
+R39.1;1;;8.9072;31.94;;LED_A;hipótese
+R39.2;2;;9.9728;31.94;;LED_K;hipótese
+R46.1;1;;6.2772;31.94;;V22_BR;hipótese
+R46.2;2;;7.3428;31.94;;LED_A;hipótese
+D6.1;A1;;26.26;30.03;;SEC;cobre aparente
+D6.2;A2;;28.24;30.03;;SEC;cobre aparente
+D6.3;K;;27.25;26.03;;RET_SW;cobre aparente
+D11.1;A;;32.32;29.4262;;SEC;cobre aparente
+D11.2;K;;32.32;25.1338;;RET_SW;cobre aparente
+C25.1;1;;22.94;27.3058;;RET_SW;hipótese
+C25.2;2;;22.94;25.5742;;SEC;hipótese
+C33.1;1;;21.46;26.0168;;;em aberto
+C33.2;2;;21.46;26.8232;;;em aberto
+U9.1;P1;;14.9;31.885;;;em aberto
+U9.2;P2;;14.9;30.615;;;em aberto
+U9.3;P3;;14.9;29.345;;;em aberto
+U9.4;P4;;14.9;28.075;;;em aberto
+U9.5;P5;;20.14;28.075;;;em aberto
+U9.6;P6;;20.14;29.345;;;em aberto
+U9.7;P7;;20.14;30.615;;;em aberto
+U9.8;P8;;20.14;31.885;;;em aberto
+D13.1;A;;18.4175;25.14;;SEC;inferência
+D13.2;K;;15.7825;25.14;;V22_BR;inferência
+R63.1;1;;12.5004;31.95;;;em aberto
+R63.2;2;;13.4796;31.95;;;em aberto
+XSM4.1;1;;12.5004;30.68;;;em aberto
+XSM4.2;2;;13.4796;30.68;;;em aberto
+XSM5.1;1;;12.5004;29.41;;;em aberto
+XSM5.2;2;;13.4796;29.41;;;em aberto
+R66.1;1;;12.5004;28.14;;;em aberto
+R66.2;2;;13.4796;28.14;;;em aberto
+R61.1;1;;22.2304;31.95;;;em aberto
+R61.2;2;;23.2096;31.95;;;em aberto
+XSM6.1;1;;22.2304;30.68;;;em aberto
+XSM6.2;2;;23.2096;30.68;;;em aberto
+XSM7.1;1;;22.2304;29.41;;;em aberto
+XSM7.2;2;;23.2096;29.41;;;em aberto
+XC3.1;+;;12.6;5.69;;V22_F;inferência
+XC3.2;-;;12.6;14.61;;SEC;inferência
+XC4.1;+;;24.0;5.69;;V22_BR;inferência
+XC4.2;-;;24.0;14.61;;SEC;inferência
+C34.1;1;;19.43;14.4248;;V22_BR;inferência
+C34.2;2;;19.43;13.5752;;SEC;inferência
+L7.1;1;;22.46;10.42;;V22_BR;inferência
+L7.2;2;;18.52;10.42;;V22_F;inferência
+L9.1;a;;22.064;5.4628;;V22_F;inferência
+L9.2;b;;22.064;2.0572;;SEC;inferência
+L9.3;c;;18.716;5.4628;;V22_JF;hipótese
+L9.4;d;;18.716;2.0572;;RET_JF;hipótese
+L6.1;a;;15.1144;4.282;;V22_JF;hipótese
+L6.2;b;;15.1144;1.978;;RET_JF;hipótese
+L6.3;c;;12.7456;4.282;;V22;hipótese
+L6.4;d;;12.7456;1.978;;G22;hipótese
+C39.1;1;;25.48;3.5368;;V22_F;hipótese
+C39.2;2;;25.48;4.3432;;SEC;hipótese
+C40.1;1;;24.37;3.5368;;V22_F;hipótese
+C40.2;2;;24.37;4.3432;;SEC;hipótese
+C41.1;1;;11.55;3.5832;;V22;hipótese
+C41.2;2;;11.55;2.7768;;G22;hipótese
+C42.1;1;;10.45;3.5832;;V22;hipótese
+C42.2;2;;10.45;2.7768;;G22;hipótese
+J3.1;1;S42;76.45;4.9;0.65;V22;cobre aparente
+J3.2;2;S41;77.5;5.61;0.65;V22;cobre aparente
+J3.3;3;S40;78.55;6.32;0.65;G22;cobre aparente
+J3.4;4;S39;79.6;7.03;0.65;G22;cobre aparente
+XSM12.1;1;;8.9072;30.74;;COMP22;hipótese
+XSM12.2;2;;9.9728;30.74;;LED_K;inferência
+PC56.1;+;;34.1;8.44;;V22_BR;inferência
+PC56.2;-;;34.1;2.56;;SEC;inferência
+PC58.1;+;;40.3;8.6;;P_IN;inferência
+PC58.2;-;;40.3;2.52;;P_RET;inferência
+PR11.1;1;;44.118;4.98;;;em aberto
+PR11.2;2;;45.162;4.98;;;em aberto
+PC23.1;1;;47.8485;4.08;;P_IN;inferência
+PC23.2;2;;50.5915;4.08;;P_RET;inferência
+PC57.1;1;;29.24;7.9073;;V22_BR;inferência
+PC57.2;2;;29.24;5.1727;;SEC;inferência
+PL2.1;a;;32.168;8.084;;V22_BR;inferência
+PL2.2;b;;32.168;4.556;;SEC;inferência
+PL2.3;c;;35.552;8.084;;P_IN;inferência
+PL2.4;d;;35.552;4.556;;P_RET;inferência
+PC59.1;1;;38.05;7.4157;;P_IN;cobre aparente
+PC59.2;2;;38.05;4.6643;;P_RET;cobre aparente
+PC60.1;1;;40.73;7.4157;;P_IN;cobre aparente
+PC60.2;2;;40.73;4.6643;;P_RET;cobre aparente
+PC61.1;1;;43.39;7.4157;;P_IN;cobre aparente
+PC61.2;2;;43.39;4.6643;;P_RET;cobre aparente
+PR22.1;1;;39.22;11.3543;;P_IN;cobre aparente
+PR22.2;2;;39.22;14.1057;;SHUNT;cobre aparente
+PR78.1;1;;41.98;11.3543;;P_IN;cobre aparente
+PR78.2;2;;41.98;14.1057;;SHUNT;cobre aparente
+PQ9.1;S;;43.15;16.145;;L_IN;inferência
+PQ9.2;S;;43.15;14.875;;L_IN;inferência
+PQ9.3;S;;43.15;13.605;;L_IN;inferência
+PQ9.4;G;;43.15;12.335;;DG;inferência
+PQ9.5;D;;37.83;12.335;;SHUNT;inferência
+PQ9.6;D;;37.83;13.605;;SHUNT;inferência
+PQ9.7;D;;37.83;14.875;;SHUNT;inferência
+PQ9.8;D;;37.83;16.145;;SHUNT;inferência
+XL2.1;1;;46.96;14.39;;L_IN;inferência
+XL2.2;2;;58.16;14.39;;SW;inferência
+PQ17.1;S;;65.355;7.71;;P_RET;inferência
+PQ17.2;S;;64.085;7.71;;P_RET;inferência
+PQ17.3;S;;62.815;7.71;;P_RET;inferência
+PQ17.4;G;;61.545;7.71;;LO;inferência
+PQ17.5;D;;61.545;13.03;;SW;inferência
+PQ17.6;D;;62.815;13.03;;SW;inferência
+PQ17.7;D;;64.085;13.03;;SW;inferência
+PQ17.8;D;;65.355;13.03;;SW;inferência
+PQ16.1;S;;60.78;15.005;;SW;inferência
+PQ16.2;S;;60.78;16.275;;SW;inferência
+PQ16.3;S;;60.78;17.545;;SW;inferência
+PQ16.4;G;;60.78;18.815;;GH;inferência
+PQ16.5;D;;66.1;18.815;;P_OUT;inferência
+PQ16.6;D;;66.1;17.545;;P_OUT;inferência
+PQ16.7;D;;66.1;16.275;;P_OUT;inferência
+PQ16.8;D;;66.1;15.005;;P_OUT;inferência
+PU1.1;DS;;49.76;10.505;;L_IN;inferência
+PU1.2;DG;;49.76;9.855;;DG;inferência
+PU1.3;CSN;;49.76;9.205;;CSN;inferência
+PU1.4;CSP;;49.76;8.555;;CSP;inferência
+PU1.5;VIN;;49.76;7.905;;P_IN;inferência
+PU1.6;UVLO;;49.76;7.255;;UVLO;hipótese
+PU1.7;SS;;49.76;6.605;;SS;inferência
+PU1.8;RT;;49.76;5.955;;RT;inferência
+PU1.9;AGND;;49.76;5.305;;P_RET;inferência
+PU1.10;FB;;49.76;4.655;;FB;inferência
+PU1.11;COMP;;56.34;4.655;;COMP;inferência
+PU1.12;SLOPE;;56.34;5.305;;SLOPE;hipótese
+PU1.13;MODE;;56.34;5.955;;MODE;hipótese
+PU1.14;RES;;56.34;6.605;;RES;hipótese
+PU1.15;PGND;;56.34;7.255;;P_RET;inferência
+PU1.16;LO;;56.34;7.905;;LO;inferência
+PU1.17;VCC;;56.34;8.555;;DRV;inferência
+PU1.18;SW;;56.34;9.205;;SW;inferência
+PU1.19;HO;;56.34;9.855;;HO;inferência
+PU1.20;BST;;56.34;10.505;;BST;inferência
+PU1.21;EP;;53.05;7.58;;P_RET;inferência
+PD108.1;A;;51.6475;13.13;;P_RET;inferência
+PD108.2;K;;49.0125;13.13;;L_IN;inferência
+PC17.1;1;;48.15;9.5248;;CSN;inferência
+PC17.2;2;;48.15;8.6752;;CSP;inferência
+PR6.1;1;;46.0724;9.78;;SHUNT;inferência
+PR6.2;2;;47.0876;9.78;;CSN;inferência
+PR5.1;1;;46.0724;8.66;;P_IN;inferência
+PR5.2;2;;47.0876;8.66;;CSP;inferência
+XSM8.1;1;;46.0724;7.54;;P_IN;hipótese
+XSM8.2;2;;47.0876;7.54;;UVLO;hipótese
+XSM9.1;1;;46.0724;6.42;;P_RET;hipótese
+XSM9.2;2;;47.0876;6.42;;SS;inferência
+PR82.1;1;;46.0724;5.3;;P_RET;inferência
+PR82.2;2;;47.0876;5.3;;RT;inferência
+PR27.1;1;;49.9004;3.51;;P_RET;hipótese
+PR27.2;2;;50.8796;3.51;;FB;hipótese
+XSM10.1;1;;51.99;2.558;;P_OUT;hipótese
+XSM10.2;2;;51.99;3.422;;FB_H;hipótese
+XSM11.1;1;;53.04;3.422;;FB_H;hipótese
+XSM11.2;2;;53.04;2.558;;FB;hipótese
+PC37.1;1;;54.1404;3.57;;FB;hipótese
+PC37.2;2;;55.1196;3.57;;COMP;hipótese
+PC38.1;1;;54.1404;2.49;;FB;hipótese
+PC38.2;2;;55.1196;2.49;;P_OUT;hipótese
+PR30.1;1;;59.4904;3.24;;P_RET;hipótese
+PR30.2;2;;58.4896;3.24;;SLOPE;hipótese
+PC97.1;1;;59.4904;4.32;;P_RET;hipótese
+PC97.2;2;;58.4896;4.32;;RES;hipótese
+PR31.1;1;;59.4904;5.41;;P_RET;hipótese
+PR31.2;2;;58.4896;5.41;;MODE;hipótese
+PD14.1;A;;59.5399;6.91;;P_RET;hipótese
+PD14.2;K;;58.4401;6.91;;LO;inferência
+PC18.1;1;;59.1272;9.15;;DRV;inferência
+PC18.2;2;;61.0928;9.15;;P_RET;inferência
+PC98.1;1;;57.87;10.6224;;BST;inferência
+PC98.2;2;;57.87;11.4576;;SW;inferência
+PD16.1;A;;62.2075;11.56;;DRV;inferência
+PD16.2;K;;59.5725;11.56;;BST;inferência
+PD15.1;A;;59.65;18.2862;;GH;hipótese
+PD15.2;K;;59.65;19.3938;;HO;inferência
+PR32.1;1;;61.14;18.3288;;HO;inferência
+PR32.2;2;;61.14;19.3512;;GH;hipótese
+PC64.1;+;;71.42;12.49;;P_OUT;inferência
+PC64.2;-;;71.42;6.41;;P_RET;inferência
+PC8.1;1;;68.32;12.0157;;P_OUT;cobre aparente
+PC8.2;2;;68.32;9.2643;;P_RET;cobre aparente
+PC9.1;1;;65.51;12.0157;;P_OUT;cobre aparente
+PC9.2;2;;65.51;9.2643;;P_RET;cobre aparente
+PL10.1;1;;69.55;15.42;;P_OUT;inferência
+PL10.2;2;;69.55;19.06;;P_LC;inferência
+PC7.1;1;;74.19;17.5099;;P_LC;inferência
+PC7.2;2;;74.19;14.7501;;P_RET;inferência
+PL1.1;a;;76.6972;17.77;;P_LC;inferência
+PL1.2;b;;76.6972;15.25;;P_RET;inferência
+PL1.3;c;;79.3828;17.77;;V54;inferência
+PL1.4;d;;79.3828;15.25;;G54;inferência
+PC5.1;+;;79.35;17.65;;P_LC;inferência
+PC5.2;-;;85.37;17.65;;P_RET;inferência
+PC6.1;1;;82.15;18.8457;;V54;cobre aparente
+PC6.2;2;;82.15;16.0943;;G54;cobre aparente
+XJ2.1;1;S38;82.14;11.55;0.65;G54;cobre aparente
+XJ2.2;2;S37;83.41;11.55;0.65;G54;cobre aparente
+XJ2.3;3;S36;84.68;11.55;0.65;V54;cobre aparente
+XJ2.4;4;S35;85.95;11.55;0.65;V54;cobre aparente

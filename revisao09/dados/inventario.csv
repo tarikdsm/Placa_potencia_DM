@@ -1,0 +1,120 @@
+﻿ref;face;bloco;estado;leitura;corpo;x_mm;y_mm;larg_mm;alt_mm;z_mm;rot_graus;fotos;evidencia
+J1;F;1 Entrada;montado;CA;ac;79.9;42.75;21.0;12.3;11.0;0;1,5,10,12;S4 e S6 são as duas soldas de maior diâmetro. Letras locais, sem identificar fase.
+XF1;F;1 Entrada;montado;T2A 250V;fuse;70.7;32.95;9.5;4.4;8.0;0;5,6,11,M10;Série 392, M10. Preto no topo, dois terminais separados por cerca de 5 mm.
+MOV1;F;1 Entrada;montado;TVR10511…;disc;82.3;33.1;13.0;4.4;13.0;12;5,11;Leitura parcial na foto 11. Disco amarelo entre as duas linhas.
+R73;B;1 Entrada;montado;1M;r45;86.1;62.8;3.4;1.65;0.65;45;7,9;105. As duas resistências fazem uma única cadeia.
+R72;B;1 Entrada;montado;1M;r;82.0;59.25;1.65;3.4;0.65;0;7,9;105. Função provável de descarga do capacitor de linha.
+C23;F;1 Entrada;montado;C23/CX3?;film;83.55;60.25;10.1;19.2;17.0;0;1,5,12;Bloco longo do lado de J1. Classe e capacitância não determinadas.
+XL1;F;1 Entrada;montado;L?;choke;68.6;60.6;18.4;20.6;20.0;0;1,5,12;Duas bobinas visíveis. Pareamento longitudinal de S10 com S17 e S8 com S12 proposto.
+XC5;F;1 Entrada;montado;C?;film;60.35;42.9;5.7;13.3;12.0;0;1,5,11;Bloco menor ao lado de XC1. Confirmar o lado S13 sob o corpo.
+XBR1;F;1 Entrada;montado;…406;bridge;54.55;61.15;3.7;19.8;15.0;0;1,7,12,15,23;S14 a S18, descontada S17. GBL406 ou GBU406 são candidatos. Extremidades atribuídas pela continuidade aparente até os eletrolíticos.
+XC1;F;1 Entrada;montado;68u 400V;el;45.9;42.65;17.9;17.9;25.0;0;1,11,13;Foto 13. O terminal S20 chega à área larga de S14. S22 segue para S21.
+XC2;F;1 Entrada;montado;33u 400V;el;44.6;61.45;13.1;13.1;20.0;0;1,3,13;Valor informado pelo proprietário. S19 compartilha cobre com S20 e S23 segue para o amarelo.
+C31;B;1 Entrada;montado;C?;c;33.15;50.15;1.65;3.2;0.95;0;7,8,19,20,22,23;
+C36;B;1 Entrada;montado;C?;c;35.85;50.15;1.65;3.2;0.95;0;7,8,19,20,22,23;
+C35;B;1 Entrada;montado;C?;c;38.45;50.15;1.65;3.2;0.95;0;7,8,19,20,22,23;Foto 22. O trio compartilha ilhas entre o cobre largo de S25/S20 e a área de S24.
+D1;B;1 Entrada;montado;A7;d;31.88;66.55;3.1;1.65;1.18;0;7,8,19,20,23;Leitura A7 sem identificação unívoca. Pista fina do terminal S15 à direita do diodo na foto 23.
+D2;B;1 Entrada;ilha livre;-;d;31.88;69.9;3.1;1.65;0.0;0;7,8,19,20,23;Ilhas vazias para um segundo caminho de partida ou detecção.
+R4;B;1 Entrada;montado;20k;r;25.94;68.85;3.25;1.62;0.65;0;7,8,18,19,20,23;2002. A extremidade junto à borda entra em uma via.
+T1;F;2 Primário;montado;ATQ27-455;atq;20.15;38.25;27.37;27.1;16.51;0;1,2,3,4,7,12,20,22;Ordem 1, 2, 3, 5, A, B, C. Pino 4 reduzido, interno. Relação, fase e dimensões médias de cinco amostras da Semitel, identificação na amostra por compatibilidade física.
+XQ1;F;2 Primário;montado;Chave?;to220;19.9;56.5;10.4;4.65;19.0;0;1,4,12,20,21,22;Três pernas sob a resina segundo o proprietário. A ordem G/D/S corresponde à hipótese de encapsulamento, sem código legível.
+XG1;B;2 Primário;cobertura;Resina;resin;19.9;56.6;11.7;6.8;3.4;0;7,8,18,19,20,21,22;Cobertura azul sem ligação elétrica própria.
+R20;B;2 Primário;montado;470m;r;28.45;56.3;3.25;1.64;0.7;0;7,8,18,19,20,21,22,23;R470. Shunt de fonte plausível. Não há confirmação da escala interna do controlador.
+R21;B;2 Primário;ilha livre;-;r;28.45;58.92;3.25;1.64;0.0;0;7,8,18,19,20,21,23;
+D10;B;2 Primário;montado;G15M?;d;20.18;45.35;1.65;3.05;1.15;0;7,8,18,19,20,21,22;Fotos 8, 18, 19. A inscrição também admite G1SM. G15M é a marca de uma família da Yangjie. Faixa no lado de C2.
+R37;B;2 Primário;montado;261k;r;27.98;44.8;1.65;3.25;0.7;0;7,8,18,19,20,21,22,23;
+R38;B;2 Primário;montado;261k;r;30.65;44.8;1.65;3.25;0.7;0;7,8,18,19,20,21,22,23;
+C2;B;2 Primário;montado;C?;c;25.34;44.8;1.65;3.25;1.15;0;7,8,19,20,21,22,23;Os dois 2613 e C2 compartilham as duas extremidades. Possível grampo RCD.
+D9;B;2 Primário;montado;A7;d;11.84;45.95;3.05;1.57;1.1;0;7,8,18,19,20,21,22;S27 segue até a face de D9 oposta à marca.
+R1;B;2 Primário;montado;300m;r;7.95;46.91;1.24;2.55;0.59;0;7,8,18,19,20,21,22;R30. Pista na direção de XC6, parcialmente coberta. A posição ao lado de D9 sugere limitação da corrente de recarga do auxiliar.
+XC6;F;2 Primário;montado;C?;el;18.48;65.83;6.4;6.4;12.0;0;1,4,12,13;Eletrolítico pequeno. A ilha quadrada S29 e a faixa junto à S30 orientaram a polaridade proposta.
+U4;B;2 Primário;montado;uP9307PSAA;so10;8.17;59.08;5.0;4.0;1.75;0;7,8,18,20,21,M01;M01. Numeração pelo ponto. As linhas curtas até R23, R22, C21 e R34 aparecem na foto 8. Funções dos pinos experimentais, inclusive o comando por P8. P4, P9 e P10 permanecem em aberto. Nenhuma pinagem de fabricante encontrada.
+R23;B;2 Primário;montado;R?;r;5.84;53.75;0.56;1.12;0.48;0;7,8,18,20,21,22;
+R22;B;2 Primário;montado;R?;r;6.91;53.75;0.56;1.12;0.48;0;7,8,18,20,21,22;
+C21;B;2 Primário;montado;C?;c;7.94;53.75;0.56;1.12;0.48;0;7,8,18,20,21,22;Foto 8. A pista diagonal parte da região do pino 5 até o lado de C21 voltado para R1.
+R58;B;2 Primário;montado;R?;r;4.53;57.96;0.56;1.1;0.48;0;7,8,18,20;
+R59;B;2 Primário;montado;R?;r;4.53;60.08;0.56;1.1;0.48;0;7,8,18,20;
+C38;B;2 Primário;montado;C?;c;12.34;61.25;1.2;2.17;1.0;0;7,8,18,19,20,21;
+R34;B;2 Primário;montado;R?;r;12.33;63.93;1.52;0.79;0.55;0;7,8,18,20,21;O traço que contorna R34 e chega ao eletrolítico não prova uma conexão ao resistor.
+XSM1;B;2 Primário;montado;R7…?;r;12.34;59.14;1.2;0.57;0.47;0;8,18,20,21;Peça escura. A serigrafia parcialmente encoberta parece começar com R7.
+XSM2;B;2 Primário;montado;R?;r;12.34;58.02;1.2;0.57;0.47;0;8,18,20,21;
+XSM3;B;2 Primário;montado;C?;c;12.34;56.91;1.2;0.57;0.47;0;8,18,20,21;
+C17;F;3 Isolamento e secundário;montado;Classe?;ycap;42.1;26.8;11.4;4.0;11.0;55;1,5,6;Disco azul. S21 e S31 ficam nos extremos de uma faixa livre. Conexão entre domínios provável, sem identificação da classe de segurança.
+U8;B;3 Isolamento e secundário;montado;LTV-1008?;opto;7.75;38.2;4.25;7.1;2.5;0;7,8,18,19,21,22,M02;M02, ponto no lado do LED. A atribuição do par no primário requer confirmação. A alimentação do coletor é uma hipótese.
+U7;B;3 Isolamento e secundário;montado;T4A3;sot23;9.78;27.6;2.88;1.46;1.1;0;7,8,17,18,22,M06;Hipótese TL432AI em DBZ, com 1 REF, 2 K, 3 A. TL431 em DBZ troca 1 e 2.
+R41;B;3 Isolamento e secundário;montado;R?;r;6.19;26.35;0.57;1.12;0.46;0;7,8,17,22;
+R42;B;3 Isolamento e secundário;montado;R?;r;6.19;28.52;0.57;1.12;0.46;0;7,8,17,22;
+R47;B;3 Isolamento e secundário;montado;R?;r;7.26;28.52;0.57;1.12;0.46;0;7,8,17,22;
+R39;B;3 Isolamento e secundário;montado;R?;r;9.44;31.94;1.48;0.73;0.52;0;7,8,18,22;
+R46;B;3 Isolamento e secundário;montado;R?;r;6.81;31.94;1.48;0.73;0.52;0;7,8,18,22;
+D6;B;3 Isolamento e secundário;montado;10T100;dual;27.25;27.34;3.9;5.1;1.3;0;7,8,17,19,22,23,M03;Dois terminais no lado das vias. A aba no lado de T1_BLACK é o cátodo proposto. Tipo de junção incerto.
+D11;B;3 Isolamento e secundário;montado;DX;d;32.32;27.28;3.65;5.05;2.25;0;7,8,17,19,22,23,M04;Dois terminais junto aos de D6. A hipótese de supressor bidirecional não fixa o componente nem sua tensão.
+C25;B;3 Isolamento e secundário;montado;C?;c;22.94;26.44;1.19;2.22;0.81;0;7,8,17,19,22,23;
+C33;B;3 Isolamento e secundário;montado;C?;c;21.46;26.42;0.56;1.12;0.48;0;7,8,17,22,23;
+U9;B;3 Isolamento e secundário;ilha livre;-;so8;17.52;29.98;3.55;4.9;0.0;0;7,8,17,18,21,22;Local livre de oito terminais junto a D6. Uma opção de retificação síncrona é apenas uma possibilidade.
+D13;B;3 Isolamento e secundário;ilha livre;-;d;17.1;25.14;3.1;1.55;0.0;0;7,8,17,18,22;
+R63;B;3 Isolamento e secundário;montagem a rever;-;r;12.99;31.95;1.36;0.67;0.0;0;7,8,18,21,22;
+XSM4;B;3 Isolamento e secundário;montagem a rever;-;unk;12.99;30.68;1.36;0.67;0.0;0;8,17,18,22;
+XSM5;B;3 Isolamento e secundário;montagem a rever;-;unk;12.99;29.41;1.36;0.67;0.0;0;8,17,18,22;
+R66;B;3 Isolamento e secundário;montagem a rever;-;r;12.99;28.14;1.36;0.67;0.0;0;7,8,18,22;
+R61;B;3 Isolamento e secundário;montagem a rever;-;r;22.72;31.95;1.36;0.67;0.0;0;7,8,18,21,22,23;
+XSM6;B;3 Isolamento e secundário;montagem a rever;-;unk;22.72;30.68;1.36;0.67;0.0;0;8,17,18,22;
+XSM7;B;3 Isolamento e secundário;montagem a rever;-;unk;22.72;29.41;1.36;0.67;0.0;0;8,17,18,22;
+XC3;F;3 Isolamento e secundário;montado;330u 35V;alu;12.6;10.15;10.2;10.2;12.5;0;1,3,12;Eletrolítico SMD de topo prateado. Atribuição antes/depois de L7 sujeita a confirmação.
+XC4;F;3 Isolamento e secundário;montado;330u 35V;alu;24.0;10.15;10.2;10.2;12.5;0;1,3,12;A foto 6 permite ler C20 parcialmente na área de cola. Mantido o identificador local.
+C34;B;3 Isolamento e secundário;montado;C?;c;19.43;14.0;0.6;1.18;0.48;0;7,8,17,22;
+L7;B;3 Isolamento e secundário;montado;1R0;l;20.49;10.42;4.55;4.2;3.8;0;7,8,22;Corpo quadrado, terminais laterais. 1 µH é uma hipótese de simulação.
+L9;B;3 Isolamento e secundário;montado;L?;cm;20.39;3.76;4.65;4.73;4.3;0;7,8,22;Quatro cantos metálicos. Representação como filtro de modo comum.
+L6;B;3 Isolamento e secundário;montado;L?;cm;13.93;3.13;3.29;3.2;2.6;0;7,8,22;
+C39;B;3 Isolamento e secundário;montado;C?;c;25.48;3.94;0.56;1.12;0.5;0;7,8,17,22;
+C40;B;3 Isolamento e secundário;montado;C?;c;24.37;3.94;0.56;1.12;0.5;0;7,8,17,22;
+C41;B;3 Isolamento e secundário;montado;C?;c;11.55;3.18;0.56;1.12;0.5;0;7,8,17,22;
+C42;B;3 Isolamento e secundário;montado;C?;c;10.45;3.18;0.56;1.12;0.5;0;7,8,17,22;
+J3;F;3 Isolamento e secundário;montado;22V;oblique;78.02;5.89;6.85;4.25;6.7;34;5,6,12;Observam-se duas duplas de ilhas. A ordem local acompanha o eixo da foto de frente. Tensões e cores não constituem pinagem verificada.
+XSM12;B;3 Isolamento e secundário;montado;C?;c;9.44;30.74;1.48;0.73;0.55;0;8,17,22;Cerâmico sem designador legível entre R39 e U7 na foto 8. Compensação RC provável.
+PC56;F;4 Elevação;ilha livre;-;spare;34.1;5.5;2.42;8.05;0.0;0;3,6;Ilhas grandes sem corpo visível junto de PC58.
+PC58;F;4 Elevação;montado;47u 35V;alu;40.3;5.56;6.6;6.6;8.0;0;3,5,6;Positivo indicado por um sinal + junto à ilha inferior da foto 5.
+PR11;F;4 Elevação;montado;R?;r;44.64;4.98;1.45;0.71;0.45;0;5,6;Referência legível entre PC58 e PC23 nas fotos 5 e 6. A cola cobre o trajeto.
+PC23;F;4 Elevação;montado;C?;c;49.22;4.08;3.25;1.65;1.2;0;3,5,6;
+PC57;B;4 Elevação;montado;C?;c;29.24;6.54;1.65;3.24;1.15;0;7,8,17,22,23;
+PL2;B;4 Elevação;montado;L?;cm;33.86;6.32;4.7;4.9;4.15;0;7,9,22,23;Possível filtro a quatro terminais no ramo que alimenta o elevador.
+PC59;B;4 Elevação;montado;C?;c;38.05;6.04;1.68;3.26;1.3;0;7,9,15,22,23;
+PC60;B;4 Elevação;montado;C?;c;40.73;6.04;1.68;3.26;1.3;0;7,9,15,22,23;
+PC61;B;4 Elevação;montado;C?;c;43.39;6.04;1.68;3.26;1.3;0;7,9,15,22,23;
+PR22;B;4 Elevação;montado;60m;r;39.22;12.73;1.65;3.26;0.72;0;7,9,15,22,23;R060 no lado mais próximo de PL2. Cobre comum nas duas pontas com PR78, par de pistas finas para PU1.
+PR78;B;4 Elevação;montado;60m;r;41.98;12.73;1.65;3.26;0.72;0;7,9,15,22,23;R060. Resistência equivalente proposta de 30 mΩ.
+PQ9;F;4 Elevação;montado;D011 N10R;fet;40.48;14.24;6.0;5.0;1.1;0;3,5,6,M09;M09 e foto 5. Trilhas e vias sob o dreno compatíveis com desconexão em série.
+XL2;F;4 Elevação;montado;121;block;52.56;14.39;12.85;12.85;8.2;0;1,3,5,6;120 µH é uma interpretação a testar, não uma medição.
+PQ17;F;4 Elevação;montado;B030 N10R;fet;63.45;10.38;5.0;6.0;1.1;0;5,6,M07,M08;M07 e M08, pino 1 junto à fileira de vias. Candidata a chave inferior.
+PQ16;F;4 Elevação;montado;B030 N10R;fet;63.45;16.91;6.0;5.0;1.1;0;5,6,M08;Corpo girado de 90 graus em relação a PQ17. Dreno junto ao positivo de PC64.
+PU1;B;4 Elevação;montado;LM5121MH;tssop;53.05;7.58;4.4;6.5;1.2;0;7,9,16,23,M05;M05 e foto 16. Nomes dos 20 terminais segundo a TI. O pad térmico EP aparece como 21.
+PD108;B;4 Elevação;montado;F09;d;50.33;13.13;3.1;1.58;1.13;0;7,9,16,23;Foto 16. Hipótese de diodo de circulação indicado na aplicação da TI.
+PC17;B;4 Elevação;montado;C?;c;48.15;9.1;0.57;1.18;0.55;0;7,9,16,23;
+PR6;B;4 Elevação;montado;R?;r;46.58;9.78;1.41;0.69;0.47;0;7,9,16,23;
+PR5;B;4 Elevação;montado;R?;r;46.58;8.66;1.41;0.69;0.47;0;7,9,16,23;
+XSM8;B;4 Elevação;montado;R?;r;46.58;7.54;1.41;0.69;0.47;0;9,16;Peça escura entre PR5 e XSM9 na foto 16. Valor e designador ilegíveis.
+XSM9;B;4 Elevação;montado;C?;c;46.58;6.42;1.41;0.69;0.51;0;9,16;Cerâmico claro ao lado da trilha que parte do pino 7, foto 16.
+PR82;B;4 Elevação;montado;R?;r;46.58;5.3;1.41;0.69;0.47;0;7,9,16,23;
+PR27;B;4 Elevação;montado;R?;r;50.39;3.51;1.36;0.68;0.47;0;7,9,16,23;
+XSM10;B;4 Elevação;montado;R?;r;51.99;2.99;0.59;1.2;0.46;0;9,16;Resistor aparente na dupla entre PR27 e PC37. Uma trilha contorna o CI até a saída.
+XSM11;B;4 Elevação;montado;R?;r;53.04;2.99;0.59;1.2;0.46;0;9,16;Segundo corpo da dupla visível nas fotos 9 e 16.
+PC37;B;4 Elevação;montado;C?;c;54.63;3.57;1.36;0.67;0.57;0;7,9,16,23;
+PC38;B;4 Elevação;montado;C?;c;54.63;2.49;1.36;0.67;0.57;0;7,9,16,23;
+PR30;B;4 Elevação;montado;R?;r;58.99;3.24;1.39;0.68;0.47;0;7,9,16,23;
+PC97;B;4 Elevação;montado;C?;c;58.99;4.32;1.39;0.68;0.55;0;7,9,16,23;
+PR31;B;4 Elevação;montado;R?;r;58.99;5.41;1.39;0.68;0.47;0;7,9,16,23;
+PD14;B;4 Elevação;montado;D?;d;58.99;6.91;1.41;0.77;0.65;0;7,9,16,23;Possível diodo de limitação no comando LO. Conferir via oculta e polaridade.
+PC18;B;4 Elevação;montado;C?;c;60.11;9.15;2.52;1.29;0.98;0;7,9,16,23;
+PC98;B;4 Elevação;montado;C?;c;57.87;11.04;0.6;1.16;0.52;0;7,9,16,23;
+PD16;B;4 Elevação;montado;CA;d;60.89;11.56;3.1;1.58;1.1;0;7,9,16,23;
+PD15;B;4 Elevação;montado;D?;d;59.65;18.84;0.67;1.42;0.65;0;7,9,16,23;
+PR32;B;4 Elevação;montado;R?;r;61.14;18.84;0.67;1.42;0.49;0;7,9,16,23;
+PC64;F;5 Saída de 54 V;montado;18u 63V;alu;71.42;9.45;6.6;6.6;8.0;0;5,6;
+PC8;B;5 Saída de 54 V;montado;C?;c;68.32;10.64;1.66;3.26;1.2;0;7,9,15,23;Foto 16. PC8 fica mais distante de PU1 que PC9.
+PC9;B;5 Saída de 54 V;montado;C?;c;65.51;10.64;1.66;3.26;1.2;0;7,9,15,23;
+PL10;B;5 Saída de 54 V;montado;1R0;l;69.55;17.24;4.66;4.35;3.75;0;7,9,23;Código compatível com 1 µH. As duas ilhas ficam no eixo vertical da foto 9.
+PC7;B;5 Saída de 54 V;montado;C?;c;74.19;16.13;1.67;3.27;1.2;0;7,9,15,23;
+PL1;B;5 Saída de 54 V;montado;L?;cm;78.04;16.51;3.73;3.5;2.85;0;7,9;Corpo magnético menor no caminho entre PC7 e PC6. Estimativa de quatro terminais.
+PC5;F;5 Saída de 54 V;montado;18u 63V;alu;82.36;17.65;6.6;6.6;8.0;0;5,6;Posição relativa aos indutores deduzida pelo cobre e vias. Pode pertencer a outro trecho do filtro.
+PC6;B;5 Saída de 54 V;montado;C?;c;82.15;17.47;1.66;3.26;1.23;0;7,9,15;
+XJ2;F;5 Saída de 54 V;montado;54V;plug;84.04;11.55;6.8;4.3;6.7;0;5,6,12;Quatro furos em linha, dois pares de ilhas separados pela máscara. A ordem de cores aparece invertida em relação a J3.

@@ -13,3 +13,7 @@
 *.pdf binary
 Fonte-UDR-3D.html binary
 video/media/texts/*.svg binary
+
+*.glb binary
+*.blend binary
+*.wrl binary

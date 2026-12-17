@@ -1,5 +1,15 @@
 # A fonte do UniFi Dream Router
 
+## Revisão 09 · Placa, esquema e simulações
+
+**[Abrir a revisão atual](revisao09/README.md)** · [Esquema em seis páginas](revisao09/kicad/Circuitos.pdf) · [KiCad](revisao09/kicad/UDR_09.kicad_pro) · [Blender](revisao09/3d/UDR_09.blend) · [GLB](revisao09/3d/UDR_09.glb) · [Simulações](revisao09/simulacao/README.md)
+
+![Reconstrução da fonte R09, com os chicotes e o transformador ATQ27-455](revisao09/3d/frente.png)
+
+A reconstrução liga 119 posições no esquema e na placa, com 106 corpos de componentes e 60 redes propostas. **34 terminais ficaram sem atribuição, 12 deles em peças montadas.** O modelo combina fotografias, dados do fabricante e hipóteses de engenharia. A documentação indica a procedência de cada ligação. É um estudo sem validação física. Não fabricar ou energizar.
+
+## Arquivo fotográfico e visualizador anterior
+
 **[Baixar o visualizador 3D](https://github.com/tarikdsm/Placa_potencia_DM/raw/refs/heads/main/Fonte-UDR-3D.html)** · [Projeto completo em ZIP](https://github.com/tarikdsm/Placa_potencia_DM/archive/refs/heads/main.zip) · [Vídeo narrado de 2min27s](video/Fonte_UDR.mp4) · [Esquema em PDF](esquema/Fonte_DM.pdf)
 
 ![Visualizador 3D com os componentes da fonte e o painel de pendências](visualizador/previas/placa.png)
@@ -17,13 +27,13 @@ Para consultar os vídeos, o [mapa fotográfico](index.html) e o [laboratório v
 | Atalho no Windows | O que abre |
 | --- | --- |
 | [Abrir.cmd](Abrir.cmd) | Mapa interativo com 23 fotos, [dez micrografias](index.html#microscopia) e [quatro filmagens](index.html#videos). Selecione uma face ou busque uma referência ou marcação. |
-| [Placa-3D.cmd](Placa-3D.cmd) | [Placa editável no KiCad](kicad/Mapa_DM.kicad_pcb). Use Alt + 3 para girar a montagem. Há também imagens da [frente](kicad/frente-3D.png) e do [verso](kicad/verso-3D.png). |
-| [Esquema.cmd](Esquema.cmd) | [Esquema no KiCad](esquema/Fonte_DM.kicad_sch). As linhas tracejadas indicam hipóteses. |
-| [Simular.cmd](Simular.cmd) | [Modelo didático integrado](simulacoes/conjunto.cir) no LTspice. Use Run para calcular as curvas. |
+| [Placa-3D.cmd](Placa-3D.cmd) | [Placa editável no KiCad](revisao09/kicad/UDR_09.kicad_pcb). Use Alt + 3 para girar a montagem. Há também imagens da [frente](revisao09/3d/frente.png) e do [verso](revisao09/3d/verso.png). |
+| [Esquema.cmd](Esquema.cmd) | [Esquema no KiCad](revisao09/kicad/UDR_09.kicad_sch). As propriedades de cada símbolo indicam hipóteses. |
+| [Simular.cmd](Simular.cmd) | [Modelo didático integrado](revisao09/simulacao/Fonte_LTspice.cir) no LTspice. Use Run para calcular as curvas. |
 
-O [inventário](kicad/posicoes.csv) contém **113 posições**, 26 na frente e 87 no verso, incluindo cinco locais aparentemente desocupados e a área de cobertura azul. O [mapa](kicad/LEIA-ME.md) representa 31 trajetos visíveis e 42 pontos de solda. A escala é **aproximadamente 100 × 75 mm**, derivada da foto 14. As alturas 3D são ilustrativas. A letra X no início de uma referência indica um nome local.
+O [inventário anterior](kicad/posicoes.csv) contém **113 posições**, 26 na frente e 87 no verso, incluindo cinco locais aparentemente desocupados e a área de cobertura azul. O [mapa](kicad/LEIA-ME.md) representa 31 trajetos visíveis e 42 pontos de solda. A escala é **aproximadamente 100 × 75 mm**, derivada da foto 14. As alturas 3D são ilustrativas. A letra X no início de uma referência indica um nome local.
 
-O [esquema parcial](esquema/LEIA-ME.md) usa 53 símbolos, com [17 grupos locais de conexões](esquema/redes_locais.csv) inferidos visualmente. Os demais trajetos são hipóteses gráficas ou ficam em aberto. O mapa, o esquema e os modelos de simulação são arquivos independentes. O KiCad não tem cobre funcional roteado neste projeto.
+O [esquema parcial](esquema/LEIA-ME.md) usa 53 símbolos, com [17 grupos locais de conexões](esquema/redes_locais.csv) inferidos visualmente. Os demais trajetos são hipóteses gráficas ou ficam em aberto. O mapa, o esquema e os modelos de simulação são arquivos independentes. Essa versão histórica não contém cobre roteado. A revisão 09 inclui uma proposta de roteamento.
 
 ## Microscopia de 17 de dezembro de 2026
 
@@ -49,9 +59,9 @@ Na [galeria Dino-Lite](index.html#microscopia), clique na imagem para ampliar a 
 | Superior | Branco | [T1_WHITE](index.html#T1_WHITE) · S33 | [22](fotos/originais/22.jpg) |
 | Superior | Preto | [T1_BLACK](index.html#T1_BLACK) · S32 | [22](fotos/originais/22.jpg) |
 
-A função de cada fio e a polaridade dos enrolamentos permanecem em aberto. O proprietário informou que a [gota azul no verso](index.html#XG1) cobre os três terminais da [peça preta colada a T1](index.html#XQ1). A aba metálica, a posição e a proximidade de R20 (R470, 0,47 Ω) e de U4 favorecem a hipótese de chave do primário. Não se vê o código da peça nem o destino de cada terminal. A [foto 18](fotos/originais/18.jpg) permite ler uP9307PSAA em U4. A [micrografia M01](index.html#M01) mostra também DFCG000.01 e 2210. Um [registro comercial de 26/05/2025](https://www.volza.com/p/pwm-controller/hsn-code-8542/export-data/) lista o uP9307PSAA como controlador PWM. Não foi localizada uma ficha primária de pinagem. A [foto 20](fotos/originais/20.jpg) documenta U4, a gota, R20, D1 e o local vazio D2.
+A [ficha encontrada para o ATQ27-455](revisao09/README.md#t1-e-a-retificação-no-retorno) indica um secundário nos fios claro e preto e uma saída de folha de cobre compatível com o amarelo. O proprietário informou que a [gota azul no verso](index.html#XG1) cobre os três terminais da [peça preta colada a T1](index.html#XQ1). A aba metálica, a posição e a proximidade de R20 (R470, 0,47 Ω) e de U4 favorecem a hipótese de chave do primário. Não se vê o código da peça nem o destino de cada terminal. A [foto 18](fotos/originais/18.jpg) permite ler uP9307PSAA em U4. A [micrografia M01](index.html#M01) mostra também DFCG000.01 e 2210. Um [registro comercial de 26/05/2025](https://www.volza.com/p/pwm-controller/hsn-code-8542/export-data/) lista o uP9307PSAA como controlador PWM. Não foi localizada uma ficha primária de pinagem. A [foto 20](fotos/originais/20.jpg) documenta U4, a gota, R20, D1 e o local vazio D2.
 
-A arquitetura provável é [flyback](https://www.ti.com/document-viewer/lit/html/SSZTCW6). Enquanto a chave conduz, cresce a energia no campo magnético. Quando ela abre, o secundário entrega energia através de um retificador. As fotos não revelam a relação de espiras nem a fase dos enrolamentos. R37 e R38 trazem 2613, ou 261 kΩ cada. A ligação aparente em paralelo com C2 pode integrar uma rede que limita transientes. Faltam os valores de C2, C31, C35 e C36 e as ligações completas dos diodos.
+A arquitetura provável é [flyback](https://www.ti.com/document-viewer/lit/html/SSZTCW6). Enquanto a chave conduz, cresce a energia no campo magnético. Quando ela abre, o secundário entrega energia através de um retificador. A [ficha da Semitel](https://www.semitelint.com/download_detail_74e1jUltPYLMrhzK6ECpi3re4poKWQueoWqFWS6Z4BA#page=3) indica 31 espiras no primário, 4 no secundário e 3 no auxiliar. R37 e R38 trazem 2613, ou 261 kΩ cada. A ligação aparente em paralelo com C2 pode integrar uma rede que limita transientes. Faltam os valores de C2, C31, C35 e C36 e as ligações completas dos diodos.
 
 **5. Saída principal e realimentação.** D6 mostra 10T100 em [M03](index.html#M03). Os dois eletrolíticos de 330 µF / 35 V perto de T1 são compatíveis com filtragem dos 22 V. A marcação de U8 corresponde ao [optoacoplador Lite-On LTV-1008](https://uploadcdn.oneyac.com/attachments/files/brand_pdf/lite-on/6E/1F/LTV-10XX-G_series__Rev.K.pdf#page=3). U7 é provavelmente uma [referência ajustável TL432AI](https://www.ti.com/lit/ds/symlink/tl431.pdf#page=44). Ela poderia controlar a corrente do LED de U8, que transmitiria ao primário um sinal óptico de erro para ajustar a energia por ciclo. A função e a classe de segurança do disco azul C17 continuam abertas. Ele é uma peça diferente da gota azul do verso.
 
@@ -75,7 +85,7 @@ No [mapa](index.html#videos), os botões de tempo pausam as prévias em sete pon
 | [IMG_9553](fotos/filmagens/IMG_9553.mov) | 6,2 s | Os conectores de saída ficam junto ao bloco 121. A marca de 22 V é visível no conector oblíquo. |
 | [IMG_9556](fotos/filmagens/IMG_9556.mov) | 10,8 s | A vista superior mostra o número 33 na borda de XC2 e ajuda a localizar a fileira de quatro terminais em relação ao filtro. |
 
-## Três experiências virtuais
+## Três experiências virtuais da revisão anterior
 
 - **Filtragem.** Selecione 33, 68 e 101 µF no [laboratório](simulacoes/laboratorio.html) e compare a ondulação entre os picos da rede. O navegador mostra dados calculados pelo LTspice.
 - **Elevação.** Troque o ciclo de trabalho de 55% para 59,26% e alterne entre diodo e retificação síncrona. No modelo síncrono em malha aberta a média muda de 48,62 V para 53,64 V.
@@ -91,7 +101,9 @@ Na raiz do projeto, use [`./dm`](dm) para ver os comandos. O script procura os p
 | --- | --- |
 | `./dm mapa`, `./dm 3d`, `./dm laboratorio` | Abre o mapa fotográfico, o visualizador ou o laboratório no navegador padrão. |
 | `./dm esquema`, `./dm placa` | Abre o esquema ou a placa no KiCad. Use **Alt + 3** no editor da placa para ver os volumes. |
-| `./dm simular` | Abre o modelo integrado no LTspice. |
+| `./dm modelo`, `./dm simular` | Abre o conjunto no Blender ou o modelo comutado no LTspice. |
+| `./dm conferir`, `./dm cad estudio` | Confere os arquivos da R09 ou regenera o CAD, os modelos 3D e as imagens. |
+| `./dm bancada --lt` | Executa os experimentos da R09 e compara os dois simuladores. |
 | `./dm ensaios`, `./dm variacoes` | Executa os quatro ensaios e atualiza as curvas. O segundo comando também recalcula os 13 cenários do laboratório. |
 | `./dm gerar` | Regenera os arquivos KiCad, o inventário, os mapas e o PDF. Salve à parte as edições manuais nesses arquivos antes de executá-lo. |
 | `./dm video` | Renderiza o vídeo em `.local/video/Fonte_UDR.mp4` com as oito falas WAV existentes e atualiza a legenda e a faixa de áudio combinada. |

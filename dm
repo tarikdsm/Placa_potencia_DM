@@ -8,9 +8,24 @@ case ${1:-ajuda} in
   mapa) exec xdg-open "$PWD/index.html" ;;
   3d) exec xdg-open "$PWD/Fonte-UDR-3D.html" ;;
   laboratorio) exec xdg-open "$PWD/simulacoes/laboratorio.html" ;;
-  esquema) exec eeschema "$PWD/esquema/Fonte_DM.kicad_sch" ;;
-  placa) exec pcbnew "$PWD/kicad/Mapa_DM.kicad_pcb" ;;
-  simular) exec ltspice "$PWD/simulacoes/conjunto.cir" ;;
+  esquema) exec eeschema "$PWD/revisao09/kicad/UDR_09.kicad_sch" ;;
+  placa) exec pcbnew "$PWD/revisao09/kicad/UDR_09.kicad_pcb" ;;
+  simular) exec ltspice "$PWD/revisao09/simulacao/Fonte_LTspice.cir" ;;
+  modelo)
+    app=${BLENDER:-blender}
+    if [[ -z ${BLENDER:-} && -x /snap/blender/current/blender ]]; then app=/snap/blender/current/blender; fi
+    exec "$app" "$PWD/revisao09/3d/UDR_09.blend"
+    ;;
+  conferir) exec ./revisao09/cad.sh conferir ;;
+  cad) shift; exec ./revisao09/cad.sh "$@" ;;
+  bancada)
+    shift
+    python3 revisao09/simulacao/ensaios.py "$@"
+    exec python3 revisao09/simulacao/graficos.py
+    ;;
+  esquema07) exec eeschema "$PWD/esquema/Fonte_DM.kicad_sch" ;;
+  placa07) exec pcbnew "$PWD/kicad/Mapa_DM.kicad_pcb" ;;
+  simular07) exec ltspice "$PWD/simulacoes/conjunto.cir" ;;
   ensaios|variacoes)
     runner=plugins/kicad-happy/skills/spice/scripts/run_external_deck.py
     for modelo in entrada elevador sincrono conjunto; do
@@ -49,7 +64,12 @@ Use ./dm seguido do comando desejado.
   laboratorio   Abrir o laboratório no navegador
   esquema       Editar o esquema no KiCad
   placa         Editar a placa no KiCad (Alt + 3 para a vista 3D)
-  simular       Abrir conjunto.cir no LTspice
+  modelo        Abrir a montagem editável no Blender
+  simular       Abrir Fonte_LTspice.cir no LTspice
+  conferir      Conferir a paridade do esquema, o DRC, o ERC e o GLB
+  cad           Recriar CAD e GLB da revisão 09 (cad estudio inclui Blender)
+  bancada       Simular a revisão 09 no ngspice (--lt também compara o LTspice)
+  esquema07, placa07 e simular07 abrem os arquivos anteriores
   ensaios       Rodar os quatro modelos e atualizar curvas.json
   variacoes     Rodar os ensaios e atualizar os 13 cenários do laboratório
   gerar         Recriar os arquivos KiCad, o PDF, o inventário e os mapas HTML e SVG
