@@ -28,6 +28,8 @@ Os dois MP4 completos têm **21.534 quadros**, 1920 × 1080, 24 quadros/s, H.264
 - **09:00 a 12:36** · Realimentação por luz, conversor síncrono, resistor de medida e limite de corrente do modelo.
 - **12:36 até o final** · Degrau de carga, comparação entre ngspice e LTspice, ensaio com o [modelo de PU1 da TI](../simulacao/fabricante/README.md) e as conexões que permanecem em investigação.
 
+Após ver o capítulo 7, abra o [estudo do fio preto](../simulacao/retorno/README.md) ou a seção **Simulação** do [visualizador](../inspecao/README.md). É possível repetir a comparação com dois modelos adicionais de D6, alterar o limite proposto para D11 e ver o que muda quando a porta de XQ1 leva mais tempo para carregar. Essas variações complementam o circuito usado no filme.
+
 As cenas de PQ9, PQ16 e PQ17 comparam as marcas D011 e B030 com os [encapsulamentos H8](../README.md#quais-são-os-três-mosfets-do-elevador). No capítulo 8, a primeira linha de picos usa a mesma chave equivalente das curvas narradas. A segunda mostra a [simulação complementar com a curva de capacitância de XQ1](../simulacao/microscopia/README.md). Além da capacitância, o segundo modelo adota outra resistência de condução e evita duplicar a capacitância da junção. Os dois valores de dispersão de T1 são reproduzidos nas mesmas condições de entrada e carga.
 
 As [micrografias M11 a M14](../README.md#capacitores-cinza-e-chave-colada-a-t1) permitiram ler 0,33 µF e 0,1 µF nos capacitores de filme e propor o HCI70R600 para XQ1. O início da marcação fica parcialmente encoberto. O ponto de solda do fio dourado foi confirmado pelo proprietário. A atribuição à folha de cobre é uma interpretação da [ficha da Semitel, pp. 3, 4 e 7](https://www.semitelint.com/download_detail_74e1jUltPYLMrhzK6ECpi3re4poKWQueoWqFWS6Z4BA#page=3) e da [foto 22](../../fotos/originais/22.jpg). As formas de onda vêm dos [circuitos e dados de simulação](../simulacao/README.md). Posições, cores das camadas internas, trajetórias luminosas e velocidades de animação servem para visualizar o princípio de funcionamento. Consulte as [hipóteses, evidências e referências](../README.md) antes de interpretar os valores.
@@ -46,6 +48,8 @@ Na raiz do clone, use os atalhos abaixo. Para verificar arquivos baixados, salve
 
 ```bash
 ./dm assistir
+./dm assistir --legendado
+./dm assistir --previa
 ./dm filme --verificar
 ./dm filme
 ```
@@ -56,7 +60,7 @@ O comando `./dm filme` renderiza as duas edições e substitui os MP4 locais. `.
 
 - Ambiente testado com Python 3.11, FFmpeg e FFprobe 6.1, libx264, zscale, tonemap, libsoxr, DejaVu Sans e OpenGL 4.3 ou superior por EGL. A geração das imagens usa GPU e dispensa uma sessão do Blender. As dependências estão em [requirements.txt](../../requirements.txt) e [revisao09/requirements.txt](../requirements.txt).
 - `entrega.sh` prepara as mídias, gera as malhas numéricas, cria as capas e a trilha, renderiza as duas imagens de cada capítulo e chama [publicar.py](publicar.py). A etapa de publicação salva arquivos no computador. Não envia o filme para um serviço externo.
-- `./dm filme --verificar` decodifica os dois MP4 integralmente, compara os capítulos e os 306 textos e tempos da faixa selecionável com o SRT, verifica a cadência dos quadros, compara a região das legendas fixas nas duas versões quadro a quadro e mede o áudio. O relatório local fica em `.local/r09/filme/controle.json`.
+- `./dm filme --verificar` decodifica os dois MP4 integralmente, compara os capítulos e os 312 textos e tempos da faixa selecionável com o SRT, verifica a cadência dos quadros, compara a região das legendas fixas nas duas versões quadro a quadro e mede o áudio. O relatório local fica em `.local/r09/filme/controle.json`.
 - Para revisar um capítulo sem exportar o filme todo, após a preparação, execute `.venv/bin/python revisao09/filme/render.py --teste 06 --tempos .2,.6,.85`. Os JPEGs ficam em `.local/r09/filme/prev/`.
 
 ### Se o texto da voz mudar

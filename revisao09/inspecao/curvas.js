@@ -107,6 +107,108 @@ const experiencias = {
     nota: 'Alinhamento pelo desligamento anterior ao maior pico de cada caso. O circuito de proteção e a leitura da peça são hipóteses. O modelo não inclui avalanche. Nenhuma dessas curvas estabelece margem de operação.',
     refs: ['XQ1', 'C2', 'D10', 'R37', 'R38', 'T1'],
   },
+  retorno: {
+    nome: 'D6 · fio preto',
+    arquivos: { retorno_coss: 'Trocar a chave XQ1', retorno_dx: 'Incluir D11' },
+    unidade: 'ns',
+    eixo: 'Tempo após o início do ciclo de maior pico em cada simulação.',
+    comum: true,
+    grupo: [
+      ['filme_V', 'Chave do filme', 'V', 2],
+      ['detalhe_V', 'Coss variável', 'V', 2],
+    ],
+    outros: {
+      retorno_dx: [
+        ['filme_V', 'Sem limitador', 'V', 2],
+        ['detalhe_V', 'D11 · 100 V a 1 mA', 'V', 2],
+      ],
+    },
+    texto:
+      'A 230 V de entrada, o fio preto sobe em relação ao retorno SEC. Com a chave do filme o pico passa de 125 V. Troque a representação de XQ1 ou acrescente o limitador sugerido pela marca DX.',
+    nota: 'Passo máximo de 40 ns. Em «D6 · precisão», veja o pico de 89,85 V mudar com o cálculo. D11 foi aproximado por segmentos de reta. O pico não identifica nenhum dos dois diodos.',
+    refs: ['D6', 'D11', 'T1', 'XQ1'],
+  },
+  passo: {
+    nome: 'D6 · precisão',
+    arquivos: { passo_curva: 'Coss variável', passo_fixo: 'XQ1 do filme' },
+    unidade: 'ns',
+    eixo: 'Tempo desde o início do ciclo de maior pico em cada simulação.',
+    comum: true,
+    grupo: [
+      ['anterior_V', 'Passo máx. · 40 ns', 'V', 2],
+      ['fino_V', 'Passo máx. · 5 ns', 'V', 2],
+    ],
+    outros: {
+      passo_fixo: [
+        ['anterior_V', 'Passo máx. · 40 ns', 'V', 2],
+        ['fino_V', 'Passo máx. · 10 ns', 'V', 2],
+      ],
+    },
+    texto:
+      'Com Coss variável, o pico simulado em D6 sobe de 89,85 V para 114,43 V ao apertar a tolerância e reduzir o passo máximo. Com a chave do filme, ele muda menos de 0,3 V.',
+    nota: 'O simulador usa passos adaptativos. A tolerância relativa cai de 0,0004 a 0,00005 ou 0,0001. O refinamento também desloca o relógio do elevador em 1 ps. Nenhum pico é uma medição. Entrada de 230 V, sem D11.',
+    refs: ['D6', 'XQ1', 'T1', 'D11'],
+  },
+  d6: {
+    nome: 'D6 · dois retificadores',
+    arquivos: { d6_filme: 'XQ1 do filme', d6_coss: 'Coss variável', d6_canal: 'Canal e porta · 50 Ω' },
+    unidade: 'ns',
+    eixo: 'Tempo desde o início do ciclo de maior pico de tensão em cada simulação.',
+    comum: true,
+    grupo: [
+      ['base_V', 'Retificador inicial', 'V', 2],
+      ['analogo_V', 'Ajuste · PMEG', 'V', 2],
+    ],
+    texto:
+      'Trocar apenas o modelo de D6 altera o pico no fio preto. A alternativa usa os valores típicos de um retificador com dois ânodos e um cátodo comum, de marcação diferente da peça real.',
+    nota: 'Entrada de 230 V, 150 pF em paralelo e passo máximo de 40 ns. Veja também «D6 · precisão». Os modelos não incluem ruptura nem o ramo de D11. Valores acima de 100 V são extrapolações matemáticas. Nenhum dos dois retificadores foi identificado na placa.',
+    refs: ['D6', 'T1', 'XQ1', 'D11'],
+  },
+  sl: {
+    nome: 'D6 · sufixo 10T100',
+    arquivos: { sl_filme: 'XQ1 do filme', sl_coss: 'Coss variável', sl_canal: 'Canal e porta · 50 Ω' },
+    unidade: 'ns',
+    eixo: 'Tempo desde o início do ciclo de maior pico em cada simulação.',
+    comum: true,
+    grupo: [
+      ['base_V', 'Retificador inicial', 'V', 2],
+      ['sl_V', 'Ajuste · SL10T100', 'V', 2],
+    ],
+    texto:
+      'Em M03 lemos 10T100. O SL10T100 tem o mesmo sufixo e duas pernas de um lado, mas o emblema do catálogo é diferente. Usamos a queda de tensão e a capacitância desse exemplo para estudar D6.',
+    nota: 'Entrada de 230 V, 150 pF em paralelo, passo máximo de 40 ns. Sem D11 e sem ruptura. Há um só ponto de capacitância na ficha. O componente real continua sem identificação segura.',
+    refs: ['D6', 'T1', 'XQ1', 'D11'],
+  },
+  dx: {
+    nome: 'D11 · pulso de corrente',
+    arquivos: { dx100: '100 V a 1 mA', dx111: '111 V a 1 mA' },
+    unidade: 'ns',
+    eixo: 'Tempo desde o início do ciclo de maior tensão em cada simulação.',
+    grupo: [
+      ['reversa_V', 'Fio preto · SEC', 'V', 2],
+      ['corrente_A', 'D11 · supressor?', 'A', 3],
+    ],
+    texto:
+      'A marca DX aparece em tabelas de supressores bidirecionais. Observe a corrente calculada quando a tensão do fio preto entra na região de condução do modelo. Alterne os dois extremos da faixa de catálogo.',
+    nota: 'O modelo estático não reproduz o tempo de resposta da peça. A tensão de pico é simulada com 230 V de entrada, Coss variável, passo máximo de 5 ns e tolerância relativa de 0,00005.',
+    refs: ['D11', 'D6', 'XQ1', 'T1'],
+  },
+  fechar: {
+    nome: 'XQ1 · transição',
+    arquivos: { porta_xq: 'Porta e fonte', dreno_xq: 'Dreno e fonte', preto_xq: 'Fio preto e SEC' },
+    unidade: 'ns',
+    eixo: 'Tempo após o início do ciclo de maior pico no fio preto em cada ensaio.',
+    comum: true,
+    grupo: [
+      ['rapido_V', 'Acionamento · 25 Ω', 'V', 2],
+      ['lento_V', 'Acionamento · 50 Ω', 'V', 2],
+    ],
+    texto:
+      'Compare a carga da porta, a queda da tensão de dreno e o pulso no secundário. A resistência total de acionamento modifica o tempo de transição do transistor.',
+    nota: 'Modelo aproximado de canal e capacitâncias a 230 V de entrada, com comando de 10 V e sem limitação por D11. As resistências são valores de estudo. A peça XSM1 está parcialmente coberta.',
+    refs: ['XQ1', 'XSM1', 'U4', 'T1', 'D6'],
+    inicio: 40,
+  },
   optica: {
     nome: 'U7 · onde medir?',
     arquivos: { opto: 'R42 · 10,70 kΩ', optob: 'R42 · 11,06 kΩ' },
@@ -148,6 +250,36 @@ const experiencias = {
       'O mínimo das duas saídas de 54 V é quase igual. Siga a curva até 3,15 ms. A tensão na simulação com LM5121 ultrapassa 54 V durante a recuperação.',
     nota: 'A primeira curva inclui o flyback. A segunda usa 22 V fixos. As duas começam com capacitores carregados e usam os mesmos componentes de potência do elevador.',
     refs: ['PU1', 'XL2', 'PQ16', 'PQ17', 'XJ2'],
+  },
+  chaves: {
+    nome: 'PU1 · chaves H8',
+    arquivos: { carga_h8: 'Médias de 10 µs' },
+    unidade: 'ms',
+    comum: true,
+    grupo: [
+      ['base_V', 'Saída · modelo base', 'V', 3],
+      ['h8_V', 'Saída · chaves H8', 'V', 3],
+    ],
+    texto:
+      'O LM5121 da TI recebe 22 V. Aos 1,5 ms de simulação, a corrente nominal da carga passa de 0,30 a 0,50 A. Compare as médias da saída antes e depois de aproximar os três MOSFETs pelas fichas.',
+    nota: 'O recorte começa no centro da primeira janela de 10 µs. As capacitâncias foram fixadas em um ponto de catálogo. As curvas não reproduzem todas as perdas nas chaves.',
+    refs: ['PU1', 'PQ9', 'PQ16', 'PQ17', 'XL2'],
+  },
+  h8: {
+    nome: 'H8 · portas',
+    arquivos: { h8_lo: 'PQ17 · chave inferior', h8_ho: 'PQ16 · chave superior' },
+    unidade: 'ns',
+    eixo: 'O tempo zero marca a passagem de PQ17 por 2,2 V na descida.',
+    comum: true,
+    grupo: [
+      ['base_V', 'Porta · modelo base', 'V', 2],
+      ['h8_V', 'Porta · chaves H8', 'V', 2],
+    ],
+    texto:
+      'Na mesma troca de comando, PQ17 desliga e PQ16 recebe o pulso seguinte. Acompanhe a tensão entre porta e fonte em cada uma das chaves.',
+    nota: 'As formas de onda foram alinhadas por uma borda de PQ17 no fim de cada simulação. O limite de 2,2 V serve para comparar tempos. Ele não indica a corrente real de canal.',
+    refs: ['PU1', 'PQ17', 'PQ16', 'PR32'],
+    inicio: 75,
   },
   partida: {
     nome: 'PU1 · rampa',
@@ -222,7 +354,7 @@ class Oscilo {
     this.freq = !!a.frequencia_Hz;
     this.tempo = this.freq
       ? a.frequencia_Hz.map((f) => f * 0.001)
-      : a.apos_abertura_us || a.tempo_s.map((t) => (t - a.tempo_s[0]) * escala);
+      : a.tempo_ns || a.apos_abertura_us || a.tempo_s.map((t) => (t - a.tempo_s[0]) * escala);
     this.eixo = this.freq ? this.tempo.map(Math.log10) : this.tempo;
     this.ini = this.eixo[0];
     this.fim = this.eixo.at(-1);
@@ -238,6 +370,11 @@ class Oscilo {
     if (u.exp === 'xq1' || u.exp === 'lm' || u.exp === 'partida') {
       const serie = this.vals[u.exp === 'partida' ? 0 : 1];
       this.cursor = serie.v.indexOf(u.exp === 'lm' ? serie.min : serie.max);
+    }
+    if (['d6', 'passo', 'sl', 'dx'].includes(u.exp)) this.cursor = this.vals[1].v.indexOf(this.vals[1].max);
+    if (u.exp === 'retorno' || u.exp === 'chaves') {
+      const serie = this.vals[0];
+      this.cursor = serie.v.indexOf(u.exp === 'chaves' ? serie.min : serie.max);
     }
     this.dimensionar();
   }
@@ -286,7 +423,7 @@ class Oscilo {
       g.lineTo(x1, y1);
       g.stroke();
     };
-    const te = `${num(this.tempo[this.cursor], this.e.unidade === 'ns' ? 0 : this.freq && this.tempo[this.cursor] >= 1000 ? 1 : 3)} ${this.e.unidade}`;
+    const te = `${num(this.tempo[this.cursor], this.e.unidade === 'ns' ? (this.arquivo.tempo_ns ? 2 : 0) : this.freq && this.tempo[this.cursor] >= 1000 ? 1 : 3)} ${this.e.unidade}`;
     g.clearRect(0, 0, w, h);
     this.vals.forEach(({ v, min, max, nome, un, dec }, idx) => {
       if (this.e.comum) {

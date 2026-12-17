@@ -14,7 +14,7 @@ Extraia `Placa_UDR_09.step` e abra-o mantendo a hierarquia da montagem. O comand
 | `T1` | Núcleo, carretel, pinos, condutores, enrolamentos helicoidais, fita e folha com fenda. A ficha orientou as contagens e a sequência. A forma interna é ilustrativa. |
 | `XQ1` e `XG1` | Corpo TO-262 do provável [HCI70R600](https://www.semihow.com/admin/product2/down.php?prdcode=2401120082&no=1#page=7) e resina em grupos separados. A altura montada e as posições das ilhas ocultas são estimadas. |
 | `C23` e `XC5` | Volumes baseados nas [dimensões MPX2](https://datasheet.datasheetarchive.com/originals/crawler/europtronic.com/9397513deee6a11db9c4964979c6d17c.pdf#page=4) para os dois passos observados. As pernas são aproximações. |
-| `PQ9`, `PQ16` e `PQ17` | Oito contatos com passo de 1,27 mm. A superfície inferior dos [dois candidatos H8](../README.md#quais-são-os-três-mosfets-do-elevador) orientou a extensão do dreno. O cobre sob as peças não foi fotografado. |
+| `PQ9`, `PQ16` e `PQ17` | Oito contatos com passo de 1,27 mm. A superfície inferior dos [dois candidatos H8](https://github.com/tarikdsm/Placa_potencia_DM/tree/placa-09/revisao09#quais-são-os-três-mosfets-do-elevador) orientou a extensão do dreno. O cobre sob as peças não foi fotografado. |
 | Demais referências | Uma montagem para cada componente com corpo. Os locais vazios ou de montagem duvidosa têm apenas as ilhas do PCB. |
 | `Soldas` e `Fixacao` | Volumes simplificados dos filetes e pontos de fixação. |
 

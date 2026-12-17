@@ -2,7 +2,7 @@
 
 **[Inspeção 3D offline](inspecao/README.md)** · **[Filme narrado de 14min57s, legendas e capítulos](filme/README.md)** · [Downloads da revisão](https://github.com/tarikdsm/Placa_potencia_DM/releases/tag/placa-09)
 
-[Esquema em seis páginas](kicad/Circuitos.pdf) · [Prancha A1](kicad/UDR_09.pdf) · [Projeto KiCad](kicad/UDR_09.kicad_pro) · [Modelo GLB](3d/UDR_09.glb) · [Montagem STEP](modelo/MECANICA.md) · [Cena Blender](3d/UDR_09.blend) · [Simulações](simulacao/README.md) · [U7 e PU1 em SPICE](simulacao/fabricante/README.md) · [Inventário](dados/inventario.csv) · [Redes](dados/redes.csv)
+[Esquema em seis páginas](kicad/Circuitos.pdf) · [Prancha A1](kicad/UDR_09.pdf) · [Projeto KiCad](kicad/UDR_09.kicad_pro) · [Modelo GLB](3d/UDR_09.glb) · [Montagem STEP](modelo/MECANICA.md) · [Cena Blender](3d/UDR_09.blend) · [Simulações](simulacao/README.md) · [U7 e PU1 em SPICE](simulacao/fabricante/README.md) · [Fio preto, D6 e D11](simulacao/retorno/README.md) · [Inventário](dados/inventario.csv) · [Redes](dados/redes.csv)
 
 ![Montagem em perspectiva com a entrada à direita e T1 à esquerda](3d/frente.png)
 
@@ -40,6 +40,8 @@ Dos 13 terminais em aberto, **oito estão em posições com corpo visível**. S�
 
 Os valores marcados com interrogação abrangem leituras parciais, capacitores sem código e resistências pequenas. A entrada em [placa.txt](dados/placa.txt) conserva cada dúvida. As prioridades para uma futura revisão são a pinagem de U4, a confirmação do prefixo e das ligações de XQ1, a ligação de R34, a identidade de D6 e D11, a classe de C17, os valores das redes de controle, a ordem dos filtros e os quatro condutores de cada saída. Dados úteis incluem esquema de fábrica, fotos da placa nua, cotas do fabricante e um relatório de continuidade de laboratório qualificado. O diagnóstico de falha de memória do roteador continua fora do alcance destas imagens.
 
+O [guia de fotos](inspecao/README.md#guia-de-fotos) identifica os terminais que ainda faltam em três regiões. O visualizador também aceita o atalho `#guia` para mostrar o ponto na imagem e saltar à ilha correspondente na placa.
+
 ## Evidência visual
 
 A revisão usou as 23 fotos, as [14 micrografias](../fotos/microscopia.csv) e as quatro filmagens existentes. O [registro das fotos do verso](dados/registro.csv) alinha doze imagens à foto 07 por descritores SIFT e homografia robusta. Há 5.249 correspondências aceitas. Os resíduos medianos de reprojeção variam de 0,023 a 0,056 mm na escala adotada. Eles quantificam a concordância entre imagens do plano. A escala absoluta, a distorção de lente e a paralaxe das peças altas permanecem fontes de erro.
@@ -75,6 +77,8 @@ A [especificação ATQ27-455 da Semitel, versão I, pp. 3, 4 e 7](https://www.se
 O proprietário confirmou **branco em T1_WHITE, S33**, **preto em T1_BLACK, S32**, e **amarelo em T1_YELLOW, S24**. Pela fase da ficha, com XQ1 conduzindo, a tensão de A em relação a B fica negativa. Se A estiver no positivo de 22 V, B sobe e D6 bloqueia. Quando XQ1 abre, B se aproxima de uma queda de diodo abaixo do retorno secundário, e a corrente passa de SEC por D6, pelo enrolamento e pela saída. As tensões são relativas a cada lado da barreira. O amarelo ligado à folha explica a terceira saída sem exigir uma tomada central.
 
 O primário tem 16 + 15 = 31 espiras. A razão primário/secundário é 7,75. A razão entre auxiliar e secundário é 0,75. A ficha informa 700 µH ±10% entre 3 e 5 com 1 V eficaz a 100 kHz. Essa frequência é a condição de medição. A média das cinco amostras é 706,40 µH. A dispersão média é 3,34 µH e o limite é 25 µH. As médias de resistência são 120,18 mΩ em 3–5, 8,31 mΩ em A–B e 53,76 mΩ em 2–1. As dimensões médias de 27,37 × 27,10 × 16,51 mm orientam o invólucro. O caminho das espiras e as cores internas no corte são ilustrativos.
+
+O [estudo do fio preto e dos diodos](simulacao/retorno/README.md) compara três aproximações para D6, dois extremos de um possível supressor em D11 e o efeito de carregar a porta de XQ1. É possível obter os mesmos 22 V na saída com pulsos muito diferentes em D6. O pico de um dos cenários sobe de 89,85 para 114,43 V ao refinar o cálculo. Os 100 V de comparação vêm de uma hipótese de leitura da inscrição e não estabelecem um limite para o componente da placa.
 
 ### Capacitores cinza e chave colada a T1
 
@@ -131,6 +135,12 @@ O par B030 é compatível com as chaves comandadas repetidamente. A peça D011 t
 No elevador, o modelo associa PQ9 à desconexão, PQ17 a LO e PQ16 ao comando alto. Dois resistores R060 em paralelo resultam em 30 mΩ. O limiar típico de 75 mV do LM5121 corresponderia a 2,5 A **de pico no indutor**. A faixa de 65,5 a 87,5 mV sobre a temperatura especificada equivale a aproximadamente 2,18–2,92 A, antes dos erros do shunt e da fiação. Não se pode atribuir essa corrente ao conector de 54 V. O bloco 121 foi tratado como 120 µH somente nos cálculos.
 
 ![Separação das camadas na cena de estudo](3d/explodida.png)
+
+## Conferência dos downloads
+
+O [manifesto SHA-256](SHA256SUMS.txt) inclui os 24 arquivos publicados na [edição placa-09](https://github.com/tarikdsm/Placa_potencia_DM/releases/tag/placa-09). A conferência funciona sem rede e lê as somas do repositório. Para conferir só os itens que baixou, use `./dm downloads --pasta "$HOME/Downloads"`. Para conferir o lote completo em `resultados/`, use `./dm downloads --todos`. É possível usar `sha256sum -c SHA256SUMS.txt` dentro da pasta que contém os arquivos e a lista de somas.
+
+No ambiente de produção, depois de gerar o filme e os pacotes, `./dm downloads --preparar` substitui as cópias de distribuição e a lista de somas em `resultados/`. Ele não altera o manifesto desta pasta nem envia arquivos ao GitHub. Os hashes de uma nova renderização ou de um ZIP refeito podem variar.
 
 ## Reprodução e validação
 

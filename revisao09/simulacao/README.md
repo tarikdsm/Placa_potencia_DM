@@ -10,6 +10,8 @@ A hipótese de um flyback com 31, 4 e 3 espiras, retificador no retorno e um ele
 
 Nos [16 ensaios com os modelos da TI](fabricante/README.md), uma amostra antes de L7 e outra depois produziram a mesma tensão nominal com divisores diferentes. O LM5121 alimentado por 22 V fixos reproduziu o mínimo do degrau em 54 V com diferença menor que 3 mV. A resposta após o mínimo e uma rampa com a saída descarregada evidenciam os limites dessa comparação. Os dados a seguir preservam o cenário de controle matemático usado como referência no filme.
 
+Os [ensaios de microscopia](microscopia/README.md) investigam o filtro com 330 nF e 100 nF e a possível chave HCI70R600. O [estudo do retorno pelo fio preto de T1](retorno/README.md) trata de D6, da hipótese de proteção por D11 e do efeito de carregar a porta da chave. Ao reduzir o passo máximo e a tolerância, um pico de 89,85 V passa para 114,43 V. O efeito depende do modelo. No circuito do filme, o pico no mesmo ponto varia menos de 0,3 V.
+
 ## 1 · O que mudaria se os dois eletrolíticos estivessem em paralelo
 
 A ponte alimenta uma carga de potência constante por 120 ms. Os capacitores iniciam carregados. A impedância de entrada foi reduzida a 2 Ω. São tomadas as três últimas oscilações completas da rede. A coluna de ondulação é a diferença entre máximo e mínimo do barramento.

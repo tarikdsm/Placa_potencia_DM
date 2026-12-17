@@ -2,7 +2,7 @@
 
 **[Baixar o visualizador offline](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Inspecao_UDR.html)** · [Arquivo no repositório](../3d/Inspecao_UDR.html) · [Filme em português](../filme/README.md)
 
-Salve o HTML e abra-o no Chrome ou em outro navegador moderno. O arquivo contém o [GLB da montagem](../3d/UDR_09.glb), os dados de ligação, as 37 imagens de referência em resolução de consulta, 24 conjuntos de curvas e as bibliotecas de exibição. O uso local dispensa servidor e rede. Os links externos do guia abrem as fontes na internet.
+Salve o HTML e abra-o no Chrome ou em outro navegador moderno. O arquivo contém o [GLB da montagem](../3d/UDR_09.glb), os dados de ligação, as 37 imagens de referência em resolução de consulta, 42 conjuntos de curvas e as bibliotecas de exibição. O uso local dispensa servidor e rede. Os links externos do guia abrem as fontes na internet.
 
 ![Visualizador exibindo a montagem em perspectiva, o índice e os três fios de T1](previa.jpg)
 
@@ -22,6 +22,22 @@ Use **/** para ir à busca. Experimente `U4`, `PU1.3`, `S24`, `T1_BLACK`, `T1_WH
 
 O HTML também aceita fragmentos de endereço, por exemplo `Inspecao_UDR.html#T1.C`, `#PU1`, `#RET_SW`, `#camadas`, `#abertos` e `#curvas`. Quando o WebGL 2 estiver indisponível, as imagens pré-renderizadas substituem a rotação livre. A consulta das redes, das fotos e das curvas continua disponível.
 
+## Guia de fotos
+
+No visualizador, selecione **Em aberto** e **Guia de fotos** ou abra `Inspecao_UDR.html#guia`. Os 13 terminais sem destino se concentram nestas três regiões. O número no anel remete ao botão correspondente, que abre o mapa de trilhas. **Ocultar pontos** deixa a fotografia livre.
+
+| Região | O que procurar |
+|---|---|
+| [U4, R34, R58 e R59](guia_U4.png) · verso | Seis terminais. Siga a faixa que entra sob o controlador e observe as extremidades junto à via de R34. |
+| [PR11](guia_PR11.png) · frente | Duas pontas. O corpo escuro fica entre PC58 e PC23, acima da cola do indutor XL2. |
+| [Entorno de U9](guia_U9.png) · verso | Cinco terminais. A luz lateral pode ajudar a distinguir uma solda sem componente de uma peça montada. |
+
+![Guia com os seis pontos em aberto da região do controlador U4](guia_U4.png)
+
+Na foto 08 os anéis acompanham as ilhas do CAD ou o centro visível das soldas na projeção do verso. Na foto 05 a posição é uma leitura direta em pixels. As correções visuais de [alvos.js](alvos.js) servem apenas ao guia. Os pontos continuam aproximados, sobretudo ao redor da cola e nas regiões encobertas.
+
+Se houver novas imagens disponíveis, coloque-as na [caixa de entrada](../../acervo/README.md). Não remova cola ou componentes para fotografar. Mesmo desligada, a fonte [pode armazenar energia perigosa](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333).
+
 ## Da fotografia à simulação
 
 ![Comparação do pico no dreno entre o filme e a hipótese de XQ1](dreno.jpg)
@@ -33,6 +49,13 @@ Os atalhos a seguir funcionam anexando o fragmento ao endereço do HTML aberto. 
 | `#curvas/xq127`, `#curvas/xq230`, `#curvas/xq25` | O pico no dreno do filme e o da chave sugerida por M13 e M14. O tempo zero marca o desligamento anterior ao pico em cada circuito. As janelas originais podem ser de ciclos distintos. |
 | `#curvas/filtro5e80` | Perda de inserção dos dois capacitores X2 de M11 e M12 com dois valores de indutância diferencial de XL1. O eixo logarítmico cobre 10 Hz a 10 MHz. |
 | `#curvas/filtro50`, `#curvas/filtro2` | Efeito de trocar a ordem dos capacitores com impedâncias de teste iguais ou diferentes. |
+| `#curvas/retorno_coss`, `#curvas/retorno_dx` | Pico no fio preto com duas representações de XQ1 ou com o possível supressor D11. |
+| `#curvas/passo_curva`, `#curvas/passo_fixo` | Efeito do passo máximo e da tolerância numérica sobre o pico de D6. Com Coss variável, o pico muda de 89,85 V para 114,43 V. |
+| `#curvas/sl_filme`, `#curvas/sl_coss`, `#curvas/sl_canal` | Substituição de D6 pelo ajuste de teste com o sufixo 10T100, sem D11. |
+| `#curvas/dx100`, `#curvas/dx111` | Tensão inversa de D6 e corrente que o possível supressor D11 conduziria em dois modelos estáticos. |
+| `#curvas/d6_filme`, `#curvas/d6_coss`, `#curvas/d6_canal` | Dois retificadores de teste para as mesmas três representações de XQ1, sem D11. Consulte o [estudo do fio preto](../simulacao/retorno/README.md). |
+| `#curvas/porta_xq`, `#curvas/dreno_xq`, `#curvas/preto_xq` | Compare a sequência entre a porta, o dreno e o terminal preto de T1, com duas resistências de acionamento. O eixo acompanha o relógio do primário. |
+| `#curvas/carga_h8`, `#curvas/h8_lo`, `#curvas/h8_ho` | Compare a [média em 10 µs e os dois comandos](../simulacao/fabricante/README.md) com e sem os parâmetros dos transistores H8. Nos comandos, o zero no eixo de tempo marca a descida de PQ17 a 2,2 V. |
 | `#curvas/opto`, `#curvas/optob`, `#curvas/pino_REF` | Tensão média por ciclo e ondulação em U7 nas hipóteses de colher a amostra antes ou depois de L7. |
 | `#curvas/carga_TI`, `#curvas/rampa_TI`, `#curvas/portas_TI` | Resposta do LM5121 a uma mudança de carga, carga dos capacitores de saída e tensão entre porta e fonte de cada chave. |
 

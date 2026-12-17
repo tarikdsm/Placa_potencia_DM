@@ -4,19 +4,21 @@
 
 [![Por dentro da fonte do UniFi Dream Router](revisao09/filme/capa.jpg)](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Por_dentro_da_fonte_legendado.mp4)
 
-**[Assistir com legendas fixas](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Por_dentro_da_fonte_legendado.mp4)** · [MP4 com legenda selecionável](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Por_dentro_da_fonte.mp4) · [Transcrição](revisao09/filme/transcricao.md) · [Material de publicação](revisao09/filme/README.md)
+[Todos os downloads](https://github.com/tarikdsm/Placa_potencia_DM/releases/tag/placa-09) · [Prévia de 45 s](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Previa_45s.mp4) · **[Assistir com legendas fixas](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Por_dentro_da_fonte_legendado.mp4)** · [MP4 com legenda selecionável](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Por_dentro_da_fonte.mp4) · [Transcrição](revisao09/filme/transcricao.md) · [Material de publicação](revisao09/filme/README.md)
 
 O que faz o terceiro fio do transformador? Em **14min57s**, o filme acompanha o caminho da energia, abre o ATQ27-455 em camadas e testa a resposta da fonte a uma mudança de carga. São 13 capítulos em Full HD com narração sintética e legendas em português do Brasil.
 
 ## Revisão 09 · Placa, esquema e simulações
 
-**[Baixar o modelo 3D interativo](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Inspecao_UDR.html)** · [Guia de inspeção](revisao09/inspecao/README.md) · [Revisão atual](revisao09/README.md) · [Esquema em seis páginas](revisao09/kicad/Circuitos.pdf) · [KiCad](revisao09/kicad/UDR_09.kicad_pro) · [Blender](revisao09/3d/UDR_09.blend) · [GLB](revisao09/3d/UDR_09.glb) · [STEP para FreeCAD](revisao09/modelo/MECANICA.md) · [Simulações](revisao09/simulacao/README.md) · [Ensaios com os modelos da TI](revisao09/simulacao/fabricante/README.md) · [Filtro e XQ1 em simulação](revisao09/simulacao/microscopia/README.md)
+**[Baixar o modelo 3D interativo](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Inspecao_UDR.html)** · [Guia de inspeção](revisao09/inspecao/README.md) · [Revisão atual](revisao09/README.md) · [Esquema em seis páginas](revisao09/kicad/Circuitos.pdf) · [KiCad](revisao09/kicad/UDR_09.kicad_pro) · [Blender](revisao09/3d/UDR_09.blend) · [GLB](revisao09/3d/UDR_09.glb) · [STEP para FreeCAD](revisao09/modelo/MECANICA.md) · [Simulações](revisao09/simulacao/README.md) · [Ensaios com os modelos da TI](revisao09/simulacao/fabricante/README.md) · [Filtro e XQ1 em simulação](revisao09/simulacao/microscopia/README.md) · [Fio preto, D6 e D11](revisao09/simulacao/retorno/README.md)
 
 ![Reconstrução da fonte R09, com os chicotes e o transformador ATQ27-455](revisao09/3d/frente.png)
 
 A reconstrução liga 119 posições no esquema e na placa, com 106 corpos de componentes e 69 redes propostas. Dos 313 terminais, 300 têm alguma atribuição, inclusive em trechos locais e hipotéticos. **13 terminais ficaram sem atribuição, oito deles em peças montadas.** O modelo combina fotografias, dados do fabricante e hipóteses de engenharia. A documentação indica a procedência de cada ligação. É um estudo sem validação física. Não fabricar ou energizar.
 
 Com o arquivo **Inspecao_UDR.html** salvo no computador, abra-o no Chrome. Busque `T1_YELLOW` para destacar S24 no verso. Em **Trilhas**, selecione uma ilha para comparar as fotos alinhadas. A tecla `F` esconde o desenho. Experimente `C25.2` nas fotos 07, 08 e 22. Em **T1**, afaste as camadas do transformador. Em **Simulação**, compare os cenários e leia as amostras com o cursor. O arquivo funciona offline.
+
+Para ver as 13 ligações em aberto, use **Guia de fotos** no visualizador. As regiões de [U4](revisao09/inspecao/guia_U4.png), [PR11](revisao09/inspecao/guia_PR11.png) e [U9](revisao09/inspecao/guia_U9.png) também estão disponíveis como imagens.
 
 ## Novos materiais
 
@@ -77,7 +79,9 @@ A [ficha encontrada para o ATQ27-455](revisao09/README.md#t1-e-a-retificação-n
 
 A arquitetura provável é [flyback](https://www.ti.com/document-viewer/lit/html/SSZTCW6). Enquanto a chave conduz, cresce a energia no campo magnético. Quando ela abre, o secundário entrega energia através de um retificador. A [ficha da Semitel](https://www.semitelint.com/download_detail_74e1jUltPYLMrhzK6ECpi3re4poKWQueoWqFWS6Z4BA#page=3) indica 31 espiras no primário, 4 no secundário e 3 no auxiliar. R37 e R38 trazem 2613, ou 261 kΩ cada. A ligação aparente em paralelo com C2 pode integrar uma rede que limita transientes. Faltam os valores de C2, C31, C35 e C36 e as ligações completas dos diodos.
 
-**5. Saída principal e realimentação.** D6 mostra 10T100 em [M03](index.html#M03). Os dois eletrolíticos de 330 µF / 35 V perto de T1 são compatíveis com filtragem dos 22 V. A marcação de U8 corresponde ao [optoacoplador Lite-On LTV-1008](https://uploadcdn.oneyac.com/attachments/files/brand_pdf/lite-on/6E/1F/LTV-10XX-G_series__Rev.K.pdf#page=3). U7 é provavelmente uma [referência ajustável TL432AI](https://www.ti.com/lit/ds/symlink/tl431.pdf#page=44). Ela poderia controlar a corrente do LED de U8, que transmitiria ao primário um sinal óptico de erro para ajustar a energia por ciclo. A função e a classe de segurança do disco azul C17 continuam abertas. Ele é uma peça diferente da gota azul do verso.
+**5. Saída principal e realimentação.** D6 mostra 10T100 em [M03](index.html#M03). Os dois eletrolíticos de 330 µF / 35 V perto de T1 são compatíveis com filtragem dos 22 V. No [estudo do fio preto](revisao09/simulacao/retorno/README.md), o modelo de D6 e a velocidade da chave têm grande efeito sobre os pulsos. Com a mesma chave de capacitância variável, o pico muda de 89,85 V para 114,43 V ao refinar o cálculo. Os resultados não identificam D6 nem confirmam a hipótese de D11 como supressor.
+
+A marcação de U8 corresponde ao [optoacoplador Lite-On LTV-1008](https://uploadcdn.oneyac.com/attachments/files/brand_pdf/lite-on/6E/1F/LTV-10XX-G_series__Rev.K.pdf#page=3). U7 é provavelmente uma [referência ajustável TL432AI](https://www.ti.com/lit/ds/symlink/tl431.pdf#page=44). Ela poderia controlar a corrente do LED de U8, que transmitiria ao primário um sinal óptico de erro para ajustar a energia por ciclo. A função e a classe de segurança do disco azul C17 continuam abertas. Ele é uma peça diferente da gota azul do verso.
 
 **6. Elevação para PoE.** A [foto 16](fotos/originais/16.jpg) e a [micrografia M05](index.html#M05) confirmam LM5121 e MH em PU1. A marca e os 20 terminais correspondem ao [controlador elevador síncrono da Texas Instruments](https://www.ti.com/lit/ds/symlink/lm5121.pdf#page=3). PQ16, PQ17, PQ9 e o bloco 121 são compatíveis com a aplicação típica. PR22 e PR78 trazem R060 e, caso estejam em paralelo, equivalem a 30 mΩ. O [guia do esquema](esquema/LEIA-ME.md) mapeia as pistas em torno dos pinos de PU1. O valor de 120 µH para a peça 121 é uma hipótese. PC5 e PC64 indicam 18 µF / 63 V cada. As trilhas ocultas impedem afirmar se PU1 recebe exatamente o mesmo nó de 22 V do conector.
 
@@ -85,7 +89,7 @@ A arquitetura provável é [flyback](https://www.ti.com/document-viewer/lit/html
 
 ### Novos detalhes do verso
 
-As [fotos 21](fotos/originais/21.jpg), [22](fotos/originais/22.jpg) e [23](fotos/originais/23.jpg) detalham os circuitos do primário e do secundário. R1 traz R30, que indica 0,30 Ω. D9 traz A7 e D11 traz DX. Em [M04](index.html#M04), D11 exibe o mesmo emblema de D6. O código DX aparece nos catálogos da [Good-Ark](https://www.goodark.com/specification/SMBJ10A%20thru%20SMBJ220CA.pdf#page=2) e da [Liown](https://www.liownsemi.com/upload/file/contents/2025/07/68672971251c3.pdf#page=2) para o supressor bidirecional SMBJ90CA. O modelo e o fabricante da peça na placa permanecem incertos. As sete peças XSM1 a XSM7 ficam ao lado de U4 e U9. Seus designadores estão encobertos ou ilegíveis.
+As [fotos 21](fotos/originais/21.jpg), [22](fotos/originais/22.jpg) e [23](fotos/originais/23.jpg) detalham os circuitos do primário e do secundário. R1 traz R30, que indica 0,30 Ω. D9 traz A7 e D11 traz DX. Em [M04](index.html#M04), D11 exibe o mesmo emblema de D6. O código DX aparece nos catálogos da [Good-Ark](https://www.goodark.com/specification/SMBJ10A%20thru%20SMBJ220CA.pdf#page=2) e da [Liown](https://www.liownsemi.com/upload/file/contents/2025/07/68672971251c3.pdf#page=2) para o supressor bidirecional SMBJ90CA. O modelo e o fabricante da peça na placa permanecem incertos. Nos [ensaios do fio preto](revisao09/simulacao/retorno/README.md), a tensão sobre D6 depende dos modelos de XQ1 e do retificador, das capacitâncias e da precisão de cálculo. As sete peças XSM1 a XSM7 ficam ao lado de U4 e U9. Seus designadores estão encobertos ou ilegíveis.
 
 ### O que conferir nas filmagens
 
@@ -119,13 +123,17 @@ Na raiz do projeto, use [`./dm`](dm) para ver os comandos. O script procura os p
 | `./dm modelo`, `./dm simular` | Abre o conjunto no Blender ou o modelo comutado no LTspice. |
 | `./dm conferir`, `./dm cad estudio` | Confere os arquivos da R09 ou regenera o CAD, os modelos 3D e as imagens. |
 | `./dm mecanica`, `./dm step --conferir` | Abre a montagem STEP no FreeCAD ou confere os sólidos e os limites das peças. |
+| `./dm retorno` | Compara XQ1, D6 e a hipótese de D11 sobre o fio preto de T1. |
 | `./dm micro` | Executa os 19 ensaios ligados aos capacitores X2 e ao provável MOSFET de M11 a M14. |
 | `./dm fabricante --instalar` | Instala os modelos locais de TL431 e LM5121 e calcula os 16 ensaios complementares do ngspice. |
 | `./dm bancada --lt` | Executa os experimentos da R09 e compara os dois simuladores. |
 | `./dm dados-spice` | Empacota os 12 experimentos, incluindo as curvas brutas, depois da comparação. |
 | `./dm ensaios`, `./dm variacoes` | Executa os quatro ensaios e atualiza as curvas. O segundo comando também recalcula os 13 cenários do laboratório. |
 | `./dm gerar` | Regenera os arquivos KiCad, o inventário, os mapas e o PDF. Salve à parte as edições manuais nesses arquivos antes de executá-lo. |
-| `./dm assistir` | Abre o novo filme ou a página de download da revisão 09. |
+| `./dm filme --previa` | Gera o vídeo de apresentação de 45 segundos. |
+| `./dm assistir`, `./dm assistir --legendado`, `./dm assistir --previa` | Abre o filme com legenda selecionável, a versão com texto fixo ou a prévia de 45 segundos. Se o arquivo não estiver disponível, abre a página de download. |
+| `./dm downloads` | Confere o SHA-256 dos downloads presentes em `resultados` usando o [manifesto da revisão](revisao09/SHA256SUMS.txt). Com `--pasta` escolha outra pasta e com `--todos` exija os 24 arquivos. |
+| `./dm caixa`, `./dm resultados` | Abre a pasta `_InBOX` ou a pasta `resultados` no gerenciador de arquivos. |
 | `./dm filme`, `./dm filme --verificar` | [Monta o filme da R09](revisao09/filme/README.md) ou confere os dois MP4 em `resultados/`. |
 | `./dm video` | Renderiza o vídeo anterior em `.local/video/Fonte_UDR.mp4` com as oito falas WAV existentes e atualiza a legenda e a faixa de áudio combinada. |
 

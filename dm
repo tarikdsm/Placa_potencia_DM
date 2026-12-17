@@ -8,12 +8,16 @@ export PATH="$PWD/.local/bin:$PWD/.venv/bin:$PATH"
 mkdir -p -- _InBOX
 case ${1:-ajuda} in
   inbox) shift; exec python3 fotos/entrada.py "$@" ;;
+  downloads) shift; exec python3 revisao09/downloads.py "$@" ;;
+  caixa) exec xdg-open "$PWD/_InBOX" ;;
+  resultados) mkdir -p resultados; exec xdg-open "$PWD/resultados" ;;
   mapa) exec xdg-open "$PWD/index.html" ;;
   3d) exec xdg-open "$PWD/revisao09/3d/Inspecao_UDR.html" ;;
   3d07) exec xdg-open "$PWD/Fonte-UDR-3D.html" ;;
   inspecao) exec python3 revisao09/inspecao/gerar.py ;;
   mecanica) exec freecad "$PWD/revisao09/3d/Placa_UDR_09.step" ;;
   step) shift; exec python3 revisao09/modelo/mecanica.py "$@" ;;
+  retorno) shift; exec python3 revisao09/simulacao/retorno/ensaiar.py "$@" ;;
   micro) shift; exec python3 revisao09/simulacao/microscopia/ensaiar.py "$@" ;;
   fabricante) shift; exec python3 revisao09/simulacao/fabricante/ensaiar.py "$@" ;;
   dados-spice) exec python3 revisao09/simulacao/pacote.py ;;
@@ -53,8 +57,14 @@ case ${1:-ajuda} in
     python3 visualizador/gerar.py
     ;;
   assistir)
-    if [[ -r resultados/Por_dentro_da_fonte.mp4 ]]; then
-      exec xdg-open "$PWD/resultados/Por_dentro_da_fonte.mp4"
+    case "${2:-}" in
+      "") arq=Por_dentro_da_fonte.mp4 ;;
+      --legendado) arq=Por_dentro_da_fonte_legendado.mp4 ;;
+      --previa) arq=Previa_45s.mp4 ;;
+      *) echo "Use ./dm assistir [--legendado|--previa]" >&2; exit 2 ;;
+    esac
+    if [[ -r resultados/$arq ]]; then
+      exec xdg-open "$PWD/resultados/$arq"
     fi
     exec xdg-open "https://github.com/tarikdsm/Placa_potencia_DM/releases/tag/placa-09"
     ;;
@@ -77,6 +87,9 @@ case ${1:-ajuda} in
 Use ./dm seguido do comando desejado.
 
   inbox         Processar _InBOX e listar materiais por analisar (--listar só consulta)
+  caixa         Abrir _InBOX no gerenciador de arquivos
+  downloads     Conferir os arquivos da publicação por SHA-256 (--todos exige o lote completo)
+  resultados    Abrir os vídeos e os pacotes disponíveis localmente
   mapa          Abrir o mapa fotográfico
   3d            Abrir a montagem, as trilhas e as curvas da R09 no navegador
   3d07          Abrir o visualizador portátil anterior e seu caderno
@@ -84,6 +97,7 @@ Use ./dm seguido do comando desejado.
   mecanica      Abrir o arquivo STEP da montagem no FreeCAD
   step          Gerar o STEP (--conferir só verifica, --pacote inclui um ZIP)
   dados-spice   Reunir as curvas brutas em ZIP depois de bancada --lt
+  retorno       Simular o fio preto, D6, D11 e a comutação de XQ1
   micro         Simular C23, XC5 e o provável HCI70R600 (--conferir ou --pacote)
   fabricante    Ensaiar os modelos da TI (--instalar para a primeira execução)
   laboratorio   Abrir o laboratório no navegador
@@ -98,8 +112,9 @@ Use ./dm seguido do comando desejado.
   ensaios       Rodar os quatro modelos e atualizar curvas.json
   variacoes     Rodar os ensaios e atualizar os 13 cenários do laboratório
   gerar         Recriar os arquivos KiCad, o PDF, o inventário e os mapas HTML e SVG
-  assistir      Abrir o filme da R09 ou acessar os arquivos publicados
+  assistir      Abrir o filme da R09 (--legendado ou --previa) ou acessar os downloads
   filme         Montar as duas versões do filme (--verificar confere os MP4)
+  filme --previa  Renderizar a prévia legendada de 45 s
   video         Renderizar .local/video/Fonte_UDR.mp4 com a locução existente
 HELP
     ;;

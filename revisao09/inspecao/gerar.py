@@ -3,7 +3,6 @@
 import base64
 import csv
 import hashlib
-import io
 import json
 from pathlib import Path
 
@@ -120,6 +119,57 @@ def amostras():
     incluir("rampa_TI", tempo_s=rampa["tempo_s"], saida_V=rampa["v54_V"], SS_V=rampa["ss_V"])
     ini, fim = ler_csv(src, "degrau_nominal"), ler_csv(ti, "lm_carga")
     comparar("carga_TI", "tempo_s", ini["tempo_s"], ini["out54"], fim["tempo_s"], fim["v54_V"])
+    h8 = ler_csv(ti, "comparar_h8")
+    incluir("carga_h8", tempo_s=h8["t_centro_s"], base_V=h8["base_V"], h8_V=h8["h8_V"])
+    gates = ler_csv(ti, "portas_h8")
+    for tag, pino in [("h8_lo", "gl"), ("h8_ho", "gsu")]:
+        incluir(
+            tag,
+            tempo_ns=gates["tempo_relativo_ns"],
+            base_V=gates["base_" + pino + "_V"],
+            h8_V=gates["h8_" + pino + "_V"],
+        )
+    retorno = src.parent / "retorno/resultados"
+    for tag, arquivo, novo in [("retorno_coss", "modelos", "aq230"), ("retorno_dx", "supressor", "b230")]:
+        r = ler_csv(retorno, arquivo)
+        incluir(tag, tempo_ns=r["tempo_ns"], filme_V=r["a230_inversa_V"], detalhe_V=r[novo + "_inversa_V"])
+    pr = ler_csv(retorno, "precisao")
+    for tag, base, novo in [("passo_fixo", "a230", "a10"), ("passo_curva", "aq230", "aq5")]:
+        incluir(
+            tag,
+            tempo_ns=pr["tempo_ns"],
+            anterior_V=pr[base + "_inversa_V"],
+            fino_V=pr[novo + "_inversa_V"],
+        )
+    d6 = ler_csv(retorno, "retificadores")
+    for tag, suf in [("d6_filme", "230"), ("d6_coss", "q230"), ("d6_canal", "h230")]:
+        incluir(
+            tag,
+            tempo_ns=d6["tempo_ns"],
+            base_V=d6["a" + suf + "_inversa_V"],
+            analogo_V=d6["at" + suf + "_inversa_V"],
+        )
+    sl = ler_csv(retorno, "comparar_sl")
+    for tag, suf in [("sl_filme", "230"), ("sl_coss", "q230"), ("sl_canal", "h230")]:
+        incluir(
+            tag,
+            tempo_ns=sl["tempo_ns"],
+            base_V=sl["a" + suf + "_inversa_V"],
+            sl_V=sl["as" + suf + "_inversa_V"],
+        )
+    dx = ler_csv(retorno, "supressor_fino")
+    for tag, caso in [("dx100", "bq5"), ("dx111", "cq5")]:
+        incluir(
+            tag,
+            tempo_ns=dx["tempo_ns"],
+            reversa_V=dx[caso + "_inversa_V"],
+            corrente_A=dx[caso + "_D11_A"],
+        )
+    portas = ler_csv(retorno, "chaves")
+    for tag, no in [("porta_xq", "gsx_V"), ("dreno_xq", "dsx_V"), ("preto_xq", "inversa_V")]:
+        incluir(
+            tag, tempo_ns=portas["tempo_ns"], rapido_V=portas["ag230_" + no], lento_V=portas["ah230_" + no]
+        )
     return saida
 
 
@@ -130,6 +180,8 @@ def acervo():
         str(i): miniatura(FOTOS / f"{i:02d}.jpg", 2240 if i in [1, 5, 7, 8, 16, 18] else 1770)
         for i in range(1, 24)
     }
+    # A foto 05 contém uma peça de ~1 mm usada no guia de fotos.
+    fotos["5"] = miniatura(FOTOS / "05.jpg", 3840, 95)
     for m in micros:
         arquivo = FOTOS / "Dino-lite" / m["arquivo"]
         assert hashlib.sha256(arquivo.read_bytes()).hexdigest().upper() == m["sha256"], m["id"]
@@ -164,13 +216,13 @@ def alinhadas():
         foto = cv.warpPerspective(orig, matriz, (int(w), int(hpx)), flags=cv.INTER_CUBIC)
         ok, bloco = cv.imencode(".webp", foto, [cv.IMWRITE_WEBP_QUALITY, 91 if n in ("7", "8", "9") else 86])
         assert ok
-        dados[n] = dict(
-            imagem="data:image/webp;base64," + b64(bloco.tobytes()),
-            caixa=[round(float(v), 5) for v in (x0, y1, x1 - x0, y1 - y0)],
-            borda=borda.round(5).tolist(),
-            pares=int(r["inliers"]),
-            erro=float(r["erro_mediano_mm"]),
-        )
+        dados[n] = {
+            "imagem": "data:image/webp;base64," + b64(bloco.tobytes()),
+            "caixa": [round(float(v), 5) for v in (x0, y1, x1 - x0, y1 - y0)],
+            "borda": borda.round(5).tolist(),
+            "pares": int(r["inliers"]),
+            "erro": float(r["erro_mediano_mm"]),
+        }
     assert len(dados) == 13 and "7" in dados
     return dados
 
@@ -190,21 +242,23 @@ def principal():
         k: miniatura(REV / "3d" / (k + ".png"), 1450, 85)
         for k in ["frente", "verso", "explodida", "transformador"]
     }
-    pacote = dict(
-        cad=cad,
-        rota=rota,
-        ensaios=amostras(),
-        fotos=fotos,
-        micro=micro,
-        alinhadas=alinhadas(),
-        pontos=pontos,
-        imagens=reservas,
-        icones=icones,
-    )
+    pacote = {
+        "cad": cad,
+        "rota": rota,
+        "ensaios": amostras(),
+        "fotos": fotos,
+        "micro": micro,
+        "alinhadas": alinhadas(),
+        "pontos": pontos,
+        "imagens": reservas,
+        "icones": icones,
+    }
     licencas = "\n\n".join(a.read_text() for a in sorted(LIB.glob("LICENSE-*.txt")))
     template = (PASTA / "index.html").read_text()
     dados_js = "const D=" + dados(pacote) + ";\nconst GLB='" + b64(cena) + "';"
-    js = "\n\n".join((PASTA / f).read_text() for f in ["modelo.js", "mapa.js", "curvas.js", "app.js"])
+    js = "\n\n".join(
+        (PASTA / f).read_text() for f in ["modelo.js", "mapa.js", "curvas.js", "alvos.js", "app.js"]
+    )
     fontes = (PASTA / "estilo.css").read_text()
     for nome in ("manrope", "plex"):
         fontes = fontes.replace("@@" + nome + "@@", b64((LIB / (nome + ".woff2")).read_bytes()))

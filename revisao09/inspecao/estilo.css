@@ -1297,3 +1297,114 @@ dialog::backdrop {
     width: 54px;
   }
 }
+
+/* Guia de enquadramentos. Os números ficam separados da fotografia. */
+.guia {
+  padding: 20px 23px 18px;
+  font: 14px/1.55 Manrope, sans-serif;
+}
+.guia nav, .guiaBarra, .guiaPins, .guiaPins button, .guia nav button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.guia nav button, .guiaPins button, #guiaSinais {
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: 1px solid var(--linha);
+  background: #fff;
+  color: var(--tinta);
+  font: 760 14px Manrope, sans-serif;
+}
+#modal .guia nav button[aria-pressed=true] {
+  color: var(--frente);
+  background: var(--verde);
+  border-color: var(--verde);
+}
+.guia nav span {
+  opacity: .8;
+  font-size: 12px;
+}
+.guiaMiolo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.54fr) minmax(0, 1fr);
+  gap: 26px;
+  margin: 20px 0 12px;
+}
+.guiaFoto {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #11262e;
+}
+.guiaFoto canvas, .guiaFoto svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.guiaFoto svg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.guiaBarra {
+  justify-content: space-between;
+  margin-top: 9px;
+  color: var(--cinza);
+}
+.guia .guiaTopo {
+  font: 500 12px/1.35 var(--mono);
+  color: var(--verde);
+  text-transform: uppercase;
+  margin: 3px 0 8px;
+  letter-spacing: .065em;
+}
+.guia h2 {
+  font-size: clamp(20px, 2.2vw, 27px);
+  line-height: 1.16;
+  letter-spacing: -.03em;
+  margin: 0 0 12px;
+}
+.guia p {
+  margin: 0 0 15px;
+}
+.guiaPins {
+  margin: 0 0 21px;
+}
+.guiaPins button {
+  font: 500 13px var(--mono);
+  padding: 6px 10px 6px 7px;
+  gap: 6px;
+}
+.guiaPins b {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  font-size: 13px;
+  border-radius: 50%;
+  background: #ffe080;
+}
+.guia footer, .guia small {
+  font-size: 12.5px;
+  color: var(--cinza);
+}
+.guia footer {
+  border-top: 1px solid var(--linha);
+  padding-top: 14px;
+}
+@media(max-width: 800px) {
+  .guia {
+    padding: 13px;
+  }
+  .guiaMiolo {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 12px;
+    gap: 14px;
+  }
+  .guia nav button, #guiaSinais {
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+}

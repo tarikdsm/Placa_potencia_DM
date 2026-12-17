@@ -108,6 +108,26 @@ def testar(browser, sem_gpu):
     acao("limpar")
     acao("abertos")
     assert t.locator("#detalhes [data-pino]").count() == 13
+    assert calc("""()=>{const a=alvos.flatMap(a=>a.pontos.map(p=>p[0]));
+        return new Set(a).size===13 && a.every(k=>pinInfo(k).grade==='-')}""")
+    for i, n in enumerate([6, 2, 5]):
+        acao("guia-fotos")
+        clicar(f'[data-guia="{i}"]')
+        t.wait_for_selector('.guiaFoto canvas[data-pronta="1"]')
+        assert t.locator(".guiaPins [data-localizar]").count() == n
+        assert calc("""()=>{const c=document.querySelector('.guiaFoto canvas');
+        const dados=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+        return dados.filter((v,i)=>i%4===1 && v>50).length>50000}""")
+        clicar("#guiaSinais")
+        assert not t.is_visible(".guiaFoto svg")
+        clicar("#guiaSinais")
+        assert t.is_visible(".guiaFoto svg")
+        t.keyboard.press("Escape")
+    acao("guia-fotos")
+    clicar('[data-guia="1"]')
+    clicar('[data-localizar="PR11.2"]')
+    assert calc("u.pino==='PR11.2' && u.face==='F' && !$('modal').open")
+    acao("abertos")
     clicar('#detalhes [data-pino="U4.4"]')
     assert calc("!u.rede && u.face==='B' && u.ref==='U4'")
     acao("origem")
@@ -143,10 +163,30 @@ def testar(browser, sem_gpu):
                 """()=>{const t=scope.tempo; return t.length>0 && t.every((x,i)=>i===0||x>t[i-1])&&scope.vals.every(a=>a.v.length===t.length&&a.v.every(Number.isFinite))}"""
             )
             total += 1
-    assert total == 24 and calc("Object.keys(D.ensaios).length") == total
+    assert total == 42 and calc("Object.keys(D.ensaios).length") == total
     assert calc("Math.abs(Math.max(...D.ensaios.xq25.detalhe_V)-695.32) < 0.02")
     assert calc("Math.abs(Math.min(...D.ensaios.carga_TI.detalhe_V)-52.853) < .001")
     assert calc("Math.abs(Math.max(...D.ensaios.rampa_TI.saida_V)-62.271) < .001")
+    assert calc("Math.abs(Math.max(...D.ensaios.retorno_coss.detalhe_V)-89.849)<.002")
+    assert calc("Math.abs(Math.max(...D.ensaios.retorno_dx.detalhe_V)-113.992)<.002")
+    assert calc("Math.abs(Math.max(...D.ensaios.preto_xq.lento_V)-76.449)<.002")
+    assert calc("Math.abs(Math.max(...D.ensaios.passo_curva.fino_V)-114.429)<.002")
+    assert calc("Math.abs(Math.max(...D.ensaios.passo_fixo.fino_V)-126.051)<.002")
+    assert calc("Math.abs(Math.max(...D.ensaios.d6_canal.analogo_V)-96.493)<.002")
+    assert calc("Math.abs(Math.max(...D.ensaios.sl_filme.sl_V)-151.192)<.002")
+    assert calc("Math.abs(Math.max(...D.ensaios.sl_coss.sl_V)-95.981)<.002")
+    for ensaio, valor in [("dx100", 100), ("dx111", 111)]:
+        t.select_option("#experiencia", "dx")
+        t.select_option("#escolha", ensaio)
+        assert calc("scope.vals[1].v[scope.cursor] === scope.vals[1].max")
+        assert calc(
+            f"Math.abs(Math.max(0,(scope.vals[0].max-{valor})/(146-{valor})*4.099+.001)-scope.vals[1].max)<1e-5"
+        )
+    t.select_option("#experiencia", "h8")
+    assert calc("scope.tempo[0] === -50 && scope.tempo.at(-1) === 220")
+    assert calc("scope.vals.every(a=>Math.abs(a.v[scope.tempo.indexOf(0)]-2.2)<.0001)")
+    t.select_option("#experiencia", "retorno")
+    assert calc("scope.vals[0].v[scope.cursor] === scope.vals[0].max && scope.e.unidade==='ns'")
     t.select_option("#experiencia", "filtro")
     t.select_option("#escolha", "filtro50")
     assert calc("scope.freq && scope.tempo[0]===.01 && scope.tempo.at(-1)===10000")
@@ -159,9 +199,9 @@ def testar(browser, sem_gpu):
         acao("baixar")
     assert d.value.suggested_filename == "pausa-amostras.csv"
     for w, h in [(390, 844), (360, 740), (820, 390), (1024, 648), (1440, 900)]:
-        t.set_viewport_size(dict(width=w, height=h))
+        t.set_viewport_size({"width": w, "height": h})
         acao("ver-curvas")
-        for serie in ["ponte", "filtro", "xq1", "lm", "optica"]:
+        for serie in ["ponte", "filtro", "xq1", "lm", "optica", "passo", "sl", "dx"]:
             t.select_option("#experiencia", serie)
             recortes()
         acao("ver-mapa")
@@ -171,7 +211,7 @@ def testar(browser, sem_gpu):
         clicar("#inicio")
         recortes()
     assert not paginas and not web, (paginas, web)
-    print("520 malhas · 387.126 triângulos · 3 fios · 13 pendências · 24 séries · 5 tamanhos de tela")
+    print("520 malhas · 387.126 triângulos · 3 fios · 13 pendências · 42 séries · 5 tamanhos de tela")
 
 
 def main():

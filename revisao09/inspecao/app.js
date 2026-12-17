@@ -449,6 +449,7 @@ function painelAbertos() {
     emCorpos + ' em componentes com corpo visível',
   );
   r += `<p class="nota">Uma ilha sem destino no desenho pode ter ligação na placa física. O X do esquema registra essa incerteza.</p>`;
+  r += acao('guia-fotos','Guia de fotos','images','inteira viva');
   for (const montado of [true, false]) {
     const parte = lista.filter((p) => (pecas[p.ref].status === 1) === montado);
     r += secao(
@@ -520,6 +521,7 @@ function painelRede() {
     r +=
       `<div class="nota">A fotografia não estabelece a ligação de ${p.key}. O desenho deixa o destino em aberto.</div>` +
       secao('Ver evidências', minis(pecas[p.ref].photos)) +
+      acao('guia-fotos','Guia de fotos','images','inteira viva') +
       acao('abertos', 'Todos os terminais em aberto', 'list-checks', 'inteira');
     return r;
   }
@@ -566,11 +568,11 @@ function painelTransformador() {
 }
 function painelCurvas() {
   const e = experiencias[u.exp];
-  const eixo = scope.freq
+  const eixo = e.eixo || (scope.freq
     ? 'Frequência de 10 Hz a 10 MHz em escala logarítmica.'
     : scope.arquivo.apos_abertura_us
       ? 'Tempo relativo à abertura de XQ1.'
-      : 'Tempo a partir do início do recorte em ' + num(scope.arquivo.tempo_s[0] * 1000, 5) + ' ms.';
+      : 'Tempo a partir do início do recorte em ' + num(scope.arquivo.tempo_s[0] * 1000, 5) + ' ms.');
   let html = titulo('Bancada virtual · ngspice', e.nome, 'Simulação com parâmetros estimados', false);
   html += `<p style="margin-top:14px">${e.texto}</p>`;
   html += secao(
@@ -1093,6 +1095,9 @@ function acionar(id) {
       if (u.modo === 'placa') u.vista = 'iso';
       tela();
       break;
+    case 'guia-fotos':
+      guiaFotos(Math.max(0,alvos.findIndex(a=>a.pontos.some(p=>p[0]===u.pino))));
+      break;
     case 'abertos':
       abrirAbertos();
       break;
@@ -1186,7 +1191,13 @@ function iniciar() {
       return;
     }
     const a = b.dataset;
-    if (a.ref) selecionarRef(a.ref, !b.closest('#etiquetas'));
+    if (a.guia !== undefined) guiaFotos(Number(a.guia));
+    else if (a.localizar) {
+      $('modal').close();
+      selecionarPino(a.localizar);
+      if (u.face === 'B') trocarFoto('8', true);
+    }
+    else if (a.ref) selecionarRef(a.ref, !b.closest('#etiquetas'));
     else if (a.pino) selecionarPino(a.pino);
     else if (a.fio) selecionarFio(a.fio);
     else if (a.camada) selecionarCamada(a.camada);
@@ -1300,6 +1311,10 @@ function iniciar() {
   if (nomes.includes(alvo)) selecionarRef(alvo);
   else if (pinInfo(alvo)) selecionarPino(alvo);
   else if (redes[alvo]) selecionarRede(alvo);
+  else if (alvo === 'GUIA') {
+    abrirAbertos();
+    guiaFotos();
+  }
   else if (alvo === 'ABERTOS') abrirAbertos();
   else if (alvo === 'CAMADAS') abrirModo('t1');
   else if (alvo === 'CURVAS' || alvo.startsWith('CURVAS/')) {
