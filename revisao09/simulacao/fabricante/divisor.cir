@@ -1,0 +1,23 @@
+* UDR 09 - secao em CC. Teste de referencia e emissor do opto. Valores propostos.
+.include TL431.lib
+.param RINF=1370 RSUP=10700 IB=2u
+Vteste reg 0 DC 22
+R42 reg ref {RSUP}
+R41 ref 0 {RINF}
+Irefb ref 0 {IB}
+R47 ref comp 47k
+Cxsm12 comp k 10n
+R46 reg a 5.6k
+DLED a sent luz
+.model luz D(Is=2e-14 N=1.8 RS=4 Cjo=30p)
+Vsensor sent k 0
+R39 reg k 22k
+VsensorK k kat 0
+XU7 kat 0 ref TL431
+Vcc op 0 5
+Rp op out 2k
+Bopt out 0 I=max(0, min(i(Vsensor), v(out)*0.025))
+.options gmin=1e-12 reltol=1e-5
+.save v(reg) v(k) v(a) v(ref) v(out) i(Vsensor) i(VsensorK)
+.dc Vteste 19 25 .0005
+.end

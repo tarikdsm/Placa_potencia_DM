@@ -6,6 +6,10 @@ A hipótese de um flyback com 31, 4 e 3 espiras, retificador no retorno e um ele
 
 **Uso exclusivo em simulação.** Não se deve fabricar, energizar ou selecionar componentes de reposição com base nestes arquivos. Não foram medidos os componentes da placa. O modelo também não testa partida a frio, surto, isolação, falhas, curto-circuito, comportamento térmico, EMI, saturação, avalanche ou estabilidade da malha real.
 
+### Ensaios complementares com modelos de componentes
+
+Nos [15 ensaios com os modelos da TI](fabricante/README.md), uma amostra antes de L7 e outra depois produziram a mesma tensão nominal com divisores diferentes. O LM5121 alimentado por 22 V fixos reproduziu o mínimo do degrau em 54 V com diferença menor que 3 mV. A resposta após o mínimo e uma rampa com a saída descarregada evidenciam os limites dessa comparação. Os dados a seguir preservam o cenário de controle matemático usado como referência no filme.
+
 ## 1 · O que mudaria se os dois eletrolíticos estivessem em paralelo
 
 A ponte alimenta uma carga de potência constante por 120 ms. Os capacitores iniciam carregados. A impedância de entrada foi reduzida a 2 Ω. São tomadas as três últimas oscilações completas da rede. A coluna de ondulação é a diferença entre máximo e mínimo do barramento.

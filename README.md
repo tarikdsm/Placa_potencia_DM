@@ -10,7 +10,7 @@ O que faz o terceiro fio do transformador? Em **14min57s**, o filme acompanha o 
 
 ## Revisão 09 · Placa, esquema e simulações
 
-**[Baixar o modelo 3D interativo](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Inspecao_UDR.html)** · [Guia de inspeção](revisao09/inspecao/README.md) · [Revisão atual](revisao09/README.md) · [Esquema em seis páginas](revisao09/kicad/Circuitos.pdf) · [KiCad](revisao09/kicad/UDR_09.kicad_pro) · [Blender](revisao09/3d/UDR_09.blend) · [GLB](revisao09/3d/UDR_09.glb) · [STEP para FreeCAD](revisao09/modelo/MECANICA.md) · [Simulações](revisao09/simulacao/README.md)
+**[Baixar o modelo 3D interativo](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Inspecao_UDR.html)** · [Guia de inspeção](revisao09/inspecao/README.md) · [Revisão atual](revisao09/README.md) · [Esquema em seis páginas](revisao09/kicad/Circuitos.pdf) · [KiCad](revisao09/kicad/UDR_09.kicad_pro) · [Blender](revisao09/3d/UDR_09.blend) · [GLB](revisao09/3d/UDR_09.glb) · [STEP para FreeCAD](revisao09/modelo/MECANICA.md) · [Simulações](revisao09/simulacao/README.md) · [Ensaios com os modelos da TI](revisao09/simulacao/fabricante/README.md)
 
 ![Reconstrução da fonte R09, com os chicotes e o transformador ATQ27-455](revisao09/3d/frente.png)
 
@@ -119,6 +119,7 @@ Na raiz do projeto, use [`./dm`](dm) para ver os comandos. O script procura os p
 | `./dm modelo`, `./dm simular` | Abre o conjunto no Blender ou o modelo comutado no LTspice. |
 | `./dm conferir`, `./dm cad estudio` | Confere os arquivos da R09 ou regenera o CAD, os modelos 3D e as imagens. |
 | `./dm mecanica`, `./dm step --conferir` | Abre a montagem STEP no FreeCAD ou confere os sólidos e os limites das peças. |
+| `./dm fabricante --instalar` | Instala os modelos locais de TL431 e LM5121 e calcula os 15 ensaios complementares do ngspice. |
 | `./dm bancada --lt` | Executa os experimentos da R09 e compara os dois simuladores. |
 | `./dm dados-spice` | Empacota os 12 experimentos, incluindo as curvas brutas, depois da comparação. |
 | `./dm ensaios`, `./dm variacoes` | Executa os quatro ensaios e atualiza as curvas. O segundo comando também recalcula os 13 cenários do laboratório. |

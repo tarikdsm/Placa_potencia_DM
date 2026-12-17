@@ -2,7 +2,7 @@
 
 **[Inspeção 3D offline](inspecao/README.md)** · **[Filme narrado de 14min57s, legendas e capítulos](filme/README.md)** · [Downloads da revisão](https://github.com/tarikdsm/Placa_potencia_DM/releases/tag/placa-09)
 
-[Esquema em seis páginas](kicad/Circuitos.pdf) · [Prancha A1](kicad/UDR_09.pdf) · [Projeto KiCad](kicad/UDR_09.kicad_pro) · [Modelo GLB](3d/UDR_09.glb) · [Montagem STEP](modelo/MECANICA.md) · [Cena Blender](3d/UDR_09.blend) · [Simulações](simulacao/README.md) · [Inventário](dados/inventario.csv) · [Redes](dados/redes.csv)
+[Esquema em seis páginas](kicad/Circuitos.pdf) · [Prancha A1](kicad/UDR_09.pdf) · [Projeto KiCad](kicad/UDR_09.kicad_pro) · [Modelo GLB](3d/UDR_09.glb) · [Montagem STEP](modelo/MECANICA.md) · [Cena Blender](3d/UDR_09.blend) · [Simulações](simulacao/README.md) · [U7 e PU1 em SPICE](simulacao/fabricante/README.md) · [Inventário](dados/inventario.csv) · [Redes](dados/redes.csv)
 
 ![Montagem em perspectiva com a entrada à direita e T1 à esquerda](3d/frente.png)
 
@@ -98,6 +98,8 @@ Na ficha, a tensão máxima entre dreno e fonte é de 700 V. A resistência de c
 Na [foto 07](../fotos/originais/07.jpg), com o texto do verso legível, uma faixa escura vertical separa C25 do cobre que chega à aba de D6 e a T1_BLACK. A ilha à direita de D13 está do lado de T1_WHITE. Uma segunda faixa, horizontal, divide as áreas junto a C33 e C25. As [fotos 08](../fotos/originais/08.jpg) e [22](../fotos/originais/22.jpg) reforçam a leitura. Por isso a folha 2 representa C25 e C33 entre V22_BR e SEC, com grau de inferência nos quatro terminais. A polaridade do componente ausente em D13 continua hipotética.
 
 No [visualizador](inspecao/README.md), use `C25.2` para comparar esses limites. Busque `U9.4` para seguir o trecho até R66.2. Em `R58.2`, compare 08 com 18. A faixa sai da junção dos dois resistores e desaparece sob U4. A ligação com um pino específico ficou em aberto. Em 08 também há duas diagonais curtas na região de U7. O esquema propõe R42 no ramo superior do divisor e R41 junto ao retorno, com a malha de R47 e XSM12 entre a referência e o cátodo.
+
+Os [15 ensaios com os modelos da TI](simulacao/fabricante/README.md) mostram que dois divisores diferentes, um antes e outro depois de L7, permitem obter médias de 21,995 e 22,005 V no conector. As ondulações na referência são muito diferentes. A tensão nominal não resolve o destino de R42. No elevador, a versão com LM5121 atinge 52,853 V no aumento de carga. Ao carregar a saída a partir de zero em outro ensaio, o mesmo controlador chega a 62,27 V. Os valores dos passivos de compensação e as condições iniciais são hipóteses.
 
 ### Diagramas para comparação
 
