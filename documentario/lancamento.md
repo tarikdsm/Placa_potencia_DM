@@ -2,10 +2,11 @@
 
 Um secundário de quatro espiras, duas tensões e uma câmera que acende os LEDs no escuro. A reconstrução acompanha a energia desde a tomada até os conectores de 22 V e 54 V. Quando a câmera pede mais corrente, qual das saídas cai?
 
-[![A fonte do UniFi Dream Router](https://raw.githubusercontent.com/tarikdsm/Placa_potencia_DM/main/documentario/capa.jpg)](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_20min_Multilingue.mp4)
+[![A fonte do UniFi Dream Router](https://raw.githubusercontent.com/tarikdsm/Placa_potencia_DM/main/documentario/capa.jpg)](https://www.youtube.com/watch?v=kKs-EwNNY8I)
 
 ### Para assistir
 
+- **[Ver no YouTube](https://www.youtube.com/watch?v=kKs-EwNNY8I)** com narração em português do Brasil ou inglês. Use a engrenagem do player para escolher o áudio e as legendas. [Abrir o transformador](https://www.youtube.com/watch?v=kKs-EwNNY8I&t=445s) · [Ver o ensaio de carga](https://www.youtube.com/watch?v=kKs-EwNNY8I&t=1062s)
 - **[Filme completo com duas narrações e cinco legendas](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_20min_Multilingue.mp4)**. Abra o MP4 no VLC e escolha o idioma nos menus de áudio e legendas. Os gráficos desta versão estão em português.
 - Veja o primeiro minuto em [português](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_Abertura_pt-BR.mp4) ou [inglês](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_Abertura_en.mp4).
 - Para explorar os capítulos com transcrição e busca, salve [UDR_Assistir.html](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_Assistir.html) na mesma pasta dos cortes **UDR_YouTube** e abra no navegador. O reprodutor funciona localmente.
@@ -24,6 +25,8 @@ Um secundário de quatro espiras, duas tensões e uma câmera que acende os LEDs
 [Validação](https://github.com/tarikdsm/Placa_potencia_DM/blob/main/documentario/qualidade.json) · [Evidências e dados](https://github.com/tarikdsm/Placa_potencia_DM/tree/main/documentario) · [SHA-256](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/SHA256SUMS.txt)
 
 ### English
+
+**[Watch on YouTube](https://www.youtube.com/watch?v=kKs-EwNNY8I)** · [Transformer winding](https://www.youtube.com/watch?v=kKs-EwNNY8I&t=445s) · [Load test](https://www.youtube.com/watch?v=kKs-EwNNY8I&t=1062s)
 
 **How does a four-turn winding feed both 22 V and 54 V?** See how the UniFi Dream Router power supply is built, follow a single switching cycle and watch both outputs respond to a simulated load step. Choose the full English video above for English graphics and narration. The multilingual file has Portuguese graphics, two selectable audio tracks and subtitles in English, Brazilian Portuguese, Spanish, Simplified Chinese and Korean.
 

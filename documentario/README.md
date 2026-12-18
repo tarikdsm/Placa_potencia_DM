@@ -1,8 +1,8 @@
 # Como a fonte do UniFi Dream Router gera 54 V para PoE?
 
-[![A placa 11-03259-07 e as saídas de 22 V e 54 V](capa.jpg)](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_20min_Multilingue.mp4)
+[![A placa 11-03259-07 e as saídas de 22 V e 54 V](capa.jpg)](https://www.youtube.com/watch?v=kKs-EwNNY8I)
 
-**[Baixar o filme completo](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_20min_Multilingue.mp4)** · [Todos os arquivos](https://github.com/tarikdsm/Placa_potencia_DM/releases/tag/filme-20min) · [Primeiro minuto em português](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_Abertura_pt-BR.mp4) · [English preview](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_Abertura_en.mp4)
+**[Assistir no YouTube · Watch on YouTube](https://www.youtube.com/watch?v=kKs-EwNNY8I)** · [Baixar o filme completo](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_20min_Multilingue.mp4) · [Todos os arquivos](https://github.com/tarikdsm/Placa_potencia_DM/releases/tag/filme-20min) · [Primeiro minuto em português](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_Abertura_pt-BR.mp4) · [English preview](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_Abertura_en.mp4)
 
 O secundário de potência tem quatro espiras. Como explicar as duas tensões nos conectores? A resposta começa numa fotografia, passa por uma reconstrução da montagem e termina quando os LEDs de uma câmera pedem mais energia. Acompanhe as duas curvas antes de escolher qual delas cai.
 
@@ -14,6 +14,7 @@ As fotografias e filmagens são do acervo da placa. O áudio das filmagens ficou
 
 | Para | Arquivos |
 |---|---|
+| Ver no YouTube | [Abrir o documentário](https://www.youtube.com/watch?v=kKs-EwNNY8I) com gráficos em inglês. Na engrenagem do player, escolha a faixa de áudio ou o idioma das legendas. O [índice técnico](evidencias.md) abre cada capítulo no instante correspondente. |
 | Assistir em um único MP4 | [Filme multilíngue](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_20min_Multilingue.mp4) com gráficos em português, duas faixas de áudio, cinco de legendas e capítulos. No VLC, escolha as faixas nos menus **Áudio** e **Legenda**. |
 | Ver a edição totalmente em inglês | [Full video with English graphics and narration](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_YouTube_en.mp4) · [English transcript](transcricao.en.md) |
 | Publicar no YouTube | [MP4 em português](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_YouTube_pt-BR.mp4) ou [MP4 em inglês](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_YouTube_en.mp4) mais o [kit de publicação](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_Kit_YouTube.zip). O [guia do Studio](youtube/LEIA-ME.md) liga cada legenda e dublagem ao idioma correto. |

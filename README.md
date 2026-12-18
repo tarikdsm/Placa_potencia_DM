@@ -2,9 +2,9 @@
 
 ## Como a fonte gera 54 V para PoE? · Documentário de 20 minutos
 
-[![Uma placa, quatro espiras e duas tensões de saída](documentario/capa.jpg)](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_20min_Multilingue.mp4)
+[![Uma placa, quatro espiras e duas tensões de saída](documentario/capa.jpg)](https://www.youtube.com/watch?v=kKs-EwNNY8I)
 
-**[Assistir com duas narrações e cinco legendas](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_20min_Multilingue.mp4)** · [Corte em português](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_YouTube_pt-BR.mp4) · [English version](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_YouTube_en.mp4) · [Short de 40 s](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_Short_pt-BR.mp4) · [Todos os downloads](https://github.com/tarikdsm/Placa_potencia_DM/releases/tag/filme-20min)
+**[Assistir no YouTube · Watch on YouTube](https://www.youtube.com/watch?v=kKs-EwNNY8I)** · [Baixar MP4 com os dois áudios e cinco legendas](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_20min_Multilingue.mp4) · [Corte em português](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_YouTube_pt-BR.mp4) · [English MP4](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_YouTube_en.mp4) · [Short de 40 s](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_Short_pt-BR.mp4) · [Todos os downloads](https://github.com/tarikdsm/Placa_potencia_DM/releases/tag/filme-20min)
 
 O secundário de potência tem quatro espiras. Como ele alimenta as saídas de 22 V e 54 V? O filme reconstrói a montagem da placa, abre o transformador em camadas e acompanha a resposta dos dois conversores a um aumento de carga simulado. São **16 capítulos em 1440p**, com narrações sintéticas em português brasileiro e inglês. Há legendas nos dois idiomas, em espanhol, chinês simplificado e coreano.
 
