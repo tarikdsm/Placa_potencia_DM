@@ -179,6 +179,29 @@ def caption_font(family):
     return font("0", 32, family).getTypeface()
 
 
+_UNIDADE = re.compile(
+    r"(?<![^\W\d_])((?:[fpnµμmkMGT]?(?:A|V|Hz|s|m|F|H|J|W|Ω)|dB|°C))(?!\w)"
+)
+
+
+@lru_cache(1024)
+def rotulo(texto):
+    """Preserva os símbolos do SI. mV e MV têm sentidos físicos diferentes."""
+    return "".join(
+        trecho if i % 2 else trecho.upper()
+        for i, trecho in enumerate(_UNIDADE.split(texto))
+    )
+
+
+@lru_cache(4096)
+def familia_completa(texto, family):
+    """Nunca desenhe um quadrado em lugar de um símbolo ausente na família escolhida."""
+    for fam in (family, "bold" if family in (700, 800) else "sim"):
+        if all(0 not in font(t, 32, fam).textToGlyphs(t) for t in texto.splitlines()):
+            return fam
+    raise ValueError(f"Não há fonte para todos os caracteres de {texto!r}")
+
+
 class Canvas(Tela):
     def __init__(self, pic):
         super().__init__(pic)
@@ -202,6 +225,7 @@ class Canvas(Tela):
             return 0.0
         if re.search("[↗⇄Ø₁₂₃₄₅₆₇₈₉₀⁻−↕∞Δ≠∫‖⇧½⋅↑↓●≥⏱⌀▼▷]", str(s)):
             family = "bold" if family in (700, 800) else "sim"
+        family = familia_completa(str(s), family)
         return super().txt(s, x, y, sz, col, a, family, align, maxw, spacing, shadow)
 
     def spark(self, x, y, c, a=1, r=6):
@@ -451,7 +475,7 @@ class Plano:
         if shade:
             p.dark("l", 0.98, (x + w + 163) / 1920)
         dx = x - (1 - ease(k)) * 33
-        p.cap(self.tr(top).upper(), dx, y, w, c, k, 27)
+        p.cap(rotulo(self.tr(top)), dx, y, w, c, k, 27)
         text = self.tr(title)
         self.tx(
             title,
@@ -488,7 +512,7 @@ class Plano:
 
     def title(self, title, top="", x=101, y=202, sz=62, c=None, w=1710):
         if top:
-            self.tela.cap(self.tr(top).upper(), x, y - 70, w, c or self.col, self.a, 24)
+            self.tela.cap(rotulo(self.tr(top)), x, y - 70, w, c or self.col, self.a, 24)
         self.tx(
             title,
             x - 3,
@@ -506,7 +530,7 @@ class Plano:
         k = self.a if a is None else a
         c = c or self.col
         if lbl:
-            p.cap(self.tr(lbl).upper(), x, y, width, c, k, 26)
+            p.cap(rotulo(self.tr(lbl)), x, y, width, c, k, 26)
         self.tx(
             num,
             x - 4,
@@ -535,7 +559,7 @@ class Plano:
         p.grad(
             0, 510, 1920, 570, [(0, NAVY, 0), (0.6, NAVY, 0.88), (1, NAVY, 0.98)], True
         )
-        p.cap(self.tr(top).upper(), 96, 746, 1480, c or self.col, self.a, 26)
+        p.cap(rotulo(self.tr(top)), 96, 746, 1480, c or self.col, self.a, 26)
         self.tx(subtitle, 93, 822, 51, WHITE, self.a, 800, maxw=1680)
 
     def path(
@@ -596,7 +620,7 @@ class Plano:
             p.dot(87, 66, 7, c)
             p.dot(87, 66, 13 + 23 * max(0, 1 - self.st * 0.65), c, 0.83, 1.65)
             p.txt(
-                f"{self.ch:02d}  /  " + self.tr(TAGS[self.ch]).upper(),
+                f"{self.ch:02d}  /  " + rotulo(self.tr(TAGS[self.ch])),
                 117,
                 75,
                 25.5,
@@ -607,7 +631,7 @@ class Plano:
                 shadow=True,
             )
             self.tx(
-                self.tr(self.source).upper(),
+                rotulo(self.tr(self.source)),
                 1830,
                 74,
                 23.5,

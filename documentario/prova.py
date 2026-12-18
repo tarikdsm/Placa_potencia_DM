@@ -14,6 +14,23 @@ from texto import FPS, OUT, WORK
 
 TAM = (640, 360)
 
+# Pares de grandezas em que perder a caixa do prefixo mudaria a unidade.
+UNIDADES = {
+    "pulso": ("60 Hz",),
+    "intervalo": ("60 Hz",),
+    "ripple": ("68 µF", "101 µF"),
+    "joule": ("101 µF",),
+    "dreno": ("µH",),
+    "picoD": ("25 µH",),
+    "coss": ("25 µH",),
+    "passo40": ("40 ns",),
+    "passo5": ("40 ns", "5 ns"),
+    "testeD": ("5 ns",),
+    "medir": ("30 mV / 30 mΩ",),
+    "limiar": ("75 mV / 30 mΩ",),
+    "degrau": ("ms",),
+}
+
 
 def decodificado(mp4, frame):
     # A busca começa entre PTS adjacentes. O primeiro quadro decodificado
@@ -55,7 +72,10 @@ def decodificado(mp4, frame):
 
 def referencia(g, s, i, lg):
     # Não compartilhar o fundo entre idiomas neste teste.
-    im, _ = dirigir(g, s, i, lg, None)
+    im, plano = dirigir(g, s, i, lg, None)
+    textos = [caixa[0] for caixa in plano.tela.boxes]
+    for unidade in UNIDADES.get(s["key"], ()):
+        assert any(unidade in t for t in textos), (s["key"], lg, unidade, textos)
     # Compara luminância BT.709 em faixa limitada. A redução por área
     # suaviza os artefatos de codificação e o arredondamento do rasterizador.
     rgb = cv.resize(im, TAM, interpolation=cv.INTER_AREA)
