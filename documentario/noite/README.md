@@ -1,10 +1,34 @@
 # 22 V ou 54 V? Qual tensão cai no UniFi Dream Router?
 
-[Documentário de 20 minutos](https://www.youtube.com/watch?v=kKs-EwNNY8I) · [Canal @tarikdsm](https://www.youtube.com/@tarikdsm) · [Teste de carga aos 17:42](https://www.youtube.com/watch?v=kKs-EwNNY8I&t=1062s)
+**[Assistir ao Short · Watch on YouTube](https://www.youtube.com/shorts/X_ccejruPjs)** · [Documentário de 20 minutos](https://www.youtube.com/watch?v=kKs-EwNNY8I) · [Canal @tarikdsm](https://www.youtube.com/@tarikdsm) · [Teste de carga aos 17:42](https://www.youtube.com/watch?v=kKs-EwNNY8I&t=1062s)
+
+<a href="https://www.youtube.com/shorts/X_ccejruPjs"><img src="capa.jpg" width="270" alt="Câmera infravermelha sobre a placa do Dream Router. 22 V ou 54 V?"></a>
+
+## 50 s · 20 min
+
+| Idioma | YouTube Short | YouTube · 20 min | SRT · 50 s |
+|---|---|---|---|
+| Português (Brasil) | [22 V ou 54 V? Qual tensão cai no UniFi Dream Router?](https://www.youtube.com/shorts/X_ccejruPjs) | [Documentário completo](https://www.youtube.com/watch?v=kKs-EwNNY8I) | [Legendas](legendas/UDR_Noite.pt-BR.srt) |
+| English | [22 V or 54 V? Which Voltage Dips in the UniFi Dream Router?](https://www.youtube.com/shorts/X_ccejruPjs) | [Full documentary](https://www.youtube.com/watch?v=kKs-EwNNY8I) | [Captions](legendas/UDR_Noite.en.srt) |
+| Español | [¿22 V o 54 V? ¿Qué tensión cae en el UniFi Dream Router?](https://www.youtube.com/shorts/X_ccejruPjs) | [Documental completo](https://www.youtube.com/watch?v=kKs-EwNNY8I) | [Subtítulos](legendas/UDR_Noite.es.srt) |
+| 简体中文 | [22 伏还是 54 伏？UniFi Dream Router 的哪一路电压会下降？](https://www.youtube.com/shorts/X_ccejruPjs) | [完整纪录片](https://www.youtube.com/watch?v=kKs-EwNNY8I) | [字幕](legendas/UDR_Noite.zh-Hans.srt) |
+| 한국어 | [22V일까, 54V일까? UniFi Dream Router에서 어느 쪽 전압이 떨어질까?](https://www.youtube.com/shorts/X_ccejruPjs) | [다큐멘터리 전체 보기](https://www.youtube.com/watch?v=kKs-EwNNY8I) | [자막](legendas/UDR_Noite.ko.srt) |
+
+Os links abrem a mesma publicação de cada vídeo. Veja [como o YouTube escolhe o idioma](../README.md#como-o-youtube-escolhe-o-idioma) e como mudar a voz e as legendas.
+
+Choose captions in any of the five languages in the player. The multilingual MP4 includes English and Brazilian Portuguese narration.
+
+## A câmera e a fonte
 
 Quando escurece, uma câmera pode passar a consumir mais energia pelo cabo de rede. Qual saída da fonte sentiria a mudança? A animação dá tempo para um palpite, compara os dois mínimos simulados e volta ao enrolamento que alimenta os dois caminhos.
 
 A edição de **50 segundos** foi criada para o formato vertical. A câmera, o plugue, a montagem da placa, as curvas e o enrolamento foram animados em 9:16. O roteiro, as vozes e a música foram produzidos para este Short. Nenhum trecho de áudio ou de vídeo do documentário entra na edição. A geometria e os dados vêm do mesmo projeto de engenharia reversa.
+
+## Para assistir ou baixar
+
+- O [MP4 multilíngue](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/short-noite/UDR_Noite_Multilingue.mp4) abre em português do Brasil. No VLC, use **Áudio** para mudar a voz e **Legenda** para escolher o texto.
+- O [vídeo em inglês](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/short-noite/UDR_Noite_YouTube.mp4) contém a mixagem original enviada ao YouTube. A voz brasileira foi enviada como faixa de áudio adicional da mesma publicação.
+- O [kit de produção](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/short-noite/UDR_Noite_Kit.zip) inclui as duas mixagens, as quatro pistas FLAC, a capa em 2160 × 3840, os cinco SRTs e as versões locais dos títulos e das descrições. Veja [todos os arquivos](https://github.com/tarikdsm/Placa_potencia_DM/releases/tag/short-noite).
 
 ## Como acompanhar a história
 
@@ -27,9 +51,7 @@ Os modelos da câmera e da conexão são ilustrativos. O ensaio é um degrau na 
 
 ## Acessibilidade
 
-As duas vozes sintéticas têm mixagens próprias. A música original a 120 bpm, os efeitos e o vídeo compartilham o mesmo relógio. Cada legenda pode ser ligada de forma independente.
-
-[Português (Brasil)](legendas/UDR_Noite.pt-BR.srt) · [English](legendas/UDR_Noite.en.srt) · [Español](legendas/UDR_Noite.es.srt) · [简体中文](legendas/UDR_Noite.zh-Hans.srt) · [한국어](legendas/UDR_Noite.ko.srt)
+As duas vozes sintéticas do [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) têm mixagens próprias. A música original a 120 bpm, os efeitos e o vídeo compartilham o mesmo relógio. Cada legenda pode ser ligada de forma independente. Os números junto às curvas permitem acompanhar as duas saídas sem depender da cor.
 
 O controle **Vídeo relacionado** leva ao documentário. Para acessar o projeto no mesmo celular, abra a descrição do vídeo completo. Na TV ou em outra tela, aponte a câmera para o código exibido no final. Ele abre o [repositório](https://github.com/tarikdsm/Placa_potencia_DM) diretamente.
 
