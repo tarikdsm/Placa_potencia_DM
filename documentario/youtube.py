@@ -19,8 +19,8 @@ TITULOS = {
         "4 espiras, duas saídas. De onde vêm os 54 V do Dream Router?",
     ],
     "en": [
+        "Inside the UniFi Dream Router Power Supply | 22 V to 54 V for PoE",
         "How Does the UniFi Dream Router Make 54 V for PoE?",
-        "Inside the UniFi Dream Router Power Supply | 3D Teardown",
         "4 Turns, Two Outputs. Where Does the Dream Router Get 54 V?",
     ],
     "es": [
@@ -41,7 +41,7 @@ TITULOS = {
 }
 
 DESCRICOES = {
-    "pt-BR": """Na fonte do UniFi Dream Router, um conector diz 22 V. O outro diz 54 V. Como explicar os dois se o secundário de potência tem só quatro espiras?
+    "pt-BR": """Na fonte do UniFi Dream Router (UDR) da Ubiquiti, um conector diz 22 V. O outro diz 54 V. Como explicar os dois se o secundário de potência tem só quatro espiras?
 
 Reconstruímos a placa 11-03259-07 em 3D a partir de fotos, vídeos e micrografias. Acompanhe a montagem, veja o transformador ATQ27-455 por dentro e siga a energia do flyback até o elevador síncrono com LM5121. No fim, simulamos um aumento de carga na saída de 54 V. Qual das duas tensões cai?
 
@@ -58,7 +58,7 @@ Estudo independente. As ligações propostas e os resultados de simulação aind
 Narração sintética em português do Brasil e inglês. Trilha original e animações criadas para o projeto. Legendas em português, inglês, espanhol, chinês simplificado e coreano.
 
 #UniFi #Eletrônica #PoE""",
-    "en": """One connector on the UniFi Dream Router power supply says 22 V. The other says 54 V. How can a single four-turn power secondary feed both?
+    "en": """The power supply inside Ubiquiti’s UniFi Dream Router (UDR) has two outputs, 22 V and 54 V. How can one secondary winding with just four turns of wire feed both?
 
 We reconstructed board 11-03259-07 in 3D using photos, video and microscope images. Watch the board come together, see how the ATQ27-455 transformer is wound, and follow the power from the flyback to the LM5121 synchronous boost stage. Then we increase the load on the 54 V rail. Which voltage dips?
 
@@ -75,7 +75,7 @@ Independent reconstruction. The proposed connections and simulation results stil
 Synthetic narration in English and Brazilian Portuguese. Original score and animation made for this project. Subtitles in English, Portuguese, Spanish, Simplified Chinese and Korean.
 
 #UniFi #Electronics #PoE""",
-    "es": """En la fuente del UniFi Dream Router, un conector indica 22 V y el otro, 54 V. ¿Cómo pueden alimentarse los dos desde un solo devanado secundario de potencia de cuatro vueltas?
+    "es": """En la fuente del UniFi Dream Router (UDR) de Ubiquiti, un conector indica 22 V y el otro, 54 V. ¿Cómo pueden alimentarse los dos desde un solo devanado secundario de potencia de cuatro vueltas?
 
 Reconstruimos la placa 11-03259-07 en 3D a partir de fotos, vídeos y micrografías. Verás cómo se monta, cómo se bobina el transformador ATQ27-455 y cómo pasa la energía del flyback al elevador síncrono con LM5121. Al final aumentamos la carga simulada en la salida de 54 V. ¿Qué tensión bajará?
 
@@ -92,7 +92,7 @@ Estudio independiente. Falta comprobar las conexiones propuestas y los resultado
 Narración sintética en inglés y portugués de Brasil. Música y animaciones originales del proyecto. Subtítulos en español, inglés, portugués, chino simplificado y coreano.
 
 #UniFi #Electrónica #PoE""",
-    "zh-Hans": """UniFi Dream Router 的电源板上，一个接头标着 22 伏，另一个标着 54 伏。功率次级绕组只有四匝，怎么能同时给两路输出供电？
+    "zh-Hans": """在 Ubiquiti UniFi Dream Router（UDR）的电源板上，一个接头标着 22 伏，另一个标着 54 伏。功率次级绕组只有四匝，怎么能同时给两路输出供电？
 
 我们利用照片、视频和显微图像，在三维模型中还原了编号为 11-03259-07 的电源板。从元件装配、ATQ27-455 变压器的绕制，到反激电路和采用 LM5121 的同步升压电路，逐段追踪能量的传递。最后，我们在仿真中突然增加 54 伏输出端的负载。哪一路电压会下降？
 
@@ -109,7 +109,7 @@ Narración sintética en inglés y portugués de Brasil. Música y animaciones o
 提供英语和巴西葡萄牙语合成配音。配乐和动画为本项目原创。字幕语言包括简体中文、英语、葡萄牙语、西班牙语和韩语。
 
 #UniFi #电源 #PoE""",
-    "ko": """UniFi Dream Router의 전원 공급 장치에는 22V 커넥터와 54V 커넥터가 있습니다. 전력을 전달하는 2차 권선은 네 바퀴뿐인데 어떻게 두 가지 전압을 만들까요?
+    "ko": """Ubiquiti UniFi Dream Router(UDR)의 전원 공급 장치에는 22V 커넥터와 54V 커넥터가 있습니다. 전력을 전달하는 2차 권선은 네 바퀴뿐인데 어떻게 두 가지 전압을 만들까요?
 
 사진과 영상, 현미경 사진을 바탕으로 11-03259-07 기판을 3D로 재구성했습니다. 부품을 실장하는 과정과 ATQ27-455 변압기의 권선 구조를 살펴보고, 플라이백에서 LM5121 동기식 승압 회로까지 전력이 전달되는 경로를 따라갑니다. 마지막에는 시뮬레이션에서 54V 출력의 부하를 갑자기 높입니다. 어느 쪽 전압이 떨어질까요?
 
@@ -130,25 +130,35 @@ U4에 표시된 uP9307PSAA를 아시나요? 데이터시트가 있다면 자료�
 
 RECURSOS = {
     "pt-BR": [
+        "Projeto no GitHub",
         "Modelo 3D interativo para baixar",
         "Fotos da placa",
         "Curvas e circuitos simulados",
         "Fontes e transcrições",
     ],
     "en": [
+        "Project on GitHub",
         "Download the interactive 3D model",
         "Board photos",
         "Simulation plots and circuits",
         "Sources and transcripts",
     ],
     "es": [
+        "Proyecto en GitHub",
         "Descarga el modelo 3D interactivo",
         "Fotos de la placa",
         "Gráficas y circuitos simulados",
         "Fuentes y transcripciones",
     ],
-    "zh-Hans": ["下载三维交互模型", "电路板照片", "仿真曲线和电路", "参考资料和解说词"],
+    "zh-Hans": [
+        "GitHub 项目",
+        "下载三维交互模型",
+        "电路板照片",
+        "仿真曲线和电路",
+        "参考资料和解说词",
+    ],
     "ko": [
+        "GitHub 프로젝트",
         "인터랙티브 3D 모델 다운로드",
         "기판 사진",
         "시뮬레이션 파형 및 회로",
@@ -204,7 +214,7 @@ def montar():
         links = "\n".join(
             text + "  " + url
             for text, url in zip(
-                RECURSOS[lg], [INSPECAO, FOTOS, ENSAIOS, FILME], strict=True
+                RECURSOS[lg], [REPO, INSPECAO, FOTOS, ENSAIOS, FILME], strict=True
             )
         )
         desc = DESCRICOES[lg].format(capitulos=chapters, links=links)

@@ -58,6 +58,15 @@ def tempo(txt):
 
 def legendas(lg, n, video, idx):
     frases = [s for s in translations(script()) if s["ch"] <= n]
+
+    # As traduções podem inverter a ordem ou escrever em algarismos números
+    # ditos por extenso. Os valores já numéricos do original devem aparecer.
+    def numeros(par):
+        return Counter(re.findall(r"\d+(?:\.\d+)?", " ".join(par).replace(",", ".")))
+
+    for f in frases:
+        faltam = numeros(f["sub"]["pt-BR"]) - numeros(f["sub"][lg])
+        assert not faltam, (f["key"], lg, faltam)
     words = [x for f in frases for x in f["sub"][lg]]
     src = srt(lg).read_text().strip().split("\n\n")[: len(words)]
     if video:
@@ -74,6 +83,7 @@ def legendas(lg, n, video, idx):
     cps = 0
     minimo = 10**6
     maxline = 0
+    diferencas = []
     for i, (body, txt) in enumerate(zip(src, words, strict=True)):
         num, times, *rows = body.splitlines()
         assert int(num) == i + 1 and 1 <= len(rows) <= 2, (lg, num)
@@ -84,6 +94,10 @@ def legendas(lg, n, video, idx):
         assert ini >= round(shot["a"] * 1000 / FPS) and end <= round(
             shot["b"] * 1000 / FPS
         ), (lg, num)
+        if lg in shot["voz"]:
+            dif = ini - round(shot["voz"][lg][i % 2] * 1000)
+            assert abs(dif) <= 250, (lg, num, dif)
+            diferencas.append(dif)
         assert "".join(txt.split()) == "".join("".join(rows).split()), (
             lg,
             num,
@@ -104,12 +118,18 @@ def legendas(lg, n, video, idx):
         minimo = min(minimo, end - ini)
         last = end
     assert cps <= 21.1 and maxline <= 46, (lg, cps, maxline)
-    return {
+    info = {
         "eventos": len(src),
         "duracao_minima_ms": minimo,
         "colunas": maxline,
         "caracteres_s_pico": round(cps, 2),
     }
+    if diferencas:
+        info["inicio_legenda_menos_inicio_fala_ms"] = [
+            min(diferencas),
+            max(diferencas),
+        ]
+    return info
 
 
 def cronologia(file, frames, passo=1000):
@@ -213,10 +233,13 @@ def validar_video(file, frames, caps, langs, subs=()):
     }
 
 
-def decodificar(file):
+def decodificar(file, frames):
     log = WORK / (file.stem + ".controle.log")
     # O detector indica trechos para inspeção. Cartelas estáveis podem ser intencionais.
-    vf = "scale=480:-2:flags=area,blackdetect=d=0.65:pic_th=0.987:pix_th=0.038,freezedetect=n=-55dB:d=3"
+    vf = (
+        "scale=480:-2:flags=area,blackframe=amount=99:threshold=20,"
+        "blackdetect=d=0.65:pic_th=0.987:pix_th=0.038,freezedetect=n=-55dB:d=3"
+    )
     with log.open("w") as out:
         subprocess.run(
             [
@@ -249,48 +272,82 @@ def decodificar(file):
             check=True,
         )
     msg = log.read_text()
+    lidos = int(re.findall(r"frame=\s*(\d+)", msg)[-1])
+    assert lidos == frames, (file, lidos, frames)
     assert "black_start" not in msg, log
+    # Só as duas prévias usam um fade para preto nos 450 ms finais.
+    pretos = [int(i) for i in re.findall(r"frame:(\d+) pblack:", msg)]
+    assert all(
+        file.name.startswith("UDR_Abertura_")
+        and frames - round(0.45 * FPS) <= i < frames
+        for i in pretos
+    ), (log, pretos)
     level = float(re.findall(r"I:\s*(-?[\d.]+) LUFS", msg)[-1])
     peak = float(re.findall(r"Peak:\s*(-?[\d.]+) dBFS", msg)[-1])
     freezes = re.findall(r"freeze_start:\s*([\d.]+)", msg)
     assert -17 < level < -13 and peak < -0.7, (file, level, peak)
-    return {"integrada_LUFS": level, "pico_dBTP": peak, "planos_estaveis_s": freezes}
+    return {
+        "quadros_decodificados": lidos,
+        "quadros_pretos": pretos,
+        "integrada_LUFS": level,
+        "pico_dBTP": peak,
+        "planos_estaveis_s": freezes,
+    }
 
 
-def amostra_som(file, lg, frames):
-    # Correlação das mesmas janelas da mixagem original e da cópia AAC.
-    def trecho(arquivo, t):
-        raw = extrair(
-            "ffmpeg",
-            "-v",
-            "error",
-            "-nostdin",
-            "-ss",
-            t,
-            "-i",
-            arquivo,
-            "-t",
-            2,
-            "-map",
-            "0:a:0",
-            "-ac",
-            "1",
-            "-ar",
-            "24000",
-            "-f",
-            "f32le",
-            "-",
+def comparar_som(file, lg, frames):
+    """Compara cada plano em estéreo com o FLAC, sem compensar eventuais atrasos."""
+    por_quadro = FAIXA // FPS
+
+    def pcm(arquivo):
+        return subprocess.Popen(
+            [
+                "ffmpeg",
+                "-nostdin",
+                "-v",
+                "error",
+                "-xerror",
+                "-i",
+                str(arquivo),
+                "-map",
+                "0:a:0",
+                "-af",
+                f"atrim=end_sample={frames * por_quadro}",
+                "-f",
+                "f32le",
+                "-",
+            ],
+            stdout=subprocess.PIPE,
         )
-        return np.frombuffer(raw, dtype="<f4").astype(float)
 
-    dots = []
-    for t in (1.5, frames / FPS / 2, frames / FPS - 8.5):
-        src = trecho(audio(lg), t)
-        dst = trecho(file, t)
-        assert len(src) == len(dst) == 48000
-        dots.append(float(np.corrcoef(src, dst)[0, 1]))
-    assert min(dots) > 0.98, (file, dots)
-    return [round(x, 6) for x in dots]
+    def ler(proc, n):
+        x = np.frombuffer(proc.stdout.read(n * 2 * 4), dtype="<f4")
+        assert len(x) == n * 2
+        return x.reshape(-1, 2)
+
+    pares = []
+    fim = 0
+    with pcm(audio(lg)) as original, pcm(file) as destino:
+        for plano in PLANO:
+            if plano["a"] == frames:
+                break
+            assert fim == plano["a"] < plano["b"] <= frames
+            fim = plano["b"]
+            n = (fim - plano["a"]) * por_quadro
+            src, dst = ler(original, n), ler(destino, n)
+            for canal in (0, 1):
+                r = float(np.corrcoef(src[:, canal], dst[:, canal])[0, 1])
+                assert r > 0.98, (file, plano["key"], canal, r)
+                pares.append(r)
+        assert fim == frames
+        for proc in (original, destino):
+            assert proc.stdout.read(1) == b"" and proc.wait() == 0
+    return {
+        "planos": len(pares) // 2,
+        "amostras_por_canal": fim * por_quadro,
+        "correlacao_minima": round(min(pares), 6),
+        "correlacao_mediana": round(float(np.median(pares)), 6),
+    }
 
 
 def auxiliares():
@@ -298,7 +355,7 @@ def auxiliares():
     from chamada import MONTAGEM, TMP, texto
     from pacote import CAPAS
     from PIL import Image
-    from youtube import YOUTUBE, marca
+    from youtube import REPO, YOUTUBE, marca
 
     resumo = {}
     cortes = json.loads(MONTAGEM.read_text())
@@ -330,7 +387,7 @@ def auxiliares():
             resumo[file.name] = {
                 "quadros": frames,
                 "resolucao": [w, h],
-                **decodificar(file),
+                **decodificar(file, frames),
             }
             print(file.name, resumo[file.name], flush=True)
     for nome in CAPAS:
@@ -345,6 +402,7 @@ def auxiliares():
     for lg in LANG:
         path = YOUTUBE / lg
         texto_longo = (path / "descricao.txt").read_text()
+        assert texto_longo.split().count(REPO) == 1
         indice = [
             line for line in texto_longo.splitlines() if re.match(r"^\d\d:\d\d ", line)
         ]
@@ -398,11 +456,13 @@ def conferir(n=16, full=False):
         original = informacoes(audio(lg))["streams"][0]
         assert (
             original["codec_name"] == "flac"
+            and original["channel_layout"] == "stereo"
+            and int(original["sample_rate"]) == FAIXA
             and original["duration_ts"] == PLANO[-1]["b"] * FAIXA // FPS
         )
-        r["correlacao"] = amostra_som(file, lg, frames)
+        r["comparacao_flac"] = comparar_som(file, lg, frames)
         if full:
-            r.update(decodificar(file))
+            r.update(decodificar(file, frames))
         print(json.dumps(r, ensure_ascii=False), flush=True)
     for i in range(1, n + 1):
         log = WORK / "video" / f"{i:02d}.json"

@@ -1,8 +1,9 @@
-Na fonte do UniFi Dream Router, um conector diz 22 V. O outro diz 54 V. Como explicar os dois se o secundário de potência tem só quatro espiras?
+Na fonte do UniFi Dream Router (UDR) da Ubiquiti, um conector diz 22 V. O outro diz 54 V. Como explicar os dois se o secundário de potência tem só quatro espiras?
 
 Reconstruímos a placa 11-03259-07 em 3D a partir de fotos, vídeos e micrografias. Acompanhe a montagem, veja o transformador ATQ27-455 por dentro e siga a energia do flyback até o elevador síncrono com LM5121. No fim, simulamos um aumento de carga na saída de 54 V. Qual das duas tensões cai?
 
 Para explorar a placa
+Projeto no GitHub  https://github.com/tarikdsm/Placa_potencia_DM
 Modelo 3D interativo para baixar  https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Inspecao_UDR.html
 Fotos da placa  https://github.com/tarikdsm/Placa_potencia_DM/tree/main/fotos/originais
 Curvas e circuitos simulados  https://github.com/tarikdsm/Placa_potencia_DM/tree/main/revisao09/simulacao

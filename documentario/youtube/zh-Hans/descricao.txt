@@ -1,8 +1,9 @@
-UniFi Dream Router 的电源板上，一个接头标着 22 伏，另一个标着 54 伏。功率次级绕组只有四匝，怎么能同时给两路输出供电？
+在 Ubiquiti UniFi Dream Router（UDR）的电源板上，一个接头标着 22 伏，另一个标着 54 伏。功率次级绕组只有四匝，怎么能同时给两路输出供电？
 
 我们利用照片、视频和显微图像，在三维模型中还原了编号为 11-03259-07 的电源板。从元件装配、ATQ27-455 变压器的绕制，到反激电路和采用 LM5121 的同步升压电路，逐段追踪能量的传递。最后，我们在仿真中突然增加 54 伏输出端的负载。哪一路电压会下降？
 
 探索电源板
+GitHub 项目  https://github.com/tarikdsm/Placa_potencia_DM
 下载三维交互模型  https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Inspecao_UDR.html
 电路板照片  https://github.com/tarikdsm/Placa_potencia_DM/tree/main/fotos/originais
 仿真曲线和电路  https://github.com/tarikdsm/Placa_potencia_DM/tree/main/revisao09/simulacao

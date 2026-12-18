@@ -1,8 +1,9 @@
-One connector on the UniFi Dream Router power supply says 22 V. The other says 54 V. How can a single four-turn power secondary feed both?
+The power supply inside Ubiquiti’s UniFi Dream Router (UDR) has two outputs, 22 V and 54 V. How can one secondary winding with just four turns of wire feed both?
 
 We reconstructed board 11-03259-07 in 3D using photos, video and microscope images. Watch the board come together, see how the ATQ27-455 transformer is wound, and follow the power from the flyback to the LM5121 synchronous boost stage. Then we increase the load on the 54 V rail. Which voltage dips?
 
 Explore the board
+Project on GitHub  https://github.com/tarikdsm/Placa_potencia_DM
 Download the interactive 3D model  https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Inspecao_UDR.html
 Board photos  https://github.com/tarikdsm/Placa_potencia_DM/tree/main/fotos/originais
 Simulation plots and circuits  https://github.com/tarikdsm/Placa_potencia_DM/tree/main/revisao09/simulacao

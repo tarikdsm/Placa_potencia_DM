@@ -1,8 +1,9 @@
-En la fuente del UniFi Dream Router, un conector indica 22 V y el otro, 54 V. ¿Cómo pueden alimentarse los dos desde un solo devanado secundario de potencia de cuatro vueltas?
+En la fuente del UniFi Dream Router (UDR) de Ubiquiti, un conector indica 22 V y el otro, 54 V. ¿Cómo pueden alimentarse los dos desde un solo devanado secundario de potencia de cuatro vueltas?
 
 Reconstruimos la placa 11-03259-07 en 3D a partir de fotos, vídeos y micrografías. Verás cómo se monta, cómo se bobina el transformador ATQ27-455 y cómo pasa la energía del flyback al elevador síncrono con LM5121. Al final aumentamos la carga simulada en la salida de 54 V. ¿Qué tensión bajará?
 
 Explora la placa
+Proyecto en GitHub  https://github.com/tarikdsm/Placa_potencia_DM
 Descarga el modelo 3D interactivo  https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Inspecao_UDR.html
 Fotos de la placa  https://github.com/tarikdsm/Placa_potencia_DM/tree/main/fotos/originais
 Gráficas y circuitos simulados  https://github.com/tarikdsm/Placa_potencia_DM/tree/main/revisao09/simulacao
