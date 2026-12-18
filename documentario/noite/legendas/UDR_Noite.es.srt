@@ -1,0 +1,102 @@
+1
+00:00:00,000 --> 00:00:01,931
+Se activa la visión nocturna.
+
+2
+00:00:01,964 --> 00:00:03,967
+¿Qué tensión baja
+en el router?
+
+3
+00:00:04,000 --> 00:00:05,545
+¿La de 22 V
+
+4
+00:00:05,578 --> 00:00:06,967
+o la de 54 V?
+
+5
+00:00:07,000 --> 00:00:09,250
+El Dream Router
+alimenta la cámara
+
+6
+00:00:09,283 --> 00:00:10,967
+por el propio cable de red.
+
+7
+00:00:11,000 --> 00:00:12,514
+A partir de fotos,
+
+8
+00:00:12,547 --> 00:00:14,967
+reconstruimos la fuente en 3D.
+
+9
+00:00:15,000 --> 00:00:17,428
+En la simulación,
+subimos la carga
+
+10
+00:00:17,461 --> 00:00:19,967
+solo en la salida de 54 V.
+
+11
+00:00:20,000 --> 00:00:21,122
+La tensión cae
+
+12
+00:00:21,155 --> 00:00:23,967
+a 52,85 V.
+
+13
+00:00:24,000 --> 00:00:25,808
+Ahora mira la otra curva.
+
+14
+00:00:25,841 --> 00:00:26,967
+¡Bajan las dos!
+
+15
+00:00:27,000 --> 00:00:29,097
+Los dos mínimos se producen
+
+16
+00:00:29,130 --> 00:00:31,967
+con casi 0,8 ms de diferencia.
+
+17
+00:00:32,000 --> 00:00:33,683
+¿Por qué? Cuatro espiras
+
+18
+00:00:33,716 --> 00:00:35,967
+alimentan la línea de 22 V.
+
+19
+00:00:36,000 --> 00:00:38,429
+El elevador usa
+esa misma línea
+
+20
+00:00:38,462 --> 00:00:40,467
+para generar los 54 V.
+
+21
+00:00:40,500 --> 00:00:42,311
+Más carga en la salida de 54 V
+
+22
+00:00:42,344 --> 00:00:44,967
+exige más corriente
+de la de 22 V.
+
+23
+00:00:45,000 --> 00:00:47,387
+Toca el vídeo
+completo aquí abajo.
+
+24
+00:00:47,420 --> 00:00:49,967
+Allí tienes el enlace
+al proyecto.

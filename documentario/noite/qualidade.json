@@ -1,0 +1,95 @@
+{
+  "id_longo": "https://www.youtube.com/watch?v=kKs-EwNNY8I",
+  "canal": "https://www.youtube.com/@tarikdsm",
+  "videos": {
+    "UDR_Noite_YouTube.mp4": {
+      "quadros": 1500,
+      "segundos": 50,
+      "fps": 30,
+      "tamanho": [
+        1080,
+        1920
+      ],
+      "audio": [
+        "en"
+      ],
+      "legendas": [],
+      "bytes": 41339425
+    },
+    "UDR_Noite_Multilingue.mp4": {
+      "quadros": 1500,
+      "segundos": 50,
+      "fps": 30,
+      "tamanho": [
+        1080,
+        1920
+      ],
+      "audio": [
+        "pt-BR",
+        "en"
+      ],
+      "legendas": [
+        "pt-BR",
+        "en",
+        "es",
+        "zh-Hans",
+        "ko"
+      ],
+      "bytes": 43086181
+    }
+  },
+  "legendas": {
+    "pt-BR": {
+      "entradas": 24,
+      "duracao_minima_ms": 1122,
+      "caracteres_s_max": 16.24
+    },
+    "en": {
+      "entradas": 24,
+      "duracao_minima_ms": 1144,
+      "caracteres_s_max": 17.68
+    },
+    "es": {
+      "entradas": 24,
+      "duracao_minima_ms": 1122,
+      "caracteres_s_max": 16.57
+    },
+    "zh-Hans": {
+      "entradas": 24,
+      "duracao_minima_ms": 1122,
+      "caracteres_s_max": 7.92
+    },
+    "ko": {
+      "entradas": 24,
+      "duracao_minima_ms": 1122,
+      "caracteres_s_max": 10.48
+    }
+  },
+  "audio": {
+    "pt-BR": {
+      "LUFS": -14.8,
+      "pico_dBTP": -1.8
+    },
+    "en": {
+      "LUFS": -14.9,
+      "pico_dBTP": -1.9
+    }
+  },
+  "minimos_simulados_V": {
+    "22": 21.63279,
+    "54": 52.85029
+  },
+  "distancia_dos_minimos_ms": 0.79753,
+  "imagem": {
+    "decodificados": 1500,
+    "estaveis_seguidos": 8,
+    "leituras_QR_por_largura": {
+      "1080": 9,
+      "720": 9,
+      "540": 9,
+      "360": 9
+    },
+    "amostras_QR_por_largura": 9,
+    "destino": "https://github.com/tarikdsm/Placa_potencia_DM"
+  }
+}

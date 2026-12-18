@@ -1,0 +1,101 @@
+1
+00:00:00,000 --> 00:00:01,815
+Night vision kicks in.
+
+2
+00:00:01,848 --> 00:00:03,967
+Which voltage dips
+in the router?
+
+3
+00:00:04,000 --> 00:00:05,544
+Is it 22 V
+
+4
+00:00:05,577 --> 00:00:06,967
+or 54 V?
+
+5
+00:00:07,000 --> 00:00:09,407
+The Dream Router
+powers the camera
+
+6
+00:00:09,440 --> 00:00:10,967
+through its Ethernet cable.
+
+7
+00:00:11,000 --> 00:00:12,706
+We used photos to rebuild
+
+8
+00:00:12,739 --> 00:00:14,967
+the power supply in 3D.
+
+9
+00:00:15,000 --> 00:00:17,540
+In the simulation,
+we added a load
+
+10
+00:00:17,573 --> 00:00:19,967
+only to the 54 V output.
+
+11
+00:00:20,000 --> 00:00:21,320
+That voltage dips
+
+12
+00:00:21,353 --> 00:00:23,967
+to 52.85 V.
+
+13
+00:00:24,000 --> 00:00:25,790
+Now watch the other trace.
+
+14
+00:00:25,823 --> 00:00:26,967
+They both dip!
+
+15
+00:00:27,000 --> 00:00:29,049
+The two low points are almost
+
+16
+00:00:29,082 --> 00:00:31,967
+0.8 ms apart.
+
+17
+00:00:32,000 --> 00:00:33,949
+Why? Four turns of wire
+
+18
+00:00:33,982 --> 00:00:35,967
+feed the 22 V rail.
+
+19
+00:00:36,000 --> 00:00:38,840
+The boost converter
+uses that same rail
+
+20
+00:00:38,873 --> 00:00:40,467
+to make 54 V.
+
+21
+00:00:40,500 --> 00:00:42,087
+More load at 54 V
+
+22
+00:00:42,120 --> 00:00:44,967
+draws more current
+from the 22 V rail.
+
+23
+00:00:45,000 --> 00:00:47,158
+Tap the full video below.
+
+24
+00:00:47,191 --> 00:00:49,967
+Its description
+links to the project.

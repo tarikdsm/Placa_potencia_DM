@@ -1,0 +1,100 @@
+1
+00:00:00,000 --> 00:00:02,047
+A câmera liga o infravermelho.
+
+2
+00:00:02,080 --> 00:00:03,967
+Qual tensão cai no roteador?
+
+3
+00:00:04,000 --> 00:00:05,546
+A de 22 V
+
+4
+00:00:05,579 --> 00:00:06,967
+ou a de 54 V?
+
+5
+00:00:07,000 --> 00:00:09,093
+O Dream Router
+alimenta a câmera
+
+6
+00:00:09,126 --> 00:00:10,967
+pelo próprio cabo de rede.
+
+7
+00:00:11,000 --> 00:00:12,321
+A partir de fotos,
+
+8
+00:00:12,354 --> 00:00:14,967
+reconstruímos a fonte em 3D.
+
+9
+00:00:15,000 --> 00:00:17,317
+No simulador,
+aumentamos a carga
+
+10
+00:00:17,350 --> 00:00:19,967
+só na saída de 54 V.
+
+11
+00:00:20,000 --> 00:00:21,122
+A tensão cai
+
+12
+00:00:21,155 --> 00:00:23,967
+pra 52,85 V.
+
+13
+00:00:24,000 --> 00:00:25,812
+Agora olha a outra curva.
+
+14
+00:00:25,845 --> 00:00:26,967
+As duas caem!
+
+15
+00:00:27,000 --> 00:00:29,145
+Os dois mínimos
+ficam separados
+
+16
+00:00:29,178 --> 00:00:31,967
+por quase 0,8 ms.
+
+17
+00:00:32,000 --> 00:00:33,416
+Por quê? Quatro espiras
+
+18
+00:00:33,449 --> 00:00:35,967
+alimentam a linha de 22 V.
+
+19
+00:00:36,000 --> 00:00:38,018
+O elevador usa
+essa mesma linha
+
+20
+00:00:38,051 --> 00:00:40,467
+pra gerar os 54 V.
+
+21
+00:00:40,500 --> 00:00:42,536
+Mais carga nos 54 V
+
+22
+00:00:42,569 --> 00:00:44,967
+exige mais corrente dos 22 V.
+
+23
+00:00:45,000 --> 00:00:47,617
+Toque no vídeo
+completo aqui embaixo.
+
+24
+00:00:47,650 --> 00:00:49,967
+Lá tem o link do projeto.
