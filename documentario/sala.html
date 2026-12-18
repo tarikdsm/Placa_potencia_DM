@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src 'self' file: blob:; font-src data:">
+<title>Dentro da fonte · UniFi Dream Router</title>
+<script type="text/plain" id="licenca-manrope">{{LICENCA}}</script>
+<style>
+@font-face{font-family:Manrope;src:url(data:font/woff2;base64,{{FONTE}}) format('woff2');font-weight:200 800;font-display:swap}
+:root{color-scheme:dark;--bg:#071015;--ink:#f0f5f7;--dim:#a0b4be;--panel:#0d1a21;--rim:#24343d;--mint:#54efc7;--gold:#ffd15c;--muted:#162831}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 14% 30%,#0c2128,transparent 60%),var(--bg);color:var(--ink);font:500 15px/1.45 Manrope,system-ui,sans-serif;min-height:100vh}
+button,input,select,.picker{font:inherit;color:inherit}
+button,select,.picker{cursor:pointer}
+button,select{border:0;background:transparent;transition:background-color .12s,color .12s}
+button:focus-visible,input:focus-visible,select:focus-visible,.picker:focus-within,video:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+button:hover,select:hover,.picker:hover{background:#203740;color:white}
+[hidden]{display:none!important}
+h1,h2,p{margin:0}
+main{margin:auto;width:min(1820px,95vw);padding:clamp(18px,3.8vh,52px) 0}
+header,.brand,.tools,.group,.eyebrow,.transport,.search,.now,.closeup,.paneltop,.foot{display:flex;align-items:center}
+header,.transport,.now,.foot{justify-content:space-between;gap:18px}
+header{margin-bottom:clamp(16px,2.5vh,36px)}
+.brand{gap:14px;min-width:0}
+.brand svg{width:44px;height:44px;flex-shrink:0;color:var(--mint)}
+.eyebrow,.mono,.duration,time,.num{font:600 12px/1.45 ui-monospace,"Liberation Mono",monospace;letter-spacing:.065em}
+.eyebrow{color:var(--mint);text-transform:uppercase;gap:9px}
+h1{font-size:clamp(20px,1.85vw,32px);font-weight:800;letter-spacing:-.035em}
+.tools{gap:16px;flex-wrap:wrap}
+.tools label,.label{display:block;color:var(--dim);font-size:12px;font-weight:700;letter-spacing:.01em;margin-bottom:4px}
+.group,select,.picker{background:var(--panel);border:1px solid var(--rim);border-radius:10px;height:40px;font-weight:750;font-size:14px}
+.group{gap:3px;padding:3px}
+.group button{padding:0 13px;height:100%;border-radius:7px;color:var(--dim)}
+.group button[aria-pressed=true]{background:#15443e;color:var(--mint)}
+select{min-width:155px;padding:0 8px}
+select option{background:var(--panel)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(310px,25vw,406px);align-items:start;gap:clamp(16px,1.8vw,32px)}
+.stage{min-width:0}
+.screen{position:relative;background:black;overflow:hidden;border:1px solid #23404a;border-radius:15px;box-shadow:0 12px 44px #0005;aspect-ratio:16/9}
+video{display:block;width:100%;height:100%;object-fit:contain}
+video::cue{background:rgba(2,9,14,.82);color:white;font:700 92% Manrope,system-ui,sans-serif}
+#missing{position:absolute;inset:0;display:grid;place-content:center;text-align:center;justify-items:center;background:#03121ae8;padding:12px;gap:13px}
+#missing p{max-width:480px;overflow-wrap:anywhere}
+.picker{display:inline-flex;gap:8px;align-items:center;padding:0 13px;color:var(--mint);position:relative}
+.picker input{opacity:0;position:absolute;inset:0;cursor:pointer;width:100%}
+.transport{margin-top:19px}
+.closeup{gap:13px;min-width:0}
+h2{font-size:clamp(16px,1.5vw,24px);font-weight:750;letter-spacing:-.02em}
+.num{border:1px solid #30554d;border-radius:11px;display:grid;place-items:center;min-width:46px;height:46px;font-size:19px;color:var(--mint);background:#0c2627}
+.nav{display:flex;gap:6px}
+.nav button{display:grid;place-items:center;width:44px;height:44px;background:var(--panel);border:1px solid var(--rim);border-radius:50%}
+.nav button:hover{background:#15443e;color:var(--mint)}
+.nav button:disabled{opacity:.32;pointer-events:none}
+.nav svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2}
+.nav button:first-child svg{transform:rotate(180deg)}
+#bar{display:flex;gap:4px;align-items:center;margin-top:14px}
+#bar button{min-width:0;height:23px;padding:0;display:flex;align-items:center;flex:1}
+#bar button:before{display:block;content:"";height:4px;width:100%;border-radius:3px;background:#283e47}
+#bar .past:before{background:#278878}
+#bar button[aria-current=true]:before{background:var(--mint)}
+#bar button:hover:before{height:8px;background:var(--gold)}
+.panel{display:flex;flex-direction:column;border:1px solid var(--rim);background:#0d1a21e8;border-radius:15px;min-height:0;align-self:stretch;contain:size;overflow:hidden}
+.paneltop{height:53px;flex-shrink:0;border-bottom:1px solid var(--rim);padding:0 13px;gap:12px}
+.paneltop button{height:100%;border-bottom:2px solid transparent;padding:0 7px;font-weight:750;color:var(--dim)}
+.paneltop button[aria-pressed=true]{color:var(--mint);border-color:var(--mint)}
+#count{margin-left:auto;color:var(--dim)}
+.search{margin:12px 13px 4px}
+.search input{border:1px solid var(--rim);border-radius:9px;width:100%;padding:10px 12px;font-size:14px;background:#061117}
+.search input::placeholder{color:var(--dim)}
+#list{padding:6px 7px 9px;overflow:auto;scrollbar-width:thin;scrollbar-color:#32505b transparent;overscroll-behavior:contain}
+.row{border-radius:9px;display:flex;text-align:left;align-items:center;gap:12px;width:100%;padding:10px;font-weight:650;font-size:14px}
+.row img{width:30%;border-radius:6px;aspect-ratio:16/9;object-fit:cover}
+.row time,.duration{color:var(--dim)}
+.row time{display:block;margin-bottom:2px;font-weight:500}
+.row[aria-current=true]{background:#153536}
+.row[aria-current=true] time,.row[aria-current=true] .chapter{color:var(--mint)}
+.line{align-items:baseline;line-height:1.55;font-weight:550}
+.line time{color:var(--mint)}
+#empty{color:var(--dim);padding:16px 14px}
+.foot{color:var(--dim);font-size:13px;border-top:1px solid var(--rim);padding-top:15px;margin-top:14px}
+.foot span:last-child{color:var(--gold);flex-shrink:0}
+@media(min-width:1150px) and (min-aspect-ratio:7/4){main{width:min(95vw,calc(135vh + 315px),1820px);padding:2.6vh 0}header{margin-bottom:2vh}.transport{margin-top:13px}#bar{margin-top:8px}}
+@media(max-width:940px){.layout{grid-template-columns:1fr}.panel{height:460px}.tools{gap:8px}header{flex-wrap:wrap}.brand svg{width:34px;height:34px}.foot{flex-wrap:wrap}}
+@media(max-width:520px){main{width:94vw;padding-top:14px}.eyebrow,.mono{font-size:10px}.tools{justify-content:space-between;width:100%;gap:5px}.group button{padding:0 9px}.tools label,.label{font-size:11px}select{min-width:0;max-width:45vw}.screen{border-radius:10px}#missing{font-size:12px;gap:7px}.picker{font-size:12px;height:34px}.num{min-width:36px;height:39px;font-size:15px}.nav button{width:35px;height:35px}.transport,.closeup{gap:8px}.foot{gap:6px}.row img{width:85px}.panel{height:414px}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="12" fill="#113838" stroke="#205551"/><path d="M6 24h7V12h6v19h6V12h6v12h7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+      <div><div class="eyebrow" id="type"></div><h1 id="heading"></h1></div>
+    </div>
+    <div class="tools">
+      <div><span class="label" id="lang"></span><div class="group" role="group" aria-labelledby="lang">
+         <button id="pt" lang="pt-BR">PT-BR</button><button id="en" lang="en">EN</button>
+      </div></div>
+      <div><label for="sub" id="subLabel"></label><select id="sub"></select></div>
+    </div>
+  </header>
+  <div class="layout">
+    <div class="stage">
+      <div class="screen">
+        <video id="film" controls playsinline preload="metadata" poster="data:image/jpeg;base64,{{POSTER}}"></video>
+        <div id="missing" hidden>
+          <p id="help"></p>
+          <label class="picker"><span id="locate"></span><input type="file" accept="video/mp4,.mp4" id="open"></label>
+        </div>
+      </div>
+      <div class="transport">
+        <div class="closeup"><span class="num" id="number"></span><div><div class="duration" id="length"></div><h2 id="now"></h2></div></div>
+        <div class="nav">
+          <button id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l9 7-9 7zM18 5v14"/></svg></button>
+          <button id="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l9 7-9 7zM18 5v14"/></svg></button>
+        </div>
+      </div>
+      <div id="bar"></div>
+    </div>
+    <section class="panel">
+      <div class="paneltop"><button id="chaps"></button><button id="words"></button><span id="count" class="mono"></span></div>
+      <div class="search"><input id="q" type="search" autocomplete="off" spellcheck="false"></div>
+      <div id="list"></div>
+      <p id="empty" hidden></p>
+    </section>
+  </div>
+  <footer class="foot"><span id="note"></span><span class="mono">11-03259-07 · UDR</span></footer>
+</main>
+<script>
+'use strict'
+const data = {{DADOS}}
+const $ = id => document.getElementById(id)
+const film = $('film'), list = $('list'), caps = data.capitulos
+const names = {'pt-BR':'Português (Brasil)',en:'English',es:'Español','zh-Hans':'简体中文',ko:'한국어'}
+const labels = {
+  type:['Engenharia reversa em 3D','3D reverse engineering'],
+  heading:['A fonte do UniFi Dream Router','The UniFi Dream Router power supply'],
+  lang:['Narração e gráficos','Narration and graphics'],
+  subLabel:['Legendas','Subtitles'],off:['Desligadas','Off'],
+  chaps:['Capítulos','Chapters'],words:['Transcrição','Transcript'],
+  q:['Buscar na transcrição','Search the transcript'],empty:['Nenhuma fala encontrada.','No matching lines.'],
+  prev:['Capítulo anterior','Previous chapter'],next:['Próximo capítulo','Next chapter'],
+  help:['Salve este HTML na mesma pasta de % ou selecione o vídeo no seu computador.','Save this page next to % or select the video on your computer.'],
+  locate:['Localizar MP4','Choose MP4'],
+  note:['Reconstrução independente com vozes sintéticas. Os ensaios são simulações. Risco de choque e carga residual.',
+        'Independent reconstruction with synthetic narration. The tests are simulations. Risk of electric shock and residual charge.']
+}
+let voice = 'pt-BR', mode = 'chaps', chapter = -1, wanted = 0, resume = false, tracks = {}
+let userScrolling = 0, lastLine = -1
+const files = {...data.videos}
+const text = key => labels[key][Number(voice==='en')]
+const lang = () => $('sub').value || voice
+const stamp = time => [Math.floor(time/60),Math.floor(time%60)].map(n=>String(n).padStart(2,'0')).join(':')
+const norm = t => t.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/\s+/g,' ').trim()
+function element(tag, name, value) {
+  const e = document.createElement(tag)
+  if(name) e.className = name
+  if(value) e.textContent = value
+  return e
+}
+function labelsForLanguage() {
+  document.documentElement.lang = voice
+  for(const key of ['type','heading','lang','subLabel','chaps','words','empty','locate','note']) $(key).textContent=text(key)
+  for(const key of ['prev','next']) {
+    $(key).title = text(key)
+    $(key).setAttribute('aria-label',text(key))
+  }
+  $('q').placeholder = text('q')
+  $('q').setAttribute('aria-label',text('q'))
+  $('sub').options[0].text = text('off')
+  $('pt').setAttribute('aria-pressed',String(voice==='pt-BR'))
+  $('en').setAttribute('aria-pressed',String(voice==='en'))
+  $('help').textContent = text('help').replace('%',data.videos[voice])
+  film.setAttribute('aria-label',text('heading'))
+  document.title = text('heading')
+  $('bar').replaceChildren()
+  caps.forEach(([start,title],i)=>{
+    const b=element('button')
+    b.style.flexGrow=(caps[i+1]?.[0]??1200)-start
+    b.title=stamp(start)+' · '+title[voice]
+    b.setAttribute('aria-label',b.title)
+    b.onclick=()=>seek(start)
+    $('bar').append(b)
+  })
+}
+function showTracks() {
+  for(const [key,t] of Object.entries(tracks)) {
+    const state=key===$('sub').value ? 'showing' : 'disabled'
+    if(t.mode!==state) t.mode=state
+  }
+}
+function prepareTracks() {
+  // As faixas de texto ficam na própria página. Alguns navegadores recriam as faixas ao trocar a mídia.
+  tracks={}
+  for(const [key,name] of Object.entries(names)) {
+    let track=Array.from(film.textTracks).find(t=>t.language===key)
+    if(!track) track=film.addTextTrack('subtitles',name,key)
+    track.mode='hidden'
+    if(!track.cues?.length) {
+      for(const [a,b,txt] of data.falas[key]) track.addCue(new VTTCue(a,b,txt))
+    }
+    tracks[key]=track
+  }
+  showTracks()
+}
+function seek(t) {
+  wanted=t
+  if(film.readyState>0) film.currentTime=Math.min(t,film.duration)
+  update(true)
+}
+function changeLanguage(key,force=false) {
+  if(voice===key && !force) return
+  if(film.readyState>0) {wanted=film.currentTime; resume=!film.paused}
+  film.pause()
+  voice=key
+  $('missing').hidden=true
+  chapter=-1
+  lastLine=-1
+  labelsForLanguage()
+  draw()
+  film.src=files[voice]
+  film.load()
+}
+function activeButton(button,on) {
+  if(button.getAttribute('aria-current')!==String(on)) button.setAttribute('aria-current',String(on))
+}
+function update(force=false) {
+  const t=film.readyState ? film.currentTime : wanted
+  const idx=Math.max(0,caps.findLastIndex(([a])=>a<=t+.0001))
+  if(idx!==chapter || force) {
+    chapter=idx
+    $('number').textContent=String(idx+1).padStart(2,'0')
+    $('length').textContent=stamp(caps[idx][0])+' — '+stamp(caps[idx+1]?.[0]??1200)
+    $('now').textContent=caps[idx][1][voice]
+    $('prev').disabled=idx===0
+    $('next').disabled=idx===caps.length-1
+    Array.from($('bar').children).forEach((b,i)=>{
+      b.classList.toggle('past',i<idx)
+      activeButton(b,i===idx)
+    })
+  }
+  const row=mode==='chaps'?idx:Math.max(0,data.falas[lang()].findLastIndex(([a])=>a<=t+.001))
+  if(row===lastLine && !force) return
+  lastLine=row
+  const was=list.querySelector('[aria-current=true]')
+  if(was) activeButton(was,false)
+  const curr=list.querySelector('[data-i="'+row+'"]')
+  if(!curr) return
+  activeButton(curr,true)
+  if(performance.now()>userScrolling && document.activeElement!==$('q')) {
+    const b=curr.getBoundingClientRect(), a=list.getBoundingClientRect()
+    if(b.bottom>a.bottom-4 || b.top<a.top+4) list.scrollTop+=b.top-a.top-a.height*.3
+  }
+}
+function draw() {
+  list.replaceChildren()
+  const query=norm($('q').value)
+  const isChap=mode==='chaps' && !query
+  if(query) mode='words'
+  for(const k of ['chaps','words']) $(k).setAttribute('aria-pressed',String(mode===k))
+  const rows=isChap ? caps : data.falas[lang()]
+  list.lang=isChap ? voice : lang()
+  rows.forEach(([start,labels,line],i)=>{
+    const value=isChap ? labels[voice] : line.replace(/\n/g,lang()==='zh-Hans'?'':' ')
+    if(query && !norm(value).includes(query)) return
+    const b=element('button',isChap?'row':'row line')
+    b.dataset.i=i
+    const time=element('time','',stamp(start))
+    time.dateTime='PT'+start+'S'
+    if(isChap) {
+      const pic=element('img')
+      pic.src='data:image/jpeg;base64,'+line
+      pic.alt=''
+      const name=element('span','chapter')
+      name.append(time,document.createTextNode(value))
+      b.append(pic,name)
+    } else b.append(time,element('span','',value))
+    b.onclick=()=>seek(start)
+    list.append(b)
+  })
+  $('empty').hidden=!!list.children.length
+  $('count').textContent=list.children.length
+  list.scrollTop=0
+  userScrolling=0
+  update(true)
+}
+$('sub').add(new Option('',''))
+for(const [key,name] of Object.entries(names)) $('sub').add(new Option(name,key))
+$('sub').onchange=()=>{showTracks();draw()}
+$('q').oninput=draw
+$('pt').onclick=()=>changeLanguage('pt-BR')
+$('en').onclick=()=>changeLanguage('en')
+$('prev').onclick=()=>seek(caps[Math.max(0,chapter-1)][0])
+$('next').onclick=()=>seek(caps[Math.min(caps.length-1,chapter+1)][0])
+for(const k of ['chaps','words']) $(k).onclick=()=>{mode=k;$('q').value='';draw()}
+for(const ev of ['wheel','touchstart','pointerdown']) list.addEventListener(ev,()=>{userScrolling=performance.now()+7000},{passive:true})
+film.ontimeupdate=()=>{if(film.readyState)update()}
+film.onloadedmetadata=()=>{
+  prepareTracks()
+  seek(wanted)
+  if(resume) film.play().catch(()=>{})
+  resume=false
+}
+film.textTracks.onchange=()=>{
+  if(!film.readyState) return
+  const current=Object.keys(tracks).find(k=>tracks[k].mode==='showing') || ''
+  if(current!==$('sub').value) {$('sub').value=current;draw()}
+}
+film.onerror=()=>{$('missing').hidden=false}
+$('open').onchange=()=>{
+  const file=$('open').files[0]
+  if(!file) return
+  if(files[voice].startsWith('blob:')) URL.revokeObjectURL(files[voice])
+  files[voice]=URL.createObjectURL(file)
+  $('open').value=''
+  changeLanguage(voice,true)
+}
+changeLanguage('pt-BR',true)
+</script>
+</body>
+</html>

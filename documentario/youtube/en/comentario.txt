@@ -1,0 +1,1 @@
+Before the test at 17:42, which rail did you think would dip? If you recognize the uP9307PSAA at 19:43, a reference showing the pinout would help complete the schematic.

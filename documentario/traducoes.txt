@@ -1,0 +1,219 @@
+# 01
+dois	Mira las marcas de estos conectores. | 22 V y, justo al lado, 54.	看看这两个接头旁的标记。|一个写着 22 伏，旁边是 54 伏。	두 커넥터 옆에 적힌 숫자를 보세요. | 22V, 그 옆은 54V입니다.
+quatro	Ahora mira dentro del transformador. | El secundario de potencia solo tiene cuatro espiras.	再看变压器内部。|传输功率的次级绕组只有四匝。	이번엔 변압기 안을 보죠. | 전력용 2차 권선은 겨우 네 바퀴입니다.
+enigma	Un devanado. Dos tensiones. | ¿De dónde sale la más alta?	一个绕组，两种输出电压。|更高的电压是怎么来的？	권선은 하나인데 출력 전압은 두 가지죠. | 높은 전압은 어디서 나올까요?
+nome	Esta es la fuente del UniFi Dream Router. | Cabe en la palma de la mano.	这就是 UniFi Dream Router 的电源。|一只手就能托住。	UniFi Dream Router의 전원 공급 장치입니다. | 손바닥에 쏙 들어오죠.
+rede	Dos puertos del router pueden alimentar otros equipos | por el propio cable de red.	路由器有两个端口，|能通过网线给其他设备供电。	라우터의 두 포트는 랜 케이블을 통해 | 다른 기기에 전원을 공급할 수 있습니다.
+camera	Imagina una cámara que enciende sus LED infrarrojos de noche. | De pronto necesita más potencia.	想象一下，夜里摄像机打开了红外灯。|它的功耗一下子上升了。	밤에 카메라가 적외선 LED를 켭니다. | 갑자기 더 많은 전력이 필요하죠.
+gancho	¿Cuál de las dos tensiones caerá? | Recuerda tu respuesta para la prueba de carga.	哪一路电压会下降？|先猜一猜，等负载测试时再揭晓。	어느 쪽 전압이 떨어질까요? | 예상한 답을 부하 시험까지 기억해 두세요.
+explodir	Primero montaremos la placa pieza por pieza | y seguiremos un pulso de energía hasta la salida.	先一件件装好电路板上的元件，|再跟踪一次能量脉冲，直到输出端。	먼저 기판에 부품을 하나씩 조립한 뒤 | 에너지 펄스를 따라 출력까지 가 보죠.
+aviso	El desmontaje es virtual. La red eléctrica es peligrosa. | Los condensadores pueden retener carga al desenchufar.	这是虚拟拆解。市电很危险。|即使拔掉插头，电容也可能带电。	가상 분해입니다. 상용 전원은 위험합니다. | 플러그를 뽑아도 커패시터에 전하가 남을 수 있습니다.
+seguro	No toques los terminales ni conectes la placa. | Solo usaremos imágenes y simulaciones.	切勿触碰端子，也不要给电路板通电。|我们只用图像和仿真来分析。	단자에 손대거나 기판에 전원을 넣지 마세요. | 여기서는 영상과 시뮬레이션만 사용합니다.
+
+# 02
+filme	Fíjate en el borde del condensador al moverse la cámara. | Parece deslizarse sobre la placa.	镜头移动时，留意这个电容的边缘。|它看起来像是在电路板上滑动。	카메라가 움직일 때 커패시터의 테두리를 보세요. | 기판 위에서 미끄러지는 것 같죠.
+paralaxe	Cuanto más alta es la pieza, más parece desplazarse. | Es el paralaje.	元件越高，顶部看起来移动得越远。|这就是视差。	부품이 높을수록 윗면이 더 많이 움직여 보입니다. | 이게 시차입니다.
+poses	Combinamos ocho fotos con 59 fotogramas de vídeo. | Los orificios de montaje nos sirvieron de referencia.	我们结合了 8 张照片和 59 帧视频画面，|以安装孔作为共同的参照点。	사진 8장과 영상 59프레임을 합쳤습니다. | 장착 구멍을 공통 기준점으로 삼았죠.
+nuvem	Al triangular las vistas reconstruimos la cara frontal | con más de un millón de puntos de color.	我们用三角测量法重建了正面，|得到了 100 多万个彩色点。	여러 시점에서 삼각 측량을 해 | 100만 개가 넘는 색 점으로 앞면을 복원했습니다.
+buracos	¿Ves los huecos en el metal brillante? | Los reflejos cambian de lugar y confunden al algoritmo.	看到光亮金属上的空洞了吗？|反光位置会变，算法容易误判。	반짝이는 금속에 빈 곳이 보이죠? | 반사광의 위치가 바뀌어 알고리즘이 혼동합니다.
+medida	Para fijar la escala supusimos una placa | de 100 por 75 mm.	为了确定比例尺，我们假设板子的尺寸|是 100 毫米乘 75 毫米。	축척을 정하기 위해 기판 크기를 | 가로 100mm, 세로 75mm로 가정했습니다.
+altura	Así, la parte superior de este bloque queda a 14,3 mm. | Es más bajo que en el primer dibujo.	据此算出这个方块顶部的高度为 14.3 毫米，|比初稿中的要低。	그러면 이 블록의 윗면 높이는 14.3mm입니다. | 첫 도면보다 낮습니다.
+verso	Demos la vuelta a la placa. Las soldaduras revelan | dónde atraviesan las patillas el laminado.	把板子翻过来。背面的焊点|显示了引脚从哪里穿过基板。	기판을 뒤집어 보죠. 뒷면의 납땜 자국을 보면 | 핀이 기판을 관통한 곳을 알 수 있습니다.
+registro	Alinea dos fotos por los mismos orificios. | Reaparece una pista oculta por el reflejo.	对准相同的安装孔，叠放两张照片。|被反光遮住的走线又出现了。	같은 구멍을 기준으로 사진 두 장을 맞춰 보세요. | 반사광에 가렸던 배선이 다시 보입니다.
+resina	Aquí la resina cubre tres terminales. | Cambiar de ángulo no revela lo que hay debajo.	但这里有三个端子被树脂盖住。|换个角度也看不到底下的连接。	여기선 수지가 단자 세 개를 덮고 있습니다. | 각도를 바꿔도 그 아래는 보이지 않죠.
+chaveleg	A partir de ahora, fíjate en los rótulos. | Distinguen las observaciones de las hipótesis.	接下来请留意画面上的标注，|它会区分照片中的证据和推测。	이제부터 화면의 표시를 봐 주세요. | 사진에서 확인한 내용과 가설을 구분해 줍니다.
+
+# 03
+laminado	Vamos a montar la placa desde la base. | Empezamos con una lámina aislante.	我们从底层开始搭建电路板。|先放一块绝缘基板。	밑바탕부터 기판을 만들어 보죠. | 먼저 절연 기판을 놓습니다.
+cobre	En las caras, el cobre forma pistas estrechas | y zonas amplias que distribuyen la corriente.	板面上的铜形成细走线，|还有用于分配电流的大面积铜箔。	표면의 구리로 가는 배선을 만들고 | 넓은 면을 통해 전류를 분배합니다.
+mascara	La capa verde es la máscara antisoldante. | En los puntos de soldadura deja el metal al aire.	绿色涂层是阻焊层，|焊盘位置的金属则露在外面。	녹색 층은 솔더 마스크입니다. | 패드에는 금속이 드러나 있습니다.
+via	Aquí vemos una vía en corte. | Su pared metalizada puede conectar las dos caras.	这是一个微小过孔的剖面。|镀金属的孔壁可以连通两面。	작은 비아의 단면을 보세요. | 도금된 벽이 양면을 연결할 수 있습니다.
+smd	Resistencias, diodos y circuitos integrados | se apoyan directamente en los puntos de soldadura.	贴片电阻、二极管和集成电路|直接装在这些焊盘上。	표면 실장 저항, 다이오드, 집적 회로는 | 패드 위에 바로 놓입니다.
+pasta	En un montaje típico se aplica pasta de soldar con plantilla. | Una máquina coloca las piezas.	典型装配线上先用钢网印刷锡膏，|再由贴片机放置元件。	일반적으로 스텐실로 솔더 페이스트를 인쇄하고 | 장비가 부품을 올려놓습니다.
+forno	En el horno, la aleación se funde y moja los contactos. | Al enfriarse forma la unión.	在回流炉里，合金熔化并润湿触点，|冷却后形成焊点。	오븐에서 합금이 녹아 접점을 적시고 | 식으면서 접합부가 굳습니다.
+tht	Los pines del transformador atraviesan la placa. | La soldadura rodea cada pin por detrás.	变压器的引脚则穿过整块板，|焊料在背面包住每个引脚。	변압기의 핀은 기판을 관통합니다. | 뒷면에서 땜납이 핀을 감싸죠.
+cola	Observa el adhesivo junto a las piezas altas. | Ayuda a limitar el movimiento.	看看较高元件旁的胶条，|它们有助于固定元件。	높은 부품 옆의 접착제를 보세요. | 부품의 흔들림을 줄여 줍니다.
+vazio	Aquí quedaron ocho puntos de soldadura libres. | Desconocemos la función prevista para U9.	这里有八个空焊盘。|目前还不知道 U9 原本要做什么。	이 자리에는 패드 여덟 개가 비어 있습니다. | U9의 용도는 아직 모릅니다.
+montagem	Contamos 106 componentes montados. | El orden de montaje en fábrica se desconoce.	我们数出了 106 个已安装的元件。|工厂的实际装配顺序尚不清楚。	실장된 부품은 106개입니다. | 실제 공장 조립 순서는 알려지지 않았습니다.
+
+# 04
+ac	Sigamos la energía. El router admite | de 100 a 240 V de corriente alterna.	接着追踪电能的路径。这款路由器|支持 100 到 240 伏交流输入。	전력의 흐름을 따라가 보죠. 라우터는 | 교류 100~240V를 입력받습니다.
+fusivel	Una pista pasa por este fusible. | Al microscopio se ve una T antes de los dos amperios.	一条走线经过这个保险丝。|显微镜下能看到 2 安培前有个 T。	배선 하나가 이 퓨즈를 지납니다. | 현미경으로 보면 2A 앞에 T가 있습니다.
+retardo	La T indica acción retardada. | Al arrancar, la carga de los condensadores exige un pico de corriente.	T 表示延时型。|刚通电时，给电容充电会产生浪涌电流。	T는 지연형이라는 뜻입니다. | 처음 커패시터가 충전될 때 돌입 전류가 흐릅니다.
+mov	El disco amarillo tiene otra función. | La inscripción parcial apunta a un varistor.	黄色圆片另有用途。|从可见的部分标记看，可能是压敏电阻。	노란 원판은 역할이 다릅니다. | 일부 보이는 글자로 보아 바리스터 같습니다.
+surto	Está entre las líneas. Ante una sobretensión, | conduce más corriente y ayuda a limitar el pico.	它跨接在两条线之间。遇到过压时，|流过的电流增大，有助于限制尖峰。	두 선 사이에 연결됩니다. 과전압이 생기면 | 더 많은 전류를 흘려 전압 피크를 제한합니다.
+choke	Sigue las dos pistas hasta estas bobinas. | Comparten un núcleo magnético.	沿两条走线找到这两个线圈。|它们共用一个磁芯。	두 경로를 따라 이 코일까지 와 보세요. | 두 코일은 하나의 코어를 공유합니다.
+normal	Cuando la corriente va por una y vuelve por la otra, | los flujos magnéticos tienden a anularse.	正常电流从一个线圈流出，经另一个返回，|产生的磁通趋于抵消。	한쪽으로 나간 전류가 다른 쪽으로 돌아오면 | 두 자속이 서로 상쇄됩니다.
+comum	Añade una corriente de ruido en ambos cables | en el mismo sentido. Los flujos se suman.	现在给两根线加上同方向的噪声电流。|这时磁通就会叠加。	두 선에 같은 방향으로 잡음 전류를 더해 보죠. | 이번에는 자속이 더해집니다.
+impede	Las bobinas presentan más impedancia a ese ruido. | Así funciona una bobina de modo común.	线圈对这种噪声呈现更高的阻抗。|这就是共模扼流圈的工作原理。	그 잡음에 대한 임피던스가 커집니다. | 공통 모드 초크의 원리입니다.
+diferenca	¿Y el ruido entre los dos cables? | Ahí intervienen estos dos bloques grises.	那么两线之间的噪声呢？|这就轮到两个灰色方块了。	두 선 사이의 잡음은 어떨까요? | 이 회색 블록 두 개가 그 역할을 맡습니다.
+mpx	Son condensadores X2. El grande indica | 0,33 µF. El pequeño, 0,1.	这是 X2 电容。较大的标有 | 0.33 微法，小的标有 0.1 微法。	X2 커패시터입니다. 큰 쪽은 | 0.33µF, 작은 쪽은 0.1µF입니다.
+x2	A alta frecuencia ofrecen un camino de baja impedancia | para el ruido entre las dos líneas.	在高频下，它们为两线间的噪声电流|提供了一条低阻抗通路。	높은 주파수에서는 두 선 사이의 잡음 전류에 | 임피던스가 낮은 경로를 제공합니다.
+descarga	Dos resistencias en serie ayudan a descargar el filtro. | Los condensadores grandes están después del puente.	两个串联电阻有助于输入滤波器放电。|大电容则位于整流桥之后。	직렬 저항 두 개가 입력 필터의 방전을 돕습니다. | 큰 커패시터는 정류 브리지 뒤에 있죠.
+
+# 05
+ponte	Encajada entre la bobina y los condensadores | hay una pieza negra de cuatro terminales.	线圈和电容中间|夹着一个有四个引脚的黑色元件。	코일과 커패시터 사이에 | 핀이 네 개인 검은 부품이 끼어 있습니다.
+pads	Dos pistas llegan al centro. Los extremos van al bus. | Todo apunta a un puente rectificador.	两条走线接到中间，外侧引脚通向母线。|这符合桥式整流器的结构。	가운데 핀에는 배선 두 개가 연결되고 양끝은 버스로 갑니다. | 브리지 정류기와 맞아떨어지죠.
+parA	Abramos el puente en el esquema. | En este semiciclo conducen dos diodos.	在图上拆开整流桥。|这个半周，电流经过两只二极管。	회로도에서 브리지를 펼쳐 보죠. | 이 반주기에는 다이오드 두 개로 전류가 흐릅니다.
+parB	Al invertir la entrada conduce el otro par. | Mira la flecha en la carga.	输入电压反向后，换另一对导通。|请看负载上的箭头。	입력 전압이 뒤집히면 다른 두 개가 켜집니다. | 부하 쪽 화살표를 보세요.
+dobro	Allí la corriente sigue en el mismo sentido. | Con 60 Hz aparecen 120 picos por segundo.	通过负载的电流方向没变。|输入为 60 赫兹时，每秒出现 120 个峰。	부하에는 여전히 같은 방향으로 전류가 흐릅니다. | 60Hz에서는 초당 120개의 피크가 생기죠.
+pico	¿Qué altura tienen? Los 127 V de la toma | son el valor eficaz de la onda senoidal.	峰值有多高？插座的 127 伏|是正弦波的有效值。	피크는 얼마나 높을까요? 콘센트의 127V는 | 사인파의 실효값입니다.
+raiz	Multiplica por la raíz de dos. | El pico ideal es de casi 180 V.	乘以根号二，|理想峰值就接近 180 伏。	여기에 루트 2를 곱하면 | 이상적인 피크는 약 180V입니다.
+eletros	En el mayor leemos 68 µF. | Según el dueño, el menor es de 33.	大电容上能读到 68 微法。|据机主介绍，小的是 33 微法。	큰 쪽은 68µF라고 적혀 있습니다. | 소유자에 따르면 작은 쪽은 33µF입니다.
+somaC	Si están en paralelo, como proponemos, | suman 101 µF.	按照我们推测的并联接法，|总电容为 101 微法。	추정대로 병렬로 연결했다면 | 합계는 101µF입니다.
+pulso	Cuando el puente supera la tensión de los condensadores, | circula un pulso de recarga.	整流桥能提供的电压超过电容电压时，|就会出现一次充电脉冲。	브리지에서 나오는 전압이 커패시터 전압을 넘으면 | 충전 전류 펄스가 흐릅니다.
+intervalo	Entre pulsos, la carga consume esa reserva. | Por eso la curva desciende.	在两次脉冲之间，负载消耗储存的能量，|所以曲线向下倾斜。	펄스 사이에는 부하가 저장된 에너지를 씁니다. | 그래서 곡선이 내려갑니다.
+ripple	Al simular 30 W, la capacidad extra | reduce el rizado de 18 a unos 12 V.	在 30 瓦仿真中，增加电容后，|纹波从 18 伏降到约 12 伏。	30W 시뮬레이션에서 용량을 늘리자 | 리플이 18V에서 약 12V로 줄었습니다.
+joule	A 177 V hay casi 1,6 J almacenados. | La energía crece con el cuadrado de la tensión.	在 177 伏时，储能接近 1.6 焦耳。|储能与电压的平方成正比。	177V에서 저장 에너지는 약 1.6J입니다. | 에너지는 전압의 제곱에 비례합니다.
+
+# 06
+continuo	Ya tenemos una tensión continua alta. | ¿Cómo obtenemos 22 V al otro lado?	现在有了高压直流电。|另一侧的 22 伏从哪儿来？	이제 높은 직류 전압이 생겼습니다. | 반대쪽에서 어떻게 22V를 얻을까요?
+fixo	Una tensión fija en el primario elevaría la corriente | hasta saturar el núcleo o activar una protección.	如果初级持续加上恒定电压，电流会一直增大，|直到磁芯饱和或保护电路动作。	1차에 일정한 전압을 걸면 코어가 포화되거나 | 보호 회로가 작동할 때까지 전류가 증가합니다.
+aba	La pista está en esta aleta junto a la cinta amarilla. | Miremos al microscopio.	线索就在黄色胶带旁的金属片上。|用显微镜看看。	노란 테이프 옆의 금속 탭이 단서입니다. | 현미경으로 보죠.
+mos	El final del código y la forma de la aleta sugieren | un MOSFET de 700 V.	编号末尾和金属片形状表明，|它可能是一只 700 伏的 MOSFET。	표기 끝부분과 탭 모양을 보면 | 700V MOSFET으로 추정됩니다.
+comando	La puerta controla el interruptor. | Una tensión suficiente entre puerta y fuente abre el canal.	栅极控制着这个电子开关。|栅源电压足够高，就会形成导电沟道。	게이트가 전자 스위치를 제어합니다. | 게이트와 소스 사이 전압이 충분하면 채널이 열리죠.
+partida	El arranque es una incógnita. | Un diodo y una resistencia podrían alimentar el control.	启动过程仍有疑问。|一个二极管和一个电阻可能为控制器供电。	기동 방식은 아직 불분명합니다. | 다이오드와 저항이 제어부에 전원을 줄 수 있습니다.
+shuntpri	Esta resistencia de 0,47 Ω podría convertir | la corriente del interruptor en una señal de tensión.	这个 0.47 欧姆的电阻|可能把开关电流转换成电压信号。	이 0.47Ω 저항은 스위치 전류를 | 전압 신호로 바꾸는 역할일 수 있습니다.
+rampa	Cerramos el interruptor. La corriente del primario sube. | El campo magnético almacena energía.	在模型中闭合开关，初级电流逐渐上升。|能量储存在磁场中。	모델에서 스위치를 닫으면 1차 전류가 증가합니다. | 자기장에 에너지가 저장되죠.
+bloqueio	La polaridad del secundario bloquea el diodo. | El condensador alimenta la carga.	此时次级电压的极性使二极管截止，|由输出电容给负载供电。	이때 2차 전압의 극성 때문에 다이오드는 꺼집니다. | 커패시터가 부하에 전력을 공급하죠.
+transferir	Al abrir el interruptor se invierte la polaridad. | La corriente pasa por el diodo y recarga el condensador.	断开开关，极性反转。|电流流过二极管，给电容充电。	스위치를 열면 극성이 뒤집힙니다. | 이제 전류가 다이오드를 지나 커패시터를 충전합니다.
+dcm	Aquí la corriente llega a cero antes del próximo pulso. | Es el modo de conducción discontinua.	本例中，次级电流在下一个脉冲前降到零。|这叫断续导通模式。	이 예에서는 다음 펄스 전에 전류가 0이 됩니다. | 불연속 전도 모드입니다.
+energia	Partiendo de cero, duplicar la corriente de pico | cuadruplica la energía con la misma inductancia.	从零电流开始，电感不变时，|峰值电流翻倍，储能就变成四倍。	0에서 시작해 같은 인덕턴스에서 피크 전류를 두 배로 하면 | 저장 에너지는 네 배가 됩니다.
+relogio	Así funciona el flyback. Elegimos 65 kHz para el cálculo. | La frecuencia real se desconoce.	这就是反激过程。仿真选用 65 千赫兹。|实际开关频率尚不清楚。	이것이 플라이백입니다. 계산에는 65kHz를 썼습니다. | 실제 스위칭 주파수는 모릅니다.
+
+# 07
+fita	Volvamos a la cinta amarilla. Dos líneas nos dan la pista. | ATQ27. 455.	再看黄色胶带。两行字提供了关键线索。|ATQ27，455。	노란 테이프로 돌아가죠. 두 줄이 단서입니다. | ATQ27, 455입니다.
+semitel	La ficha de Semitel muestra esa referencia, | los mismos pines y tres cables que salen del cuerpo.	Semitel 的规格书上有这个型号，|引脚布局一致，同样引出三根线。	Semitel 사양서의 모델명과 핀 배열이 일치합니다. | 외부로 나오는 선도 세 개입니다.
+abrir	Retiremos la cinta y separemos el núcleo. | Los colores distinguen las capas de la reconstrucción.	我们揭开胶带，分开两半磁芯。|模型用不同颜色区分各层。	테이프를 걷고 코어 두 쪽을 분리해 보죠. | 복원 모델에서는 색으로 층을 구분했습니다.
+carretel	En el centro está el carrete. | Da forma a las bobinas y sujeta los hilos.	中间是绕线骨架，|它决定线圈的形状，也固定导线。	가운데에 보빈이 있습니다. | 코일의 모양을 잡고 전선을 고정합니다.
+n1	El primer devanado tiene dieciséis espiras. | Dos hilos en paralelo dan cada vuelta juntos.	第一段绕组有十六匝。|两根并联导线一起绕。	첫 권선은 열여섯 바퀴입니다. | 병렬 전선 두 가닥을 함께 감습니다.
+fios	Cada hilo mide 0,4 mm de diámetro. | La pareja cuenta como una espira por vuelta.	每根线的直径是 0.4 毫米。|两根一起绕一圈仍然算一匝。	한 가닥의 지름은 0.4mm입니다. | 두 가닥을 함께 한 바퀴 감아도 한 턴이죠.
+n2	Después del aislamiento, el secundario | da solo cuatro vueltas con hilos más gruesos.	加上绝缘层，再用较粗的导线|绕次级，只绕四匝。	절연층을 덮은 다음 더 굵은 선으로 | 2차 권선을 네 바퀴만 감습니다.
+n3	Vuelve el primario con quince espiras más, | en serie con las primeras dieciséis.	接下来又是初级，再绕十五匝，|与前面的十六匝串联。	이제 1차 권선을 열다섯 바퀴 더 감아 | 처음 열여섯 바퀴와 직렬로 연결합니다.
+pino4	La unión está en el pin cuatro, que es más corto. | Por eso parece faltar una soldadura.	两段在较短的 4 号引脚相接。|所以底下看起来少了一个焊点。	연결점은 짧게 자른 4번 핀입니다. | 그래서 납땜 하나가 빠진 듯 보입니다.
+sanduiche	El secundario queda entre dos secciones del primario. | Así mejora el acoplamiento magnético.	这样，次级夹在两段初级之间，|有助于增强磁耦合。	2차 권선이 1차 권선 두 부분 사이에 놓입니다. | 자기 결합에 유리한 구조입니다.
+razao	Divide 31 entre cuatro. | La relación de espiras es de 7,75 a uno.	用 31 除以 4，|匝数比就是 7.75 比 1。	31을 4로 나누면 | 권수비는 7.75 대 1입니다.
+tensao	Esa relación vincula las tensiones inducidas en cada instante. | La salida también depende de los tiempos.	匝数比反映同一时刻的感应电压之比。|要算输出电压，还得知道开关时序。	같은 순간의 유도 전압은 이 비율을 따릅니다. | 출력 전압을 예측하려면 시간도 알아야 합니다.
+n4	Hay tres espiras auxiliares más. | Ayudan a alimentar el controlador del primario.	还有一个三匝的辅助绕组，|它能给初级控制器供电。	보조 권선도 세 바퀴 있습니다. | 1차 측 제어기에 전원을 공급하죠.
+aux	Con un diodo y un condensador pequeño, | el circuito simulado entrega unos 16,5 V.	加上二极管和小电容后，|仿真电路提供约 16.5 伏。	다이오드와 작은 커패시터를 거쳐 | 시뮬레이션에서는 약 16.5V가 나옵니다.
+testeL	¿Y los 100 kHz de la ficha? | Es la frecuencia usada para medir la inductancia.	那规格书中的 100 千赫兹呢？|这是测量电感时使用的频率。	사양서의 100kHz는 뭘까요? | 인덕턴스를 측정할 때 쓴 주파수입니다.
+
+# 08
+tres	Cuenta los cables que salen por arriba. | Uno blanco y uno negro. ¿Y este de abajo?	数数变压器顶部的引线。|一白一黑。那下面这根呢？	변압기 위쪽으로 나온 선을 세어 보죠. | 흰색과 검은색 하나씩. 아래쪽 이 선은 뭘까요?
+soldas	El dueño confirmó las tres soldaduras. | La amarilla queda junto al retorno del primario.	机主确认了三根线的焊点。|黄线焊点靠近初级回流端。	소유자가 납땜 위치 세 곳을 확인했습니다. | 노란 선의 접점은 1차 측 귀환 경로 근처입니다.
+folha	La ficha muestra una lámina de cobre de 6 mm | con una sola conexión cerca del pin cinco.	规格书里有一片 6 毫米宽的铜箔，|只在 5 号引脚附近引出一根线。	사양서에는 폭 6mm의 동박이 있고 | 5번 핀 근처로 선 하나가 나옵니다.
+blindagem	La lámina puede desviar ruido entre los devanados. | Ese blindaje explicaría el cable amarillo.	铜箔可以分流绕组间的噪声电流。|黄线很可能就是屏蔽层的引线。	동박은 권선 사이의 잡음 전류를 우회시킬 수 있죠. | 이 차폐막이라면 노란 선이 설명됩니다.
+aberta	Mira la abertura en la lámina. | Cerrarla crearía una espira en cortocircuito.	注意铜箔留出的间隙。|如果接成闭环，就会形成短路匝。	동박의 틈을 보세요. | 여기를 연결하면 한 바퀴짜리 단락 권선이 됩니다.
+par	Quedan el blanco y el negro, extremos de las cuatro espiras. | En el esquema, el blanco va al positivo.	白线和黑线是四匝绕组的两端。|在我们的电路图中，白线接正极。	흰 선과 검은 선은 네 바퀴 감은 권선의 양 끝입니다. | 추정 회로에서 흰 선은 양극으로 연결됩니다.
+retorno	¿Y el negro? La pista llega a la aleta de D6. | Parece que la rectificación está en el retorno.	黑线呢？走线通向二极管 D6 的金属片。|整流器似乎位于回流支路。	검은 선의 배선은 D6의 탭으로 갑니다. | 귀환 경로에 정류기가 있는 듯합니다.
+pontos	Los puntos indican qué extremos suben juntos. | Tomemos el retorno secundario como cero.	圆点标出电压同时升高的同名端。|把次级回流端定为零伏。	점은 전압이 함께 올라가는 단자를 나타냅니다. | 2차 측 리턴을 0V로 잡겠습니다.
+pretoAlto	Con el interruptor cerrado, el negro sube | a casi 43 V en la simulación a 127 V.	在输入 127 伏的仿真中，开关闭合时，|黑线电压升到接近 43 伏。	127V 입력 시뮬레이션에서 스위치를 닫으면 | 검은 선 전압이 거의 43V까지 오릅니다.
+pretoBaixo	Al abrirlo, el negro baja un poco de cero. | Entonces conduce el diodo.	开关断开后，黑线电压略低于零。|此时二极管导通。	스위치를 열면 검은 선 전압이 0V 아래로 조금 내려갑니다. | 이때 다이오드가 켜집니다.
+volta	Sigue la corriente por el diodo, el cable negro | y las cuatro espiras hasta el blanco.	跟着电流走，经过二极管和黑线，|再穿过四匝绕组，来到白线。	전류는 다이오드와 검은 선을 거쳐 | 네 바퀴의 권선을 지나 흰 선으로 흐릅니다.
+cores	Aquí la tensión del negro cambia en cada ciclo. | El color por sí solo no define la función.	这里的黑线电压每个周期都在变化。|只凭颜色无法判断导线的功能。	여기서는 검은 선의 전압이 매 주기마다 바뀝니다. | 색만으로 선의 기능을 알 수는 없습니다.
+
+# 09
+dispersao	Parte del flujo magnético del primario | no atraviesa las espiras del secundario.	初级产生的磁通，|有一部分没有穿过次级绕组。	1차 측에서 생긴 자속 중 일부는 | 2차 권선을 지나지 않습니다.
+vazando	Representamos ese efecto con una inductancia de fuga. | También almacena energía.	在电路中，我们用漏感表示这种效应。|漏感也会储能。	이 효과를 회로에서는 누설 인덕턴스로 표현합니다. | 여기에도 에너지가 저장됩니다.
+dreno	En el instante en que se abre el interruptor, | esa energía puede causar un pico en el drenador.	在开关断开的瞬间，|这部分能量可能在漏极产生电压尖峰。	스위치가 열리는 순간 | 이 에너지가 드레인에 전압 스파이크를 만들 수 있습니다.
+grampo	Mira este grupo. Un diodo, un condensador | y dos resistencias sugieren un circuito limitador.	看看背面的这组元件。一个二极管、一个电容|和两个电阻，可能组成了钳位电路。	뒷면의 이 부품들을 보죠. 다이오드, 커패시터와 | 저항 두 개는 전압 클램프 회로로 보입니다.
+rcd	Durante el pico, el diodo conduce y el condensador se carga. | Las resistencias disipan energía en forma de calor.	尖峰出现时二极管导通，电容充电。|电阻再把能量转化为热量。	피크가 생기면 다이오드가 켜지고 커패시터가 충전됩니다. | 저항은 에너지를 열로 소모합니다.
+mediaL	En las cinco muestras de la ficha, | la inductancia de fuga media fue de 3,34 µH.	规格书中五个样品的|平均漏感为 3.34 微亨。	사양서에 실린 시료 다섯 개의 | 평균 누설 인덕턴스는 3.34µH였습니다.
+limiteL	El límite indicado es 25. | Comparemos ambos valores con la misma entrada de 127 V.	规格上限是 25 微亨。|固定输入为 127 伏，比较这两种情况。	사양서의 상한은 25µH입니다. | 입력을 127V로 고정하고 두 값을 비교해 보죠.
+picoD	Con el interruptor simplificado, el pico en el drenador | pasa de 436 a 656 V.	使用简化开关模型时，漏极峰值|从 436 伏升到 656 伏。	단순 스위치 모델에서 드레인 피크는 | 436V에서 656V로 뜁니다.
+dissipa	La potencia disipada en las dos resistencias | sube de medio vatio a unos 1,7 W.	两个电阻合计消耗的功率|从 0.5 瓦升到约 1.7 瓦。	저항 두 개에서 소모되는 전력은 | 0.5W에서 약 1.7W로 증가합니다.
+coss	Al incluir una capacidad que varía con la tensión, | el segundo pico se acerca a 695 V.	如果考虑电容随电压变化，|第二个峰值就接近 695 伏。	전압에 따라 변하는 정전 용량을 반영하면 | 두 번째 피크는 695V에 가까워집니다.
+margem	Sería tentador tomar la diferencia como margen de seguridad. | Faltan la referencia exacta y la onda real.	很容易把差值当成安全裕量。|但确切型号和实际波形都还未知。	그 차이를 안전 여유로 보기 쉽습니다. | 정확한 부품과 실제 파형은 아직 모릅니다.
+
+# 10
+marcaD	Al otro lado de la placa, D6 esconde una trampa. | Se lee claramente 10T100.	板子另一侧的 D6 很容易让人误判。|可以清楚看到 10T100。	반대편의 D6에는 함정이 있습니다. | 10T100이라고 선명하게 보입니다.
+catalogo	Encontramos el mismo código en un catálogo. | Pero sus terminales están mucho más separados.	我们在目录中找到了相同的编号，|但那款器件的引脚间距大得多。	카탈로그에서 같은 표기를 찾았습니다. | 그런데 단자 간격이 훨씬 넓습니다.
+passoD	En seis fotos, la distancia entre las soldaduras pequeñas | ronda los 1,9 mm.	六张照片显示，两个小焊点的间距|约为 1.9 毫米。	사진 여섯 장에서 작은 납땜 두 곳의 간격은 | 약 1.9mm입니다.
+familia	La medida apunta a otra familia de encapsulados. | Seguimos sin conocer la tensión máxima.	这个尺寸更符合另一类封装。|元件的最高额定电压依然未知。	다른 계열의 패키지에 더 가깝습니다. | 실제 정격 전압은 아직 모릅니다.
+dx	Al lado, D11 lleva la marca DX. | Podría suprimir picos. ¿Cómo probar esa idea?	旁边的 D11 标着 DX，|可能用来抑制尖峰。怎么检验这个想法？	옆의 D11에는 DX라고 쓰여 있습니다. | 스파이크를 억제할까요? 어떻게 확인할 수 있을까요?
+antesD	Primero quitamos esa rama en el simulador | y fijamos la entrada en 230 V.	首先在仿真中去掉这条支路，|输入设为 230 伏。	우선 시뮬레이터에서 그 가지를 빼고 | 입력을 230V로 설정했습니다.
+passo40	Con pasos de hasta 40 ns, | el pico en el cable negro rondó los 90 V.	在这个模型中，最大步长为 40 纳秒时，|黑线的电压峰值约为 90 伏。	최대 시간 간격을 40ns로 두자 | 검은 선의 피크가 약 90V로 나왔습니다.
+passo5	Al reducir el paso y ajustar la tolerancia, | el pico superó los 114 V.	缩小步长并收紧误差容限后，|峰值超过了 114 伏。	시간 간격과 허용 오차를 줄이자 | 피크가 114V를 넘었습니다.
+janela	La diferencia se esconde en un instante brevísimo. | Un cálculo poco fino puede perder la punta del pulso.	差别藏在极短的一段时间里。|计算过粗就可能漏掉脉冲顶端。	아주 짧은 구간에 차이가 숨어 있습니다. | 계산 간격이 크면 펄스의 꼭대기를 놓칠 수 있죠.
+comD	Añadamos un supresor hipotético de 100 V. | El pico baja a unos 108 V.	再加入一个假设的 100 伏抑制器，|峰值降到约 108 伏。	가상의 100V 억제 소자를 추가하면 | 피크가 약 108V로 낮아집니다.
+testeD	El modelo cambia la conclusión sobre el diodo. | Aun así, la salida se mantiene cerca de 22 V.	换个模型，对二极管的判断也变了。|但输出仍然接近 22 伏。	모델에 따라 다이오드에 대한 결론이 달라집니다. | 그래도 출력은 22V 근처입니다.
+
+# 11
+faixa	¿Cómo sabe el primario cuándo reducir la energía? | Mira esta franja sin cobre.	初级怎么知道何时该减少能量？|看这条没有铜箔的区域。	1차 측은 언제 에너지를 줄일지 어떻게 알까요? | 이 구리가 없는 띠를 보세요.
+barreira	Separa la zona de red de la salida. | Cada lado tiene su propia referencia de cero.	它隔开市电侧和输出侧。|两边各有自己的零电位参考点。	상용 전원 쪽과 출력 쪽을 분리합니다. | 양쪽에는 각자의 0V 기준점이 있습니다.
+disco	El disco azul parece acoplar ambos lados por capacidad. | La clase de seguridad es ilegible.	蓝色圆片似乎通过电容耦合两侧。|它的安规等级看不清。	파란 원판은 양쪽을 용량성으로 결합하는 듯합니다. | 안전 등급 표시는 읽을 수 없습니다.
+opto	La señal de control puede cruzar la barrera como luz. | Observa U8.	控制信号却能以光的形式跨过隔离带。|看看 U8。	제어 신호는 빛으로 이 경계를 넘을 수 있습니다. | U8을 보시죠.
+luz	En el optoacoplador, un LED ilumina un transistor. | La luz modifica la corriente que conduce.	光耦内部的发光二极管照亮晶体管。|光强会改变晶体管中的电流。	광커플러 안에서 LED가 트랜지스터를 비춥니다. | 빛의 세기가 전류를 바꾸죠.
+divisor	¿Qué regula la luz? Dos resistencias toman | una pequeña fracción de la tensión de salida.	谁来调节光强？两个电阻分压，|取出输出电压的一小部分。	빛은 어떻게 조절할까요? 저항 두 개로 | 출력 전압의 일부를 뽑아냅니다.
+ref	El código de U7 encaja con una referencia ajustable | de unos 2,5 V.	U7 的标记符合一种可调基准器件，|基准电压约为 2.5 伏。	U7의 표기는 약 2.5V의 | 조정형 기준 전압 소자와 일치합니다.
+malha	Si sube la salida, aumenta la corriente del LED. | El control reduce la energía de los siguientes pulsos.	在模型中，输出升高会使发光二极管电流增大，|控制器就会减少后续脉冲的能量。	모델에서 출력이 오르면 LED 전류가 늘어납니다. | 제어기는 다음 펄스의 에너지를 줄입니다.
+oposto	Cuando la carga baja la tensión, ocurre lo contrario. | Es la realimentación negativa.	负载拉低电压时，过程相反。|这就是负反馈。	부하가 전압을 끌어내리면 반대로 작동합니다. | 이것이 음의 피드백입니다.
+amostra	Pero ¿de dónde sale la muestra? | ¿De antes o de después del inductor L7?	那么取样点在哪里？|是小电感 L7 之前，还是之后？	그런데 어디서 전압을 감지할까요? | 이 작은 인덕터 L7의 앞일까요, 뒤일까요?
+duplaref	Con divisores distintos, ambas versiones dan casi 22 V. | Fíjate en el rizado de la referencia.	用不同的分压器，两种方案都接近 22 伏。|请看基准端纹波的变化。	분압기를 달리하면 두 경우 모두 거의 22V입니다. | 기준 단자의 리플이 어떻게 달라지는지 보세요.
+oculta	El promedio ocultaría la diferencia. | Falta descubrir adónde va esta pista.	只看平均值就会错过差别。|这条走线究竟通往哪里，还要继续查。	평균만 보면 이 차이를 놓칩니다. | 배선이 어디로 가는지 아직 밝혀야 합니다.
+
+# 12
+bifurca	Volvamos al enigma inicial. | La línea de 22 V se divide en dos ramas.	回到开头的谜题。|22 伏电源在这里分成两路。	처음의 수수께끼로 돌아가죠. | 22V 전원 경로가 둘로 갈라집니다.
+j3	Una pasa por el filtro de salida | y sigue hacia el conector inclinado.	一路经过输出滤波器，|通向倾斜的接头。	한쪽은 출력 필터를 거쳐 | 비스듬한 커넥터로 갑니다.
+pu	La otra llega cerca de este circuito integrado. | Dale la vuelta a la placa y lee el código.	另一路通向这块集成电路附近。|把板子翻过来，看看型号。	다른 쪽은 이 집적 회로 근처로 갑니다. | 기판을 뒤집어 표기를 읽어 보세요.
+lm	LM5121. La ficha identifica | un controlador elevador síncrono.	LM5121。根据规格书，|这是同步升压控制器。	LM5121입니다. 사양서를 보면 | 동기식 승압 제어기입니다.
+poe	Esta segunda etapa explica los 54 V, | dentro del rango de alimentación por Ethernet.	这一级解释了 54 伏是怎么来的，|这个电压也在以太网供电范围内。	바로 이 두 번째 단계가 54V를 만듭니다. | 이더넷 전원 공급 범위에 맞는 전압이죠.
+negocia	La fuente aporta energía. La detección de equipos | compatibles con PoE corresponde a los puertos.	电源板负责提供电能。识别设备是否支持 PoE，|则是端口电路的工作。	전원 공급 장치는 전력을 제공합니다. | PoE 지원 기기 감지는 포트 회로의 역할입니다.
+trio	En la cara frontal hay tres MOSFET junto al bloque gris. | Solo dos llevan la misma marca.	正面有三只 MOSFET 围着灰色方块。|只有两只的标记相同。	앞면에는 회색 블록 주위로 MOSFET 세 개가 있습니다. | 둘만 표기가 같죠.
+serie	El distinto tiene una función probable. | Podría desconectar la entrada del elevador.	另外那只可能有个特别的任务，|就是断开升压级的输入。	표기가 다른 하나는 | 승압단의 입력을 차단하는 역할로 보입니다.
+h8	Giremos uno en el modelo. | El contacto del drenador se extiende bajo el cuerpo.	在模型里翻过来一只。|漏极金属焊盘一直延伸到封装底部。	모델에서 하나를 뒤집어 보죠. | 드레인 패드가 부품 아래까지 이어집니다.
+baixo	Ahora mira la pareja. Conduce el interruptor inferior. | La corriente aumenta en el inductor.	再看那一对。下管导通时，|电感电流上升。	이제 한 쌍을 보죠. 아래쪽 스위치가 켜지면 | 인덕터 전류가 증가합니다.
+sustenta	En ese intervalo, solo los condensadores de salida | alimentan la carga de 54 V.	在这段时间里，只有输出电容|给 54 伏这一路的负载供电。	그동안에는 출력 커패시터만으로 | 54V 쪽 부하에 전력을 공급합니다.
+alto	Al abrirse el inferior, la corriente debe continuar. | Sube la tensión del nodo y conduce el superior.	下管关断时，电感电流还要继续流动。|开关节点电压上升，上管导通。	아래쪽 스위치가 꺼져도 전류는 계속 흘러야 합니다. | 노드 전압이 오르고 위쪽 스위치가 켜집니다.
+adicao	La tensión del inductor se suma a la entrada. | Así bastan cuatro espiras para las dos ramas.	电感电压和输入电压相加。|这样一组四匝绕组就能给两路供电。	인덕터 전압이 입력 전압에 더해집니다. | 그래서 네 바퀴의 권선으로 양쪽을 먹여 살리죠.
+
+# 13
+pausa	Hay un instante en que ambos interruptores están abiertos. | Es el tiempo muerto.	有那么一小段时间，两只开关都关断，|这叫死区时间。	아주 잠깐 두 스위치 모두 꺼지는 구간이 있습니다. | 데드 타임이라고 합니다.
+curto	Si condujeran a la vez, crearían | un camino de baja resistencia entre los polos de salida.	如果两只同时导通，|就会在输出两端形成低阻通路。	두 스위치가 동시에 켜지면 | 출력 양단 사이에 저항이 낮은 경로가 생깁니다.
+bootstrap	¿Cómo accionar el superior si su fuente se mueve? | Con un pequeño condensador flotante.	上管的源极电位会变，怎么驱动它？|靠一个小小的浮动电容。	위쪽 스위치의 소스 전압이 변하면 어떻게 구동할까요? | 작은 부트스트랩 커패시터를 씁니다.
+flutua	Se carga con el nodo bajo. Luego sube con él | y mantiene la puerta por encima de la fuente.	节点电压低时先充电，随后跟着节点一起升高，|让栅极电位保持在源极之上。	노드 전압이 낮을 때 충전된 뒤 함께 상승해 | 게이트 전압을 소스보다 높게 유지합니다.
+duty	¿Qué fracción del ciclo conduce el interruptor inferior? | Supongamos conducción continua y pérdidas nulas.	下管导通时间占一个周期的多少？|假设电流连续且没有损耗。	한 주기 중 아래쪽 스위치는 얼마나 켜져 있을까요? | 연속 전도와 무손실을 가정해 보죠.
+voltseg	Al subir la corriente, el inductor recibe 22 V. | Al bajar, la tensión se invierte y vale −32 V.	电流上升时，电感两端是 22 伏。|下降时极性反转，变为负 32 伏。	전류가 오를 때 인덕터 양단은 22V입니다. | 내려갈 때는 극성이 바뀌어 −32V가 됩니다.
+areas	Para que la corriente vuelva a su valor inicial, | las dos áreas deben compensarse.	要让周期结束时的电流回到起点，|这两块阴影面积就要相互抵消。	전류가 처음 값으로 돌아오려면 | 두 영역의 면적이 서로 상쇄돼야 합니다.
+percentual	La cuenta es uno menos 22 dividido entre 54. | Cerca del 59 % del ciclo.	用 1 减去 22 除以 54 的商，|得到约 59% 的占空比。	1에서 22를 54로 나눈 값을 뺍니다. | 한 주기의 약 59%입니다.
+periodo	En la prueba a 250 kHz, cada ciclo | dura cuatro microsegundos.	仿真频率为 250 千赫兹，|每个周期持续 4 微秒。	시뮬레이션 주파수 250kHz에서 | 한 주기는 4마이크로초입니다.
+l121	Interpretamos la marca 121 como 120 µH. | Es una hipótesis.	我们把 121 解读为 120 微亨。|这只是一个假设。	121 표기를 120µH로 해석했습니다. | 가정한 값입니다.
+delta	Multiplica la tensión por el tiempo de subida | y divide por la inductancia.	用电感电压乘以电流上升的时间，|再除以电感量。	전압에 전류가 상승하는 시간을 곱하고 | 인덕턴스로 나누면 됩니다.
+comparai	El rizado previsto es de 0,435 A. | La simulación da 0,443.	预计的电流纹波为 0.435 安培，|仿真结果是 0.443 安培。	예측한 리플은 0.435A입니다. | 시뮬레이션에서는 0.443A입니다.
+
+# 14
+r060	¿Cómo detecta esa corriente el controlador? | Con estas dos resistencias de igual marcado.	控制器怎么感知电流？|靠这两个标记相同的电阻。	제어기는 이 전류를 어떻게 감지할까요? | 같은 표기의 저항 두 개를 이용합니다.
+paralelo	Cada una vale 60 mΩ. En paralelo, | la resistencia se reduce a la mitad.	每个电阻是 60 毫欧。并联后，|等效电阻减半。	각각 60mΩ입니다. 병렬로 연결하면 | 합성 저항은 절반이 됩니다.
+kelvin	Dos pistas finas llevan la diferencia de tensión | a las entradas de medida del controlador.	两条细走线把电压差|送到控制器的电流检测输入端。	가는 배선 두 개가 전압 차이를 | 제어기의 전류 감지 입력으로 전달합니다.
+medir	Por ejemplo, un amperio en 30 mΩ | produce 30 mV.	例如，1 安培电流流过 30 毫欧，|就产生 30 毫伏压降。	예를 들어 30mΩ에 1A가 흐르면 | 30mV가 생깁니다.
+limiar	El umbral típico de la ficha es de 75 mV. | Eso equivale a dos amperios y medio.	规格书给出的典型阈值为 75 毫伏，|对应 2.5 安培。	사양서의 일반적인 임계값은 75mV입니다. | 환산하면 2.5A입니다.
+picoI	Ojo, la cifra estima el pico en el inductor. | La corriente media de salida es mucho menor.	注意，这个数估算的是电感峰值电流。|输出平均电流要小得多。	주의하세요. 이 값은 인덕터의 피크 전류 추정치입니다. | 평균 출력 전류는 훨씬 작습니다.
+potencia	Imagina medio amperio a 54 V. | La carga recibe 27 W.	假设负载在 54 伏时需要 0.5 安培，|那么负载功率就是 27 瓦。	54V에서 0.5A가 흐른다고 해 보죠. | 부하 전력은 27W입니다.
+entradaI	Incluso sin pérdidas, la rama de 22 V | debe entregar más de un amperio.	即使没有损耗，22 伏这一路|也得提供超过 1 安培的电流。	손실이 없어도 22V 쪽에서 | 1A가 넘는 전류를 공급해야 합니다.
+filtro54	Antes del conector hay otro filtro. | Los inductores y condensadores reducen el rizado.	接头前还有一级滤波器，|电感和电容一起减小纹波。	커넥터 앞에 필터가 하나 더 있습니다. | 인덕터와 커패시터가 리플을 줄입니다.
+limites	Estas cifras ilustran la conversión. | Cada puerto de red tiene su propio límite de potencia.	这些数值用来说明电能变换过程。|每个网口另有自己的功率限制。	이 수치는 전력 변환의 예입니다. | 이더넷 포트마다 별도의 전력 한도가 있습니다.
+
+# 15
+voltar	¿Recuerdas la cámara que encendía sus luces? | Simulemos un aumento de carga.	还记得打开红外灯的摄像机吗？|我们在电脑上模拟一次负载增加。	불을 켰던 카메라를 기억하시죠? | 컴퓨터에서 부하 증가를 재현해 보죠.
+cargas	Usaremos resistencias para representar la carga total. | Los condensadores empiezan cargados.	用电阻来代表总负载，|电容在开始时已经充好电。	전체 부하를 저항으로 나타냅니다. | 커패시터는 이미 충전된 상태입니다.
+inicial	En la primera rama, 44 Ω. | En la segunda, 180.	第一路接 44 欧姆，|第二路接 180 欧姆。	첫 번째 경로에는 44Ω, | 두 번째에는 180Ω을 연결합니다.
+degrau	A los 1,5 ms se añade otra resistencia en paralelo. | El valor equivalente baja a 108 Ω.	1.5 毫秒时再并入一个电阻，|等效电阻降到 108 欧姆。	1.5ms에 저항을 하나 더 병렬로 넣으면 | 합성 저항이 108Ω으로 줄어듭니다.
+salto	A 54 V, la corriente solicitada | pasa de 0,3 a medio amperio.	在 54 伏下，负载需要的电流|从 0.3 安培增至 0.5 安培。	54V에서 필요한 전류가 | 0.3A에서 0.5A로 뜁니다.
+cai54	Mira la caída. Hasta que reaccione el control, | los condensadores deben cubrir la diferencia.	看电压的跌落。控制器还没来得及响应，|电容必须先补足差额。	전압이 떨어지는 걸 보세요. 제어기가 반응할 때까지 | 커패시터가 부족한 전류를 보충합니다.
+minimo	La tensión baja hasta 52,85 V. | Ahora mira la otra curva.	电压最低降到 52.85 伏。|再看另一条曲线。	전압은 52.85V까지 내려갑니다. | 이제 다른 곡선을 보죠.
+cai22	Caen las dos. El elevador toma más corriente | precisamente de la línea de 22 V.	两路都下降了。升压级增加的电流|正是从 22 伏这一路取的。	둘 다 내려갑니다. 승압기가 전류를 더 끌어오는 곳이 | 바로 22V 전원입니다.
+recupera	Los dos controles reaccionan. En los últimos 2 ms | los promedios se acercan a sus objetivos.	两级控制器都作出响应。最后 2 毫秒内，|平均电压回到目标值附近。	두 제어기가 반응합니다. 마지막 2ms 동안 | 평균 전압이 목표값에 가까워집니다.
+spice	Repetimos el cálculo en dos simuladores. | Los mínimos difieren en menos de un milivoltio.	我们用两款仿真软件重复了计算，|最低电压相差不到 1 毫伏。	시뮬레이터 두 개로 계산을 반복했습니다. | 최저 전압의 차이는 1mV 미만입니다.
+ti	Con el modelo del fabricante y la entrada fija, | el mínimo es similar. La recuperación cambia.	用厂商模型并固定输入电压，|最低值也很接近，但恢复过程不同。	제조사 모델과 고정 입력에서도 | 최저값은 비슷하지만 회복 과정이 달라집니다.
+partidati	En ese modelo, al arrancar con la salida descargada, | la tensión supera los 62 V.	在这个模型中，如果输出电容从零电压启动，|电压会冲到 62 伏以上。	이 모델에서 출력이 방전된 채로 시작하면 | 전압이 62V를 넘습니다.
+incerto	El resultado depende de las condiciones de arranque. | Falta medir la respuesta de la placa real.	结果对初始条件很敏感。|实物板的响应还有待测量。	이 결과는 시작 조건에 민감합니다. | 실제 기판의 응답은 아직 측정해야 합니다.
+
+# 16
+juntar	Volvamos a montar la fuente y sigamos un último pulso. | Empezamos en la toma de corriente.	重新装好电源，跟踪最后一次脉冲。|从插座开始。	전원 장치를 다시 조립하고 마지막 펄스를 따라가 보죠. | 콘센트에서 출발합니다.
+caminho	El filtro atenúa el ruido. El puente rectifica. | Los condensadores sostienen el bus.	滤波器抑制噪声，整流桥进行整流，|电容维持直流母线电压。	필터가 잡음을 줄이고 브리지가 정류합니다. | 커패시터가 버스 전압을 유지합니다.
+campo	El interruptor crea un campo en el transformador. | Al abrirse, la energía llega a las cuatro espiras.	开关导通时，变压器里建立磁场。|关断后，能量传到四匝次级绕组。	스위치가 켜지면 변압기에 자기장이 생깁니다. | 스위치가 열리면 네 바퀴의 권선으로 에너지가 전달됩니다.
+farol	El diodo cierra el retorno. | La luz lleva la información en sentido contrario.	二极管接通回流路径。|光把反馈信息传向相反的方向。	다이오드가 귀환 경로를 완성합니다. | 빛은 반대 방향으로 정보를 전달합니다.
+resposta	Un devanado alimenta ambas ramas. | El elevador genera la segunda tensión.	一个绕组给两条支路供电，|第二种电压由升压级产生。	한 권선이 두 갈래에 전력을 공급하고 | 승압기가 두 번째 전압을 만듭니다.
+abertos	Quedan 13 terminales sin asignar en el esquema, | tres de ellos en el controlador del primario.	图中还有 13 个端子去向不明，|其中 3 个在初级控制器上。	아직 도면에서 연결을 모르는 단자가 13개입니다. | 그중 3개는 1차 측 제어기에 있습니다.
+desafio	Si conoces la distribución de pines de U4, | ¿qué documento podría confirmar las conexiones?	如果你熟悉 U4 的引脚定义，|哪份资料能帮我们解开这个疑问？	U4의 핀 배열을 아신다면 | 어떤 문서로 확인할 수 있을까요?
+fim	En la descripción están las fotos, las curvas y el modelo. | Ahora te toca explorar la placa.	简介里有照片、波形和模型的链接。|现在轮到你来探索这块电路板了。	설명란에 사진과 파형, 모델 링크가 있습니다. | 이제 직접 기판을 살펴보세요.

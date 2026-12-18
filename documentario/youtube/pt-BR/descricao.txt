@@ -1,0 +1,35 @@
+Na fonte do UniFi Dream Router, um conector diz 22 V. O outro diz 54 V. Como explicar os dois se o secundário de potência tem só quatro espiras?
+
+Reconstruímos a placa 11-03259-07 em 3D a partir de fotos, vídeos e micrografias. Acompanhe a montagem, veja o transformador ATQ27-455 por dentro e siga a energia do flyback até o elevador síncrono com LM5121. No fim, simulamos um aumento de carga na saída de 54 V. Qual das duas tensões cai?
+
+Para explorar a placa
+Modelo 3D interativo para baixar  https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Inspecao_UDR.html
+Fotos da placa  https://github.com/tarikdsm/Placa_potencia_DM/tree/main/fotos/originais
+Curvas e circuitos simulados  https://github.com/tarikdsm/Placa_potencia_DM/tree/main/revisao09/simulacao
+Fontes e transcrições  https://github.com/tarikdsm/Placa_potencia_DM/tree/main/documentario
+
+Capítulos
+00:00 De onde vêm os 54 V?
+01:02 Como reconstruir uma placa
+02:08 O que há sob as peças
+03:13 Ruído na entrada
+04:34 Da tomada ao barramento
+06:00 A chave do flyback
+07:25 Como T1 é enrolado
+09:03 O preto não fica em zero
+10:22 Um pico quase invisível
+11:36 O que uma inscrição esconde
+12:47 A luz que regula os 22 V
+14:02 A segunda fonte
+15:22 Quatro microssegundos
+16:38 Corrente e potência
+17:42 Qual saída vai cair?
+19:06 A resposta em um pulso
+
+Você reconhece o uP9307PSAA em U4? Se conhecer a ficha técnica, deixe nos comentários o título e a página da pinagem. Os pinos 4, 9 e 10 continuam em aberto.
+
+Estudo independente. As ligações propostas e os resultados de simulação ainda precisam de verificação na placa real. A rede elétrica é perigosa e os capacitores podem reter carga. Esta demonstração é virtual. Mantenha a placa desligada e não toque nos terminais.
+
+Narração sintética em português do Brasil e inglês. Trilha original e animações criadas para o projeto. Legendas em português, inglês, espanhol, chinês simplificado e coreano.
+
+#UniFi #Eletrônica #PoE

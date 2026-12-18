@@ -1,0 +1,1 @@
+Antes de la prueba de 17:42, ¿qué salida pensabas que iba a bajar? Si conoces el uP9307PSAA de 19:43, una referencia con la distribución de pines ayudaría a completar el esquema.

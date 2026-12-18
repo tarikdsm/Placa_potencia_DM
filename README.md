@@ -1,5 +1,15 @@
 # A fonte do UniFi Dream Router
 
+## Como a fonte gera 54 V para PoE? · Documentário de 20 minutos
+
+[![Uma placa, quatro espiras e duas tensões de saída](documentario/capa.jpg)](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_20min_Multilingue.mp4)
+
+**[Assistir com duas narrações e cinco legendas](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_20min_Multilingue.mp4)** · [Corte em português](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_YouTube_pt-BR.mp4) · [English version](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_YouTube_en.mp4) · [Short de 40 s](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_Short_pt-BR.mp4) · [Todos os downloads](https://github.com/tarikdsm/Placa_potencia_DM/releases/tag/filme-20min)
+
+O secundário de potência tem quatro espiras. Como ele alimenta as saídas de 22 V e 54 V? O filme reconstrói a montagem da placa, abre o transformador em camadas e acompanha a resposta dos dois conversores a um aumento de carga simulado. São **16 capítulos em 1440p**, com narrações sintéticas em português brasileiro e inglês. Há legendas nos dois idiomas, em espanhol, chinês simplificado e coreano.
+
+[Guia do documentário](documentario/README.md) · [Transcrição](documentario/transcricao.pt-BR.md) · [English transcript](documentario/transcricao.en.md) · [Evidências por capítulo](documentario/evidencias.md) · [Kit para o YouTube](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_Kit_YouTube.zip)
+
 ## Por dentro da fonte · Filme em 3D
 
 [![Por dentro da fonte do UniFi Dream Router](revisao09/filme/capa.jpg)](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Por_dentro_da_fonte_legendado.mp4)
@@ -137,6 +147,9 @@ Na raiz do projeto, use [`./dm`](dm) para ver os comandos. O script procura os p
 | `./dm dados-spice` | Empacota os 12 experimentos, incluindo as curvas brutas, depois da comparação. |
 | `./dm ensaios`, `./dm variacoes` | Executa os quatro ensaios e atualiza as curvas. O segundo comando também recalcula os 13 cenários do laboratório. |
 | `./dm gerar` | Regenera os arquivos KiCad, o inventário, os mapas e o PDF. Salve à parte as edições manuais nesses arquivos antes de executá-lo. |
+| `./dm documentario`, `./dm documentario --sala` | Abre o filme de 20 minutos ou a versão com busca e troca de gráficos por idioma. |
+| `./dm documentario --kit`, `./dm documentario --verificar` | Abre o kit para o YouTube ou verifica as somas SHA-256 desta edição. |
+| `./dm documentario --montar`, `./dm documentario --auditar` | [Renderiza o documentário](documentario/README.md) ou confere as duas versões, os capítulos, as legendas e o áudio. |
 | `./dm filme --previa` | Gera o vídeo de apresentação de 45 segundos. |
 | `./dm assistir`, `./dm assistir --legendado`, `./dm assistir --previa` | Abre o filme com legenda selecionável, a versão com texto fixo ou a prévia de 45 segundos. Se o arquivo não estiver disponível, abre a página de download. |
 | `./dm downloads` | Confere o SHA-256 dos downloads presentes em `resultados` usando o [manifesto da revisão](revisao09/SHA256SUMS.txt). Com `--pasta` escolha outra pasta e com `--todos` exija os 24 arquivos. |

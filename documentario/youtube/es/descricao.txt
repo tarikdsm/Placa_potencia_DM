@@ -1,0 +1,35 @@
+En la fuente del UniFi Dream Router, un conector indica 22 V y el otro, 54 V. ¿Cómo pueden alimentarse los dos desde un solo devanado secundario de potencia de cuatro vueltas?
+
+Reconstruimos la placa 11-03259-07 en 3D a partir de fotos, vídeos y micrografías. Verás cómo se monta, cómo se bobina el transformador ATQ27-455 y cómo pasa la energía del flyback al elevador síncrono con LM5121. Al final aumentamos la carga simulada en la salida de 54 V. ¿Qué tensión bajará?
+
+Explora la placa
+Descarga el modelo 3D interactivo  https://github.com/tarikdsm/Placa_potencia_DM/releases/download/placa-09/Inspecao_UDR.html
+Fotos de la placa  https://github.com/tarikdsm/Placa_potencia_DM/tree/main/fotos/originais
+Gráficas y circuitos simulados  https://github.com/tarikdsm/Placa_potencia_DM/tree/main/revisao09/simulacao
+Fuentes y transcripciones  https://github.com/tarikdsm/Placa_potencia_DM/tree/main/documentario
+
+Capítulos
+00:00 ¿De dónde salen los 54 V?
+01:02 Reconstrucción a partir de imágenes
+02:08 Debajo de los componentes
+03:13 Ruido en la entrada
+04:34 De la red al bus de continua
+06:00 El interruptor del flyback
+07:25 Cómo se bobina el transformador
+09:03 Por qué cambia la tensión del cable negro
+10:22 Un pico casi invisible
+11:36 Lo que oculta una inscripción
+12:47 La luz que regula los 22 V
+14:02 Un segundo convertidor
+15:22 Cuatro microsegundos
+16:38 Corriente y potencia
+17:42 ¿Qué salida caerá?
+19:06 La respuesta en un pulso
+
+¿Reconoces el uP9307PSAA de U4? Si conoces su ficha técnica, indica en los comentarios el título y la página que identifica los pines. Las conexiones de los pines 4, 9 y 10 siguen sin aclararse.
+
+Estudio independiente. Falta comprobar las conexiones propuestas y los resultados de las simulaciones en el circuito real. La tensión de red es peligrosa y los condensadores pueden conservar carga. Esta demostración es virtual. No alimentes la placa ni toques los terminales.
+
+Narración sintética en inglés y portugués de Brasil. Música y animaciones originales del proyecto. Subtítulos en español, inglés, portugués, chino simplificado y coreano.
+
+#UniFi #Electrónica #PoE

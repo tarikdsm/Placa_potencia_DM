@@ -1,0 +1,5 @@
+Four turns, two outputs. How does the Dream Router get 54 V?
+
+The clue is that gray block. An inductor and two switches explain the jump from 22 to 54 V in our 3D reconstruction. In the full video, we increase the load and track both outputs in a simulation.
+
+#UniFi #Electronics #PoE

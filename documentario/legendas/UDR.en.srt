@@ -1,0 +1,1728 @@
+1
+00:00:00,320 --> 00:00:03,121
+Look at the markings
+on these two connectors.
+
+2
+00:00:03,155 --> 00:00:06,298
+22 V, and right next to it, 54.
+
+3
+00:00:06,333 --> 00:00:08,764
+Now look inside the transformer.
+
+4
+00:00:08,798 --> 00:00:12,215
+Its power secondary has
+just four turns of wire.
+
+5
+00:00:12,250 --> 00:00:15,203
+One winding. Two output voltages.
+
+6
+00:00:15,237 --> 00:00:17,254
+Where does the higher one come from?
+
+7
+00:00:17,417 --> 00:00:21,390
+This is the power supply
+inside the UniFi Dream Router.
+
+8
+00:00:21,424 --> 00:00:23,423
+It fits in the palm of your hand.
+
+9
+00:00:23,458 --> 00:00:26,385
+Two ports on the router
+can deliver power
+
+10
+00:00:26,419 --> 00:00:29,340
+to other devices over
+the Ethernet cable.
+
+11
+00:00:29,495 --> 00:00:33,185
+Picture a camera turning
+on its infrared lights at night.
+
+12
+00:00:33,219 --> 00:00:35,459
+Suddenly it needs more power.
+
+13
+00:00:35,750 --> 00:00:38,325
+Which of those two voltages will dip?
+
+14
+00:00:38,359 --> 00:00:41,376
+Hold on to your guess
+until the load test.
+
+15
+00:00:41,542 --> 00:00:44,257
+First we'll build
+the board piece by piece,
+
+16
+00:00:44,291 --> 00:00:47,757
+then follow a pulse of energy
+all the way to the output.
+
+17
+00:00:47,792 --> 00:00:52,197
+This is a virtual teardown.
+Mains voltage is dangerous.
+
+18
+00:00:52,231 --> 00:00:55,465
+Capacitors can hold a charge
+even with the plug out.
+
+19
+00:00:55,500 --> 00:00:59,293
+Keep away from the terminals
+and leave the board unpowered.
+
+20
+00:00:59,327 --> 00:01:02,089
+We'll work with pictures
+and simulations.
+
+21
+00:01:02,528 --> 00:01:06,059
+Watch the rim of this capacitor
+as the camera moves.
+
+22
+00:01:06,093 --> 00:01:08,423
+It seems to slide across the board.
+
+23
+00:01:08,458 --> 00:01:11,930
+The taller the part,
+the farther its top appears to move.
+
+24
+00:01:11,964 --> 00:01:13,340
+That's parallax.
+
+25
+00:01:13,375 --> 00:01:17,263
+We combined eight photographs
+with 59 video frames.
+
+26
+00:01:17,297 --> 00:01:20,090
+The mounting holes gave
+us common landmarks.
+
+27
+00:01:20,125 --> 00:01:23,692
+Triangulating those views
+gave us a model of the front
+
+28
+00:01:23,726 --> 00:01:26,007
+with over a million colored points.
+
+29
+00:01:26,042 --> 00:01:28,285
+See the holes in the shiny metal?
+
+30
+00:01:28,319 --> 00:01:32,090
+A reflection moves with the camera
+and fools the software.
+
+31
+00:01:32,125 --> 00:01:34,344
+For scale, we assumed the board was
+
+32
+00:01:34,378 --> 00:01:37,132
+100 by 75 mm.
+
+33
+00:01:37,167 --> 00:01:41,391
+That puts the top
+of this block at 14.3 mm.
+
+34
+00:01:41,425 --> 00:01:43,798
+That's lower than in our first drawing.
+
+35
+00:01:43,833 --> 00:01:47,011
+Flip the board over.
+The solder joints on the back
+
+36
+00:01:47,045 --> 00:01:49,632
+show where the leads come
+through the laminate.
+
+37
+00:01:49,667 --> 00:01:52,960
+Line up two photos
+using those same holes.
+
+38
+00:01:52,994 --> 00:01:55,965
+A trace lost in the glare
+comes back into view.
+
+39
+00:01:56,000 --> 00:01:58,926
+Here, though, resin covers three leads.
+
+40
+00:01:58,960 --> 00:02:01,882
+Changing the angle won't
+reveal what's underneath.
+
+41
+00:02:01,917 --> 00:02:04,810
+Keep an eye on the labels from here on.
+
+42
+00:02:04,844 --> 00:02:08,630
+They separate photographic
+evidence from our working theories.
+
+43
+00:02:09,141 --> 00:02:11,633
+Let's build this board
+from the ground up,
+
+44
+00:02:11,667 --> 00:02:14,077
+starting with an insulating sheet.
+
+45
+00:02:14,208 --> 00:02:17,422
+On the surfaces,
+copper forms narrow traces
+
+46
+00:02:17,456 --> 00:02:19,965
+and broad areas that distribute current.
+
+47
+00:02:20,000 --> 00:02:22,618
+The green coating is the solder mask.
+
+48
+00:02:22,652 --> 00:02:25,298
+It leaves the metal exposed at the pads.
+
+49
+00:02:25,333 --> 00:02:28,203
+Here's a cross section of a tiny via.
+
+50
+00:02:28,237 --> 00:02:31,048
+Its plated wall can
+connect the two sides.
+
+51
+00:02:31,083 --> 00:02:35,009
+Surface mount resistors,
+diodes and integrated circuits
+
+52
+00:02:35,043 --> 00:02:36,923
+sit directly on the pads.
+
+53
+00:02:36,958 --> 00:02:41,084
+In a typical assembly line,
+a stencil prints solder paste.
+
+54
+00:02:41,118 --> 00:02:43,257
+A machine places the components.
+
+55
+00:02:43,292 --> 00:02:46,901
+In a reflow oven, the alloy
+melts and wets the contacts.
+
+56
+00:02:46,935 --> 00:02:49,382
+As it cools, the joint solidifies.
+
+57
+00:02:49,417 --> 00:02:52,362
+The transformer pins go
+right through the board.
+
+58
+00:02:52,396 --> 00:02:55,340
+On the back,
+solder wraps around each pin.
+
+59
+00:02:55,375 --> 00:02:59,040
+Notice the beads of adhesive
+beside the taller parts.
+
+60
+00:02:59,074 --> 00:03:01,340
+They help keep those parts from moving.
+
+61
+00:03:01,385 --> 00:03:04,167
+This footprint has eight empty pads.
+
+62
+00:03:04,201 --> 00:03:06,673
+We still don't know
+what U9 would have done.
+
+63
+00:03:06,708 --> 00:03:09,828
+We counted 106 fitted components.
+
+64
+00:03:09,862 --> 00:03:13,256
+The actual factory
+sequence remains unknown.
+
+65
+00:03:13,695 --> 00:03:16,637
+Let's follow the power.
+The router accepts
+
+66
+00:03:16,671 --> 00:03:20,007
+100 to 240 V AC.
+
+67
+00:03:20,042 --> 00:03:22,867
+One trace passes through this fuse.
+
+68
+00:03:22,901 --> 00:03:26,465
+Under the microscope there's
+a T before the two amp rating.
+
+69
+00:03:26,502 --> 00:03:28,784
+The T means time delay.
+
+70
+00:03:28,818 --> 00:03:33,173
+Charging the capacitors at startup
+draws a brief surge of current.
+
+71
+00:03:33,208 --> 00:03:35,781
+The yellow disk does a different job.
+
+72
+00:03:35,815 --> 00:03:38,465
+Its partial marking
+points to a varistor.
+
+73
+00:03:38,500 --> 00:03:41,917
+It sits across the lines.
+During a voltage surge
+
+74
+00:03:41,951 --> 00:03:45,132
+it conducts more current,
+helping to limit the peak.
+
+75
+00:03:45,167 --> 00:03:47,727
+Trace both paths to these two coils.
+
+76
+00:03:47,761 --> 00:03:50,132
+They share a single magnetic core.
+
+77
+00:03:50,167 --> 00:03:53,646
+With current going out on one
+wire and back on the other,
+
+78
+00:03:53,680 --> 00:03:56,173
+the magnetic fluxes tend to cancel.
+
+79
+00:03:56,208 --> 00:03:58,785
+Now add a noise current
+flowing the same way
+
+80
+00:03:58,819 --> 00:04:01,923
+on both wires. The fluxes add up.
+
+81
+00:04:01,958 --> 00:04:05,416
+The coils present a higher
+impedance to that noise.
+
+82
+00:04:05,450 --> 00:04:07,840
+That's how a common mode choke works.
+
+83
+00:04:07,875 --> 00:04:10,458
+What about noise between the two wires?
+
+84
+00:04:10,492 --> 00:04:12,882
+That's where these two
+gray blocks come in.
+
+85
+00:04:12,917 --> 00:04:15,998
+They're X2 capacitors.
+The larger one reads
+
+86
+00:04:16,032 --> 00:04:21,257
+0.33 µF. The smaller one reads 0.1.
+
+87
+00:04:21,292 --> 00:04:24,338
+At high frequencies they
+give the noise current
+
+88
+00:04:24,372 --> 00:04:27,465
+a low impedance path
+from one line to the other.
+
+89
+00:04:27,500 --> 00:04:31,514
+Two resistors in series help
+discharge the input filter.
+
+90
+00:04:31,548 --> 00:04:34,670
+The large capacitors
+sit beyond the bridge.
+
+91
+00:04:35,112 --> 00:04:37,828
+Wedged between the choke
+and the capacitors
+
+92
+00:04:37,862 --> 00:04:40,298
+is a black package with four leads.
+
+93
+00:04:40,333 --> 00:04:44,829
+Two traces feed the middle pins.
+The outer ones lead to the bus.
+
+94
+00:04:44,863 --> 00:04:46,965
+That fits a bridge rectifier.
+
+95
+00:04:47,000 --> 00:04:49,830
+Let's open up that bridge
+in the diagram.
+
+96
+00:04:49,864 --> 00:04:53,423
+On this half cycle,
+current flows through two diodes.
+
+97
+00:04:53,458 --> 00:04:57,059
+Reverse the input voltage
+and the other pair takes over.
+
+98
+00:04:57,093 --> 00:04:59,132
+Watch the arrow through the load.
+
+99
+00:04:59,167 --> 00:05:02,254
+Current still flows the same
+way through the load.
+
+100
+00:05:02,288 --> 00:05:06,007
+At 60 Hz, we get 120 peaks per second.
+
+101
+00:05:06,042 --> 00:05:10,719
+How high are those peaks?
+The 127 V at the outlet
+
+102
+00:05:10,753 --> 00:05:13,382
+are the effective
+value of the sine wave.
+
+103
+00:05:13,417 --> 00:05:15,968
+Multiply by the square root of two.
+
+104
+00:05:16,002 --> 00:05:19,465
+The ideal peak is nearly 180 V.
+
+105
+00:05:19,500 --> 00:05:23,327
+The larger capacitor reads 68 µF.
+
+106
+00:05:23,361 --> 00:05:26,382
+The owner reports 33
+for the smaller one.
+
+107
+00:05:26,417 --> 00:05:29,040
+In the parallel connection
+we've drawn here,
+
+108
+00:05:29,074 --> 00:05:32,298
+that adds up to 101 µF.
+
+109
+00:05:32,333 --> 00:05:36,301
+When the bridge can supply more
+voltage than the capacitors hold,
+
+110
+00:05:36,335 --> 00:05:38,382
+a pulse of current tops them up.
+
+111
+00:05:38,417 --> 00:05:41,917
+Between pulses the load
+draws on that reserve.
+
+112
+00:05:41,951 --> 00:05:44,340
+That's why the line slopes down here.
+
+113
+00:05:44,375 --> 00:05:47,967
+In a 30 W simulation,
+the extra capacitance
+
+114
+00:05:48,001 --> 00:05:51,173
+cuts the ripple from 18 to about 12 V.
+
+115
+00:05:51,208 --> 00:05:57,096
+At 177 V that reserve is nearly 1.6 J.
+
+116
+00:05:57,130 --> 00:06:00,204
+Stored energy scales
+with voltage squared.
+
+117
+00:06:00,653 --> 00:06:03,566
+We now have a high DC voltage.
+
+118
+00:06:03,600 --> 00:06:06,382
+How do we get 22 V on the other side?
+
+119
+00:06:06,417 --> 00:06:10,686
+A constant voltage across
+the primary would drive current up
+
+120
+00:06:10,720 --> 00:06:13,715
+until the core saturates
+or protection kicks in.
+
+121
+00:06:13,750 --> 00:06:17,099
+The clue is this metal tab
+beside the yellow tape.
+
+122
+00:06:17,133 --> 00:06:19,173
+Take a look through the microscope.
+
+123
+00:06:19,208 --> 00:06:22,654
+The last characters
+and the shape of the tab suggest
+
+124
+00:06:22,688 --> 00:06:24,882
+a 700 V MOSFET.
+
+125
+00:06:24,917 --> 00:06:27,873
+The gate controls an electronic switch.
+
+126
+00:06:27,907 --> 00:06:31,882
+Enough voltage from gate to source
+opens a conducting channel.
+
+127
+00:06:31,917 --> 00:06:34,750
+Startup is one of the gaps
+in our drawing.
+
+128
+00:06:34,784 --> 00:06:38,257
+A diode and a resistor may
+help power the controller.
+
+129
+00:06:38,292 --> 00:06:41,722
+This 0.47 Ω resistor
+
+130
+00:06:41,756 --> 00:06:44,715
+could turn the switch current
+into a voltage signal.
+
+131
+00:06:44,750 --> 00:06:48,770
+Close the switch in our model.
+The primary current ramps up.
+
+132
+00:06:48,804 --> 00:06:51,423
+Energy builds in the magnetic field.
+
+133
+00:06:51,458 --> 00:06:55,063
+Meanwhile, the secondary
+polarity blocks the diode.
+
+134
+00:06:55,097 --> 00:06:57,840
+The output capacitor supplies the load.
+
+135
+00:06:57,875 --> 00:07:01,045
+Open the switch. The polarity reverses.
+
+136
+00:07:01,079 --> 00:07:04,965
+Now current flows through the diode
+and recharges the capacitor.
+
+137
+00:07:05,000 --> 00:07:08,973
+Here the secondary current falls
+to zero before the next pulse.
+
+138
+00:07:09,007 --> 00:07:11,132
+That's discontinuous conduction.
+
+139
+00:07:11,175 --> 00:07:14,113
+Starting from zero,
+doubling the peak current
+
+140
+00:07:14,147 --> 00:07:17,965
+stores four times the energy
+at the same inductance.
+
+141
+00:07:18,000 --> 00:07:22,783
+That's the flyback cycle.
+We chose 65 kHz for the model.
+
+142
+00:07:22,817 --> 00:07:25,834
+The actual switching
+frequency is unknown.
+
+143
+00:07:26,358 --> 00:07:29,938
+Back to the yellow tape.
+Two lines give us a lead.
+
+144
+00:07:29,972 --> 00:07:33,135
+ATQ27. 455.
+
+145
+00:07:33,292 --> 00:07:36,160
+A Semitel drawing
+shows that part number,
+
+146
+00:07:36,194 --> 00:07:39,757
+the same pin layout and three
+wires leaving the body.
+
+147
+00:07:39,792 --> 00:07:43,137
+Let's pull the tape
+and the two core halves apart.
+
+148
+00:07:43,171 --> 00:07:46,298
+We've color coded the layers
+in this reconstruction.
+
+149
+00:07:46,333 --> 00:07:48,445
+In the center sits the bobbin.
+
+150
+00:07:48,479 --> 00:07:51,507
+It shapes the coils
+and keeps the wire in place.
+
+151
+00:07:51,542 --> 00:07:54,430
+The first winding makes sixteen turns.
+
+152
+00:07:54,464 --> 00:07:57,965
+Two parallel strands go
+around together on every turn.
+
+153
+00:07:58,000 --> 00:08:01,575
+Each strand is 0.4 mm across.
+
+154
+00:08:01,609 --> 00:08:04,673
+The pair still counts
+as one turn per revolution.
+
+155
+00:08:04,708 --> 00:08:07,789
+Insulation goes over that.
+Then the secondary
+
+156
+00:08:07,823 --> 00:08:10,590
+takes just four turns of heavier wire.
+
+157
+00:08:10,625 --> 00:08:14,222
+Now the primary makes a comeback.
+Fifteen more turns
+
+158
+00:08:14,256 --> 00:08:17,090
+are wired in series
+with the first sixteen.
+
+159
+00:08:17,125 --> 00:08:21,019
+The joint is on pin four.
+That pin is cut short.
+
+160
+00:08:21,053 --> 00:08:24,007
+It explains what looks like
+a missing solder joint.
+
+161
+00:08:24,042 --> 00:08:27,958
+The secondary ends up between
+two sections of the primary.
+
+162
+00:08:27,992 --> 00:08:31,007
+That arrangement improves
+magnetic coupling.
+
+163
+00:08:31,042 --> 00:08:33,477
+Divide 31 by four.
+
+164
+00:08:33,511 --> 00:08:37,215
+The turns ratio comes to 7.75 to one.
+
+165
+00:08:37,254 --> 00:08:41,473
+That ratio relates induced
+voltages at the same instant.
+
+166
+00:08:41,507 --> 00:08:44,382
+Predicting the output also takes timing.
+
+167
+00:08:44,417 --> 00:08:47,784
+There are three more turns
+in an auxiliary winding.
+
+168
+00:08:47,818 --> 00:08:50,173
+They help power the primary controller.
+
+169
+00:08:50,208 --> 00:08:52,798
+With a diode and a small capacitor,
+
+170
+00:08:52,832 --> 00:08:57,007
+that simulated circuit
+supplies about 16.5 V.
+
+171
+00:08:57,042 --> 00:09:00,242
+What about the 100 kHz
+on the data sheet?
+
+172
+00:09:00,276 --> 00:09:03,340
+That's the frequency used
+to measure inductance.
+
+173
+00:09:03,778 --> 00:09:06,987
+Count the leads coming
+off the top of the transformer.
+
+174
+00:09:07,021 --> 00:09:10,548
+One white, one black.
+What's this one underneath?
+
+175
+00:09:10,583 --> 00:09:13,732
+The owner confirmed all
+three solder points.
+
+176
+00:09:13,766 --> 00:09:16,507
+The yellow one sits
+by the primary return.
+
+177
+00:09:16,623 --> 00:09:20,105
+The drawing shows a 6 mm
+strip of copper foil
+
+178
+00:09:20,139 --> 00:09:22,604
+with a single lead near pin five.
+
+179
+00:09:22,792 --> 00:09:26,345
+The foil can divert noise
+currents between windings.
+
+180
+00:09:26,379 --> 00:09:29,465
+A shield like that would
+explain the yellow lead.
+
+181
+00:09:29,500 --> 00:09:31,625
+Notice the gap in the foil.
+
+182
+00:09:31,659 --> 00:09:34,628
+Closing that loop would
+create a shorted turn.
+
+183
+00:09:34,792 --> 00:09:38,349
+That leaves the white
+and black ends of the four turns.
+
+184
+00:09:38,383 --> 00:09:41,548
+In our drawing the white
+wire goes to positive.
+
+185
+00:09:41,583 --> 00:09:45,748
+And the black wire?
+The trace leads to the tab of D6.
+
+186
+00:09:45,782 --> 00:09:48,715
+The rectifier appears
+to sit in the return path.
+
+187
+00:09:48,750 --> 00:09:52,300
+These dots mark the winding
+ends that rise together.
+
+188
+00:09:52,334 --> 00:09:55,382
+Take the secondary return as zero volts.
+
+189
+00:09:55,417 --> 00:09:58,309
+When the switch closes,
+the black lead rises
+
+190
+00:09:58,343 --> 00:10:03,090
+to nearly 43 V in our 127 V simulation.
+
+191
+00:10:03,125 --> 00:10:07,066
+When the switch opens,
+the black wire drops just below zero.
+
+192
+00:10:07,100 --> 00:10:09,048
+Now the diode conducts.
+
+193
+00:10:09,083 --> 00:10:12,668
+Follow the current through
+the diode, up the black wire
+
+194
+00:10:12,702 --> 00:10:15,373
+and through the four turns
+to the white lead.
+
+195
+00:10:15,542 --> 00:10:19,024
+Here, the black wire
+changes voltage every cycle.
+
+196
+00:10:19,058 --> 00:10:22,089
+Color alone can't tell
+us what a wire does.
+
+197
+00:10:22,528 --> 00:10:25,363
+Some of the magnetic
+flux from the primary
+
+198
+00:10:25,397 --> 00:10:27,548
+misses the turns of the secondary.
+
+199
+00:10:27,711 --> 00:10:30,805
+We represent that effect
+with a leakage inductance.
+
+200
+00:10:30,839 --> 00:10:33,063
+It stores energy too.
+
+201
+00:10:33,375 --> 00:10:35,502
+The instant the switch opens,
+
+202
+00:10:35,536 --> 00:10:39,298
+that trapped energy can drive
+a voltage spike on the drain.
+
+203
+00:10:39,333 --> 00:10:43,034
+Look at this cluster on the back.
+A diode, a capacitor
+
+204
+00:10:43,068 --> 00:10:46,007
+and two resistors
+suggest a voltage clamp.
+
+205
+00:10:46,042 --> 00:10:50,624
+The diode conducts during the spike.
+The capacitor takes charge.
+
+206
+00:10:50,658 --> 00:10:53,423
+The resistors dissipate energy as heat.
+
+207
+00:10:53,458 --> 00:10:56,241
+Across five samples in the test report,
+
+208
+00:10:56,275 --> 00:10:59,965
+leakage averaged 3.34 µH.
+
+209
+00:11:00,000 --> 00:11:02,849
+The specified limit is 25.
+
+210
+00:11:02,883 --> 00:11:07,465
+Let's compare both values
+with the same 127 V input.
+
+211
+00:11:07,675 --> 00:11:11,198
+With a simple switch
+model the drain peak jumps
+
+212
+00:11:11,232 --> 00:11:14,392
+from 436 to 656 V.
+
+213
+00:11:14,833 --> 00:11:17,635
+Power lost in the two resistors together
+
+214
+00:11:17,669 --> 00:11:21,340
+goes from half a watt to about 1.7 W.
+
+215
+00:11:21,375 --> 00:11:24,835
+Model the capacitance
+as a function of voltage
+
+216
+00:11:24,869 --> 00:11:28,798
+and the second peak approaches 695 V.
+
+217
+00:11:28,833 --> 00:11:32,143
+It's tempting to call
+the difference a safety margin.
+
+218
+00:11:32,177 --> 00:11:35,962
+We still lack the exact part
+and the real waveform.
+
+219
+00:11:36,403 --> 00:11:39,894
+On the other side of the board,
+D6 sets a trap.
+
+220
+00:11:39,928 --> 00:11:42,715
+You can clearly read 10T100.
+
+221
+00:11:42,756 --> 00:11:45,609
+We found the same code in a catalog.
+
+222
+00:11:45,643 --> 00:11:48,840
+But the leads on that part
+are much farther apart.
+
+223
+00:11:48,875 --> 00:11:52,535
+Across six photos,
+the spacing between the small joints
+
+224
+00:11:52,569 --> 00:11:55,215
+is close to 1.9 mm.
+
+225
+00:11:55,393 --> 00:11:58,060
+That points to a different
+package family.
+
+226
+00:11:58,094 --> 00:12:01,397
+The actual voltage
+rating is still unknown.
+
+227
+00:12:01,750 --> 00:12:04,631
+Beside it, D11 is marked DX.
+
+228
+00:12:04,665 --> 00:12:08,215
+It might suppress spikes.
+How could we test that idea?
+
+229
+00:12:08,250 --> 00:12:11,175
+First we left that branch
+out of the simulation
+
+230
+00:12:11,209 --> 00:12:14,215
+and set the input to 230 V.
+
+231
+00:12:14,250 --> 00:12:17,179
+With time steps up to 40 ns,
+
+232
+00:12:17,213 --> 00:12:20,840
+the black wire peaked
+at about 90 V in this run.
+
+233
+00:12:20,875 --> 00:12:23,492
+With a smaller step
+and tighter tolerance,
+
+234
+00:12:23,526 --> 00:12:26,673
+the peak climbed past 114 V.
+
+235
+00:12:26,708 --> 00:12:30,178
+The difference is hidden
+in a tiny slice of time.
+
+236
+00:12:30,212 --> 00:12:33,340
+A coarse calculation can
+miss the tip of a pulse.
+
+237
+00:12:33,375 --> 00:12:37,259
+Now include a hypothetical
+100 V suppressor.
+
+238
+00:12:37,293 --> 00:12:40,423
+The peak drops to about 108 V.
+
+239
+00:12:40,458 --> 00:12:44,133
+Changing the model changes
+the story at the diode.
+
+240
+00:12:44,167 --> 00:12:47,404
+Yet the output stays close to 22 V.
+
+241
+00:12:47,820 --> 00:12:50,686
+How does the primary
+know when to back off?
+
+242
+00:12:50,720 --> 00:12:52,673
+Look at this strip of bare board.
+
+243
+00:12:52,708 --> 00:12:55,976
+It separates the mains
+side from the output side.
+
+244
+00:12:56,010 --> 00:12:59,215
+Each side has its own
+zero volt reference.
+
+245
+00:12:59,269 --> 00:13:03,360
+This blue disk appears to couple
+the two sides capacitively.
+
+246
+00:13:03,394 --> 00:13:05,673
+We can't read its safety class.
+
+247
+00:13:05,708 --> 00:13:08,927
+The control signal can
+cross that gap as light.
+
+248
+00:13:08,961 --> 00:13:10,757
+Take a closer look at U8.
+
+249
+00:13:10,792 --> 00:13:15,946
+Inside an optocoupler, a light
+emitting diode shines on a transistor.
+
+250
+00:13:15,980 --> 00:13:18,048
+More light changes its current.
+
+251
+00:13:18,083 --> 00:13:21,252
+What controls the light?
+Two resistors tap off
+
+252
+00:13:21,286 --> 00:13:23,965
+a small fraction of the output voltage.
+
+253
+00:13:24,008 --> 00:13:27,654
+The marking on U7 fits
+an adjustable reference
+
+254
+00:13:27,688 --> 00:13:29,715
+of about 2.5 V.
+
+255
+00:13:29,750 --> 00:13:34,800
+As the output rises, our model
+drives more current through the LED.
+
+256
+00:13:34,834 --> 00:13:37,715
+The controller cuts
+energy in later pulses.
+
+257
+00:13:37,812 --> 00:13:41,584
+When the load pulls the voltage down,
+the opposite happens.
+
+258
+00:13:41,618 --> 00:13:43,448
+That's negative feedback.
+
+259
+00:13:43,583 --> 00:13:45,560
+But where does the sample come from?
+
+260
+00:13:45,594 --> 00:13:48,882
+Before or after this small inductor, L7?
+
+261
+00:13:48,917 --> 00:13:53,605
+With different dividers,
+both versions give nearly 22 V.
+
+262
+00:13:53,639 --> 00:13:56,382
+Watch how the ripple
+at the reference changes.
+
+263
+00:13:56,417 --> 00:13:59,365
+The average alone would
+hide that difference.
+
+264
+00:13:59,399 --> 00:14:02,217
+We still need to find
+where this trace goes.
+
+265
+00:14:02,653 --> 00:14:04,850
+Back to our opening puzzle.
+
+266
+00:14:04,884 --> 00:14:08,173
+The 22 V rail reaches
+a fork in the road.
+
+267
+00:14:08,208 --> 00:14:11,140
+One branch passes
+through the output filter
+
+268
+00:14:11,174 --> 00:14:13,215
+and heads to the angled connector.
+
+269
+00:14:13,250 --> 00:14:16,200
+The other leads
+to this integrated circuit.
+
+270
+00:14:16,234 --> 00:14:18,423
+Flip the board and read the marking.
+
+271
+00:14:18,458 --> 00:14:22,953
+LM5121. The data sheet identifies it
+
+272
+00:14:22,987 --> 00:14:25,132
+as a synchronous boost controller.
+
+273
+00:14:25,167 --> 00:14:29,336
+There's our second stage.
+It explains the 54 V,
+
+274
+00:14:29,370 --> 00:14:32,257
+which fit the range
+for power over Ethernet.
+
+275
+00:14:32,292 --> 00:14:35,375
+The supply provides power.
+Detecting a device
+
+276
+00:14:35,409 --> 00:14:39,757
+that supports PoE is a job
+for the port electronics.
+
+277
+00:14:39,792 --> 00:14:43,184
+On the front, three MOSFETs
+surround this gray block.
+
+278
+00:14:43,218 --> 00:14:45,423
+Only two share the same marking.
+
+279
+00:14:45,458 --> 00:14:48,373
+The odd one out has a likely role.
+
+280
+00:14:48,407 --> 00:14:51,257
+It can disconnect the input
+to the boost stage.
+
+281
+00:14:51,292 --> 00:14:53,195
+Turn one over in the model.
+
+282
+00:14:53,229 --> 00:14:55,923
+The drain pad extends under the package.
+
+283
+00:14:55,958 --> 00:14:59,403
+Now watch the pair.
+The lower switch turns on.
+
+284
+00:14:59,437 --> 00:15:01,548
+Current builds up in the inductor.
+
+285
+00:15:01,583 --> 00:15:04,278
+During that interval,
+the output capacitors
+
+286
+00:15:04,312 --> 00:15:07,882
+supply the entire load on the 54 V rail.
+
+287
+00:15:07,917 --> 00:15:11,637
+When the lower switch opens,
+current has to keep flowing.
+
+288
+00:15:11,671 --> 00:15:14,840
+The node rises
+and the upper switch conducts.
+
+289
+00:15:14,875 --> 00:15:17,791
+The inductor voltage adds to the input.
+
+290
+00:15:17,825 --> 00:15:21,962
+That's how a single four turn
+winding can feed both branches.
+
+291
+00:15:22,440 --> 00:15:25,300
+There's a brief moment
+when both switches are off.
+
+292
+00:15:25,334 --> 00:15:27,168
+It's called dead time.
+
+293
+00:15:27,224 --> 00:15:29,766
+If both were on at once, they'd create
+
+294
+00:15:29,800 --> 00:15:32,715
+a low resistance path across the output.
+
+295
+00:15:32,819 --> 00:15:36,150
+How do you drive the upper
+switch as its source moves?
+
+296
+00:15:36,184 --> 00:15:38,556
+With a small floating capacitor.
+
+297
+00:15:38,708 --> 00:15:42,675
+It charges while the node is low,
+then rides up with it,
+
+298
+00:15:42,709 --> 00:15:45,215
+keeping the gate drive above the source.
+
+299
+00:15:45,250 --> 00:15:48,128
+What share of the cycle
+goes to the lower switch?
+
+300
+00:15:48,162 --> 00:15:51,215
+Assume continuous current
+and zero losses.
+
+301
+00:15:51,250 --> 00:15:55,413
+As current rises,
+the inductor sees 22 V.
+
+302
+00:15:55,447 --> 00:15:59,298
+As it falls, the voltage
+reverses to minus 32.
+
+303
+00:15:59,333 --> 00:16:01,633
+For the current
+to finish where it started,
+
+304
+00:16:01,667 --> 00:16:04,465
+those two shaded areas have to balance.
+
+305
+00:16:04,500 --> 00:16:09,054
+It works out to one
+minus 22 divided by 54.
+
+306
+00:16:09,088 --> 00:16:11,632
+About 59% of each cycle.
+
+307
+00:16:11,667 --> 00:16:15,392
+At the 250 kHz we chose for this test,
+
+308
+00:16:15,426 --> 00:16:18,090
+each cycle lasts four microseconds.
+
+309
+00:16:18,125 --> 00:16:23,059
+We've interpreted
+the code 121 as 120 µH.
+
+310
+00:16:23,093 --> 00:16:24,340
+That's an assumption.
+
+311
+00:16:24,375 --> 00:16:28,392
+Multiply the inductor voltage
+by the time current rises,
+
+312
+00:16:28,426 --> 00:16:30,548
+then divide by the inductance.
+
+313
+00:16:30,583 --> 00:16:34,597
+The predicted ripple is 0.435 A.
+
+314
+00:16:34,631 --> 00:16:38,127
+The simulation gives 0.443.
+
+315
+00:16:38,570 --> 00:16:41,154
+How does the controller
+see that current?
+
+316
+00:16:41,188 --> 00:16:44,507
+Through these two resistors
+with identical markings.
+
+317
+00:16:44,542 --> 00:16:47,450
+Each one is 60 mΩ. In parallel,
+
+318
+00:16:47,484 --> 00:16:50,257
+their combined resistance
+is cut in half.
+
+319
+00:16:50,415 --> 00:16:53,417
+Two fine traces carry
+the voltage difference
+
+320
+00:16:53,451 --> 00:16:56,115
+to the controller's
+current sense inputs.
+
+321
+00:16:56,417 --> 00:16:59,198
+For example, one amp through 30 mΩ
+
+322
+00:16:59,232 --> 00:17:01,173
+produces 30 mV.
+
+323
+00:17:01,208 --> 00:17:05,703
+The typical threshold
+on the data sheet is 75 mV.
+
+324
+00:17:05,737 --> 00:17:07,965
+That works out to two and a half amps.
+
+325
+00:17:08,000 --> 00:17:12,490
+Watch what that number means.
+It estimates peak inductor current.
+
+326
+00:17:12,524 --> 00:17:15,007
+Average output current is much lower.
+
+327
+00:17:15,042 --> 00:17:18,992
+Suppose the load draws
+half an amp at 54 V.
+
+328
+00:17:19,026 --> 00:17:21,423
+That's 27 W at the output.
+
+329
+00:17:21,458 --> 00:17:25,107
+Even with perfect efficiency,
+the 22 V branch
+
+330
+00:17:25,141 --> 00:17:27,840
+has to supply more
+than an amp to do that.
+
+331
+00:17:28,065 --> 00:17:31,003
+Before the connector
+there's another filter.
+
+332
+00:17:31,037 --> 00:17:34,518
+The inductors and capacitors
+smooth out the ripple.
+
+333
+00:17:35,176 --> 00:17:38,167
+These figures describe
+a conversion example.
+
+334
+00:17:38,201 --> 00:17:41,370
+Each Ethernet port has
+its own power limit.
+
+335
+00:17:42,362 --> 00:17:45,109
+Remember the camera
+switching on its lights?
+
+336
+00:17:45,143 --> 00:17:48,298
+Let's recreate a rise
+in load on the computer.
+
+337
+00:17:48,333 --> 00:17:51,880
+We'll use resistors to stand
+in for the combined load.
+
+338
+00:17:51,914 --> 00:17:54,257
+The capacitors start out charged.
+
+339
+00:17:54,292 --> 00:17:57,538
+We start with 44 Ω on the first rail
+
+340
+00:17:57,572 --> 00:17:59,798
+and 180 on the second.
+
+341
+00:17:59,833 --> 00:18:03,887
+At one and a half milliseconds,
+another resistor switches in.
+
+342
+00:18:03,921 --> 00:18:07,673
+The parallel combination drops to 108 Ω.
+
+343
+00:18:07,708 --> 00:18:10,515
+At 54 V the requested current
+
+344
+00:18:10,549 --> 00:18:13,673
+jumps from 0.3 to half an amp.
+
+345
+00:18:13,708 --> 00:18:17,106
+Watch the dip.
+Before the controller can respond,
+
+346
+00:18:17,140 --> 00:18:19,715
+the capacitors have
+to make up the difference.
+
+347
+00:18:19,750 --> 00:18:23,918
+The voltage bottoms out at 52.85 V.
+
+348
+00:18:23,952 --> 00:18:25,962
+Now look at the other trace.
+
+349
+00:18:26,125 --> 00:18:29,474
+Both dip. The boost
+converter draws more current
+
+350
+00:18:29,508 --> 00:18:32,132
+from the very same 22 V rail.
+
+351
+00:18:32,167 --> 00:18:36,321
+Both controllers respond.
+Over the last two milliseconds,
+
+352
+00:18:36,355 --> 00:18:39,132
+the averages settle close
+to their targets.
+
+353
+00:18:39,167 --> 00:18:42,281
+We ran the calculation
+in two simulators.
+
+354
+00:18:42,315 --> 00:18:45,798
+Their minimum voltages differ
+by less than a millivolt.
+
+355
+00:18:45,833 --> 00:18:48,845
+With the manufacturer's
+model and a fixed input,
+
+356
+00:18:48,879 --> 00:18:52,548
+the minimum is close too.
+The recovery changes.
+
+357
+00:18:52,583 --> 00:18:56,747
+In that last model, starting
+with an empty output capacitor
+
+358
+00:18:56,781 --> 00:18:59,548
+sends the voltage past 62 V.
+
+359
+00:18:59,726 --> 00:19:02,930
+That result depends
+on the starting conditions.
+
+360
+00:19:02,964 --> 00:19:05,918
+We still need measurements
+of the actual board.
+
+361
+00:19:06,820 --> 00:19:10,575
+Let's put the supply back together
+and follow one last pulse.
+
+362
+00:19:10,609 --> 00:19:12,215
+Start at the wall outlet.
+
+363
+00:19:12,250 --> 00:19:16,535
+The filter reduces noise.
+The bridge rectifies the AC.
+
+364
+00:19:16,569 --> 00:19:19,257
+The capacitors hold up the DC bus.
+
+365
+00:19:19,292 --> 00:19:22,660
+The switch builds a magnetic
+field in the transformer.
+
+366
+00:19:22,694 --> 00:19:26,048
+When it opens,
+energy reaches the four turns.
+
+367
+00:19:26,083 --> 00:19:28,771
+The diode completes the return path.
+
+368
+00:19:28,805 --> 00:19:31,715
+Light carries feedback
+in the opposite direction.
+
+369
+00:19:31,750 --> 00:19:34,616
+One winding supplies both branches.
+
+370
+00:19:34,650 --> 00:19:37,590
+The boost converter
+creates the second voltage.
+
+371
+00:19:37,625 --> 00:19:41,241
+There are still 13 unassigned
+terminals in our drawing,
+
+372
+00:19:41,275 --> 00:19:43,882
+including three
+on the primary controller.
+
+373
+00:19:43,917 --> 00:19:46,617
+If you recognize the chip at U4,
+
+374
+00:19:46,651 --> 00:19:49,584
+which document could
+settle the pinout question?
+
+375
+00:19:49,750 --> 00:19:53,533
+The photos, waveforms
+and model are linked below.
+
+376
+00:19:53,567 --> 00:19:56,102
+Now it's your turn to explore the board.

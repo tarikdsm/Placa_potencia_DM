@@ -1,0 +1,3 @@
+Como a fonte do UniFi Dream Router gera 54 V para PoE?
+Por dentro da fonte do UniFi Dream Router | Engenharia reversa em 3D
+4 espiras, duas saídas. De onde vêm os 54 V do Dream Router?

@@ -1,0 +1,5 @@
+Quatro espiras, duas saídas. Como o Dream Router chega a 54 V?
+
+O bloco cinza é a pista. Um indutor e duas chaves explicam o salto de 22 para 54 V na nossa reconstrução da fonte. No vídeo completo, aumentamos a carga e acompanhamos as duas saídas no simulador.
+
+#UniFi #Eletrônica #PoE

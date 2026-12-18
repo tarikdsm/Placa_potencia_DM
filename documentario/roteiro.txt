@@ -1,0 +1,219 @@
+# De onde vêm os 54 V? | Where do the 54 volts come from? | ¿De dónde salen los 54 V? | 54 伏从哪儿来？ | 54V는 어디서 나올까?
+dois	Olha o que está escrito aqui. | 22 V. E bem ao lado, [54~cinquenta e quatro].	Look at the markings on these two connectors. | 22 V, and right next to it, [54~fifty four].
+quatro	Agora olha dentro do transformador. | O secundário de potência só tem quatro espiras.	Now look inside the transformer. | Its power secondary has just four turns of wire.
+enigma	Um enrolamento. Duas tensões. | De onde vem a mais alta?	One winding. Two output voltages. | Where does the higher one come from?
+nome	Esta é a fonte do UniFi Dream Router. | Ela cabe na palma da mão.	This is the power supply inside the UniFi Dream Router. | It fits in the palm of your hand.
+rede	Duas portas do roteador podem alimentar outros aparelhos | pelo próprio cabo de rede.	Two ports on the router can deliver power | to other devices over the Ethernet cable.
+camera	Imagine uma câmera ligando os LEDs infravermelhos à noite. | De repente, ela pede mais potência.	Picture a camera turning on its infrared lights at night. | Suddenly it needs more power.
+gancho	Qual das duas tensões vai cair? | Guarde seu palpite até o teste de carga.	Which of those two voltages will dip? | Hold on to your guess until the load test.
+explodir	Primeiro, vamos montar a placa peça por peça | e seguir um pulso de energia até a saída.	First we'll build the board piece by piece, | then follow a pulse of energy all the way to the output.
+aviso	Tudo aqui é virtual. A rede é perigosa. | Mesmo fora da tomada, os capacitores podem reter carga.	This is a virtual teardown. Mains voltage is dangerous. | Capacitors can hold a charge even with the plug out.
+seguro	Não toque nos terminais nem energize a placa. | Vamos trabalhar só com imagens e simulações.	Keep away from the terminals and leave the board unpowered. | We'll work with pictures and simulations.
+
+# Como reconstruir uma placa | Rebuilding a board from pictures | Reconstrucción a partir de imágenes | 从照片重建电路板 | 사진으로 기판 복원하기
+filme	Veja a borda deste capacitor enquanto a câmera se move. | Ela parece deslizar sobre a placa.	Watch the rim of this capacitor as the camera moves. | It seems to slide across the board.
+paralaxe	Quanto mais alta a peça, maior o deslocamento. | É a paralaxe.	The taller the part, the farther its top appears to move. | That's parallax.
+poses	Combinamos oito fotos com [59~cinquenta e nove] quadros de vídeo. | Os furos serviram de referência.	We combined eight photographs with [59~fifty nine] video frames. | The mounting holes gave us common landmarks.
+nuvem	Cruzando os ângulos, reconstruímos a frente | com mais de um milhão de pontos coloridos.	Triangulating those views gave us a model of the front | with over a million colored points.
+buracos	Olhe os buracos no metal brilhante. | O reflexo muda de lugar e engana o algoritmo.	See the holes in the shiny metal? | A reflection moves with the camera and fools the software.
+medida	Para dar escala, adotamos uma placa | de [100~cem] por [75 mm~setenta e cinco milímetros].	For scale, we assumed the board was | [100~a hundred] by [75 mm~seventy five millimeters].
+altura	Assim, o topo deste bloco fica a [14,3 mm~quatorze vírgula três milímetros]. | É mais baixo que no primeiro desenho.	That puts the top of this block at [14.3 mm~fourteen point three millimeters]. | That's lower than in our first drawing.
+verso	Agora vire a placa. As soldas no verso | mostram onde as pernas atravessam o laminado.	Flip the board over. The solder joints on the back | show where the leads come through the laminate.
+registro	Alinhe duas fotos pelos mesmos furos. | Uma trilha que sumia no reflexo volta a aparecer.	Line up two photos using those same holes. | A trace lost in the glare comes back into view.
+resina	Mas aqui, a resina cobre três terminais. | Mudar o ângulo não revela o que está embaixo.	Here, though, resin covers three leads. | Changing the angle won't reveal what's underneath.
+chaveleg	Daqui em diante, observe os rótulos. | Vamos separar o que aparece nas fotos das hipóteses.	Keep an eye on the labels from here on. | They separate photographic evidence from our working theories.
+
+# O que há sob as peças | Beneath the components | Debajo de los componentes | 元件下面有什么？ | 부품 아래의 구조
+laminado	Vamos construir a placa de baixo pra cima. | Começamos com um suporte isolante.	Let's build this board from the ground up, | starting with an insulating sheet.
+cobre	Nas superfícies, o cobre forma pistas estreitas | e áreas largas que distribuem corrente.	On the surfaces, copper forms narrow traces | and broad areas that distribute current.
+mascara	A camada verde é a máscara de solda. | Nas ilhas, ela deixa o metal exposto.	The green coating is the solder mask. | It leaves the metal exposed at the pads.
+via	Veja este furo minúsculo em corte. | Uma parede metálica pode ligar as duas faces.	Here's a cross section of a tiny via. | Its plated wall can connect the two sides.
+smd	Resistores, diodos e circuitos integrados | se apoiam diretamente nessas ilhas.	Surface mount resistors, diodes and integrated circuits | sit directly on the pads.
+pasta	Numa montagem típica, um estêncil deposita pasta de solda. | Uma máquina posiciona as peças.	In a typical assembly line, a stencil prints solder paste. | A machine places the components.
+forno	No forno, a liga derrete e molha os contatos. | Ao esfriar, forma a junta.	In a reflow oven, the alloy melts and wets the contacts. | As it cools, the joint solidifies.
+tht	Já os pinos do transformador atravessam a placa. | A solda abraça cada pino no verso.	The transformer pins go right through the board. | On the back, solder wraps around each pin.
+cola	Repare nos cordões de cola junto às peças altas. | Eles ajudam a limitar o movimento.	Notice the beads of adhesive beside the taller parts. | They help keep those parts from moving.
+vazio	Esta fileira de oito ilhas ficou vazia. | Não sabemos que função teria o U9.	This footprint has eight empty pads. | We still don't know what U9 would have done.
+montagem	Contamos [106~cento e seis] componentes montados. | A sequência de fábrica é desconhecida.	We counted [106~a hundred and six] fitted components. | The actual factory sequence remains unknown.
+
+# Ruído na entrada | Noise at the input | Ruido en la entrada | 输入端的噪声 | 입력단의 잡음
+ac	Vamos seguir a energia. O roteador aceita | de [100~cem] a [240 V~duzentos e quarenta vólts] em corrente alternada.	Let's follow the power. The router accepts | [100~one hundred] to [240 V~two hundred and forty volts] AC.
+fusivel	Uma das trilhas passa por este fusível. | O microscópio revela um T antes dos dois ampères.	One trace passes through this fuse. | Under the microscope there's a T before the two amp rating.
+retardo	O T indica ação retardada. | No primeiro instante, a recarga dos capacitores exige um pico de corrente.	The T means time delay. | Charging the capacitors at startup draws a brief surge of current.
+mov	O disco amarelo faz outra coisa. | A inscrição parcial sugere um varistor.	The yellow disk does a different job. | Its partial marking points to a varistor.
+surto	Ele fica entre as linhas. Num surto de tensão, | passa a conduzir mais e ajuda a limitar o pico.	It sits across the lines. During a voltage surge | it conducts more current, helping to limit the peak.
+choke	Siga os dois caminhos até estas bobinas. | Elas compartilham o mesmo núcleo.	Trace both paths to these two coils. | They share a single magnetic core.
+normal	Com a corrente indo por uma e voltando pela outra, | os fluxos magnéticos tendem a se cancelar.	With current going out on one wire and back on the other, | the magnetic fluxes tend to cancel.
+comum	Agora acrescente o mesmo ruído nos dois fios, | no mesmo sentido. Os fluxos se somam.	Now add a noise current flowing the same way | on both wires. The fluxes add up.
+impede	O componente oferece mais oposição a esse ruído. | É o filtro de modo comum.	The coils present a higher impedance to that noise. | That's how a common mode choke works.
+diferenca	E o ruído entre um fio e outro? | É aí que entram estes dois blocos cinza.	What about noise between the two wires? | That's where these two gray blocks come in.
+mpx	São capacitores X2. No maior, lemos | [0,33 µF~zero vírgula trinta e três microfarádes]. No menor, [0,1~zero vírgula um].	They're X2 capacitors. The larger one reads | [0.33 µF~zero point three three microfarads]. The smaller one reads [0.1~zero point one].
+x2	Em alta frequência, eles oferecem um caminho curto | para a corrente de ruído entre as linhas.	At high frequencies they give the noise current | a low impedance path from one line to the other.
+descarga	Dois resistores em série ajudam a descarregar a entrada. | Os capacitores grandes ficam depois da ponte.	Two resistors in series help discharge the input filter. | The large capacitors sit beyond the bridge.
+
+# Da tomada ao barramento | AC to the DC bus | De la red al bus de continua | 从交流输入到直流母线 | 교류에서 직류 버스로
+ponte	Espremida entre a bobina e os capacitores | fica uma peça preta com quatro pinos.	Wedged between the choke and the capacitors | is a black package with four leads.
+pads	Duas pistas chegam ao centro. As pontas vão ao barramento. | Isso combina com uma ponte retificadora.	Two traces feed the middle pins. The outer ones lead to the bus. | That fits a bridge rectifier.
+parA	Vamos abrir a ponte no desenho. | Neste semiciclo, a corrente passa por dois diodos.	Let's open up that bridge in the diagram. | On this half cycle, current flows through two diodes.
+parB	Inverta a tensão de entrada. O outro par assume. | Observe a seta na carga.	Reverse the input voltage and the other pair takes over. | Watch the arrow through the load.
+dobro	O sentido ali continua o mesmo. | A [60 Hz~sessenta hérts], obtemos [120~cento e vinte] picos por segundo.	Current still flows the same way through the load. | At [60 Hz~sixty hertz], we get [120~a hundred and twenty] peaks per second.
+pico	E a altura? Os [127 V~cento e vinte e sete vólts] da tomada | representam o valor eficaz da senoide.	How high are those peaks? The [127 V~hundred and twenty seven volts] at the outlet | are the effective value of the sine wave.
+raiz	Multiplique pela raiz de dois. | O pico ideal chega a quase [180 V~cento e oitenta vólts].	Multiply by the square root of two. | The ideal peak is nearly [180 V~a hundred and eighty volts].
+eletros	Lemos [68 µF~sessenta e oito microfarádes] no maior. | O proprietário informou [33~trinta e três] para o menor.	The larger capacitor reads [68 µF~sixty eight microfarads]. | The owner reports [33~thirty three] for the smaller one.
+somaC	Na ligação em paralelo proposta, | o total é [101 µF~cento e um microfarádes].	In the parallel connection we've drawn here, | that adds up to [101 µF~one hundred and one microfarads].
+pulso	Quando a tensão da ponte supera a dos capacitores, | passa um pulso de recarga.	When the bridge can supply more voltage than the capacitors hold, | a pulse of current tops them up.
+intervalo	No intervalo entre os pulsos, a carga consome essa reserva. | Daí a descida na curva.	Between pulses the load draws on that reserve. | That's why the line slopes down here.
+ripple	Simulando [30 W~trinta uóts], a capacitância extra | reduz a ondulação de [18~dezoito] para cerca de [12 V~doze vólts].	In a [30 W~thirty watt] simulation, the extra capacitance | cuts the ripple from [18~eighteen] to about [12 V~twelve volts].
+joule	A [177 V~cento e setenta e sete vólts], a reserva chega perto de [1,6 J~um vírgula seis jáules]. | A energia cresce com o quadrado da tensão.	At [177 V~a hundred and seventy seven volts] that reserve is nearly [1.6 J~one point six joules]. | Stored energy scales with voltage squared.
+
+# A chave do flyback | The flyback switch | El interruptor del flyback | 反激开关 | 플라이백 스위치
+continuo	Temos uma tensão contínua alta. | Como chegar aos 22 V do outro lado?	We now have a high DC voltage. | How do we get 22 V on the other side?
+fixo	Uma tensão constante no primário faria a corrente crescer | até o núcleo saturar ou alguma proteção agir.	A constant voltage across the primary would drive current up | until the core saturates or protection kicks in.
+aba	A solução está nesta aba de metal junto à fita amarela. | Veja pelo microscópio.	The clue is this metal tab beside the yellow tape. | Take a look through the microscope.
+mos	O fim do código e o formato da aba sugerem | um MOSFET de 700 V.	The last characters and the shape of the tab suggest | a [700 V~seven hundred volt] MOSFET.
+comando	A porta funciona como o comando de uma chave. | Uma tensão entre porta e fonte abre o canal.	The gate controls an electronic switch. | Enough voltage from gate to source opens a conducting channel.
+partida	A partida é uma das lacunas. | Há um diodo e um resistor que podem alimentar o controle.	Startup is one of the gaps in our drawing. | A diode and a resistor may help power the controller.
+shuntpri	Já este resistor de [0,47 Ω~zero vírgula quarenta e sete ôm] | pode converter a corrente da chave em tensão.	This [0.47 Ω~zero point four seven ohm] resistor | could turn the switch current into a voltage signal.
+rampa	Feche a chave no modelo. A corrente no primário sobe em rampa. | O campo magnético armazena energia.	Close the switch in our model. The primary current ramps up. | Energy builds in the magnetic field.
+bloqueio	Enquanto isso, a polaridade do secundário bloqueia o diodo. | O capacitor sustenta a carga.	Meanwhile, the secondary polarity blocks the diode. | The output capacitor supplies the load.
+transferir	Abra a chave. A polaridade se inverte. | Agora a corrente passa pelo diodo e recarrega o capacitor.	Open the switch. The polarity reverses. | Now current flows through the diode and recharges the capacitor.
+dcm	Neste exemplo, a corrente zera antes do próximo pulso. | É a condução descontínua.	Here the secondary current falls to zero before the next pulse. | That's discontinuous conduction.
+energia	Se o pulso começa do zero, dobrar a corrente de pico | quadruplica a energia armazenada, com a mesma indutância.	Starting from zero, doubling the peak current | stores four times the energy at the same inductance.
+relogio	Esse é o flyback. No cálculo, escolhemos [65 kHz~sessenta e cinco quilo hérts]. | A frequência real continua em aberto.	That's the flyback cycle. We chose [65 kHz~sixty five kilohertz] for the model. | The actual switching frequency is unknown.
+
+# Como T1 é enrolado | Winding the transformer | Cómo se bobina el transformador | 变压器的绕制 | 변압기를 감는 방법
+fita	Volte à fita amarela. Há duas linhas que valem ouro. | [ATQ27~á tê quê vinte e sete]. [455~Quatrocentos e cinquenta e cinco].	Back to the yellow tape. Two lines give us a lead. | [ATQ27~A T Q twenty seven]. [455~Four fifty five].
+semitel	A ficha da Semitel mostra essa referência, | os mesmos pinos e três fios saindo do corpo.	A Semitel drawing shows that part number, | the same pin layout and three wires leaving the body.
+abrir	Vamos afastar a fita e as metades do núcleo. | As cores distinguem as camadas nesta reconstrução.	Let's pull the tape and the two core halves apart. | We've color coded the layers in this reconstruction.
+carretel	No centro fica o carretel. | Ele dá forma às bobinas e mantém os fios no lugar.	In the center sits the bobbin. | It shapes the coils and keeps the wire in place.
+n1	A primeira camada dá dezesseis voltas. | Dois fios em paralelo fazem cada volta juntos.	The first winding makes sixteen turns. | Two parallel strands go around together on every turn.
+fios	Cada fio tem [0,4 mm~zero vírgula quatro milímetro] de diâmetro. | A dupla conta como uma espira por volta.	Each strand is [0.4 mm~zero point four millimeters] across. | The pair still counts as one turn per revolution.
+n2	Vem a isolação. Por cima, o secundário | dá apenas quatro voltas com fios mais grossos.	Insulation goes over that. Then the secondary | takes just four turns of heavier wire.
+n3	Agora o primário reaparece. São mais quinze espiras, | ligadas em série com as primeiras dezesseis.	Now the primary makes a comeback. Fifteen more turns | are wired in series with the first sixteen.
+pino4	A emenda fica no pino quatro. Ele é mais curto. | Isso explica a solda que parece faltar.	The joint is on pin four. That pin is cut short. | It explains what looks like a missing solder joint.
+sanduiche	Resultado, o secundário fica entre duas partes do primário. | Isso favorece o acoplamento magnético.	The secondary ends up between two sections of the primary. | That arrangement improves magnetic coupling.
+razao	Divida [31~trinta e um] por quatro. | A razão de espiras é [7,75~sete vírgula setenta e cinco] pra um.	Divide [31~thirty one] by four. | The turns ratio comes to [7.75~seven point seven five] to one.
+tensao	Essa razão relaciona tensões induzidas no mesmo instante. | Para prever a saída, precisamos também dos tempos.	That ratio relates induced voltages at the same instant. | Predicting the output also takes timing.
+n4	Ainda há três espiras auxiliares. | Elas ajudam a alimentar o controlador do primário.	There are three more turns in an auxiliary winding. | They help power the primary controller.
+aux	Com um diodo e um pequeno capacitor, | o circuito simulado fornece cerca de [16,5 V~dezesseis vólts e meio].	With a diode and a small capacitor, | that simulated circuit supplies about [16.5 V~sixteen and a half volts].
+testeL	E os [100 kHz~cem quilo hérts] da ficha? | É a frequência usada para medir a indutância.	What about the [100 kHz~hundred kilohertz] on the data sheet? | That's the frequency used to measure inductance.
+
+# O preto não fica em zero | Why the black wire swings | Por qué cambia la tensión del cable negro | 黑线为什么不一直是零伏？ | 검은 선의 전압이 변하는 이유
+tres	Conte os fios que saem do alto do transformador. | Um branco, um preto. E este aqui embaixo?	Count the leads coming off the top of the transformer. | One white, one black. What's this one underneath?
+soldas	O proprietário confirmou as três soldas. | A do amarelo fica perto do retorno do primário.	The owner confirmed all three solder points. | The yellow one sits by the primary return.
+folha	A ficha mostra uma folha de cobre de [6 mm~seis milímetros] | com uma única derivação perto do pino cinco.	The drawing shows a [6 mm~six millimeter] strip of copper foil | with a single lead near pin five.
+blindagem	Ela pode desviar correntes de ruído entre enrolamentos. | Essa blindagem explicaria o fio amarelo.	The foil can divert noise currents between windings. | A shield like that would explain the yellow lead.
+aberta	Repare na abertura da folha. | Fechar a volta criaria uma espira em curto.	Notice the gap in the foil. | Closing that loop would create a shorted turn.
+par	Sobram o branco e o preto, as pontas das quatro espiras. | O branco segue para o positivo no nosso desenho.	That leaves the white and black ends of the four turns. | In our drawing the white wire goes to positive.
+retorno	E o preto? A pista leva à aba deste diodo, o D6. | A retificação parece ficar no retorno.	And the black wire? The trace leads to the tab of D6. | The rectifier appears to sit in the return path.
+pontos	Estes pontos indicam as pontas que sobem juntas. | Tome o retorno secundário como zero.	These dots mark the winding ends that rise together. | Take the secondary return as zero volts.
+pretoAlto	Com a chave fechada, o preto sobe | para quase [43 V~quarenta e três vólts] na simulação com 127 V.	When the switch closes, the black lead rises | to nearly [43 V~forty three volts] in our [127 V~hundred and twenty seven volt] simulation.
+pretoBaixo	Quando a chave abre, ele desce um pouco abaixo de zero. | Aí o diodo conduz.	When the switch opens, the black wire drops just below zero. | Now the diode conducts.
+volta	Siga a corrente pelo diodo, pelo fio preto | e pelas quatro espiras, até o branco.	Follow the current through the diode, up the black wire | and through the four turns to the white lead.
+cores	Aqui, o fio preto muda de tensão a cada ciclo. | A cor sozinha não define a função de um fio.	Here, the black wire changes voltage every cycle. | Color alone can't tell us what a wire does.
+
+# Um pico quase invisível | The hidden voltage spike | Un pico casi invisible | 几乎看不见的尖峰 | 숨어 있는 전압 스파이크
+dispersao	Nem todo o fluxo magnético do primário | atravessa as espiras do secundário.	Some of the magnetic flux from the primary | misses the turns of the secondary.
+vazando	Essa parte aparece no circuito como indutância de dispersão. | Ela também guarda energia.	We represent that effect with a leakage inductance. | It stores energy too.
+dreno	No instante em que a chave abre, | essa energia pode provocar um pico no dreno.	The instant the switch opens, | that trapped energy can drive a voltage spike on the drain.
+grampo	Veja o conjunto no verso. Um diodo, um capacitor | e dois resistores sugerem um grampo de tensão.	Look at this cluster on the back. A diode, a capacitor | and two resistors suggest a voltage clamp.
+rcd	O diodo conduz durante o pico. O capacitor recebe carga. | Os resistores dissipam energia em calor.	The diode conducts during the spike. The capacitor takes charge. | The resistors dissipate energy as heat.
+mediaL	Em cinco amostras da ficha, a dispersão média | foi de [3,34 µH~três vírgula trinta e quatro micro hênris].	Across five samples in the test report, | leakage averaged [3.34 µH~three point three four microhenries].
+limiteL	O limite da ficha é [25~vinte e cinco]. | Vamos comparar esses dois valores com a mesma entrada de 127 V.	The specified limit is [25~twenty five]. | Let's compare both values with the same [127 V~hundred and twenty seven volt] input.
+picoD	No modelo de chave simples, o pico no dreno | passa de [436~quatrocentos e trinta e seis] para [656 V~seiscentos e cinquenta e seis vólts].	With a simple switch model the drain peak jumps | from [436~four thirty six] to [656 V~six fifty six volts].
+dissipa	A potência dissipada nos dois resistores | sobe de meio watt para cerca de [1,7 W~um vírgula sete uát].	Power lost in the two resistors together | goes from half a watt to about [1.7 W~one point seven watts].
+coss	Incluindo uma capacitância que varia com a tensão, | o segundo pico chega perto de [695 V~seiscentos e noventa e cinco vólts].	Model the capacitance as a function of voltage | and the second peak approaches [695 V~six hundred and ninety five volts].
+margem	Seria tentador chamar a diferença de margem de segurança. | Faltam a peça exata e a forma de onda real.	It's tempting to call the difference a safety margin. | We still lack the exact part and the real waveform.
+
+# O que uma inscrição esconde | When a marking misleads | Lo que oculta una inscripción | 丝印背后的疑点 | 부품 표기의 함정
+marcaD	Do outro lado da placa, o D6 traz uma armadilha. | Dá pra ler [10T100~dez tê cem] com clareza.	On the other side of the board, D6 sets a trap. | You can clearly read [10T100~ten tee one hundred].
+catalogo	Encontramos o mesmo código num catálogo. | Só que os terminais ficam muito mais afastados.	We found the same code in a catalog. | But the leads on that part are much farther apart.
+passoD	Em seis fotos, a distância entre as soldas pequenas | fica perto de [1,9 mm~um vírgula nove milímetro].	Across six photos, the spacing between the small joints | is close to [1.9 mm~one point nine millimeters].
+familia	Isso favorece outra família de encapsulamentos. | A tensão máxima da peça continua desconhecida.	That points to a different package family. | The actual voltage rating is still unknown.
+dx	Ao lado, o D11 tem a marca [DX~dê xis]. | Pode ser um supressor de picos. Como testar a ideia?	Beside it, D11 is marked [DX~dee ex]. | It might suppress spikes. How could we test that idea?
+antesD	Primeiro, retiramos esse ramo no simulador | e usamos uma entrada de 230 V.	First we left that branch out of the simulation | and set the input to 230 V.
+passo40	Com passos de até [40 ns~quarenta nanossegundos], | o pico no preto ficou perto de [90 V~noventa vólts] neste cenário.	With time steps up to [40 ns~forty nanoseconds], | the black wire peaked at about [90 V~ninety volts] in this run.
+passo5	Refinando o passo e a tolerância, | o pico passou de [114 V~cento e quatorze vólts].	With a smaller step and tighter tolerance, | the peak climbed past [114 V~a hundred and fourteen volts].
+janela	A diferença cabe num intervalo minúsculo. | Um cálculo grosseiro pode perder o topo do pulso.	The difference is hidden in a tiny slice of time. | A coarse calculation can miss the tip of a pulse.
+comD	Agora inclua um supressor hipotético de 100 V. | O pico cai para cerca de [108 V~cento e oito vólts].	Now include a hypothetical [100 V~hundred volt] suppressor. | The peak drops to about [108 V~a hundred and eight volts].
+testeD	Mudar o modelo muda a conclusão sobre o diodo. | Mesmo assim, a saída continua perto de 22 V.	Changing the model changes the story at the diode. | Yet the output stays close to 22 V.
+
+# A luz que regula os 22 V | Regulating 22 volts with light | La luz que regula los 22 V | 用光稳住 22 伏 | 빛으로 22V를 조절하는 법
+faixa	Como é que o primário sabe quando parar? | Repare nesta faixa sem cobre.	How does the primary know when to back off? | Look at this strip of bare board.
+barreira	Ela separa o lado ligado à rede do lado da saída. | Cada lado tem seu próprio zero.	It separates the mains side from the output side. | Each side has its own zero volt reference.
+disco	Este disco azul parece ligar os dois lados por capacitância. | A classe de segurança está ilegível.	This blue disk appears to couple the two sides capacitively. | We can't read its safety class.
+opto	Mas o sinal de controle pode cruzar a barreira como luz. | Veja o U8.	The control signal can cross that gap as light. | Take a closer look at U8.
+luz	Dentro de um optoacoplador, um LED ilumina um transistor. | Mais luz altera a corrente que ele conduz.	Inside an optocoupler, a light emitting diode shines on a transistor. | More light changes its current.
+divisor	Quem regula a luz? Dois resistores separam | uma pequena fração da tensão de saída.	What controls the light? Two resistors tap off | a small fraction of the output voltage.
+ref	O código do U7 combina com uma referência ajustável | de cerca de [2,5 V~dois vólts e meio].	The marking on U7 fits an adjustable reference | of about [2.5 V~two and a half volts].
+malha	Se a saída sobe, a corrente no LED aumenta no modelo. | O controle reduz a energia dos próximos pulsos.	As the output rises, our model drives more current through the LED. | The controller cuts energy in later pulses.
+oposto	Quando a carga puxa a tensão pra baixo, acontece o inverso. | É a realimentação negativa.	When the load pulls the voltage down, the opposite happens. | That's negative feedback.
+amostra	Mas de onde sai a amostra? | Antes ou depois deste pequeno indutor, o L7?	But where does the sample come from? | Before or after this small inductor, L7?
+duplaref	Ajustando os divisores, as duas versões dão quase 22 V. | Veja como a ondulação na referência muda.	With different dividers, both versions give nearly 22 V. | Watch how the ripple at the reference changes.
+oculta	Só a média esconderia a diferença. | Ainda falta descobrir o destino desta pista.	The average alone would hide that difference. | We still need to find where this trace goes.
+
+# A segunda fonte | A second converter | Un segundo convertidor | 第二级变换器 | 두 번째 변환 단계
+bifurca	Voltamos ao enigma da abertura. | Os 22 V chegam a uma bifurcação.	Back to our opening puzzle. | The [22 V~twenty two volt] rail reaches a fork in the road.
+j3	Um ramo passa pelo filtro de saída | e segue para o conector inclinado.	One branch passes through the output filter | and heads to the angled connector.
+pu	O outro chega perto deste circuito integrado. | Vire a placa e leia o código.	The other leads to this integrated circuit. | Flip the board and read the marking.
+lm	LM5121. A ficha identifica | um controlador de conversor elevador síncrono.	LM5121. The data sheet identifies it | as a synchronous boost controller.
+poe	Aí está a segunda etapa. Ela explica os 54 V, | compatíveis com a alimentação por Ethernet.	There's our second stage. It explains the 54 V, | which fit the range for power over Ethernet.
+negocia	A fonte fornece energia. A detecção de um aparelho | compatível com PoE cabe ao circuito das portas.	The supply provides power. Detecting a device | that supports PoE is a job for the port electronics.
+trio	Na frente, três MOSFETs cercam este bloco cinza. | Só dois têm a mesma inscrição.	On the front, three MOSFETs surround this gray block. | Only two share the same marking.
+serie	O diferente tem uma função provável. | Ele pode desconectar a entrada do elevador.	The odd one out has a likely role. | It can disconnect the input to the boost stage.
+h8	Vire um deles no modelo. | A aba do dreno se estende por baixo do corpo.	Turn one over in the model. | The drain pad extends under the package.
+baixo	Agora acompanhe o par. A chave inferior conduz. | A corrente cresce no indutor.	Now watch the pair. The lower switch turns on. | Current builds up in the inductor.
+sustenta	Nesse intervalo, os capacitores da saída | alimentam sozinhos a carga de 54 V.	During that interval, the output capacitors | supply the entire load on the [54 V~fifty four volt] rail.
+alto	Quando a chave inferior abre, a corrente precisa continuar. | A tensão no nó sobe e a chave superior conduz.	When the lower switch opens, current has to keep flowing. | The node rises and the upper switch conducts.
+adicao	A tensão do indutor se soma à da entrada. | Assim, quatro espiras bastam para alimentar os dois ramos.	The inductor voltage adds to the input. | That's how a single four turn winding can feed both branches.
+
+# Quatro microssegundos | Four microseconds | Cuatro microsegundos | 四微秒 | 4마이크로초
+pausa	Há um instante em que as duas chaves ficam desligadas. | É o tempo morto.	There's a brief moment when both switches are off. | It's called dead time.
+curto	Se as duas conduzissem juntas, | abririam um caminho de baixa resistência pela saída.	If both were on at once, they'd create | a low resistance path across the output.
+bootstrap	E como acionar a chave de cima se a fonte dela se move? | Com um pequeno capacitor flutuante.	How do you drive the upper switch as its source moves? | With a small floating capacitor.
+flutua	Ele carrega quando o nó está baixo. Depois sobe com o nó, | mantendo o comando acima da fonte.	It charges while the node is low, then rides up with it, | keeping the gate drive above the source.
+duty	Qual fração do ciclo cabe à chave inferior? | Vamos supor condução contínua e perdas nulas.	What share of the cycle goes to the lower switch? | Assume continuous current and zero losses.
+voltseg	Na subida da corrente, o indutor recebe 22 V. | Na descida, a tensão se inverte e vale menos [32~trinta e dois].	As current rises, the inductor sees 22 V. | As it falls, the voltage reverses to minus [32~thirty two].
+areas	Para a corrente terminar onde começou, | as duas áreas precisam se compensar.	For the current to finish where it started, | those two shaded areas have to balance.
+percentual	A conta dá um menos [22~vinte e dois] sobre [54~cinquenta e quatro]. | Cerca de [59%~cinquenta e nove por cento] do ciclo.	It works out to one minus [22~twenty two] divided by [54~fifty four]. | About [59%~fifty nine percent] of each cycle.
+periodo	A [250 kHz~duzentos e cinquenta quilo hérts], cada ciclo dura | quatro microssegundos no ensaio.	At the [250 kHz~two hundred and fifty kilohertz] we chose for this test, | each cycle lasts four microseconds.
+l121	Interpretamos a marca [121~cento e vinte e um] como [120 µH~cento e vinte micro hênris]. | É uma hipótese.	We've interpreted the code [121~one two one] as [120 µH~a hundred and twenty microhenries]. | That's an assumption.
+delta	Multiplique a tensão pelo tempo de subida | e divida pela indutância.	Multiply the inductor voltage by the time current rises, | then divide by the inductance.
+comparai	A variação prevista é [0,435 A~zero vírgula quatro três cinco ampère]. | A simulação dá [0,443~zero vírgula quatro quatro três].	The predicted ripple is [0.435 A~zero point four three five amps]. | The simulation gives [0.443~zero point four four three].
+
+# Corrente e potência | Current and power | Corriente y potencia | 电流与功率 | 전류와 전력
+r060	Como o controlador enxerga essa corrente? | Pelos dois resistores com a mesma marca.	How does the controller see that current? | Through these two resistors with identical markings.
+paralelo	Cada um vale [60 mΩ~sessenta mili ôms]. Em paralelo, | a resistência cai pela metade.	Each one is [60 mΩ~sixty milliohms]. In parallel, | their combined resistance is cut in half.
+kelvin	Duas pistas finas levam a diferença de tensão | até as entradas de medida do controlador.	Two fine traces carry the voltage difference | to the controller's current sense inputs.
+medir	Por exemplo, um ampère em [30 mΩ~trinta mili ôms] | produz [30 mV~trinta milivólts].	For example, one amp through [30 mΩ~thirty milliohms] | produces [30 mV~thirty millivolts].
+limiar	O limiar típico da ficha é [75 mV~setenta e cinco milivólts]. | Isso dá dois ampères e meio.	The typical threshold on the data sheet is [75 mV~seventy five millivolts]. | That works out to two and a half amps.
+picoI	Cuidado com essa conta. Ela estima o pico no indutor. | A corrente média na saída é bem menor.	Watch what that number means. It estimates peak inductor current. | Average output current is much lower.
+potencia	Imagine meio ampère em 54 V. | A potência na carga é [27 W~vinte e sete uóts].	Suppose the load draws half an amp at 54 V. | That's [27 W~twenty seven watts] at the output.
+entradaI	Mesmo sem perdas, o ramo de 22 V | precisa fornecer mais de um ampère para isso.	Even with perfect efficiency, the [22 V~twenty two volt] branch | has to supply more than an amp to do that.
+filtro54	Antes de chegar ao conector, a corrente passa por outro filtro. | As bobinas e os capacitores reduzem a ondulação.	Before the connector there's another filter. | The inductors and capacitors smooth out the ripple.
+limites	Esses valores descrevem um exemplo de conversão. | A potência disponível por porta tem limites próprios.	These figures describe a conversion example. | Each Ethernet port has its own power limit.
+
+# Qual saída vai cair? | Which output will dip? | ¿Qué salida caerá? | 哪一路电压会下降？ | 어느 쪽 전압이 떨어질까?
+voltar	Lembra da câmera ligando a luz? | Vamos imitar um aumento de carga no computador.	Remember the camera switching on its lights? | Let's recreate a rise in load on the computer.
+cargas	Usaremos resistores para representar o consumo total. | Os capacitores começam carregados.	We'll use resistors to stand in for the combined load. | The capacitors start out charged.
+inicial	No primeiro ramo, [44 Ω~quarenta e quatro ôms]. | No segundo, [180~cento e oitenta].	We start with [44 Ω~forty four ohms] on the first rail | and [180~a hundred and eighty] on the second.
+degrau	Em um milissegundo e meio, entra outro resistor em paralelo. | A resistência cai para [108 Ω~cento e oito ôms].	At one and a half milliseconds, another resistor switches in. | The parallel combination drops to [108 Ω~a hundred and eight ohms].
+salto	A 54 V, a corrente pedida | sobe de [0,3~zero vírgula três] para meio ampère.	At 54 V the requested current | jumps from [0.3~zero point three] to half an amp.
+cai54	Veja a queda. Antes da reação do controle, | os capacitores precisam cobrir a diferença.	Watch the dip. Before the controller can respond, | the capacitors have to make up the difference.
+minimo	A tensão chega a [52,85 V~cinquenta e dois vírgula oitenta e cinco vólts]. | Agora veja a outra curva.	The voltage bottoms out at [52.85 V~fifty two point eight five volts]. | Now look at the other trace.
+cai22	As duas caem. O elevador puxa mais corrente | justamente do ramo de 22 V.	Both dip. The boost converter draws more current | from the very same [22 V~twenty two volt] rail.
+recupera	Os dois controles reagem. Nos últimos dois milissegundos, | as médias voltam pra perto dos alvos.	Both controllers respond. Over the last two milliseconds, | the averages settle close to their targets.
+spice	Repetimos a conta em dois simuladores. | Os mínimos diferem por menos de um milivolt.	We ran the calculation in two simulators. | Their minimum voltages differ by less than a millivolt.
+ti	Com o modelo do fabricante e a entrada fixa, | o mínimo também fica perto. A recuperação muda.	With the manufacturer's model and a fixed input, | the minimum is close too. The recovery changes.
+partidati	Nesse último modelo, partindo com a saída descarregada, | a tensão passa de [62 V~sessenta e dois vólts].	In that last model, starting with an empty output capacitor | sends the voltage past [62 V~sixty two volts].
+incerto	É um resultado sensível às condições de partida. | A resposta da placa real ainda precisa ser medida.	That result depends on the starting conditions. | We still need measurements of the actual board.
+
+# A resposta em um pulso | The answer in one pulse | La respuesta en un pulso | 一个脉冲里的答案 | 펄스 하나로 보는 결론
+juntar	Vamos remontar a fonte e seguir um último pulso. | Comece na tomada.	Let's put the supply back together and follow one last pulse. | Start at the wall outlet.
+caminho	O filtro atenua o ruído. A ponte retifica. | Os capacitores sustentam o barramento.	The filter reduces noise. The bridge rectifies the AC. | The capacitors hold up the DC bus.
+campo	A chave cria um campo no transformador. | Quando ela abre, a energia chega às quatro espiras.	The switch builds a magnetic field in the transformer. | When it opens, energy reaches the four turns.
+farol	O diodo fecha o caminho de volta. | A luz leva a informação no sentido contrário.	The diode completes the return path. | Light carries feedback in the opposite direction.
+resposta	Um enrolamento alimenta os dois ramos. | É o elevador que cria a segunda tensão.	One winding supplies both branches. | The boost converter creates the second voltage.
+abertos	Ainda há [13~treze] terminais sem destino no desenho, | inclusive três no controlador do primário.	There are still [13~thirteen] unassigned terminals in our drawing, | including three on the primary controller.
+desafio	Se você conhece a pinagem do U4, | qual documento poderia resolver essa dúvida?	If you recognize the chip at U4, | which document could settle the pinout question?
+fim	Na descrição você encontra as fotos, as curvas e o modelo. | Agora é sua vez de explorar a placa.	The photos, waveforms and model are linked below. | Now it's your turn to explore the board.

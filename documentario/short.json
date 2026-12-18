@@ -1,0 +1,92 @@
+[
+ {
+  "key": "gancho",
+  "a": 0,
+  "b": 101,
+  "corte": 56,
+  "tempos": {
+   "pt-BR": 55,
+   "en": 56
+  }
+ },
+ {
+  "key": "modelo",
+  "a": 101,
+  "b": 219,
+  "corte": 154,
+  "tempos": {
+   "pt-BR": 158,
+   "en": 150
+  }
+ },
+ {
+  "key": "pulso",
+  "a": 219,
+  "b": 309,
+  "corte": 254,
+  "tempos": {
+   "pt-BR": 252,
+   "en": 257
+  }
+ },
+ {
+  "key": "branco",
+  "a": 309,
+  "b": 426,
+  "corte": 382,
+  "tempos": {
+   "pt-BR": 382,
+   "en": 383
+  }
+ },
+ {
+  "key": "segredo",
+  "a": 426,
+  "b": 522,
+  "corte": 470,
+  "tempos": {
+   "pt-BR": 472,
+   "en": 467
+  }
+ },
+ {
+  "key": "carga",
+  "a": 522,
+  "b": 615,
+  "corte": 580,
+  "tempos": {
+   "pt-BR": 578,
+   "en": 582
+  }
+ },
+ {
+  "key": "soma",
+  "a": 615,
+  "b": 711,
+  "corte": 669,
+  "tempos": {
+   "pt-BR": 670,
+   "en": 668
+  }
+ },
+ {
+  "key": "rede",
+  "a": 711,
+  "b": 835,
+  "corte": 784,
+  "tempos": {
+   "pt-BR": 783,
+   "en": 785
+  }
+ },
+ {
+  "key": "convite",
+  "a": 835,
+  "b": 960,
+  "corte": 878,
+  "tempos": {
+   "pt-BR": 878,
+   "en": 879
+  }
+ }
+]

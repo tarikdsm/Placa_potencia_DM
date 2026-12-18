@@ -1,0 +1,3 @@
+How Does the UniFi Dream Router Make 54 V for PoE?
+Inside the UniFi Dream Router Power Supply | 3D Teardown
+4 Turns, Two Outputs. Where Does the Dream Router Get 54 V?

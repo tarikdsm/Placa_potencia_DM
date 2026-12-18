@@ -1,0 +1,3 @@
+UniFi Dream Router는 PoE용 54V를 어떻게 만들까?
+UniFi Dream Router 전원 공급 장치의 내부 구조와 원리 | 3D 분해
+권선은 네 바퀴, 출력은 두 개. Dream Router의 54V는 어디서 나올까?

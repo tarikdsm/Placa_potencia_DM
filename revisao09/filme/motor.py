@@ -175,12 +175,12 @@ def pack():
 
 
 class Filme3D:
-    def __init__(self, w=1920, h=1080, samples=4, size=2304):
+    def __init__(self, w=1920, h=1080, samples=4, size=2304, *, geometria=pack, fundo=None):
         self.w = w
         self.h = h
         self.samples = samples
         self.ctx = c = gl.create_standalone_context(require=430, backend="egl")
-        self.info, vs, fs = pack()
+        self.info, vs, fs = geometria()
         print(c.info["GL_RENDERER"], len(vs), "vértices", len(fs), "faces", flush=True)
         self.vbo = c.buffer(vs.tobytes())
         self.ibo = c.buffer(fs.tobytes())
@@ -228,7 +228,7 @@ class Filme3D:
                 [c.renderbuffer((w, h), 4, samples=samples)], c.depth_renderbuffer((w, h), samples=samples)
             )
         )
-        self.post = c.program(vertex_shader=Q_VERTEX, fragment_shader=(BASE / "fundo.frag").read_text())
+        self.post = c.program(vertex_shader=Q_VERTEX, fragment_shader=(fundo or BASE / "fundo.frag").read_text())
         self.post["placa"] = 2
         self.post["distancia"] = 3
         self.post["tela"] = (float(w), float(h))
@@ -361,6 +361,11 @@ class Filme3D:
         else:
             self.single.use()
             self.single.clear(0, 0, 0, 0, depth=1.0)
+        return self.compor(t)
+
+    def compor(self, t):
+        """Aplica o fundo e lê o quadro, inclusive para fontes de geometria adicionais."""
+        c = self.ctx
         c.enable_only(0)
         self.final.use()
         self.albedo.use(2)

@@ -12,6 +12,28 @@ case ${1:-ajuda} in
   caixa) exec xdg-open "$PWD/_InBOX" ;;
   resultados) mkdir -p resultados; exec xdg-open "$PWD/resultados" ;;
   mapa) exec xdg-open "$PWD/index.html" ;;
+  documentario)
+    pasta="$PWD/resultados/UDR_20min"
+    pagina="https://github.com/tarikdsm/Placa_potencia_DM/releases/tag/filme-20min"
+    shift
+    case "${1:-}" in
+      "") arq=UDR_20min_Multilingue.mp4 ;;
+      --pt) arq=UDR_YouTube_pt-BR.mp4 ;;
+      --en) arq=UDR_YouTube_en.mp4 ;;
+      --sala) arq=UDR_Assistir.html ;;
+      --previa) arq=UDR_Abertura_pt-BR.mp4 ;;
+      --short) arq=UDR_Short_pt-BR.mp4 ;;
+      --kit) arq=UDR_Kit_YouTube.zip ;;
+      --pasta) arq="" ;;
+      --downloads) exec xdg-open "$pagina" ;;
+      --verificar) exec python3 documentario/pacote.py "$@" ;;
+      --auditar) exec python3 documentario/verificar.py --completo ;;
+      --montar|--retomar) exec ./documentario/montar.sh "$@" ;;
+      *) echo "Consulte ./dm ajuda e documentario/README.md" >&2; exit 2 ;;
+    esac
+    if [[ -r "$pasta/$arq" ]]; then exec xdg-open "$pasta/$arq"; fi
+    exec xdg-open "$pagina"
+    ;;
   fotogrametria)
     export OPENBLAS_NUM_THREADS=1
     pasta=revisao10/fotogrametria
@@ -155,6 +177,11 @@ Use ./dm seguido do comando desejado.
   ensaios       Rodar os quatro modelos e atualizar curvas.json
   variacoes     Rodar os ensaios e atualizar os 13 cenários do laboratório
   gerar         Recriar os arquivos KiCad, o PDF, o inventário e os mapas HTML e SVG
+  documentario  Ver o filme de 20 min (--sala, --pt, --en, --previa ou --short)
+  documentario --kit     Abrir o kit do YouTube (--pasta ou --downloads para todos os arquivos)
+  documentario --verificar [pasta] [--todos]   Conferir o SHA-256 dos arquivos baixados
+  documentario --auditar    Decodificar os dois cortes e validar as faixas e os tempos
+  documentario --montar     Renderizar o documentário (--retomar aproveita capítulos prontos)
   assistir      Abrir o filme da R09 (--legendado ou --previa) ou acessar os downloads
   filme         Montar as duas versões do filme (--verificar confere os MP4)
   filme --previa  Renderizar a prévia legendada de 45 s

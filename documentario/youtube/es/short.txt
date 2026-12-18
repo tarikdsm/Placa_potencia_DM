@@ -1,0 +1,5 @@
+Cuatro vueltas, dos salidas. ¿Cómo consigue el Dream Router los 54 V?
+
+La pista está en el bloque gris. En nuestra reconstrucción, un inductor y dos interruptores explican el salto de 22 a 54 V. En el vídeo completo aumentamos la carga y seguimos las dos salidas en el simulador.
+
+#UniFi #Electrónica #PoE

@@ -1,0 +1,3 @@
+UniFi Dream Router 的 PoE 供电为什么有 54 伏？
+拆解 UniFi Dream Router 电源，三维还原电路与工作原理
+一个四匝绕组，两路输出。Dream Router 的 54 伏从哪儿来？
