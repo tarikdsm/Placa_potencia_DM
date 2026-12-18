@@ -1,0 +1,234 @@
+{
+  "filme": {
+    "UDR_20min_Multilingue.mp4": {
+      "quadros": 28800,
+      "duracao_s": 1200.0,
+      "idiomas": [
+        "pt-BR",
+        "en"
+      ],
+      "capitulos": 16,
+      "bytes": 1265631221,
+      "video_kbit_s": 7885
+    },
+    "legendas": {
+      "pt-BR": {
+        "eventos": 376,
+        "duracao_minima_ms": 1302,
+        "colunas": 42,
+        "caracteres_s_pico": 17.39,
+        "inicio_legenda_menos_inicio_fala_ms": [
+          -90,
+          -48
+        ]
+      },
+      "en": {
+        "eventos": 376,
+        "duracao_minima_ms": 1247,
+        "colunas": 40,
+        "caracteres_s_pico": 18.7,
+        "inicio_legenda_menos_inicio_fala_ms": [
+          -90,
+          -48
+        ]
+      },
+      "es": {
+        "eventos": 376,
+        "duracao_minima_ms": 1403,
+        "colunas": 42,
+        "caracteres_s_pico": 19.0
+      },
+      "zh-Hans": {
+        "eventos": 376,
+        "duracao_minima_ms": 1403,
+        "colunas": 40,
+        "caracteres_s_pico": 8.63
+      },
+      "ko": {
+        "eventos": 376,
+        "duracao_minima_ms": 1403,
+        "colunas": 40,
+        "caracteres_s_pico": 10.56
+      }
+    },
+    "UDR_YouTube_pt-BR.mp4": {
+      "quadros": 28800,
+      "duracao_s": 1200.0,
+      "idiomas": [
+        "pt-BR"
+      ],
+      "capitulos": 0,
+      "bytes": 1224148928,
+      "video_kbit_s": 7885,
+      "comparacao_flac": {
+        "planos": 188,
+        "amostras_por_canal": 57600000,
+        "correlacao_minima": 0.999977,
+        "correlacao_mediana": 0.99999
+      },
+      "quadros_decodificados": 28800,
+      "quadros_pretos": [],
+      "integrada_LUFS": -15.4,
+      "pico_dBTP": -2.0,
+      "planos_estaveis_s": [
+        "208.833",
+        "306.542",
+        "347.167",
+        "589.083",
+        "595.792",
+        "646.625",
+        "662.833",
+        "703.792",
+        "736.875",
+        "747.125",
+        "764.25",
+        "829.292",
+        "939.125",
+        "945.667",
+        "959.708",
+        "984.708",
+        "992.083",
+        "1095.12",
+        "1102.71",
+        "1114.58"
+      ]
+    },
+    "UDR_YouTube_en.mp4": {
+      "quadros": 28800,
+      "duracao_s": 1200.0,
+      "idiomas": [
+        "en"
+      ],
+      "capitulos": 0,
+      "bytes": 1222451515,
+      "video_kbit_s": 7873,
+      "comparacao_flac": {
+        "planos": 188,
+        "amostras_por_canal": 57600000,
+        "correlacao_minima": 0.999878,
+        "correlacao_mediana": 0.999992
+      },
+      "quadros_decodificados": 28800,
+      "quadros_pretos": [],
+      "integrada_LUFS": -15.6,
+      "pico_dBTP": -2.0,
+      "planos_estaveis_s": [
+        "208.792",
+        "306.542",
+        "347.125",
+        "431.583",
+        "589.083",
+        "598.417",
+        "646.625",
+        "656.542",
+        "662.833",
+        "703.792",
+        "736.917",
+        "748.25",
+        "764.25",
+        "829.333",
+        "945.583",
+        "960.708",
+        "984.667",
+        "992.083",
+        "1094.04",
+        "1102.83"
+      ]
+    }
+  },
+  "imagens": {
+    "planos": 188,
+    "amostras": 376,
+    "luminancia": [
+      640,
+      360
+    ],
+    "psnr_y_minimo_dB": 38.723,
+    "psnr_y_mediano_dB": 55.766,
+    "mais_proximos_do_outro_idioma": 0
+  },
+  "complementos": {
+    "UDR_Short_pt-BR.mp4": {
+      "quadros": 960,
+      "resolucao": [
+        1080,
+        1920
+      ],
+      "quadros_decodificados": 960,
+      "quadros_pretos": [],
+      "integrada_LUFS": -15.3,
+      "pico_dBTP": -2.3,
+      "planos_estaveis_s": []
+    },
+    "UDR_Abertura_pt-BR.mp4": {
+      "quadros": 1493,
+      "resolucao": [
+        1280,
+        720
+      ],
+      "quadros_decodificados": 1493,
+      "quadros_pretos": [
+        1492
+      ],
+      "integrada_LUFS": -15.5,
+      "pico_dBTP": -2.0,
+      "planos_estaveis_s": []
+    },
+    "UDR_Short_en.mp4": {
+      "quadros": 960,
+      "resolucao": [
+        1080,
+        1920
+      ],
+      "quadros_decodificados": 960,
+      "quadros_pretos": [],
+      "integrada_LUFS": -15.5,
+      "pico_dBTP": -2.2,
+      "planos_estaveis_s": []
+    },
+    "UDR_Abertura_en.mp4": {
+      "quadros": 1493,
+      "resolucao": [
+        1280,
+        720
+      ],
+      "quadros_decodificados": 1493,
+      "quadros_pretos": [
+        1492
+      ],
+      "integrada_LUFS": -15.6,
+      "pico_dBTP": -2.1,
+      "planos_estaveis_s": []
+    },
+    "capas": 4,
+    "short_legendas": {
+      "pt-BR": {
+        "eventos": 18,
+        "caracteres_s_pico": 17.35
+      },
+      "en": {
+        "eventos": 18,
+        "caracteres_s_pico": 18.2
+      },
+      "es": {
+        "eventos": 18,
+        "caracteres_s_pico": 18.26
+      },
+      "zh-Hans": {
+        "eventos": 18,
+        "caracteres_s_pico": 8.6
+      },
+      "ko": {
+        "eventos": 18,
+        "caracteres_s_pico": 12.87
+      }
+    },
+    "transcricoes": {
+      "pt-BR": 188,
+      "en": 188,
+      "es": 188,
+      "zh-Hans": 188,
+      "ko": 188
+    }
+  }
+}

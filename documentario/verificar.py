@@ -399,6 +399,7 @@ def auxiliares():
         assert capa.stat().st_size < 2 * 1024**2
     resumo["capas"] = len(CAPAS)
     resumo["short_legendas"] = {}
+    resumo["transcricoes"] = {}
     for lg in LANG:
         path = YOUTUBE / lg
         texto_longo = (path / "descricao.txt").read_text()
@@ -407,6 +408,16 @@ def auxiliares():
             line for line in texto_longo.splitlines() if re.match(r"^\d\d:\d\d ", line)
         ]
         assert indice == [f"{marca(a)} {t[lg]}" for a, b, t in capitulos()]
+        linhas = (YOUTUBE.parent / f"transcricao.{lg}.md").read_text().splitlines()
+        assert [
+            l[3:].replace(" · ", " ", 1) for l in linhas if l.startswith("## ")
+        ] == indice
+        paragrafos = [l for l in linhas if l and not l.startswith("#")]
+        assert len(paragrafos) == len(PLANO)
+        blocos = srt(lg).read_text().strip().split("\n\n")
+        texto = "".join("".join(b.splitlines()[2:]) for b in blocos)
+        assert "".join("".join(paragrafos).split()) == "".join(texto.split())
+        resumo["transcricoes"][lg] = len(paragrafos)
         titulos = (path / "titulos.txt").read_text().splitlines()
         assert len(set(titulos)) == 3 and all(1 <= len(t) <= 100 for t in titulos)
         assert 0 < len(texto_longo) <= 5000

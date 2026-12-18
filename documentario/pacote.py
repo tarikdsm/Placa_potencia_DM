@@ -83,9 +83,9 @@ def kit(destino=OUT):
     for lg in AUDIO:
         voz = f"UDR_Dublagem_{lg}.m4a"
         arquivos["audio/" + voz] = destino / voz
+    for lg in LANG:
         tr = f"transcricao.{lg}.md"
         arquivos["transcricoes/" + tr] = BASE / tr
-    for lg in LANG:
         arquivos["legendas/" + srt(lg).name] = srt(lg)
         short = f"Short.{lg}.srt"
         arquivos["short/" + short] = WORK / "short" / short
@@ -110,7 +110,10 @@ def somar():
 
 def conferir(destino, todos=False):
     itens = {}
-    for linha in (destino / SOMAS).read_text(encoding="utf-8").splitlines():
+    manifesto = destino / SOMAS
+    if not manifesto.is_file():
+        manifesto = BASE / SOMAS
+    for linha in manifesto.read_text(encoding="utf-8").splitlines():
         h, nome = linha.split("  ", 1)
         if nome not in ARQUIVOS or nome in itens or len(h) != 64:
             raise ValueError("Manifesto incompatível com esta edição")

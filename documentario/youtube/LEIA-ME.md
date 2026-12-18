@@ -33,6 +33,8 @@ Como o vídeo tem 20 minutos, confirme antes do envio que a conta está [verific
 | Chinês simplificado | `legendas/UDR.zh-Hans.srt` | `textos/zh-Hans` |
 | Coreano | `legendas/UDR.ko.srt` | `textos/ko` |
 
+Em `transcricoes/`, cada idioma tem um arquivo Markdown para leitura, com o tempo de início dos 16 capítulos. Para o campo de legendas do Studio, escolha o SRT correspondente na tabela.
+
 ### Se o idioma principal for português
 
 Use [UDR_YouTube_pt-BR.mp4](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_YouTube_pt-BR.mp4) e `audio/UDR_Dublagem_en.m4a`. Os dois MP4 têm montagem idêntica. A dublagem muda apenas o som. O idioma dos gráficos é definido pelo MP4 enviado. Se o canal ainda não oferecer dublagem, o segundo corte permite uma edição independente em português. O [MP4 com todas as faixas](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_20min_Multilingue.mp4) é para assistir no computador, por exemplo no VLC.

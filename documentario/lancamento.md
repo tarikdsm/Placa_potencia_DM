@@ -19,7 +19,9 @@ Um secundário de quatro espiras, duas tensões e uma câmera que acende os LEDs
 | [Short em português](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_Short_pt-BR.mp4) · [English Short](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_Short_en.mp4) | Chamada vertical de 40 s, 1080 × 1920, com texto na imagem. |
 | [Pistas de edição](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_Pistas.zip) | Duas vozes sintéticas, efeitos e música original em quatro FLACs separados. As mixagens finais sem perdas estão nos dois arquivos UDR_Audio. |
 
-[Transcrição](https://github.com/tarikdsm/Placa_potencia_DM/blob/main/documentario/transcricao.pt-BR.md) · [English transcript](https://github.com/tarikdsm/Placa_potencia_DM/blob/main/documentario/transcricao.en.md) · [Evidências e dados](https://github.com/tarikdsm/Placa_potencia_DM/tree/main/documentario) · [SHA-256](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/SHA256SUMS.txt)
+**Transcrições** · [Português](https://github.com/tarikdsm/Placa_potencia_DM/blob/main/documentario/transcricao.pt-BR.md) · [English](https://github.com/tarikdsm/Placa_potencia_DM/blob/main/documentario/transcricao.en.md) · [Español](https://github.com/tarikdsm/Placa_potencia_DM/blob/main/documentario/transcricao.es.md) · [简体中文](https://github.com/tarikdsm/Placa_potencia_DM/blob/main/documentario/transcricao.zh-Hans.md) · [한국어](https://github.com/tarikdsm/Placa_potencia_DM/blob/main/documentario/transcricao.ko.md)
+
+[Validação](https://github.com/tarikdsm/Placa_potencia_DM/blob/main/documentario/qualidade.json) · [Evidências e dados](https://github.com/tarikdsm/Placa_potencia_DM/tree/main/documentario) · [SHA-256](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/SHA256SUMS.txt)
 
 ### English
 

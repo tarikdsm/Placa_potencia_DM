@@ -8,7 +8,9 @@
 
 O secundário de potência tem quatro espiras. Como ele alimenta as saídas de 22 V e 54 V? O filme reconstrói a montagem da placa, abre o transformador em camadas e acompanha a resposta dos dois conversores a um aumento de carga simulado. São **16 capítulos em 1440p**, com narrações sintéticas em português brasileiro e inglês. Há legendas nos dois idiomas, em espanhol, chinês simplificado e coreano.
 
-[Guia do documentário](documentario/README.md) · [Transcrição](documentario/transcricao.pt-BR.md) · [English transcript](documentario/transcricao.en.md) · [Evidências por capítulo](documentario/evidencias.md) · [Kit para o YouTube](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_Kit_YouTube.zip)
+[Guia do documentário](documentario/README.md) · [Evidências por capítulo](documentario/evidencias.md) · [Kit para o YouTube](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_Kit_YouTube.zip)
+
+**Transcrições** · [Português](documentario/transcricao.pt-BR.md) · [English](documentario/transcricao.en.md) · [Español](documentario/transcricao.es.md) · [简体中文](documentario/transcricao.zh-Hans.md) · [한국어](documentario/transcricao.ko.md)
 
 ## Por dentro da fonte · Filme em 3D
 

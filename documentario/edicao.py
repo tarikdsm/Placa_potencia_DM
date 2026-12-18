@@ -182,6 +182,14 @@ WEAK = {
     "zh-Hans": "",
 }
 
+TITULO = {
+    "pt-BR": "A fonte do UniFi Dream Router",
+    "en": "Inside the UniFi Dream Router power supply",
+    "es": "Por dentro de la fuente de alimentación del UniFi Dream Router",
+    "zh-Hans": "UniFi Dream Router 电源的内部结构与工作原理",
+    "ko": "UniFi Dream Router 전원 공급 장치의 구조와 작동 원리",
+}
+
 
 def width(txt):
     return sum(
@@ -309,17 +317,9 @@ def export_subs(pts, shots):
         reports[lg] = report
         print(lg, len(seq), "legendas", report[:3], "mínimo", min(x[2] for x in report))
         (BASE / "legendas" / f"UDR.{lg}.srt").write_text("\n".join(seq))
-        if lg in LANG[:2]:
-            (BASE / f"transcricao.{lg}.md").write_text(
-                "# "
-                + (
-                    "A fonte do UniFi Dream Router"
-                    if lg == "pt-BR"
-                    else "Inside the UniFi Dream Router power supply"
-                )
-                + "\n\n"
-                + "\n".join(md)
-            )
+        (BASE / f"transcricao.{lg}.md").write_text(
+            f"# {TITULO[lg]}\n\n" + "\n".join(md)
+        )
     (WORK / "ritmo.json").write_text(json.dumps(reports, ensure_ascii=False, indent=1))
 
 

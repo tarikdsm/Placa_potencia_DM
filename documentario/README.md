@@ -21,7 +21,15 @@ As fotografias e filmagens são do acervo da placa. O áudio das filmagens ficou
 | Divulgar o filme | [Chamada em português](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_Short_pt-BR.mp4) · [English Short](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_Short_en.mp4). São 40 s em 1080 × 1920, com tomadas verticais próprias e legendas na imagem. |
 | Remontar o som | [Quatro pistas FLAC](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_Pistas.zip) · [Mixagem em português](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_Audio_pt-BR.flac) · [English mix](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/UDR_Audio_en.flac) · [Como alinhar](pistas.md) |
 
-[Transcrição em português](transcricao.pt-BR.md) · [Português (Brasil)](legendas/UDR.pt-BR.srt) · [English](legendas/UDR.en.srt) · [Español](legendas/UDR.es.srt) · [简体中文](legendas/UDR.zh-Hans.srt) · [한국어](legendas/UDR.ko.srt)
+## Legendas e leitura por capítulo
+
+| Idioma | Texto completo | Legendas com tempo |
+|---|---|---|
+| Português (Brasil) | [A fonte do UniFi Dream Router](transcricao.pt-BR.md) | [Legendas SRT](legendas/UDR.pt-BR.srt) |
+| English | [Inside the UniFi Dream Router power supply](transcricao.en.md) | [Subtitles · SRT](legendas/UDR.en.srt) |
+| Español | [Por dentro de la fuente de alimentación del UniFi Dream Router](transcricao.es.md) | [Subtítulos SRT](legendas/UDR.es.srt) |
+| 简体中文 | [UniFi Dream Router 电源的内部结构与工作原理](transcricao.zh-Hans.md) | [中文字幕 SRT](legendas/UDR.zh-Hans.srt) |
+| 한국어 | [UniFi Dream Router 전원 공급 장치의 구조와 작동 원리](transcricao.ko.md) | [한국어 자막 SRT](legendas/UDR.ko.srt) |
 
 ## Três partes para seguir a energia
 
@@ -30,6 +38,12 @@ As fotografias e filmagens são do acervo da placa. O áudio das filmagens ficou
 3. **14:02 a 20:00** · O segundo conversor. Uma animação desacelera quatro microssegundos, explica a comutação do elevador e volta à câmera da abertura. O ensaio de carga coloca os dois ramos no mesmo gráfico e deixa uma pergunta sobre a pinagem de U4.
 
 **[Veja as evidências por capítulo](evidencias.md)**. A [revisão 09](../revisao09/README.md) fornece a hipótese elétrica e a [fotogrametria da frente](../revisao10/fotogrametria/README.md) fornece medidas ópticas. A placa fotografada tem trechos ocultos. A montagem industrial é ilustrativa e a simulação depende das condições iniciais e das hipóteses elétricas. Os 13 terminais sem atribuição continuam em aberto. A rede e a energia residual nos capacitores oferecem risco de choque. Mantenha a placa desligada e não toque nos terminais.
+
+## Conferência desta edição
+
+O [relatório de verificação](qualidade.json) cobre os arquivos identificados pelas [somas SHA-256](SHA256SUMS.txt). Os dois cortes foram decodificados até o quadro 28.800, sem quadros pretos. Os trechos estáveis acima de três segundos foram revistos. São pausas de leitura em gráficos, esquemas e comparações. As duas prévias de um minuto terminam com um escurecimento gradual até o preto.
+
+As cinco legendas foram extraídas do MP4 e comparadas com seus SRTs. As 1.880 entradas mantiveram texto e horário. A voz e a trilha estão na mesma linha do tempo nos dois cortes. A mixagem em português mede −15,4 LUFS e a inglesa, −15,6 LUFS. Em ambas o pico verdadeiro é −2,0 dBTP. Em cada plano foi conferida uma imagem por idioma, num total de 376 amostras.
 
 ## Reprodução do trabalho
 
@@ -43,7 +57,7 @@ Os arquivos prontos ficam em `resultados/UDR_20min/`. Eles são independentes do
 ./dm documentario --verificar
 ```
 
-Para conferir downloads em outra pasta, salve o [manifesto SHA-256](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/SHA256SUMS.txt) junto dos itens baixados e use `./dm documentario --verificar /caminho/da/pasta`. Acrescente `--todos` para exigir a coleção completa. Em um clone sem os vídeos, os atalhos de exibição abrem a página de downloads.
+Para conferir downloads em outra pasta, use `./dm documentario --verificar /caminho/da/pasta`. O comando procura o [manifesto SHA-256](https://github.com/tarikdsm/Placa_potencia_DM/releases/download/filme-20min/SHA256SUMS.txt) junto dos vídeos e, se estiver ausente, usa a [cópia deste repositório](SHA256SUMS.txt). Acrescente `--todos` para exigir a coleção completa. Em um clone sem os vídeos, os atalhos de exibição abrem a página de downloads.
 
 ### Ambiente de renderização
 
@@ -61,7 +75,7 @@ A montagem completa refaz os capítulos e substitui **apenas os resultados desta
 
 - [Roteiro bilíngue](roteiro.txt), [traduções](traducoes.txt) e [montagem em quadros](montagem.json). Cada plano tem duas unidades de fala, delimitadas por `|`. A sintaxe `[texto~pronúncia]` permite escrever e pronunciar uma sigla de formas diferentes. A [edição](edicao.py) ajusta a duração dentro de cada plano, respeitando o corte comum. [Som](som.py) cria música, transições e duas mixagens.
 - [Palco 3D](palco.py), [objetos](objetos.py) e [grafismos](cinema.py) usam o [motor da revisão 09](../revisao09/filme/motor.py). As cenas estão em [abertura](abertura.py), [construção](construcao.py), [primário](primario_doc.py), [controle](controle_doc.py) e [desfecho](fecho.py). Para inspecionar os capítulos 7 e 8, use `.venv/bin/python documentario/render.py --teste --tempos .2,.6,.88 7 8`. Os quadros de teste ficam em `.local/documentario/previas/`.
-- [Entrega](entrega.py) concatena os capítulos e monta as faixas. `./dm documentario --auditar` requer os três MP4 longos, os dois M4A e os dois FLAC finais. [O verificador](verificar.py) confere os tempos de cada quadro, os textos e tempos das legendas, os capítulos e a igualdade dos fluxos compartilhados. Ele decodifica as duas versões, procura falhas visuais e mede volume, pico e alinhamento com as mixagens sem perdas. O relatório local é `.local/documentario/qualidade.json`.
+- [Entrega](entrega.py) concatena os capítulos e monta as faixas. `./dm documentario --auditar` requer os três MP4 longos, os dois M4A e os dois FLAC finais. [O verificador](verificar.py) confere os tempos de cada quadro, as legendas extraídas, os valores numéricos das traduções, os capítulos e a igualdade dos fluxos compartilhados. Ele decodifica as duas versões, procura telas pretas ou imagens paradas e mede volume e pico. Em cada plano, compara os dois canais de áudio com a mixagem sem perdas, sem deslocar os sinais para alinhá-los. O relatório local é `.local/documentario/qualidade.json`.
 - [Sala de exibição](sala.py) reúne as imagens dos capítulos, os textos de todos os SRT e uma fonte local em um único HTML. Os vídeos permanecem separados. Para testar o HTML já montado no Chrome instalado, rode `.venv/bin/python documentario/testar_sala.py`.
 - Com a preparação gráfica concluída, `.venv/bin/python documentario/prova.py` compara [um quadro por plano e idioma](prova.py) com uma nova renderização do mesmo instante. Essa verificação usa a luminância em 640 × 360 para localizar inversões de idioma, cenas ausentes ou deslocadas. Os resultados ficam em `.local/documentario/prova.json`.
 - [Material de publicação](youtube.py) calcula os horários dos capítulos a partir do corte final. [Pacote](pacote.py) confere cada entrada dos dois ZIP contra sua origem antes de produzir o manifesto.
